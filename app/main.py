@@ -1,0 +1,145 @@
+from __future__ import annotations
+
+import asyncio
+import json
+from pathlib import Path
+from typing import Any
+
+from fastapi import BackgroundTasks, FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
+
+from .config import settings
+from .db import Database
+from .demo import seed_demo
+from .investigator import InvestigationEngine
+
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+FRONTEND_DIR = BASE_DIR / "frontend"
+db = Database(settings.db_path)
+seed_demo(db)
+engine = InvestigationEngine(db)
+
+app = FastAPI(title="SignalDesk", version="0.1.0", description="Evidence-first incident response copilot")
+app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+
+
+class IncidentIn(BaseModel):
+    title: str
+    service: str
+    severity: str = Field(pattern=r"^SEV[1-4]$")
+    summary: str
+    source: str = "webhook"
+    payload: dict[str, Any] = Field(default_factory=dict)
+
+
+@app.get("/", include_in_schema=False)
+def index() -> FileResponse:
+    return FileResponse(FRONTEND_DIR / "index.html")
+
+
+@app.get("/api/health")
+def health() -> dict[str, str]:
+    return {"status": "ok", "service": "signaldesk"}
+
+
+@app.get("/api/demo")
+def demo() -> dict[str, Any]:
+    incidents = db.list_incidents()
+    for incident in incidents:
+        incident["runs"] = db.list_runs(incident["id"])
+        incident["timeline"] = db.list_timeline(incident["id"])
+        incident["evidence"] = db.list_evidence(incident["id"])
+        incident["actions"] = db.list_actions(incident["id"])
+    return {"incidents": incidents, "runbooks": db.list_runbooks()}
+
+
+@app.get("/api/incidents")
+def list_incidents() -> list[dict[str, Any]]:
+    return db.list_incidents()
+
+
+@app.post("/api/incidents", status_code=201)
+def create_incident(body: IncidentIn) -> dict[str, Any]:
+    import uuid
+    incident = {"id": f"inc-{uuid.uuid4().hex[:10]}", **body.model_dump()}
+    db.insert_incident(incident)
+    return db.get_incident(incident["id"]) or incident
+
+
+@app.get("/api/incidents/{incident_id}")
+def get_incident(incident_id: str) -> dict[str, Any]:
+    incident = db.get_incident(incident_id)
+    if not incident:
+        raise HTTPException(404, "incident not found")
+    incident["runs"] = db.list_runs(incident_id)
+    incident["timeline"] = db.list_timeline(incident_id)
+    incident["evidence"] = db.list_evidence(incident_id)
+    incident["actions"] = db.list_actions(incident_id)
+    return incident
+
+
+@app.post("/api/incidents/{incident_id}/investigate")
+def investigate(incident_id: str, background_tasks: BackgroundTasks) -> dict[str, Any]:
+    try:
+        run = engine.start(incident_id)
+    except KeyError:
+        raise HTTPException(404, "incident not found")
+    return run
+
+
+@app.get("/api/runs/{run_id}")
+def get_run(run_id: str) -> dict[str, Any]:
+    run = db.get_run(run_id)
+    if not run:
+        raise HTTPException(404, "run not found")
+    run["timeline"] = db.list_timeline(run["incident_id"], run_id)
+    run["evidence"] = db.list_evidence(run["incident_id"], run_id)
+    return run
+
+
+@app.get("/api/runs/{run_id}/events")
+async def run_events(run_id: str) -> StreamingResponse:
+    run = db.get_run(run_id)
+    if not run:
+        raise HTTPException(404, "run not found")
+
+    async def stream():
+        sent = 0
+        for _ in range(80):
+            events = db.list_timeline(run["incident_id"], run_id)[sent:]
+            for event in events:
+                yield f"data: {json.dumps(event, ensure_ascii=False)}\n\n"
+            sent += len(events)
+            current = db.get_run(run_id)
+            if current and current["status"] in {"AWAITING_APPROVAL", "FAILED", "COMPLETED"} and sent >= len(db.list_timeline(run["incident_id"], run_id)):
+                break
+            await asyncio.sleep(0.25)
+
+    return StreamingResponse(stream(), media_type="text/event-stream")
+
+
+@app.post("/api/actions/{action_id}/approve")
+def approve_action(action_id: str) -> dict[str, Any]:
+    action = db.decide_action(action_id, "APPROVED")
+    if not action:
+        raise HTTPException(404, "action not found")
+    db.add_timeline(action["incident_id"], "action", f"Approved: {action['label']}. Demo connector recorded intent without mutating infrastructure.", {"action_id": action_id, "mode": "simulated"}, action.get("run_id"))
+    return action
+
+
+@app.post("/api/actions/{action_id}/reject")
+def reject_action(action_id: str) -> dict[str, Any]:
+    action = db.decide_action(action_id, "REJECTED")
+    if not action:
+        raise HTTPException(404, "action not found")
+    db.add_timeline(action["incident_id"], "action", f"Rejected: {action['label']}.", {"action_id": action_id}, action.get("run_id"))
+    return action
+
+
+# Keep the UI dependency-free: the same files can be opened directly or served by FastAPI.
+app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")
+

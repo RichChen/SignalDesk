@@ -1,0 +1,10 @@
+services:
+  signaldsk:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      SIGNALDESK_DB_PATH: /app/data/signaldsk.db
+    volumes:
+      - ./data:/app/data
+

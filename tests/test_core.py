@@ -1,0 +1,30 @@
+from pathlib import Path
+
+from app.db import Database
+from app.demo import seed_demo
+from app.investigator import InvestigationEngine
+
+
+def test_investigation_builds_hash_chained_evidence(tmp_path: Path):
+    db = Database(tmp_path / "test.db")
+    seed_demo(db)
+    engine = InvestigationEngine(db, sleeper=lambda _: None)
+    run = {"id": "run-test", "incident_id": "inc-001", "status": "QUEUED", "current_step": "queued", "started_at": "now"}
+    db.create_run(run)
+    engine.run("run-test")
+    evidence = db.list_evidence("inc-001", "run-test")
+    assert len(evidence) >= 5
+    assert evidence[0]["previous_hash"] == "GENESIS"
+    for previous, current in zip(evidence, evidence[1:]):
+        assert current["previous_hash"] == previous["hash"]
+    assert db.get_run("run-test")["status"] == "AWAITING_APPROVAL"
+    assert db.list_actions("inc-001")[0]["status"] == "PENDING"
+
+
+def test_runbook_retrieval_prefers_matching_service(tmp_path: Path):
+    db = Database(tmp_path / "test.db")
+    seed_demo(db)
+    from app.retrieval import RunbookRetriever
+    results = RunbookRetriever(db).search("dependency timeout after rollout", "notification-api")
+    assert results[0]["id"] == "rb-001"
+

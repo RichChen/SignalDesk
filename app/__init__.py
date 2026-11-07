@@ -1,0 +1,2 @@
+"""SignalDesk application package."""
+

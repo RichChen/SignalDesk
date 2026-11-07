@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b1017" />
+    <title>SignalDesk · Incident intelligence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark"><span></span><span></span><span></span></div>
+          <div><strong>SignalDesk</strong><small>incident intelligence</small></div>
+        </div>
+
+        <nav class="main-nav" aria-label="Primary navigation">
+          <a class="nav-item active" href="#incidents"><span class="nav-icon">◒</span>Incidents<span class="nav-count">3</span></a>
+          <a class="nav-item" href="#evidence"><span class="nav-icon">⌁</span>Evidence vault</a>
+          <a class="nav-item" href="#runbooks"><span class="nav-icon">▱</span>Runbooks</a>
+          <a class="nav-item" href="#activity"><span class="nav-icon">↗</span>Activity</a>
+        </nav>
+
+        <div class="sidebar-section">
+          <div class="section-label">WORKSPACES</div>
+          <div class="workspace-row"><span class="workspace-dot green"></span>Production <span class="live-dot"></span></div>
+          <div class="workspace-row"><span class="workspace-dot blue"></span>Staging</div>
+          <button class="add-workspace" type="button">＋ Add workspace</button>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="trust-card"><span class="lock">⌑</span><div><strong>Read-only guardrails</strong><p>Actions require approval</p></div><span class="status-dot"></span></div>
+          <div class="user-row"><div class="avatar">C</div><div><strong>Chen Rui</strong><small>owner · local workspace</small></div><span class="more">•••</span></div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb"><span>Production</span><span class="chevron">›</span><strong>Incidents</strong></div>
+          <div class="top-actions"><span class="sync-state"><span class="sync-pulse"></span> synced 12s ago</span><button class="icon-button" aria-label="Search">⌕</button><button class="icon-button" aria-label="Notifications">♢<i></i></button><button class="avatar small">C</button></div>
+        </header>
+
+        <section class="page-header" id="incidents">
+          <div><p class="eyebrow">SUNDAY · NOV 08, 2026</p><h1>Good morning, Chen<span class="wave">✳</span></h1><p class="subhead">Your systems are telling a story. Here is where to look first.</p></div>
+          <button class="primary-button" id="createIncident"><span>＋</span> Simulate alert</button>
+        </section>
+
+        <section class="metrics-grid" aria-label="Incident metrics">
+          <article class="metric-card"><div class="metric-top"><span class="metric-label">OPEN INCIDENTS</span><span class="metric-icon red">↯</span></div><div class="metric-value" id="openCount">3</div><div class="metric-foot"><span class="delta negative">↑ 1</span><span>since yesterday</span></div></article>
+          <article class="metric-card"><div class="metric-top"><span class="metric-label">MEAN TIME TO SIGNAL</span><span class="metric-icon blue">◷</span></div><div class="metric-value">4<span class="unit">m</span> 18<span class="unit">s</span></div><div class="metric-foot"><span class="delta positive">↓ 28%</span><span>this month</span></div></article>
+          <article class="metric-card"><div class="metric-top"><span class="metric-label">EVIDENCE COVERAGE</span><span class="metric-icon lime">⌁</span></div><div class="metric-value">92<span class="unit">%</span></div><div class="metric-foot"><span class="delta positive">↑ 6.4%</span><span>vs. last week</span></div></article>
+          <article class="metric-card quiet"><div class="metric-top"><span class="metric-label">LAST VERIFIED</span><span class="metric-icon violet">✓</span></div><div class="metric-value time-value">09:42<span class="unit"> UTC</span></div><div class="metric-foot"><span class="verified-dot"></span><span>All collectors healthy</span></div></article>
+        </section>
+
+        <div class="content-grid">
+          <section class="panel incidents-panel">
+            <div class="panel-header"><div><h2>Active incidents</h2><p>Prioritized by impact × confidence</p></div><div class="view-toggle"><button class="selected">List</button><button>Board</button></div></div>
+            <div class="incident-list" id="incidentList"></div>
+            <button class="ghost-button full" id="viewAll">View incident history <span>→</span></button>
+          </section>
+
+          <section class="panel investigation-panel" id="evidence">
+            <div class="panel-header"><div><div class="live-label"><span></span> LIVE INVESTIGATION</div><h2 id="selectedTitle">Notification API error storm</h2><p id="selectedMeta">INC-042 · started 18 min ago</p></div><button class="icon-button close" aria-label="More incident actions">•••</button></div>
+            <div class="investigation-progress"><div class="progress-track"><span id="progressBar" style="width:72%"></span></div><div class="progress-label"><span id="progressText">3 of 4 stages complete</span><span class="mono" id="progressTime">01:42 elapsed</span></div></div>
+            <div class="stage-list" id="stageList"></div>
+            <div class="hypothesis-card"><div class="hypothesis-head"><span class="hypothesis-tag">LEADING HYPOTHESIS</span><span class="confidence">0.86 confidence</span></div><h3 id="hypothesisTitle">Dependency timeout after rollout in <code>notification-api</code></h3><p id="hypothesisBody">Notification requests are waiting on template-renderer after the latest rollout. Error rate crossed the SLO while the primary process remains healthy.</p><div class="hypothesis-source"><span class="source-icon">⌁</span><span><strong>3 corroborating signals</strong><small>2 logs · 1 deploy diff</small></span><button class="text-button">Inspect evidence →</button></div></div>
+            <div class="action-row"><button class="secondary-button" id="draftButton">Draft update</button><button class="primary-button" id="approveButton">Approve next step <span>→</span></button></div>
+          </section>
+        </div>
+
+        <div class="lower-grid">
+          <section class="panel timeline-panel" id="activity"><div class="panel-header"><div><h2>Evidence timeline</h2><p>Immutable records · hash <span class="mono">a7f3…9c2</span></p></div><button class="text-button">Open vault →</button></div><div class="timeline" id="timeline"></div></section>
+          <section class="panel runbook-panel" id="runbooks"><div class="panel-header"><div><h2>Suggested runbook</h2><p>Matched to the current signals</p></div><span class="match-badge">94% match</span></div><div class="runbook-card"><div class="runbook-icon">▱</div><div><h3>Dependency timeout after rollout</h3><p>4 steps · read-only procedure</p><div class="runbook-tags"><span>safe</span><span>notification-api</span><span>dependency</span></div></div><button class="arrow-button">→</button></div><div class="runbook-note"><span>◈</span> This runbook is read-only until you approve an action.</div></section>
+        </div>
+
+        <footer class="footer"><span>SignalDesk v0.1 · local demo</span><span><span class="footer-dot"></span> Collectors operational</span><span class="footer-right">Evidence is hash-chained and read-only by default.</span></footer>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

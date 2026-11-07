@@ -1,0 +1,114 @@
+const fallback = {
+  incidents: [
+    { id: "INC-042", title: "Notification API error storm", service: "notification-api", severity: "critical", status: "investigating", age: "18 min", meta: "5xx rate · 18%", progress: 72, stages: ["Alert normalized", "Signals correlated", "Hypothesis ready", "Action review"], timeline: [{ tone: "lime", title: "Deploy diff attached", detail: "notification-api · release 2026.11.07.3", time: "09:41" }, { tone: "blue", title: "Template dependency degraded", detail: "p95 · 2.4s", time: "09:38" }, { tone: "amber", title: "Error threshold crossed", detail: "http_5xx_rate > 15%", time: "09:24" }], hypothesis: "Dependency timeout after rollout", body: "Notification requests are waiting on template-renderer after the latest rollout. Error rate crossed the SLO while the primary process remains healthy." },
+    { id: "INC-041", title: "Webhook delivery backlog", service: "events-worker", severity: "medium", status: "investigating", age: "42 min", meta: "queue depth · 3.1k", progress: 38, stages: ["Alert normalized", "Signals correlated", "Hypothesis ready", "Action review"], timeline: [{ tone: "amber", title: "Queue depth rising", detail: "events-worker · 3,104 pending", time: "09:18" }, { tone: "blue", title: "Consumer lag detected", detail: "p99 age · 12 min", time: "09:11" }], hypothesis: "Consumer retry storm in events-worker", body: "A partner returned intermittent 429s, causing exponential retries to accumulate behind a single worker partition." },
+    { id: "INC-039", title: "Search index lag", service: "search-index", severity: "low", status: "monitoring", age: "2h", meta: "freshness · 17 min", progress: 100, stages: ["Alert normalized", "Signals correlated", "Hypothesis ready", "Resolved"], timeline: [{ tone: "lime", title: "Freshness recovered", detail: "index lag back under 5 min", time: "08:06" }, { tone: "blue", title: "Index worker restarted", detail: "search-index · worker 7b4", time: "07:51" }], hypothesis: "Transient index worker starvation", body: "The indexer missed two scheduled windows during a node pressure event. Freshness is back inside its SLO." }
+  ]
+};
+
+let state = { incidents: [], selected: 0 };
+const $ = (selector) => document.querySelector(selector);
+
+function timeAgo(iso) {
+  if (!iso) return "now";
+  const seconds = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 1000));
+  if (seconds < 60) return `${seconds}s`;
+  if (seconds < 3600) return `${Math.round(seconds / 60)}m`;
+  return `${Math.round(seconds / 3600)}h`;
+}
+
+function normalizeIncident(raw) {
+  if (!raw.runs && raw.progress) return raw;
+  const run = (raw.runs || [])[0];
+  const stepIndex = ["queued", "triage", "telemetry", "runbook", "synthesis", "policy_gate"].indexOf(run?.current_step || "queued");
+  const progress = run?.status === "AWAITING_APPROVAL" ? 100 : Math.max(8, Math.min(94, Math.round((stepIndex / 5) * 100)));
+  const severity = ({ SEV1: "critical", SEV2: "critical", SEV3: "medium", SEV4: "low" })[raw.severity] || raw.severity?.toLowerCase() || "medium";
+  const status = ({ OPEN: "open", INVESTIGATING: "investigating", AWAITING_APPROVAL: "review", RESOLVED: "resolved" })[raw.status] || raw.status?.toLowerCase() || "open";
+  const timeline = (raw.timeline || []).map((item) => ({
+    tone: item.kind === "evidence" ? "blue" : item.kind === "diagnosis" ? "lime" : item.kind === "approval" ? "amber" : "blue",
+    title: item.kind === "step" ? "Investigation step" : item.kind === "diagnosis" ? "Diagnosis synthesized" : item.kind === "approval" ? "Action review opened" : "Evidence attached",
+    detail: item.message,
+    time: item.created_at ? new Date(item.created_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "now"
+  }));
+  return { ...raw, severity, status, age: timeAgo(raw.created_at), meta: raw.summary, progress, stages: ["Alert normalized", "Signals correlated", "Hypothesis ready", "Action review"], timeline, hypothesis: run?.diagnosis || "Awaiting corroborating signals", body: raw.summary, actions: raw.actions || [] };
+}
+
+async function loadData() {
+  try {
+    const response = await fetch("/api/demo", { headers: { Accept: "application/json" } });
+    if (!response.ok) throw new Error("API unavailable");
+    state.incidents = ((await response.json()).incidents || fallback.incidents).map(normalizeIncident);
+  } catch (_) {
+    state.incidents = fallback.incidents;
+  }
+  render();
+}
+
+function render() {
+  renderIncidents();
+  renderInvestigation(state.incidents[state.selected] || fallback.incidents[0]);
+  $("#openCount").textContent = state.incidents.filter((item) => item.status !== "resolved").length;
+}
+
+function renderIncidents() {
+  $("#incidentList").innerHTML = state.incidents.map((incident, index) => `
+    <article class="incident-row ${index === state.selected ? "selected" : ""}" data-index="${index}">
+      <span class="severity-bar ${incident.severity === "medium" ? "medium" : incident.severity === "low" ? "low" : ""}"></span>
+      <div><strong class="incident-title">${incident.title}</strong><span class="incident-id">${incident.id} · ${incident.service}</span></div>
+      <div class="incident-right"><span class="incident-status ${incident.status}"><span>●</span>${incident.status}</span><span class="incident-time">${incident.age} ago</span></div>
+    </article>`).join("");
+  document.querySelectorAll(".incident-row").forEach((row) => row.addEventListener("click", () => { state.selected = Number(row.dataset.index); render(); }));
+}
+
+function renderInvestigation(incident) {
+  $("#selectedTitle").textContent = incident.title;
+  $("#selectedMeta").textContent = `${incident.id} · started ${incident.age} ago`;
+  $("#progressBar").style.width = `${incident.progress}%`;
+  const complete = incident.progress === 100 ? 4 : Math.max(1, Math.round(incident.progress / 25));
+  $("#progressText").textContent = `${complete} of 4 stages complete`;
+  $("#stageList").innerHTML = (incident.stages || fallback.incidents[0].stages).map((stage, index) => {
+    const done = index < complete - (incident.progress === 100 ? 0 : 1);
+    const current = !done && index === complete - 1;
+    return `<div class="stage ${done ? "done" : current ? "current" : ""}"><span class="stage-mark">${done ? "✓" : current ? "◌" : "·"}</span>${stage}</div>`;
+  }).join("");
+  $("#hypothesisTitle").innerHTML = incident.hypothesis.replace(/([\w-]+-api|\w+-worker|\w+-indexer)/g, "<code>$1</code>");
+  $("#hypothesisBody").textContent = incident.body;
+  $("#timeline").innerHTML = (incident.timeline || []).map((item) => `<div class="timeline-item"><span class="timeline-marker ${item.tone || ""}"></span><span class="timeline-line"></span><div class="timeline-copy"><strong>${item.title}</strong><span>${item.detail}</span></div><span class="timeline-time">${item.time} UTC</span></div>`).join("");
+  const pendingAction = incident.actions?.find((item) => item.status === "PENDING");
+  $("#approveButton").innerHTML = pendingAction ? "Approve next step <span>→</span>" : "Start investigation <span>→</span>";
+}
+
+function showToast(message) {
+  const toast = $("#toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+  window.clearTimeout(showToast.timer);
+  showToast.timer = window.setTimeout(() => toast.classList.remove("show"), 3200);
+}
+
+$("#approveButton").addEventListener("click", async () => {
+  const incident = state.incidents[state.selected];
+  const action = incident?.actions?.find((item) => item.status === "PENDING");
+  try {
+    if (!action) {
+      const response = await fetch(`/api/incidents/${incident.id}/investigate`, { method: "POST" });
+      if (!response.ok) throw new Error("investigation unavailable");
+      showToast("Investigation started · collecting read-only evidence");
+    } else {
+      const response = await fetch(`/api/actions/${action.id}/approve`, { method: "POST" });
+      if (!response.ok) throw new Error("approval unavailable");
+      showToast("Approval recorded · simulated connector queued");
+    }
+    await loadData();
+  } catch (_) {
+    showToast("Demo action recorded locally · connect the API for persistence");
+  }
+});
+$("#draftButton").addEventListener("click", () => showToast("Incident update drafted with 3 cited signals"));
+$("#createIncident").addEventListener("click", () => {
+  state.incidents.unshift({ id: `INC-${String(43 + state.incidents.length).padStart(3, "0")}`, title: "Synthetic alert · API error burst", service: "profile-api", severity: "critical", status: "investigating", age: "now", meta: "error rate · 8.4%", progress: 24, stages: ["Alert normalized", "Signals correlating", "Hypothesis ready", "Action review"], timeline: [{ tone: "red", title: "Synthetic alert received", detail: "profile-api · error burst", time: "now" }], hypothesis: "Awaiting corroborating signals", body: "SignalDesk is collecting read-only evidence from logs, deploys, and service health before making a recommendation." });
+  state.selected = 0; render(); showToast("Synthetic alert created · investigation started");
+});
+$("#viewAll").addEventListener("click", () => showToast("History view is available through the API at /api/incidents"));
+
+loadData();

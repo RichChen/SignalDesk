@@ -1,0 +1,253 @@
+from __future__ import annotations
+
+import json
+import sqlite3
+import threading
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Iterable
+
+
+def utc_now() -> str:
+    return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+
+class Database:
+    """Small durable event store; the SQL seam is intentionally easy to replace with Postgres."""
+
+    def __init__(self, path: str | Path):
+        self.path = Path(path)
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self._lock = threading.RLock()
+        self.init_schema()
+
+    def connect(self) -> sqlite3.Connection:
+        conn = sqlite3.connect(self.path, check_same_thread=False)
+        conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA foreign_keys = ON")
+        return conn
+
+    def init_schema(self) -> None:
+        with self._lock, self.connect() as conn:
+            conn.executescript(
+                """
+                CREATE TABLE IF NOT EXISTS incidents (
+                    id TEXT PRIMARY KEY,
+                    title TEXT NOT NULL,
+                    service TEXT NOT NULL,
+                    severity TEXT NOT NULL,
+                    status TEXT NOT NULL,
+                    summary TEXT NOT NULL,
+                    source TEXT NOT NULL,
+                    payload_json TEXT NOT NULL,
+                    created_at TEXT NOT NULL,
+                    updated_at TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS runs (
+                    id TEXT PRIMARY KEY,
+                    incident_id TEXT NOT NULL REFERENCES incidents(id),
+                    status TEXT NOT NULL,
+                    current_step TEXT NOT NULL,
+                    started_at TEXT NOT NULL,
+                    finished_at TEXT,
+                    diagnosis TEXT,
+                    confidence REAL,
+                    error TEXT
+                );
+                CREATE TABLE IF NOT EXISTS timeline (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    incident_id TEXT NOT NULL REFERENCES incidents(id),
+                    run_id TEXT REFERENCES runs(id),
+                    kind TEXT NOT NULL,
+                    message TEXT NOT NULL,
+                    metadata_json TEXT NOT NULL,
+                    created_at TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS evidence (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    incident_id TEXT NOT NULL REFERENCES incidents(id),
+                    run_id TEXT REFERENCES runs(id),
+                    source TEXT NOT NULL,
+                    claim TEXT NOT NULL,
+                    detail TEXT NOT NULL,
+                    confidence REAL NOT NULL,
+                    hash TEXT NOT NULL,
+                    previous_hash TEXT NOT NULL,
+                    created_at TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS actions (
+                    id TEXT PRIMARY KEY,
+                    incident_id TEXT NOT NULL REFERENCES incidents(id),
+                    run_id TEXT REFERENCES runs(id),
+                    label TEXT NOT NULL,
+                    description TEXT NOT NULL,
+                    risk TEXT NOT NULL,
+                    status TEXT NOT NULL,
+                    created_at TEXT NOT NULL,
+                    decided_at TEXT
+                );
+                CREATE TABLE IF NOT EXISTS runbooks (
+                    id TEXT PRIMARY KEY,
+                    title TEXT NOT NULL,
+                    service TEXT NOT NULL,
+                    body TEXT NOT NULL,
+                    tags_json TEXT NOT NULL
+                );
+                """
+            )
+
+    @staticmethod
+    def _json(value: Any) -> str:
+        return json.dumps(value, ensure_ascii=False, sort_keys=True)
+
+    @staticmethod
+    def _row(row: sqlite3.Row | None) -> dict[str, Any] | None:
+        return dict(row) if row else None
+
+    def execute(self, sql: str, params: Iterable[Any] = ()) -> None:
+        with self._lock, self.connect() as conn:
+            conn.execute(sql, tuple(params))
+
+    def insert_incident(self, incident: dict[str, Any]) -> None:
+        now = incident.get("created_at", utc_now())
+        with self._lock, self.connect() as conn:
+            conn.execute(
+                """INSERT OR REPLACE INTO incidents
+                (id,title,service,severity,status,summary,source,payload_json,created_at,updated_at)
+                VALUES (?,?,?,?,?,?,?,?,?,?)""",
+                (
+                    incident["id"], incident["title"], incident["service"], incident["severity"],
+                    incident.get("status", "OPEN"), incident["summary"], incident.get("source", "webhook"),
+                    self._json(incident.get("payload", {})), now, incident.get("updated_at", now),
+                ),
+            )
+
+    def list_incidents(self) -> list[dict[str, Any]]:
+        with self._lock, self.connect() as conn:
+            rows = conn.execute("SELECT * FROM incidents ORDER BY updated_at DESC").fetchall()
+        return [self._decode_incident(dict(row)) for row in rows]
+
+    def get_incident(self, incident_id: str) -> dict[str, Any] | None:
+        with self._lock, self.connect() as conn:
+            row = conn.execute("SELECT * FROM incidents WHERE id = ?", (incident_id,)).fetchone()
+        return self._decode_incident(dict(row)) if row else None
+
+    @staticmethod
+    def _decode_incident(item: dict[str, Any]) -> dict[str, Any]:
+        item["payload"] = json.loads(item.pop("payload_json"))
+        return item
+
+    def update_incident(self, incident_id: str, **fields: Any) -> None:
+        fields["updated_at"] = utc_now()
+        assignments = ", ".join(f"{key} = ?" for key in fields)
+        with self._lock, self.connect() as conn:
+            conn.execute(f"UPDATE incidents SET {assignments} WHERE id = ?", (*fields.values(), incident_id))
+
+    def create_run(self, run: dict[str, Any]) -> None:
+        with self._lock, self.connect() as conn:
+            conn.execute(
+                """INSERT INTO runs (id,incident_id,status,current_step,started_at)
+                VALUES (?,?,?,?,?)""",
+                (run["id"], run["incident_id"], run["status"], run["current_step"], run["started_at"]),
+            )
+
+    def update_run(self, run_id: str, **fields: Any) -> None:
+        assignments = ", ".join(f"{key} = ?" for key in fields)
+        with self._lock, self.connect() as conn:
+            conn.execute(f"UPDATE runs SET {assignments} WHERE id = ?", (*fields.values(), run_id))
+
+    def get_run(self, run_id: str) -> dict[str, Any] | None:
+        with self._lock, self.connect() as conn:
+            row = conn.execute("SELECT * FROM runs WHERE id = ?", (run_id,)).fetchone()
+        return self._row(row)
+
+    def list_runs(self, incident_id: str) -> list[dict[str, Any]]:
+        with self._lock, self.connect() as conn:
+            rows = conn.execute("SELECT * FROM runs WHERE incident_id = ? ORDER BY started_at DESC", (incident_id,)).fetchall()
+        return [dict(row) for row in rows]
+
+    def add_timeline(self, incident_id: str, kind: str, message: str, metadata: dict[str, Any] | None = None, run_id: str | None = None) -> dict[str, Any]:
+        created_at = utc_now()
+        with self._lock, self.connect() as conn:
+            cursor = conn.execute(
+                """INSERT INTO timeline (incident_id,run_id,kind,message,metadata_json,created_at)
+                VALUES (?,?,?,?,?,?)""",
+                (incident_id, run_id, kind, message, self._json(metadata or {}), created_at),
+            )
+            item_id = cursor.lastrowid
+        return {"id": item_id, "incident_id": incident_id, "run_id": run_id, "kind": kind, "message": message, "metadata": metadata or {}, "created_at": created_at}
+
+    def list_timeline(self, incident_id: str, run_id: str | None = None) -> list[dict[str, Any]]:
+        query = "SELECT * FROM timeline WHERE incident_id = ?"
+        params: list[Any] = [incident_id]
+        if run_id:
+            query += " AND run_id = ?"
+            params.append(run_id)
+        query += " ORDER BY id"
+        with self._lock, self.connect() as conn:
+            rows = conn.execute(query, params).fetchall()
+        result = []
+        for row in rows:
+            item = dict(row)
+            item["metadata"] = json.loads(item.pop("metadata_json"))
+            result.append(item)
+        return result
+
+    def add_evidence(self, evidence: dict[str, Any]) -> dict[str, Any]:
+        with self._lock, self.connect() as conn:
+            cursor = conn.execute(
+                """INSERT INTO evidence (incident_id,run_id,source,claim,detail,confidence,hash,previous_hash,created_at)
+                VALUES (?,?,?,?,?,?,?,?,?)""",
+                (evidence["incident_id"], evidence.get("run_id"), evidence["source"], evidence["claim"], evidence["detail"], evidence["confidence"], evidence["hash"], evidence["previous_hash"], evidence["created_at"]),
+            )
+            evidence = {**evidence, "id": cursor.lastrowid}
+        return evidence
+
+    def list_evidence(self, incident_id: str, run_id: str | None = None) -> list[dict[str, Any]]:
+        query = "SELECT * FROM evidence WHERE incident_id = ?"
+        params: list[Any] = [incident_id]
+        if run_id:
+            query += " AND run_id = ?"
+            params.append(run_id)
+        query += " ORDER BY id"
+        with self._lock, self.connect() as conn:
+            rows = conn.execute(query, params).fetchall()
+        return [dict(row) for row in rows]
+
+    def add_action(self, action: dict[str, Any]) -> None:
+        with self._lock, self.connect() as conn:
+            conn.execute(
+                """INSERT OR REPLACE INTO actions (id,incident_id,run_id,label,description,risk,status,created_at,decided_at)
+                VALUES (?,?,?,?,?,?,?,?,?)""",
+                (action["id"], action["incident_id"], action.get("run_id"), action["label"], action["description"], action["risk"], action.get("status", "PENDING"), action["created_at"], action.get("decided_at")),
+            )
+
+    def list_actions(self, incident_id: str) -> list[dict[str, Any]]:
+        with self._lock, self.connect() as conn:
+            rows = conn.execute("SELECT * FROM actions WHERE incident_id = ? ORDER BY created_at", (incident_id,)).fetchall()
+        return [dict(row) for row in rows]
+
+    def decide_action(self, action_id: str, status: str) -> dict[str, Any] | None:
+        now = utc_now()
+        with self._lock, self.connect() as conn:
+            conn.execute("UPDATE actions SET status = ?, decided_at = ? WHERE id = ?", (status, now, action_id))
+            row = conn.execute("SELECT * FROM actions WHERE id = ?", (action_id,)).fetchone()
+        return self._row(row)
+
+    def add_runbook(self, runbook: dict[str, Any]) -> None:
+        with self._lock, self.connect() as conn:
+            conn.execute(
+                "INSERT OR REPLACE INTO runbooks (id,title,service,body,tags_json) VALUES (?,?,?,?,?)",
+                (runbook["id"], runbook["title"], runbook["service"], runbook["body"], self._json(runbook.get("tags", []))),
+            )
+
+    def list_runbooks(self) -> list[dict[str, Any]]:
+        with self._lock, self.connect() as conn:
+            rows = conn.execute("SELECT * FROM runbooks ORDER BY title").fetchall()
+        result = []
+        for row in rows:
+            item = dict(row)
+            item["tags"] = json.loads(item.pop("tags_json"))
+            result.append(item)
+        return result
+
