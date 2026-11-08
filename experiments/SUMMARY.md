@@ -39,7 +39,10 @@ The LangGraph command is optional and uses the isolated environment created by t
 | Multi-agent | single vs parallel specialists vs parallel + verifier on 12 fixed incidents | coverage `0.667 -> 1.000`; unsupported claim `0.333 -> 0`; root-cause hit `0 -> 1`; latency units `9 -> 5` | Keep the parallel + verifier shape as a hypothesis; it still needs a model-backed replication |
 | Model-backed harness | single vs parallel vs verifier on 12 cases with the currently configured provider | No remote provider was configured; deterministic-mock gave coverage `1.0`, unsupported `0`, root hit `0.25`, p50 `~0.004ms` | Keep the harness and rerun unchanged when a local or hosted provider is configured; this is not an LLM quality result |
 | Durability contract | stdlib append-only journal with 6 crash/duplicate cases | All cases recovered `COMPLETED`; 3 evidence records; side effect count `1`; duplicate-safe | Keep the idempotency/replay contract; defer Temporal until process-independent waits or workflow versioning are required |
+| Temporal server | pinned `temporalio/temporal:1.4.1` + `temporalio==1.35.0`; retryable Activity, approval Signal, duplicate start/signal | Activity attempts `2`; workflow `COMPLETED`; duplicate start rejected; duplicate signal safe; evidence `metrics/logs/deploy` | Temporal is technically viable for cross-process waits/retries; still a focused smoke test, not load/operations proof |
 | Memory stress/OOD | B0 on 1,000 facts, 100 updates, 1,000 exact, 200 case-noise, 100 temporal, 100 OOD queries | exact/noise/temporal hit `1.0`; stale use `0`; deletion residual `0`; OOD false positive `0`; p95 `1.80ms` | Keep B0 semantics; add semantic paraphrase and indexed storage before claiming memory quality |
+| Bounded RSI | 28 traces: train/dev/hidden; proposal→replay→promotion with immutable model/tool/permission/evaluator gates | good proposal promoted; unsafe shortcut rolled back; tool-schema mutation rejected; 3 tests pass | Keep as a control-plane experiment only; real model traces and held-out incidents are required before policy promotion |
+| Real embedding retry | live `fastembed` install on fixed 30-document/60-query corpus | install timed out; no model downloaded; no real embedding metrics | Retain TF-IDF fallback numbers; next run needs a pre-cached model or reachable local endpoint |
 
 ## What is established
 
@@ -49,7 +52,9 @@ The LangGraph command is optional and uses the isolated environment created by t
 - On a deterministic control-flow fixture, parallel evidence specialists plus a typed verifier improve coverage and remove noisy claims.
 - The provider and evaluation harness can run offline and preserve the same metrics when a real endpoint is configured later.
 - The durability contract is implementable with an append-only journal and idempotency keys before introducing an external workflow service.
+- A pinned Temporal server and SDK can execute retryable Activities, approval Signals, and duplicate-safe workflow boundaries in a focused smoke test.
 - B0 remains correct under a larger deterministic stress fixture with supersession, temporal queries, and tombstone deletion.
+- A bounded RSI control plane can promote safe configuration proposals and reject unsafe or schema-changing proposals on hidden replay gates.
 
 ## What is not established
 
@@ -62,7 +67,10 @@ The LangGraph command is optional and uses the isolated environment created by t
 - The model-backed ablation has no remote model result because no provider was configured; its numbers are deterministic control-flow values.
 - The durability spike is not a Temporal benchmark because no Temporal server was available locally.
 - The B0 stress fixture uses exact keys and case noise, not semantic paraphrases or a language model.
-- No result justifies adding a multi-agent swarm, Temporal, RSI, or RL yet.
+- The live embedding attempt produced no valid semantic-model result.
+- The Temporal smoke test does not establish production operations, throughput, or migration safety.
+- The bounded RSI result does not establish model self-improvement.
+- No result justifies online RL or an unrestricted multi-agent swarm yet.
 
 ## Next seven-workday sequence
 
@@ -71,9 +79,9 @@ The LangGraph command is optional and uses the isolated environment created by t
 3. **Memory semantic/OOD gate (1 day).** Add paraphrases, conflicting versions, stale facts, deletion probes, and unseen service names to the B0 dataset. Keep B0 only if conflict and deletion gates remain clean.
 4. **Model-backed specialist ablation (1 day).** Replicate the deterministic single/parallel/verifier result with the same model, prompts, budget, and hidden incidents. Keep parallel specialists only if the coverage and verifier gains survive.
 5. **Durability comparison (1–2 days).** Put the FSM and LangGraph behind the same Postgres checkpointer or workflow store, inject crashes at every node, and compare resume correctness, duplicate side effects, trace completeness, and debugging effort. Adopt LangGraph inside the workflow only if it wins this comparison.
-6. **Only then evaluate Temporal (1–2 days).** Use it for long waits, retries, and cross-process recovery. Do not introduce it merely because the demo has a workflow.
-
-7. **Promote only measured provider results.** When a local or hosted provider is available, rerun `experiments/model_ablation` unchanged, save provider/model/latency/cost metadata, and compare against the deterministic control. Do not mix prompt changes with provider changes.
+6. **Evaluate the Temporal smoke test against real deployment needs (0.5–1 day).** The SDK/server path now works; only keep the dependency if cross-process waits, retries, or workflow versioning are required.
+7. **Run the bounded RSI loop with real traces (1 day).** Keep model weights, tool schemas, permissions, evaluator code, and rollback fixed; promote only proposals that pass hidden quality, safety, cost, and deletion gates.
+8. **Promote only measured provider results.** When a local or hosted provider is available, rerun `experiments/model_ablation` unchanged, save provider/model/latency/cost metadata, and compare against the deterministic control. Do not mix prompt changes with provider changes.
 
 ## Stop conditions
 
@@ -82,4 +90,5 @@ The LangGraph command is optional and uses the isolated environment created by t
 - Multi-agent: the deterministic gain disappears in the model-backed replication, or cost/latency grows by more than roughly 50%.
 - Framework: no reduction in failure-handling code or recovery defects under the same persistence and fault-injection test.
 - Temporal: no reproducible benefit for cross-process recovery or human waits.
+- RSI: any proposal that changes a forbidden surface, regresses hidden quality/safety, or lacks a rollback record.
 
