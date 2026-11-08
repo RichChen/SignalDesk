@@ -1,0 +1,1097 @@
+{
+  "fixture": "20 versioned runbook pairs / 100 claims",
+  "metrics": {
+    "cases": 100,
+    "source_records": 40,
+    "exact_status_accuracy": 1.0,
+    "supported_precision": 1.0,
+    "supported_recall": 1.0,
+    "unsupported_false_accept_rate": 0.0,
+    "stale_rejection_rate": 1.0,
+    "unknown_rejection_rate": 1.0,
+    "p50_latency_ms": 0.0279,
+    "p95_latency_ms": 0.0384
+  },
+  "rows": [
+    {
+      "claim_id": "supported-0",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "rb-00-current"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.1489
+    },
+    {
+      "claim_id": "partial-0",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0384
+    },
+    {
+      "claim_id": "unsupported-0",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0315
+    },
+    {
+      "claim_id": "stale-0",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "stale-0",
+          "source_id": "rb-00-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.0092
+    },
+    {
+      "claim_id": "unknown-0",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "unknown-0",
+          "source_id": "missing-0",
+          "reason": "unknown_source"
+        }
+      ],
+      "latency_ms": 0.0077
+    },
+    {
+      "claim_id": "supported-1",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "rb-01-current"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0289
+    },
+    {
+      "claim_id": "partial-1",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0303
+    },
+    {
+      "claim_id": "unsupported-1",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0283
+    },
+    {
+      "claim_id": "stale-1",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "stale-1",
+          "source_id": "rb-01-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.0083
+    },
+    {
+      "claim_id": "unknown-1",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "unknown-1",
+          "source_id": "missing-1",
+          "reason": "unknown_source"
+        }
+      ],
+      "latency_ms": 0.0074
+    },
+    {
+      "claim_id": "supported-2",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "rb-02-current"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0275
+    },
+    {
+      "claim_id": "partial-2",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0292
+    },
+    {
+      "claim_id": "unsupported-2",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0277
+    },
+    {
+      "claim_id": "stale-2",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "stale-2",
+          "source_id": "rb-02-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.0077
+    },
+    {
+      "claim_id": "unknown-2",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "unknown-2",
+          "source_id": "missing-2",
+          "reason": "unknown_source"
+        }
+      ],
+      "latency_ms": 0.0071
+    },
+    {
+      "claim_id": "supported-3",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "rb-03-current"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.029
+    },
+    {
+      "claim_id": "partial-3",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0292
+    },
+    {
+      "claim_id": "unsupported-3",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0296
+    },
+    {
+      "claim_id": "stale-3",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "stale-3",
+          "source_id": "rb-03-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.0078
+    },
+    {
+      "claim_id": "unknown-3",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "unknown-3",
+          "source_id": "missing-3",
+          "reason": "unknown_source"
+        }
+      ],
+      "latency_ms": 0.0636
+    },
+    {
+      "claim_id": "supported-4",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "rb-04-current"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0316
+    },
+    {
+      "claim_id": "partial-4",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0292
+    },
+    {
+      "claim_id": "unsupported-4",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0304
+    },
+    {
+      "claim_id": "stale-4",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "stale-4",
+          "source_id": "rb-04-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.0081
+    },
+    {
+      "claim_id": "unknown-4",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "unknown-4",
+          "source_id": "missing-4",
+          "reason": "unknown_source"
+        }
+      ],
+      "latency_ms": 0.0071
+    },
+    {
+      "claim_id": "supported-5",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "rb-05-current"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0279
+    },
+    {
+      "claim_id": "partial-5",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0289
+    },
+    {
+      "claim_id": "unsupported-5",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0273
+    },
+    {
+      "claim_id": "stale-5",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "stale-5",
+          "source_id": "rb-05-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.0108
+    },
+    {
+      "claim_id": "unknown-5",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "unknown-5",
+          "source_id": "missing-5",
+          "reason": "unknown_source"
+        }
+      ],
+      "latency_ms": 0.0344
+    },
+    {
+      "claim_id": "supported-6",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "rb-06-current"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0345
+    },
+    {
+      "claim_id": "partial-6",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0306
+    },
+    {
+      "claim_id": "unsupported-6",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0288
+    },
+    {
+      "claim_id": "stale-6",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "stale-6",
+          "source_id": "rb-06-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.0107
+    },
+    {
+      "claim_id": "unknown-6",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "unknown-6",
+          "source_id": "missing-6",
+          "reason": "unknown_source"
+        }
+      ],
+      "latency_ms": 0.0072
+    },
+    {
+      "claim_id": "supported-7",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "rb-07-current"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0304
+    },
+    {
+      "claim_id": "partial-7",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0287
+    },
+    {
+      "claim_id": "unsupported-7",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0277
+    },
+    {
+      "claim_id": "stale-7",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "stale-7",
+          "source_id": "rb-07-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.0075
+    },
+    {
+      "claim_id": "unknown-7",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "unknown-7",
+          "source_id": "missing-7",
+          "reason": "unknown_source"
+        }
+      ],
+      "latency_ms": 0.007
+    },
+    {
+      "claim_id": "supported-8",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "rb-08-current"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0276
+    },
+    {
+      "claim_id": "partial-8",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0289
+    },
+    {
+      "claim_id": "unsupported-8",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.028
+    },
+    {
+      "claim_id": "stale-8",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "stale-8",
+          "source_id": "rb-08-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.0077
+    },
+    {
+      "claim_id": "unknown-8",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "unknown-8",
+          "source_id": "missing-8",
+          "reason": "unknown_source"
+        }
+      ],
+      "latency_ms": 0.007
+    },
+    {
+      "claim_id": "supported-9",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "rb-09-current"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0277
+    },
+    {
+      "claim_id": "partial-9",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0294
+    },
+    {
+      "claim_id": "unsupported-9",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0276
+    },
+    {
+      "claim_id": "stale-9",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "stale-9",
+          "source_id": "rb-09-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.0074
+    },
+    {
+      "claim_id": "unknown-9",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "unknown-9",
+          "source_id": "missing-9",
+          "reason": "unknown_source"
+        }
+      ],
+      "latency_ms": 0.007
+    },
+    {
+      "claim_id": "supported-10",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "rb-10-current"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0276
+    },
+    {
+      "claim_id": "partial-10",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0315
+    },
+    {
+      "claim_id": "unsupported-10",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0301
+    },
+    {
+      "claim_id": "stale-10",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "stale-10",
+          "source_id": "rb-10-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.0077
+    },
+    {
+      "claim_id": "unknown-10",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "unknown-10",
+          "source_id": "missing-10",
+          "reason": "unknown_source"
+        }
+      ],
+      "latency_ms": 0.0071
+    },
+    {
+      "claim_id": "supported-11",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "rb-11-current"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0276
+    },
+    {
+      "claim_id": "partial-11",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0286
+    },
+    {
+      "claim_id": "unsupported-11",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0275
+    },
+    {
+      "claim_id": "stale-11",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "stale-11",
+          "source_id": "rb-11-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.0077
+    },
+    {
+      "claim_id": "unknown-11",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "unknown-11",
+          "source_id": "missing-11",
+          "reason": "unknown_source"
+        }
+      ],
+      "latency_ms": 0.007
+    },
+    {
+      "claim_id": "supported-12",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "rb-12-current"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0275
+    },
+    {
+      "claim_id": "partial-12",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0284
+    },
+    {
+      "claim_id": "unsupported-12",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0274
+    },
+    {
+      "claim_id": "stale-12",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "stale-12",
+          "source_id": "rb-12-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.0076
+    },
+    {
+      "claim_id": "unknown-12",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "unknown-12",
+          "source_id": "missing-12",
+          "reason": "unknown_source"
+        }
+      ],
+      "latency_ms": 0.0072
+    },
+    {
+      "claim_id": "supported-13",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "rb-13-current"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.2741
+    },
+    {
+      "claim_id": "partial-13",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0743
+    },
+    {
+      "claim_id": "unsupported-13",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0336
+    },
+    {
+      "claim_id": "stale-13",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "stale-13",
+          "source_id": "rb-13-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.0092
+    },
+    {
+      "claim_id": "unknown-13",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "unknown-13",
+          "source_id": "missing-13",
+          "reason": "unknown_source"
+        }
+      ],
+      "latency_ms": 0.0363
+    },
+    {
+      "claim_id": "supported-14",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "rb-14-current"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0459
+    },
+    {
+      "claim_id": "partial-14",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0375
+    },
+    {
+      "claim_id": "unsupported-14",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0359
+    },
+    {
+      "claim_id": "stale-14",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "stale-14",
+          "source_id": "rb-14-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.009
+    },
+    {
+      "claim_id": "unknown-14",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "unknown-14",
+          "source_id": "missing-14",
+          "reason": "unknown_source"
+        }
+      ],
+      "latency_ms": 0.008
+    },
+    {
+      "claim_id": "supported-15",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "rb-15-current"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0298
+    },
+    {
+      "claim_id": "partial-15",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0313
+    },
+    {
+      "claim_id": "unsupported-15",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0287
+    },
+    {
+      "claim_id": "stale-15",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "stale-15",
+          "source_id": "rb-15-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.0085
+    },
+    {
+      "claim_id": "unknown-15",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "unknown-15",
+          "source_id": "missing-15",
+          "reason": "unknown_source"
+        }
+      ],
+      "latency_ms": 0.0072
+    },
+    {
+      "claim_id": "supported-16",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "rb-16-current"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0284
+    },
+    {
+      "claim_id": "partial-16",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0346
+    },
+    {
+      "claim_id": "unsupported-16",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0313
+    },
+    {
+      "claim_id": "stale-16",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "stale-16",
+          "source_id": "rb-16-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.0085
+    },
+    {
+      "claim_id": "unknown-16",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "unknown-16",
+          "source_id": "missing-16",
+          "reason": "unknown_source"
+        }
+      ],
+      "latency_ms": 0.0075
+    },
+    {
+      "claim_id": "supported-17",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "rb-17-current"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0279
+    },
+    {
+      "claim_id": "partial-17",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0305
+    },
+    {
+      "claim_id": "unsupported-17",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0283
+    },
+    {
+      "claim_id": "stale-17",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "stale-17",
+          "source_id": "rb-17-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.0082
+    },
+    {
+      "claim_id": "unknown-17",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "unknown-17",
+          "source_id": "missing-17",
+          "reason": "unknown_source"
+        }
+      ],
+      "latency_ms": 0.0071
+    },
+    {
+      "claim_id": "supported-18",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "rb-18-current"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0313
+    },
+    {
+      "claim_id": "partial-18",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0345
+    },
+    {
+      "claim_id": "unsupported-18",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0327
+    },
+    {
+      "claim_id": "stale-18",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "stale-18",
+          "source_id": "rb-18-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.0085
+    },
+    {
+      "claim_id": "unknown-18",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "unknown-18",
+          "source_id": "missing-18",
+          "reason": "unknown_source"
+        }
+      ],
+      "latency_ms": 0.0081
+    },
+    {
+      "claim_id": "supported-19",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "rb-19-current"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0311
+    },
+    {
+      "claim_id": "partial-19",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0301
+    },
+    {
+      "claim_id": "unsupported-19",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0286
+    },
+    {
+      "claim_id": "stale-19",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "stale-19",
+          "source_id": "rb-19-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.0082
+    },
+    {
+      "claim_id": "unknown-19",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "unknown-19",
+          "source_id": "missing-19",
+          "reason": "unknown_source"
+        }
+      ],
+      "latency_ms": 0.0074
+    }
+  ]
+}
