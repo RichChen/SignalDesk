@@ -21,9 +21,23 @@ This run used the project-root `.env` through a child process. The API key was n
 
 The verifier removed unsupported citations on this fixed fixture. The sample is too small to claim a general multi-agent quality improvement, but it is the first real model result for the product's evidence gate.
 
-## Cost estimate
+## Observed usage and cost envelope
 
-The harness did not persist provider token usage, so this is an envelope rather than a billing record. At the published `deepseek-flash` rates, assuming 8K input tokens and 1K output tokens per request with cache miss, 36 requests are approximately `$0.065` off-peak or `$0.13` peak. Actual cost should be recomputed from provider usage fields before larger runs.
+The harness now persists only normalized usage counters, never the raw response
+or API key. The rerun observed 36 requests and recorded:
+
+- prompt tokens: `10,521`
+- cache-hit input tokens: `4,608`
+- cache-miss input tokens: `5,913`
+- completion tokens: `11,737`
+- total tokens: `22,258`
+
+Using the published `deepseek-flash` rates (`$0.003/M` cache-hit input,
+`$0.15/M` cache-miss input, `$0.60/M` output off-peak), this usage is about
+`$0.00794` off-peak or `$0.01589` at peak rates. These are usage-based
+calculations, not a billing statement. The earlier `$0.065-$0.13` figure was a
+conservative 8K-input/1K-output cache-miss envelope and is retained only as
+historical context; it should not be used for this observed run.
 
 ## Reproduction
 

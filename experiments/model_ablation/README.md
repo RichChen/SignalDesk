@@ -20,6 +20,7 @@ The script does not print or persist the API key. It records the provider name,
 metrics, latency, and whether a remote configuration was present. If the
 endpoint returns usage metadata, it also records normalized token counters in
 `usage_totals` and per-row `usage`; no raw provider response is persisted.
-The existing `REAL_RESULTS.md` run predates this instrumentation, so its cost
-figures are explicitly estimates rather than billing data.
+The current `results.json` and `REAL_RESULTS.md` include normalized usage for
+the latest DeepSeek run. The cost figures are usage-based calculations, not a
+provider billing statement.
 

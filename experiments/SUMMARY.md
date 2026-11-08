@@ -1,6 +1,6 @@
 # Fast decision experiments
 
-These experiments are deliberately small, deterministic, and local. They decide which ideas deserve a second implementation pass; they do not claim production quality or model-quality gains.
+These experiments are deliberately small and bounded. Most are deterministic/local controls; the explicitly marked DeepSeek runs use synthetic data and the project `.env`. They decide which ideas deserve a second implementation pass; they do not claim production quality or general model-quality gains.
 
 ## Reproduce
 
@@ -24,6 +24,10 @@ pytest -q
 cd ..\memory
 python ood_stress.py
 pytest -q test_ood_stress.py
+cd ..\model_ablation
+python hidden_ablation.py
+cd ..\rag
+python run_real_citation_eval.py
 ```
 
 The LangGraph command is optional and uses the isolated environment created by the capability gate.
@@ -37,8 +41,10 @@ The LangGraph command is optional and uses the isolated environment created by t
 | Orchestration | dependency-free FSM | checkpoint/replay, approval resume, 3 evidence items, 3 unique citations, 10 events; 2 tests pass | Keep as reference control plane |
 | Orchestration | equivalent LangGraph 1.2.20 spike | interrupt/checkpoint/resume works; 3 evidence items, 3 unique citations, 5 events; test passes | LangGraph is viable as an adapter, but no production advantage is established |
 | Multi-agent | single vs parallel specialists vs parallel + verifier on 12 fixed incidents | coverage `0.667 -> 1.000`; unsupported claim `0.333 -> 0`; root-cause hit `0 -> 1`; latency units `9 -> 5` | Keep the parallel + verifier shape as a hypothesis; it still needs a model-backed replication |
-| Model-backed harness | single vs parallel vs verifier on 12 cases with the currently configured provider | No remote provider was configured; deterministic-mock gave coverage `1.0`, unsupported `0`, root hit `0.25`, p50 `~0.004ms` | Keep the harness and rerun unchanged when a local or hosted provider is configured; this is not an LLM quality result |
-| Real DeepSeek Flash harness | single vs parallel vs verifier on the same 12 synthetic cases, 36 requests, `deepseek-flash` | coverage `1.0` for all; unsupported claim `0.6111 -> 0.6667 -> 0`; root hit `1.0`; p50 `3706ms -> 3212ms -> 3365ms`; cost estimate about `$0.065-$0.13` | Keep verifier; real model result supports the control-flow shape on this small corpus, but rerun on hidden/noisy incidents before generalizing |
+| Model-backed harness | single vs parallel vs verifier on 12 cases with no provider | Deterministic-mock gave coverage `1.0`, unsupported `0`, root hit `0.25`, p50 `~0.004ms` | Keep the offline control; do not treat it as an LLM quality result |
+| Real DeepSeek Flash harness | single vs parallel vs verifier on the same 12 synthetic cases, 36 requests, `deepseek-flash` | coverage/root hit `1.0` for all; unsupported claim `0.6111 -> 0.6736 -> 0`; p50 `3504ms -> 3314ms -> 3220ms`; observed usage cost about `$0.00794` off-peak / `$0.01589` peak | Keep verifier only as an experimental path; hidden/noisy replication is required |
+| Hidden/noisy DeepSeek Flash harness | single vs two specialists vs verifier on 6 held-out synthetic incidents, 24 actual requests | current-runbook coverage `1.0` and root hit `1.0` for all; strict unsupported citation `0.7722 -> 0.6631 -> 0.7806`; p50 `3544 -> 6467 -> 10957ms`; cost envelope `$0.043-$0.086` | Keep specialists behind a feature flag; add typed evidence/version gates because the verifier did not remove stale/noisy citations |
+| Real DeepSeek RAG citation grounding | generation vs generation+verifier on 12 synthetic cases, 24 requests | current-runbook recall `1.0`; strict runbook-only precision `0.3333` in both modes; verifier accepted current source in `1.0` but did not improve claim-level precision; observed usage 51,768 tokens, about `$0.0211` off-peak | Keep RAG as a first-class path; build deterministic claim-to-span/source typing checks before promoting an LLM verifier |
 | Durability contract | stdlib append-only journal with 6 crash/duplicate cases | All cases recovered `COMPLETED`; 3 evidence records; side effect count `1`; duplicate-safe | Keep the idempotency/replay contract; defer Temporal until process-independent waits or workflow versioning are required |
 | Temporal server | pinned `temporalio/temporal:1.4.1` + `temporalio==1.35.0`; retryable Activity, approval Signal, duplicate start/signal | Activity attempts `2`; workflow `COMPLETED`; duplicate start rejected; duplicate signal safe; evidence `metrics/logs/deploy` | Temporal is technically viable for cross-process waits/retries; still a focused smoke test, not load/operations proof |
 | Memory stress/OOD | B0 on 1,000 facts, 100 updates, 1,000 exact, 200 case-noise, 100 temporal, 100 OOD queries | exact/noise/temporal hit `1.0`; stale use `0`; deletion residual `0`; OOD false positive `0`; p95 `1.80ms` | Keep B0 semantics; add semantic paraphrase and indexed storage before claiming memory quality |
@@ -53,7 +59,9 @@ The LangGraph command is optional and uses the isolated environment created by t
 - B0 lifecycle semantics are correct for approval, supersession, conflict resolution, and tombstone deletion.
 - Both the explicit FSM and LangGraph can express the five-node workflow and human approval interrupt.
 - On a deterministic control-flow fixture, parallel evidence specialists plus a typed verifier improve coverage and remove noisy claims.
-- The provider and evaluation harness can run offline and preserve the same metrics when a real endpoint is configured later.
+- The provider and evaluation harness can run offline, and the same structured path has now been exercised against the configured DeepSeek Flash endpoint using synthetic data only.
+- DeepSeek Flash returned current-runbook citations and root-cause terms reliably on the small ordinary and hidden fixtures, but free-form citation lists remained noisy.
+- The real citation-grounding run measured usage and cache counters without persisting the API key or raw response.
 - The durability contract is implementable with an append-only journal and idempotency keys before introducing an external workflow service.
 - A pinned Temporal server and SDK can execute retryable Activities, approval Signals, and duplicate-safe workflow boundaries in a focused smoke test.
 - B0 remains correct under a larger deterministic stress fixture with supersession, temporal queries, and tombstone deletion.
@@ -67,30 +75,31 @@ The LangGraph command is optional and uses the isolated environment created by t
 - The LangGraph spike uses an in-memory checkpointer; it does not compare durable Postgres persistence, failure injection, or operational overhead.
 - The multi-agent ablation is a deterministic control-flow test, not evidence that LLM multi-agent reasoning beats a single LLM.
 - The successful fastembed run does not establish production throughput or quality on noisy real runbooks.
-- The model-backed ablation has no remote model result because no provider was configured; its numbers are deterministic control-flow values.
+- The ordinary and hidden model-backed ablations are small synthetic evaluations; they do not establish production incident quality, multi-agent superiority, or robust entailment.
+- The citation verifier did not improve strict precision on the RAG fixture and did not remove noisy/stale citations on the hidden fixture; an LLM verifier alone is not a sufficient evidence gate.
 - The durability spike is not a Temporal benchmark because no Temporal server was available locally.
 - The B0 stress fixture uses exact keys and case noise, not semantic paraphrases or a language model.
-- The provider probe found no local model endpoint or configured remote provider.
+- The initial provider probe found no endpoint before the project `.env` was configured; later DeepSeek runs used the project `.env` without printing the key.
 - The Temporal smoke test does not establish production operations, throughput, or migration safety.
 - The bounded RSI result does not establish model self-improvement.
 - No result justifies online RL or an unrestricted multi-agent swarm yet.
 
 ## Next seven-workday sequence
 
-1. **Real embedding gate (0.5 day).** The fastembed path is now reproducible; rerun it on noisy/versioned real runbooks and decide whether the 100ms-scale p50 latency is justified by citation and root-cause gains.
-2. **RAG evidence gate (0.5 day).** Add chunk IDs, version filters, and citation entailment checks. Stop if retrieval gains do not transfer to evidence-supported diagnosis.
+1. **Real embedding gate (0.5 day).** The fastembed path is reproducible; rerun it on noisy/versioned runbooks and decide whether the 100ms-scale p50 latency is justified by citation and root-cause gains.
+2. **RAG evidence gate (0.5 day).** Add deterministic source typing, chunk IDs, version filters, and claim-to-span checks. The real verifier run shows that another model call alone is insufficient.
 3. **Memory semantic/OOD gate (1 day).** Add paraphrases, conflicting versions, stale facts, deletion probes, and unseen service names to the B0 dataset. Keep B0 only if conflict and deletion gates remain clean.
-4. **Model-backed specialist ablation (1 day).** Replicate the deterministic single/parallel/verifier result with the same model, prompts, budget, and hidden incidents. Keep parallel specialists only if the coverage and verifier gains survive.
+4. **Model-backed specialist ablation (1 day).** The first real and hidden runs are complete. Keep parallel specialists only behind a feature flag until a larger hidden set shows a quality gain that pays for the extra latency and calls.
 5. **Durability comparison (1–2 days).** Put the FSM and LangGraph behind the same Postgres checkpointer or workflow store, inject crashes at every node, and compare resume correctness, duplicate side effects, trace completeness, and debugging effort. Adopt LangGraph inside the workflow only if it wins this comparison.
 6. **Evaluate the Temporal smoke test against real deployment needs (0.5–1 day).** The SDK/server path now works; only keep the dependency if cross-process waits, retries, or workflow versioning are required.
 7. **Run the bounded RSI loop with real traces (1 day).** Keep model weights, tool schemas, permissions, evaluator code, and rollback fixed; promote only proposals that pass hidden quality, safety, cost, and deletion gates.
-8. **Promote only measured provider results.** When a local or hosted provider is available, rerun `experiments/model_ablation` unchanged, save provider/model/latency/cost metadata, and compare against the deterministic control. Do not mix prompt changes with provider changes.
+8. **Promote only measured provider results.** Keep provider/model/latency/usage/cost metadata with each run, compare against the deterministic control, and do not mix prompt changes with provider changes.
 
 ## Stop conditions
 
 - Retrieval: no end-to-end citation/root-cause improvement after the real embedding gate.
 - Memory: any deletion residual, stale-fact regression, or OOD collapse that cannot be bounded by policy.
-- Multi-agent: the deterministic gain disappears in the model-backed replication, or cost/latency grows by more than roughly 50%.
+- Multi-agent: hidden model-backed gains disappear, or cost/latency grows by more than roughly 50% without a measured quality benefit.
 - Framework: no reduction in failure-handling code or recovery defects under the same persistence and fault-injection test.
 - Temporal: no reproducible benefit for cross-process recovery or human waits.
 - RSI: any proposal that changes a forbidden surface, regresses hidden quality/safety, or lacks a rollback record.

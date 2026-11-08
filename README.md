@@ -20,7 +20,7 @@ The design borrows public patterns from projects such as [Smokejumper](https://g
 4. Inspect the evidence cards and hash-chain status.
 5. Approve a proposed action. Approval is recorded, but the demo adapter remains read-only and only emits a simulated action result.
 
-The default run is offline and deterministic. The `SIGNALDESK_LLM_*` settings are reserved for the next provider adapter; the current demo intentionally keeps synthesis deterministic so its evidence and grading are reproducible.
+The default run is offline and deterministic. If all `SIGNALDESK_LLM_BASE_URL`, `SIGNALDESK_LLM_API_KEY`, and `SIGNALDESK_LLM_MODEL` settings are present, synthesis opts into the OpenAI-compatible provider only when an investigation reaches that step. The project `.env` is ignored by Git; never commit it. The deterministic path remains the reproducible control.
 
 ## What is demo-grade today
 
@@ -84,6 +84,14 @@ The application is split into small seams so real integrations can replace the d
 - `app/investigator.py` — explicit investigation state machine and evidence emission.
 - `app/db.py` — durable incidents, runs, timeline events, evidence, and approvals.
 - `app/main.py` — FastAPI transport, SSE trace, and static dashboard hosting.
+
+## Evidence from bounded experiments
+
+The reproducible controls and the explicitly marked synthetic DeepSeek Flash
+runs are summarized in [`experiments/SUMMARY.md`](experiments/SUMMARY.md).
+The most relevant reports are [`experiments/model_ablation/HIDDEN_RESULTS.md`](experiments/model_ablation/HIDDEN_RESULTS.md) and [`experiments/rag/REAL_CITATION_RESULTS.md`](experiments/rag/REAL_CITATION_RESULTS.md).
+They show why RAG remains a first-class path, while a free-form LLM verifier
+alone is not sufficient for citation entailment or stale-version filtering.
 
 ## Product roadmap
 
