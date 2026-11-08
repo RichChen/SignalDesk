@@ -19,6 +19,9 @@ def test_investigation_builds_hash_chained_evidence(tmp_path: Path):
         assert current["previous_hash"] == previous["hash"]
     assert db.get_run("run-test")["status"] == "AWAITING_APPROVAL"
     assert db.list_actions("inc-001")[0]["status"] == "PENDING"
+    diagnosis = [item for item in db.list_timeline("inc-001", "run-test") if item["kind"] == "diagnosis"][0]
+    assert "rb-001" in diagnosis["metadata"]["citations"]
+    assert diagnosis["metadata"]["citation_gate"]["rejected"] == []
 
 
 def test_runbook_retrieval_prefers_matching_service(tmp_path: Path):

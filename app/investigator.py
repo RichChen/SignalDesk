@@ -8,6 +8,7 @@ import uuid
 from typing import Any, Callable
 
 from .db import Database, utc_now
+from .citation_gate import sources_from_evidence, validate_citations
 from .model_provider import DeterministicMockProvider, ModelProvider
 from .retrieval import RunbookRetriever
 from .telemetry import DemoTelemetry
@@ -69,8 +70,25 @@ class InvestigationEngine:
             self.db.update_run(run_id, current_step="synthesis")
             synthesis = self.provider.synthesize(incident, observations, runbooks)
             diagnosis, confidence = synthesis.diagnosis, synthesis.confidence
+            citation_report = validate_citations(
+                synthesis.citations,
+                sources_from_evidence(observations, runbooks),
+            )
+            accepted_citations = citation_report["accepted"]
             evidence, previous_hash = self._evidence(incident, run_id, "synthesis", "Most likely contributing factor", diagnosis, confidence, previous_hash)
-            self._event(incident, run_id, "diagnosis", diagnosis, {"evidence_id": evidence["id"], "confidence": confidence, "provider": getattr(self.provider, "name", "unknown"), "citations": synthesis.citations})
+            self._event(
+                incident,
+                run_id,
+                "diagnosis",
+                diagnosis,
+                {
+                    "evidence_id": evidence["id"],
+                    "confidence": confidence,
+                    "provider": getattr(self.provider, "name", "unknown"),
+                    "citations": accepted_citations,
+                    "citation_gate": citation_report,
+                },
+            )
             self.sleeper(0.08)
 
             self.db.update_run(run_id, current_step="policy_gate")
