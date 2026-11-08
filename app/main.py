@@ -16,6 +16,7 @@ from .agentops import ingest_agent_trace
 from .db import Database
 from .demo import seed_demo
 from .investigator import InvestigationEngine
+from .model_provider import provider_from_settings
 from .memory import MemoryService
 from .multiagent import MultiSpecialistService
 from .retrieval import A0RRFKnowledgeRetriever
@@ -25,7 +26,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 FRONTEND_DIR = BASE_DIR / "frontend"
 db = Database(settings.db_path)
 seed_demo(db)
-engine = InvestigationEngine(db)
+engine = InvestigationEngine(db, provider=provider_from_settings(settings))
 knowledge = A0RRFKnowledgeRetriever(db)
 memories = MemoryService(db)
 specialists = MultiSpecialistService(db)

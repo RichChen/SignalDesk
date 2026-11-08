@@ -4,5 +4,5 @@ SignalDesk keeps model access behind a small provider contract. The default `Det
 
 The provider receives an incident summary, read-only observations, and retrieved runbooks. It must return structured JSON containing a diagnosis, confidence, and citation IDs. Raw prompts and provider responses should be treated as sensitive telemetry; production deployments need redaction, retention rules, and tenant-scoped credentials before sending data to a hosted service.
 
-The current investigator still defaults to the deterministic provider. This keeps tests and the offline demo independent of network access. A real provider is an opt-in quality experiment, not a required dependency for running SignalDesk.
+The investigator selects the deterministic provider by default. If all three `SIGNALDESK_LLM_BASE_URL`, `SIGNALDESK_LLM_API_KEY`, and `SIGNALDESK_LLM_MODEL` values are set, the application selects `OpenAICompatibleProvider` at startup, but still makes no request until an investigation reaches synthesis. This keeps tests and the offline demo independent of network access while making a real provider an explicit opt-in quality experiment.
 

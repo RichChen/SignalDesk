@@ -111,3 +111,15 @@ class OpenAICompatibleProvider:
         result.__dict__["latency_ms"] = round((time.perf_counter() - started) * 1000, 2)
         return result
 
+
+def provider_from_settings(settings: Any) -> ModelProvider:
+    """Select a provider without making a network request during app startup."""
+    if settings.llm_base_url and settings.llm_api_key and settings.llm_model:
+        return OpenAICompatibleProvider(
+            base_url=settings.llm_base_url,
+            api_key=settings.llm_api_key,
+            model=settings.llm_model,
+            timeout_seconds=settings.llm_timeout_seconds,
+        )
+    return DeterministicMockProvider()
+

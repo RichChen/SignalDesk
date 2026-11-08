@@ -2,7 +2,7 @@ import json
 
 import httpx
 
-from app.model_provider import DeterministicMockProvider, OpenAICompatibleProvider
+from app.model_provider import DeterministicMockProvider, OpenAICompatibleProvider, provider_from_settings
 
 
 def test_mock_provider_is_deterministic():
@@ -22,4 +22,14 @@ def test_openai_compatible_provider_parses_structured_json():
     result = provider.synthesize({"service": "notification-api"}, [], [{"id": "rb-1"}])
     assert result.diagnosis == "dependency timeout"
     assert result.citations == ["rb-1"]
+
+
+def test_provider_factory_is_offline_by_default():
+    class Empty:
+        llm_base_url = ""
+        llm_api_key = ""
+        llm_model = ""
+        llm_timeout_seconds = 1
+
+    assert isinstance(provider_from_settings(Empty()), DeterministicMockProvider)
 
