@@ -2,6 +2,7 @@
 .deps/
 .venv-*/
 experiments/**/.venv*/
+research/
 __pycache__/
 *.py[cod]
 .pytest_cache/
