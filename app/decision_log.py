@@ -98,3 +98,30 @@ class ObservationDecisionLogger:
             latency_ms=latency_ms,
             outcome={"result_type": type(result).__name__},
         )
+
+    def close_for_run(
+        self,
+        run_id: str,
+        *,
+        reward: float,
+        outcome: dict[str, Any],
+    ) -> list[dict[str, Any]]:
+        """Close all observation decisions after the incident outcome is known.
+
+        Investigation reaches ``AWAITING_APPROVAL`` before the human decision,
+        so the telemetry decision stays open at that point. Approval or
+        rejection calls this method with the terminal reward and outcome. The
+        terminal marker makes repeated webhook/UI calls idempotent.
+        """
+        closed: list[dict[str, Any]] = []
+        for decision in self.db.list_policy_decisions(run_id=run_id):
+            if decision["done"] and decision.get("outcome", {}).get("terminal") is True:
+                closed.append(decision)
+                continue
+            merged = {**decision.get("outcome", {}), **outcome, "terminal": True}
+            updated = self.db.update_policy_decision(
+                decision["id"], done=True, reward=reward, outcome=merged
+            )
+            if updated:
+                closed.append(updated)
+        return closed

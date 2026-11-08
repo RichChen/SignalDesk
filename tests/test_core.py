@@ -22,8 +22,15 @@ def test_investigation_builds_hash_chained_evidence(tmp_path: Path):
     decisions = db.list_policy_decisions("inc-001", "run-test")
     assert len(decisions) == 1
     assert decisions[0]["chosen_action"] == "telemetry.inspect"
-    assert decisions[0]["done"] is True
+    assert decisions[0]["done"] is False
     assert decisions[0]["observation_ids"]
+    engine.decision_logger.close_for_run(
+        "run-test", reward=1.0, outcome={"phase": "approval", "human_decision": "approved"}
+    )
+    closed = db.list_policy_decisions("inc-001", "run-test")[0]
+    assert closed["done"] is True
+    assert closed["outcome"]["terminal"] is True
+    assert closed["outcome"]["human_decision"] == "approved"
     diagnosis = [item for item in db.list_timeline("inc-001", "run-test") if item["kind"] == "diagnosis"][0]
     assert "rb-001" in diagnosis["metadata"]["citations"]
     assert diagnosis["metadata"]["citation_gate"]["rejected"] == []

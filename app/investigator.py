@@ -133,10 +133,11 @@ class InvestigationEngine:
             self.db.update_incident(incident["id"], status="AWAITING_APPROVAL")
             self.db.update_policy_decision(
                 decision["id"],
-                done=True,
+                done=False,
                 outcome={
                     "phase": "investigation",
                     "status": "AWAITING_APPROVAL",
+                    "terminal": False,
                     "observation_count": len(observations),
                     "diagnosis_confidence": confidence,
                 },

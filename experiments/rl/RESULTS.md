@@ -28,3 +28,10 @@ python experiments/rl/observation_policy.py
 The JSON output contains `state_hash`, `state_json`, `candidate_actions`,
 `chosen_action` (when a policy is replayed), `policy_version`, `reward`,
 `done`, and outcome fields so it can be consumed by a later offline evaluator.
+
+## Outcome closure replay
+
+`experiments/rl/outcome_closure.py` replays 200 SQLite-backed decisions through
+the approval closure path. Every record reached `done=true` with a terminal
+outcome; repeated closure calls preserved the original reward and human
+decision. The replay is a data-integrity check and does not train a policy.

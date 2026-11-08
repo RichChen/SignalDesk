@@ -80,6 +80,7 @@ The LangGraph command is optional and uses the isolated environment created by t
 | FSM vs LangGraph durable gate | same typed state, SQLite checkpoint store, 6 failure points, approval resume, duplicate approval | both adapters recovery `1.0`, duplicate side-effect cases `0`, trace completeness `1.0`, p50 checkpoint writes `8` | No winner yet; LangGraph is viable but adds no measured benefit in this gate, so keep explicit FSM as control plane and treat LangGraph as optional adapter |
 | RL data contract | 500 deterministic trajectories; heuristic vs random offline replay | heuristic hit `1.0`, mean reward `0.9796`; random hit `0.15`, mean reward `0.1291`; state/action/reward hashes persist in SQLite | Keep logging only; collect real/human-reviewed traces before LinUCB/Thompson or offline RL |
 | Offline contextual bandit gate | 250 train + 250 held-out synthetic trajectories; heuristic vs contextual UCB vs random with IPS | heuristic direct hit/reward `1.0/0.9799`; UCB `0.836/0.815`; random `0.204/0.183`; IPS high variance | Keep the data contract and evaluator; do not claim policy improvement or online exploration from this closed-world fixture |
+| Outcome closure replay | 200 SQLite-backed observation decisions closed through approval outcomes, including repeated closure calls | terminal rate `1.0`; terminal outcome rate `1.0`; duplicate-safe `true`; approved rate `0.75` | Keep terminal closure in the approval path; this validates replay integrity, not reward quality |
 
 ## What is established
 

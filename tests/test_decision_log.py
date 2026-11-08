@@ -49,3 +49,32 @@ def test_decision_rejects_action_outside_candidate_set(tmp_path: Path):
         logger.record(
             incident_id="inc-decision", run_id=None, state={}, candidates=["metrics"], chosen_action="shell"
         )
+
+
+def test_close_for_run_is_terminal_and_idempotent(tmp_path: Path):
+    db = Database(tmp_path / "decision-close.db")
+    _incident(db)
+    db.create_run({"id": "run-close", "incident_id": "inc-decision", "status": "RUNNING", "current_step": "telemetry", "started_at": "now"})
+    logger = ObservationDecisionLogger(db)
+    decision = logger.record(
+        incident_id="inc-decision",
+        run_id="run-close",
+        state={"step": "telemetry"},
+        candidates=["metrics", "stop"],
+        chosen_action="metrics",
+        outcome={"phase": "investigation", "terminal": False},
+    )
+
+    closed = logger.close_for_run(
+        "run-close", reward=1.0, outcome={"phase": "approval", "human_decision": "approved"}
+    )
+    assert closed[0]["id"] == decision["id"]
+    assert closed[0]["done"] is True
+    assert closed[0]["reward"] == 1.0
+    assert closed[0]["outcome"]["terminal"] is True
+
+    repeated = logger.close_for_run(
+        "run-close", reward=0.0, outcome={"phase": "approval", "human_decision": "repeated"}
+    )
+    assert repeated[0]["reward"] == 1.0
+    assert repeated[0]["outcome"]["human_decision"] == "approved"

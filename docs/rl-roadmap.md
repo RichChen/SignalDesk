@@ -11,6 +11,10 @@ An additional held-out contextual-UCB replay in
 `experiments/rl/OFFLINE_BANDIT_RESULTS.md` exercises direct replay and IPS. It
 does not beat the hand-written heuristic on the closed-world fixture, and its
 uniform logging policy produces high-variance IPS estimates.
+The application keeps the decision open while an investigation waits for
+approval and closes it with terminal reward/outcome metadata after approval or
+rejection. A 200-trajectory SQLite replay in
+`experiments/rl/OUTCOME_CLOSURE_RESULTS.md` checks that closure is idempotent.
 
 ## 1. Contextual bandit for observation selection
 
@@ -50,8 +54,9 @@ This reuses the strongest lessons from the existing code-GRPO project: strict ro
 The first version of this contract is now implemented in
 `app/decision_log.py` and the `policy_decisions` SQLite table. The investigation
 records the state hash and JSON, candidate read-only actions, chosen action,
-policy/version, latency, token cost, reward, terminal flag, observation IDs,
-and outcome. The offline replay fixture is in
+policy/version, latency, token cost, provisional reward, terminal flag,
+observation IDs, and outcome. Approval endpoints close the record with a
+terminal human decision and reward. The offline replay fixture is in
 `experiments/rl/observation_policy.py`; its synthetic heuristic win is a schema
 smoke test, not a production policy result.
 

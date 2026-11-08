@@ -225,6 +225,18 @@ def approve_action(action_id: str) -> dict[str, Any]:
     if not action:
         raise HTTPException(404, "action not found")
     db.add_timeline(action["incident_id"], "action", f"Approved: {action['label']}. Demo connector recorded intent without mutating infrastructure.", {"action_id": action_id, "mode": "simulated"}, action.get("run_id"))
+    if action.get("run_id"):
+        engine.decision_logger.close_for_run(
+            action["run_id"],
+            reward=1.0,
+            outcome={
+                "phase": "approval",
+                "status": "APPROVED",
+                "human_decision": "approved",
+                "action_id": action_id,
+                "simulated": True,
+            },
+        )
     return action
 
 
@@ -234,6 +246,17 @@ def reject_action(action_id: str) -> dict[str, Any]:
     if not action:
         raise HTTPException(404, "action not found")
     db.add_timeline(action["incident_id"], "action", f"Rejected: {action['label']}.", {"action_id": action_id}, action.get("run_id"))
+    if action.get("run_id"):
+        engine.decision_logger.close_for_run(
+            action["run_id"],
+            reward=0.0,
+            outcome={
+                "phase": "approval",
+                "status": "REJECTED",
+                "human_decision": "rejected",
+                "action_id": action_id,
+            },
+        )
     return action
 
 

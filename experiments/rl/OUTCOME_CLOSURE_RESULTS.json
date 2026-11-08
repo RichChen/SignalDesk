@@ -1,0 +1,7 @@
+{
+  "trajectories": 200,
+  "terminal_rate": 1.0,
+  "terminal_outcome_rate": 1.0,
+  "duplicate_safe": true,
+  "approved_rate": 0.75
+}
