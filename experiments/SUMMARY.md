@@ -15,6 +15,15 @@ python fsm_spike.py
 \.venv-lg\Scripts\python.exe -m pytest -q test_langgraph_spike.py
 python multiagent_ablation.py
 python -m pytest -q test_multiagent_ablation.py
+cd ..\model_ablation
+python run_experiment.py
+pytest -q
+cd ..\durability
+python durable_spike.py
+pytest -q
+cd ..\memory
+python ood_stress.py
+pytest -q test_ood_stress.py
 ```
 
 The LangGraph command is optional and uses the isolated environment created by the capability gate.
@@ -28,6 +37,9 @@ The LangGraph command is optional and uses the isolated environment created by t
 | Orchestration | dependency-free FSM | checkpoint/replay, approval resume, 3 evidence items, 3 unique citations, 10 events; 2 tests pass | Keep as reference control plane |
 | Orchestration | equivalent LangGraph 1.2.20 spike | interrupt/checkpoint/resume works; 3 evidence items, 3 unique citations, 5 events; test passes | LangGraph is viable as an adapter, but no production advantage is established |
 | Multi-agent | single vs parallel specialists vs parallel + verifier on 12 fixed incidents | coverage `0.667 -> 1.000`; unsupported claim `0.333 -> 0`; root-cause hit `0 -> 1`; latency units `9 -> 5` | Keep the parallel + verifier shape as a hypothesis; it still needs a model-backed replication |
+| Model-backed harness | single vs parallel vs verifier on 12 cases with the currently configured provider | No remote provider was configured; deterministic-mock gave coverage `1.0`, unsupported `0`, root hit `0.25`, p50 `~0.004ms` | Keep the harness and rerun unchanged when a local or hosted provider is configured; this is not an LLM quality result |
+| Durability contract | stdlib append-only journal with 6 crash/duplicate cases | All cases recovered `COMPLETED`; 3 evidence records; side effect count `1`; duplicate-safe | Keep the idempotency/replay contract; defer Temporal until process-independent waits or workflow versioning are required |
+| Memory stress/OOD | B0 on 1,000 facts, 100 updates, 1,000 exact, 200 case-noise, 100 temporal, 100 OOD queries | exact/noise/temporal hit `1.0`; stale use `0`; deletion residual `0`; OOD false positive `0`; p95 `1.80ms` | Keep B0 semantics; add semantic paraphrase and indexed storage before claiming memory quality |
 
 ## What is established
 
@@ -35,6 +47,9 @@ The LangGraph command is optional and uses the isolated environment created by t
 - B0 lifecycle semantics are correct for approval, supersession, conflict resolution, and tombstone deletion.
 - Both the explicit FSM and LangGraph can express the five-node workflow and human approval interrupt.
 - On a deterministic control-flow fixture, parallel evidence specialists plus a typed verifier improve coverage and remove noisy claims.
+- The provider and evaluation harness can run offline and preserve the same metrics when a real endpoint is configured later.
+- The durability contract is implementable with an append-only journal and idempotency keys before introducing an external workflow service.
+- B0 remains correct under a larger deterministic stress fixture with supersession, temporal queries, and tombstone deletion.
 
 ## What is not established
 
@@ -44,6 +59,9 @@ The LangGraph command is optional and uses the isolated environment created by t
 - The LangGraph spike uses an in-memory checkpointer; it does not compare durable Postgres persistence, failure injection, or operational overhead.
 - The multi-agent ablation is a deterministic control-flow test, not evidence that LLM multi-agent reasoning beats a single LLM.
 - The attempted real-embedding install did not finish; no real embedding metric is available yet.
+- The model-backed ablation has no remote model result because no provider was configured; its numbers are deterministic control-flow values.
+- The durability spike is not a Temporal benchmark because no Temporal server was available locally.
+- The B0 stress fixture uses exact keys and case noise, not semantic paraphrases or a language model.
 - No result justifies adding a multi-agent swarm, Temporal, RSI, or RL yet.
 
 ## Next seven-workday sequence
@@ -54,6 +72,8 @@ The LangGraph command is optional and uses the isolated environment created by t
 4. **Model-backed specialist ablation (1 day).** Replicate the deterministic single/parallel/verifier result with the same model, prompts, budget, and hidden incidents. Keep parallel specialists only if the coverage and verifier gains survive.
 5. **Durability comparison (1–2 days).** Put the FSM and LangGraph behind the same Postgres checkpointer or workflow store, inject crashes at every node, and compare resume correctness, duplicate side effects, trace completeness, and debugging effort. Adopt LangGraph inside the workflow only if it wins this comparison.
 6. **Only then evaluate Temporal (1–2 days).** Use it for long waits, retries, and cross-process recovery. Do not introduce it merely because the demo has a workflow.
+
+7. **Promote only measured provider results.** When a local or hosted provider is available, rerun `experiments/model_ablation` unchanged, save provider/model/latency/cost metadata, and compare against the deterministic control. Do not mix prompt changes with provider changes.
 
 ## Stop conditions
 
