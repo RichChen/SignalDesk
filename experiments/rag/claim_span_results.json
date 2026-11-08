@@ -9,8 +9,8 @@
     "unsupported_false_accept_rate": 0.0,
     "stale_rejection_rate": 1.0,
     "unknown_rejection_rate": 1.0,
-    "p50_latency_ms": 0.0279,
-    "p95_latency_ms": 0.0384
+    "p50_latency_ms": 0.02715,
+    "p95_latency_ms": 0.0313
   },
   "rows": [
     {
@@ -21,7 +21,7 @@
         "rb-00-current"
       ],
       "rejected_citations": [],
-      "latency_ms": 0.1489
+      "latency_ms": 0.1619
     },
     {
       "claim_id": "partial-0",
@@ -29,7 +29,7 @@
       "predicted": "partial",
       "accepted_citations": [],
       "rejected_citations": [],
-      "latency_ms": 0.0384
+      "latency_ms": 0.0385
     },
     {
       "claim_id": "unsupported-0",
@@ -37,7 +37,7 @@
       "predicted": "unsupported",
       "accepted_citations": [],
       "rejected_citations": [],
-      "latency_ms": 0.0315
+      "latency_ms": 0.0313
     },
     {
       "claim_id": "stale-0",
@@ -51,7 +51,7 @@
           "reason": "status_superseded"
         }
       ],
-      "latency_ms": 0.0092
+      "latency_ms": 0.0088
     },
     {
       "claim_id": "unknown-0",
@@ -65,7 +65,7 @@
           "reason": "unknown_source"
         }
       ],
-      "latency_ms": 0.0077
+      "latency_ms": 0.0076
     },
     {
       "claim_id": "supported-1",
@@ -75,7 +75,7 @@
         "rb-01-current"
       ],
       "rejected_citations": [],
-      "latency_ms": 0.0289
+      "latency_ms": 0.0291
     },
     {
       "claim_id": "partial-1",
@@ -83,7 +83,7 @@
       "predicted": "partial",
       "accepted_citations": [],
       "rejected_citations": [],
-      "latency_ms": 0.0303
+      "latency_ms": 0.03
     },
     {
       "claim_id": "unsupported-1",
@@ -91,7 +91,7 @@
       "predicted": "unsupported",
       "accepted_citations": [],
       "rejected_citations": [],
-      "latency_ms": 0.0283
+      "latency_ms": 0.0286
     },
     {
       "claim_id": "stale-1",
@@ -105,7 +105,7 @@
           "reason": "status_superseded"
         }
       ],
-      "latency_ms": 0.0083
+      "latency_ms": 0.008
     },
     {
       "claim_id": "unknown-1",
@@ -129,7 +129,7 @@
         "rb-02-current"
       ],
       "rejected_citations": [],
-      "latency_ms": 0.0275
+      "latency_ms": 0.0283
     },
     {
       "claim_id": "partial-2",
@@ -137,7 +137,7 @@
       "predicted": "partial",
       "accepted_citations": [],
       "rejected_citations": [],
-      "latency_ms": 0.0292
+      "latency_ms": 0.0297
     },
     {
       "claim_id": "unsupported-2",
@@ -145,7 +145,7 @@
       "predicted": "unsupported",
       "accepted_citations": [],
       "rejected_citations": [],
-      "latency_ms": 0.0277
+      "latency_ms": 0.0316
     },
     {
       "claim_id": "stale-2",
@@ -159,7 +159,7 @@
           "reason": "status_superseded"
         }
       ],
-      "latency_ms": 0.0077
+      "latency_ms": 0.0079
     },
     {
       "claim_id": "unknown-2",
@@ -173,7 +173,7 @@
           "reason": "unknown_source"
         }
       ],
-      "latency_ms": 0.0071
+      "latency_ms": 0.007
     },
     {
       "claim_id": "supported-3",
@@ -183,7 +183,7 @@
         "rb-03-current"
       ],
       "rejected_citations": [],
-      "latency_ms": 0.029
+      "latency_ms": 0.0317
     },
     {
       "claim_id": "partial-3",
@@ -199,7 +199,7 @@
       "predicted": "unsupported",
       "accepted_citations": [],
       "rejected_citations": [],
-      "latency_ms": 0.0296
+      "latency_ms": 0.0299
     },
     {
       "claim_id": "stale-3",
@@ -213,7 +213,7 @@
           "reason": "status_superseded"
         }
       ],
-      "latency_ms": 0.0078
+      "latency_ms": 0.0075
     },
     {
       "claim_id": "unknown-3",
@@ -227,7 +227,7 @@
           "reason": "unknown_source"
         }
       ],
-      "latency_ms": 0.0636
+      "latency_ms": 0.0071
     },
     {
       "claim_id": "supported-4",
@@ -237,7 +237,7 @@
         "rb-04-current"
       ],
       "rejected_citations": [],
-      "latency_ms": 0.0316
+      "latency_ms": 0.0271
     },
     {
       "claim_id": "partial-4",
@@ -245,7 +245,7 @@
       "predicted": "partial",
       "accepted_citations": [],
       "rejected_citations": [],
-      "latency_ms": 0.0292
+      "latency_ms": 0.0302
     },
     {
       "claim_id": "unsupported-4",
@@ -253,7 +253,7 @@
       "predicted": "unsupported",
       "accepted_citations": [],
       "rejected_citations": [],
-      "latency_ms": 0.0304
+      "latency_ms": 0.0294
     },
     {
       "claim_id": "stale-4",
@@ -267,7 +267,7 @@
           "reason": "status_superseded"
         }
       ],
-      "latency_ms": 0.0081
+      "latency_ms": 0.0076
     },
     {
       "claim_id": "unknown-4",
@@ -281,7 +281,7 @@
           "reason": "unknown_source"
         }
       ],
-      "latency_ms": 0.0071
+      "latency_ms": 0.007
     },
     {
       "claim_id": "supported-5",
@@ -291,7 +291,7 @@
         "rb-05-current"
       ],
       "rejected_citations": [],
-      "latency_ms": 0.0279
+      "latency_ms": 0.0274
     },
     {
       "claim_id": "partial-5",
@@ -299,7 +299,7 @@
       "predicted": "partial",
       "accepted_citations": [],
       "rejected_citations": [],
-      "latency_ms": 0.0289
+      "latency_ms": 0.0291
     },
     {
       "claim_id": "unsupported-5",
@@ -321,7 +321,7 @@
           "reason": "status_superseded"
         }
       ],
-      "latency_ms": 0.0108
+      "latency_ms": 0.0075
     },
     {
       "claim_id": "unknown-5",
@@ -335,7 +335,7 @@
           "reason": "unknown_source"
         }
       ],
-      "latency_ms": 0.0344
+      "latency_ms": 0.0068
     },
     {
       "claim_id": "supported-6",
@@ -345,7 +345,7 @@
         "rb-06-current"
       ],
       "rejected_citations": [],
-      "latency_ms": 0.0345
+      "latency_ms": 0.0272
     },
     {
       "claim_id": "partial-6",
@@ -353,7 +353,7 @@
       "predicted": "partial",
       "accepted_citations": [],
       "rejected_citations": [],
-      "latency_ms": 0.0306
+      "latency_ms": 0.0293
     },
     {
       "claim_id": "unsupported-6",
@@ -361,7 +361,7 @@
       "predicted": "unsupported",
       "accepted_citations": [],
       "rejected_citations": [],
-      "latency_ms": 0.0288
+      "latency_ms": 0.0278
     },
     {
       "claim_id": "stale-6",
@@ -375,7 +375,7 @@
           "reason": "status_superseded"
         }
       ],
-      "latency_ms": 0.0107
+      "latency_ms": 0.0112
     },
     {
       "claim_id": "unknown-6",
@@ -389,7 +389,7 @@
           "reason": "unknown_source"
         }
       ],
-      "latency_ms": 0.0072
+      "latency_ms": 0.0071
     },
     {
       "claim_id": "supported-7",
@@ -399,7 +399,7 @@
         "rb-07-current"
       ],
       "rejected_citations": [],
-      "latency_ms": 0.0304
+      "latency_ms": 0.0303
     },
     {
       "claim_id": "partial-7",
@@ -407,7 +407,7 @@
       "predicted": "partial",
       "accepted_citations": [],
       "rejected_citations": [],
-      "latency_ms": 0.0287
+      "latency_ms": 0.0288
     },
     {
       "claim_id": "unsupported-7",
@@ -415,7 +415,7 @@
       "predicted": "unsupported",
       "accepted_citations": [],
       "rejected_citations": [],
-      "latency_ms": 0.0277
+      "latency_ms": 0.0271
     },
     {
       "claim_id": "stale-7",
@@ -429,7 +429,7 @@
           "reason": "status_superseded"
         }
       ],
-      "latency_ms": 0.0075
+      "latency_ms": 0.0077
     },
     {
       "claim_id": "unknown-7",
@@ -443,7 +443,7 @@
           "reason": "unknown_source"
         }
       ],
-      "latency_ms": 0.007
+      "latency_ms": 0.0069
     },
     {
       "claim_id": "supported-8",
@@ -453,7 +453,7 @@
         "rb-08-current"
       ],
       "rejected_citations": [],
-      "latency_ms": 0.0276
+      "latency_ms": 0.0267
     },
     {
       "claim_id": "partial-8",
@@ -469,7 +469,7 @@
       "predicted": "unsupported",
       "accepted_citations": [],
       "rejected_citations": [],
-      "latency_ms": 0.028
+      "latency_ms": 0.0275
     },
     {
       "claim_id": "stale-8",
@@ -483,7 +483,7 @@
           "reason": "status_superseded"
         }
       ],
-      "latency_ms": 0.0077
+      "latency_ms": 0.0075
     },
     {
       "claim_id": "unknown-8",
@@ -507,7 +507,7 @@
         "rb-09-current"
       ],
       "rejected_citations": [],
-      "latency_ms": 0.0277
+      "latency_ms": 0.0271
     },
     {
       "claim_id": "partial-9",
@@ -515,7 +515,7 @@
       "predicted": "partial",
       "accepted_citations": [],
       "rejected_citations": [],
-      "latency_ms": 0.0294
+      "latency_ms": 0.0291
     },
     {
       "claim_id": "unsupported-9",
@@ -523,7 +523,7 @@
       "predicted": "unsupported",
       "accepted_citations": [],
       "rejected_citations": [],
-      "latency_ms": 0.0276
+      "latency_ms": 0.0271
     },
     {
       "claim_id": "stale-9",
@@ -551,7 +551,7 @@
           "reason": "unknown_source"
         }
       ],
-      "latency_ms": 0.007
+      "latency_ms": 0.0069
     },
     {
       "claim_id": "supported-10",
@@ -561,7 +561,7 @@
         "rb-10-current"
       ],
       "rejected_citations": [],
-      "latency_ms": 0.0276
+      "latency_ms": 0.0269
     },
     {
       "claim_id": "partial-10",
@@ -569,7 +569,7 @@
       "predicted": "partial",
       "accepted_citations": [],
       "rejected_citations": [],
-      "latency_ms": 0.0315
+      "latency_ms": 0.0287
     },
     {
       "claim_id": "unsupported-10",
@@ -577,7 +577,7 @@
       "predicted": "unsupported",
       "accepted_citations": [],
       "rejected_citations": [],
-      "latency_ms": 0.0301
+      "latency_ms": 0.0277
     },
     {
       "claim_id": "stale-10",
@@ -591,7 +591,7 @@
           "reason": "status_superseded"
         }
       ],
-      "latency_ms": 0.0077
+      "latency_ms": 0.0074
     },
     {
       "claim_id": "unknown-10",
@@ -605,7 +605,7 @@
           "reason": "unknown_source"
         }
       ],
-      "latency_ms": 0.0071
+      "latency_ms": 0.0073
     },
     {
       "claim_id": "supported-11",
@@ -615,7 +615,7 @@
         "rb-11-current"
       ],
       "rejected_citations": [],
-      "latency_ms": 0.0276
+      "latency_ms": 0.0297
     },
     {
       "claim_id": "partial-11",
@@ -623,7 +623,7 @@
       "predicted": "partial",
       "accepted_citations": [],
       "rejected_citations": [],
-      "latency_ms": 0.0286
+      "latency_ms": 0.0294
     },
     {
       "claim_id": "unsupported-11",
@@ -631,7 +631,7 @@
       "predicted": "unsupported",
       "accepted_citations": [],
       "rejected_citations": [],
-      "latency_ms": 0.0275
+      "latency_ms": 0.0277
     },
     {
       "claim_id": "stale-11",
@@ -645,7 +645,7 @@
           "reason": "status_superseded"
         }
       ],
-      "latency_ms": 0.0077
+      "latency_ms": 0.0076
     },
     {
       "claim_id": "unknown-11",
@@ -659,7 +659,7 @@
           "reason": "unknown_source"
         }
       ],
-      "latency_ms": 0.007
+      "latency_ms": 0.0069
     },
     {
       "claim_id": "supported-12",
@@ -669,7 +669,7 @@
         "rb-12-current"
       ],
       "rejected_citations": [],
-      "latency_ms": 0.0275
+      "latency_ms": 0.0308
     },
     {
       "claim_id": "partial-12",
@@ -677,7 +677,7 @@
       "predicted": "partial",
       "accepted_citations": [],
       "rejected_citations": [],
-      "latency_ms": 0.0284
+      "latency_ms": 0.0298
     },
     {
       "claim_id": "unsupported-12",
@@ -685,7 +685,7 @@
       "predicted": "unsupported",
       "accepted_citations": [],
       "rejected_citations": [],
-      "latency_ms": 0.0274
+      "latency_ms": 0.0279
     },
     {
       "claim_id": "stale-12",
@@ -699,7 +699,7 @@
           "reason": "status_superseded"
         }
       ],
-      "latency_ms": 0.0076
+      "latency_ms": 0.0075
     },
     {
       "claim_id": "unknown-12",
@@ -713,7 +713,7 @@
           "reason": "unknown_source"
         }
       ],
-      "latency_ms": 0.0072
+      "latency_ms": 0.0071
     },
     {
       "claim_id": "supported-13",
@@ -723,7 +723,7 @@
         "rb-13-current"
       ],
       "rejected_citations": [],
-      "latency_ms": 0.2741
+      "latency_ms": 0.0268
     },
     {
       "claim_id": "partial-13",
@@ -731,7 +731,7 @@
       "predicted": "partial",
       "accepted_citations": [],
       "rejected_citations": [],
-      "latency_ms": 0.0743
+      "latency_ms": 0.0293
     },
     {
       "claim_id": "unsupported-13",
@@ -739,7 +739,7 @@
       "predicted": "unsupported",
       "accepted_citations": [],
       "rejected_citations": [],
-      "latency_ms": 0.0336
+      "latency_ms": 0.0269
     },
     {
       "claim_id": "stale-13",
@@ -753,7 +753,7 @@
           "reason": "status_superseded"
         }
       ],
-      "latency_ms": 0.0092
+      "latency_ms": 0.0075
     },
     {
       "claim_id": "unknown-13",
@@ -767,7 +767,7 @@
           "reason": "unknown_source"
         }
       ],
-      "latency_ms": 0.0363
+      "latency_ms": 0.0072
     },
     {
       "claim_id": "supported-14",
@@ -777,7 +777,7 @@
         "rb-14-current"
       ],
       "rejected_citations": [],
-      "latency_ms": 0.0459
+      "latency_ms": 0.0268
     },
     {
       "claim_id": "partial-14",
@@ -785,7 +785,7 @@
       "predicted": "partial",
       "accepted_citations": [],
       "rejected_citations": [],
-      "latency_ms": 0.0375
+      "latency_ms": 0.029
     },
     {
       "claim_id": "unsupported-14",
@@ -793,7 +793,7 @@
       "predicted": "unsupported",
       "accepted_citations": [],
       "rejected_citations": [],
-      "latency_ms": 0.0359
+      "latency_ms": 0.0292
     },
     {
       "claim_id": "stale-14",
@@ -807,7 +807,7 @@
           "reason": "status_superseded"
         }
       ],
-      "latency_ms": 0.009
+      "latency_ms": 0.0074
     },
     {
       "claim_id": "unknown-14",
@@ -821,7 +821,7 @@
           "reason": "unknown_source"
         }
       ],
-      "latency_ms": 0.008
+      "latency_ms": 0.0069
     },
     {
       "claim_id": "supported-15",
@@ -831,7 +831,7 @@
         "rb-15-current"
       ],
       "rejected_citations": [],
-      "latency_ms": 0.0298
+      "latency_ms": 0.0275
     },
     {
       "claim_id": "partial-15",
@@ -839,7 +839,7 @@
       "predicted": "partial",
       "accepted_citations": [],
       "rejected_citations": [],
-      "latency_ms": 0.0313
+      "latency_ms": 0.0292
     },
     {
       "claim_id": "unsupported-15",
@@ -847,7 +847,7 @@
       "predicted": "unsupported",
       "accepted_citations": [],
       "rejected_citations": [],
-      "latency_ms": 0.0287
+      "latency_ms": 0.0278
     },
     {
       "claim_id": "stale-15",
@@ -861,7 +861,7 @@
           "reason": "status_superseded"
         }
       ],
-      "latency_ms": 0.0085
+      "latency_ms": 0.0073
     },
     {
       "claim_id": "unknown-15",
@@ -875,7 +875,7 @@
           "reason": "unknown_source"
         }
       ],
-      "latency_ms": 0.0072
+      "latency_ms": 0.007
     },
     {
       "claim_id": "supported-16",
@@ -885,7 +885,7 @@
         "rb-16-current"
       ],
       "rejected_citations": [],
-      "latency_ms": 0.0284
+      "latency_ms": 0.0279
     },
     {
       "claim_id": "partial-16",
@@ -893,7 +893,7 @@
       "predicted": "partial",
       "accepted_citations": [],
       "rejected_citations": [],
-      "latency_ms": 0.0346
+      "latency_ms": 0.029
     },
     {
       "claim_id": "unsupported-16",
@@ -901,7 +901,7 @@
       "predicted": "unsupported",
       "accepted_citations": [],
       "rejected_citations": [],
-      "latency_ms": 0.0313
+      "latency_ms": 0.0276
     },
     {
       "claim_id": "stale-16",
@@ -915,7 +915,7 @@
           "reason": "status_superseded"
         }
       ],
-      "latency_ms": 0.0085
+      "latency_ms": 0.0074
     },
     {
       "claim_id": "unknown-16",
@@ -929,7 +929,7 @@
           "reason": "unknown_source"
         }
       ],
-      "latency_ms": 0.0075
+      "latency_ms": 0.0072
     },
     {
       "claim_id": "supported-17",
@@ -939,7 +939,7 @@
         "rb-17-current"
       ],
       "rejected_citations": [],
-      "latency_ms": 0.0279
+      "latency_ms": 0.0273
     },
     {
       "claim_id": "partial-17",
@@ -947,7 +947,7 @@
       "predicted": "partial",
       "accepted_citations": [],
       "rejected_citations": [],
-      "latency_ms": 0.0305
+      "latency_ms": 0.0291
     },
     {
       "claim_id": "unsupported-17",
@@ -955,7 +955,7 @@
       "predicted": "unsupported",
       "accepted_citations": [],
       "rejected_citations": [],
-      "latency_ms": 0.0283
+      "latency_ms": 0.0275
     },
     {
       "claim_id": "stale-17",
@@ -969,7 +969,7 @@
           "reason": "status_superseded"
         }
       ],
-      "latency_ms": 0.0082
+      "latency_ms": 0.0074
     },
     {
       "claim_id": "unknown-17",
@@ -983,7 +983,7 @@
           "reason": "unknown_source"
         }
       ],
-      "latency_ms": 0.0071
+      "latency_ms": 0.0069
     },
     {
       "claim_id": "supported-18",
@@ -993,7 +993,7 @@
         "rb-18-current"
       ],
       "rejected_citations": [],
-      "latency_ms": 0.0313
+      "latency_ms": 0.0272
     },
     {
       "claim_id": "partial-18",
@@ -1001,7 +1001,7 @@
       "predicted": "partial",
       "accepted_citations": [],
       "rejected_citations": [],
-      "latency_ms": 0.0345
+      "latency_ms": 0.0319
     },
     {
       "claim_id": "unsupported-18",
@@ -1009,7 +1009,7 @@
       "predicted": "unsupported",
       "accepted_citations": [],
       "rejected_citations": [],
-      "latency_ms": 0.0327
+      "latency_ms": 0.0289
     },
     {
       "claim_id": "stale-18",
@@ -1023,7 +1023,7 @@
           "reason": "status_superseded"
         }
       ],
-      "latency_ms": 0.0085
+      "latency_ms": 0.0074
     },
     {
       "claim_id": "unknown-18",
@@ -1037,7 +1037,7 @@
           "reason": "unknown_source"
         }
       ],
-      "latency_ms": 0.0081
+      "latency_ms": 0.007
     },
     {
       "claim_id": "supported-19",
@@ -1047,7 +1047,7 @@
         "rb-19-current"
       ],
       "rejected_citations": [],
-      "latency_ms": 0.0311
+      "latency_ms": 0.0277
     },
     {
       "claim_id": "partial-19",
@@ -1055,7 +1055,7 @@
       "predicted": "partial",
       "accepted_citations": [],
       "rejected_citations": [],
-      "latency_ms": 0.0301
+      "latency_ms": 0.0293
     },
     {
       "claim_id": "unsupported-19",
@@ -1063,7 +1063,7 @@
       "predicted": "unsupported",
       "accepted_citations": [],
       "rejected_citations": [],
-      "latency_ms": 0.0286
+      "latency_ms": 0.0271
     },
     {
       "claim_id": "stale-19",
@@ -1077,7 +1077,7 @@
           "reason": "status_superseded"
         }
       ],
-      "latency_ms": 0.0082
+      "latency_ms": 0.0072
     },
     {
       "claim_id": "unknown-19",
@@ -1091,7 +1091,7 @@
           "reason": "unknown_source"
         }
       ],
-      "latency_ms": 0.0074
+      "latency_ms": 0.0069
     }
   ]
 }
