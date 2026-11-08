@@ -151,7 +151,12 @@ class A0RRFKnowledgeRetriever:
                 **book,
                 "score": round(score, 6),
                 "retrieval_method": f"rrf/{provider.name}",
-                "citation": {"source_type": "runbook", "source_id": book["id"], "version": book.get("version", "demo")},
+                "citation": {
+                    "source_type": book.get("source_type", "runbook"),
+                    "source_id": book["id"],
+                    "version": book.get("version", "current"),
+                    "status": book.get("status", "active"),
+                },
                 "signals": {
                     "lexical_rank": lexical_position[book["id"]],
                     "semantic_rank": semantic_position[book["id"]],

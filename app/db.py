@@ -91,7 +91,10 @@ class Database:
                     title TEXT NOT NULL,
                     service TEXT NOT NULL,
                     body TEXT NOT NULL,
-                    tags_json TEXT NOT NULL
+                    tags_json TEXT NOT NULL,
+                    version TEXT NOT NULL DEFAULT 'current',
+                    status TEXT NOT NULL DEFAULT 'active',
+                    source_type TEXT NOT NULL DEFAULT 'runbook'
                 );
                 CREATE TABLE IF NOT EXISTS memories (
                     id TEXT PRIMARY KEY,
@@ -108,6 +111,17 @@ class Database:
                 );
                 """
             )
+            # Keep existing SQLite demo databases compatible with the richer
+            # citation catalog. ALTER TABLE is safe here because each column
+            # has a non-null default and the migration is idempotent.
+            columns = {row[1] for row in conn.execute("PRAGMA table_info(runbooks)").fetchall()}
+            for name, definition in (
+                ("version", "TEXT NOT NULL DEFAULT 'current'"),
+                ("status", "TEXT NOT NULL DEFAULT 'active'"),
+                ("source_type", "TEXT NOT NULL DEFAULT 'runbook'"),
+            ):
+                if name not in columns:
+                    conn.execute(f"ALTER TABLE runbooks ADD COLUMN {name} {definition}")
 
     @staticmethod
     def _json(value: Any) -> str:
@@ -259,8 +273,14 @@ class Database:
     def add_runbook(self, runbook: dict[str, Any]) -> None:
         with self._lock, self.connect() as conn:
             conn.execute(
-                "INSERT OR REPLACE INTO runbooks (id,title,service,body,tags_json) VALUES (?,?,?,?,?)",
-                (runbook["id"], runbook["title"], runbook["service"], runbook["body"], self._json(runbook.get("tags", []))),
+                """INSERT OR REPLACE INTO runbooks
+                (id,title,service,body,tags_json,version,status,source_type)
+                VALUES (?,?,?,?,?,?,?,?)""",
+                (
+                    runbook["id"], runbook["title"], runbook["service"], runbook["body"],
+                    self._json(runbook.get("tags", [])), runbook.get("version", "current"),
+                    runbook.get("status", "active"), runbook.get("source_type", "runbook"),
+                ),
             )
 
     def list_runbooks(self) -> list[dict[str, Any]]:
