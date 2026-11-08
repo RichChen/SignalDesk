@@ -42,7 +42,9 @@ The LangGraph command is optional and uses the isolated environment created by t
 | Temporal server | pinned `temporalio/temporal:1.4.1` + `temporalio==1.35.0`; retryable Activity, approval Signal, duplicate start/signal | Activity attempts `2`; workflow `COMPLETED`; duplicate start rejected; duplicate signal safe; evidence `metrics/logs/deploy` | Temporal is technically viable for cross-process waits/retries; still a focused smoke test, not load/operations proof |
 | Memory stress/OOD | B0 on 1,000 facts, 100 updates, 1,000 exact, 200 case-noise, 100 temporal, 100 OOD queries | exact/noise/temporal hit `1.0`; stale use `0`; deletion residual `0`; OOD false positive `0`; p95 `1.80ms` | Keep B0 semantics; add semantic paraphrase and indexed storage before claiming memory quality |
 | Bounded RSI | 28 traces: train/dev/hidden; proposal→replay→promotion with immutable model/tool/permission/evaluator gates | good proposal promoted; unsafe shortcut rolled back; tool-schema mutation rejected; 3 tests pass | Keep as a control-plane experiment only; real model traces and held-out incidents are required before policy promotion |
-| Real embedding retry | live `fastembed` install on fixed 30-document/60-query corpus | install timed out; no model downloaded; no real embedding metrics | Retain TF-IDF fallback numbers; next run needs a pre-cached model or reachable local endpoint |
+| Real embedding | live direct install of `fastembed==0.9.1`, `BAAI/bge-small-en-v1.5` (384d, ~67.2MB cache) on fixed 30-document/60-query corpus | A0-RRF+fastembed Recall@5 `1.0000`; MRR `0.8167`; citation precision `0.2`; root hit@1 `0.6333`; p50 `112.8ms`, p95 `198.6ms` | Real semantic arm works through direct access; keep TF-IDF as offline fallback and accept the latency tradeoff only when quality gates require it |
+| Provider probe | local endpoints/env detection | no configured provider; localhost Ollama/OpenAI-compatible ports did not respond; no secrets printed | Keep deterministic default; rerun model-backed ablation when a local or hosted endpoint is configured |
+| Temporal adapter | optional app adapter with lazy import and fallback | default in-process path remains offline; Temporal backend is selected only by config and records fallback reason | Keep the adapter boundary; use the pinned Temporal smoke path when cross-process waits/retries are needed |
 
 ## What is established
 
@@ -58,23 +60,23 @@ The LangGraph command is optional and uses the isolated environment created by t
 
 ## What is not established
 
-- The RAG semantic arm is deterministic TF-IDF, not a real embedding model.
+- The RAG semantic arm now has a real fastembed result, but the measured latency is much higher than TF-IDF and the corpus is still synthetic.
 - Synthetic retrieval labels do not prove incident diagnosis quality.
 - B0 does not prove that a language model benefits from long-term memory.
 - The LangGraph spike uses an in-memory checkpointer; it does not compare durable Postgres persistence, failure injection, or operational overhead.
 - The multi-agent ablation is a deterministic control-flow test, not evidence that LLM multi-agent reasoning beats a single LLM.
-- The attempted real-embedding install did not finish; no real embedding metric is available yet.
+- The successful fastembed run does not establish production throughput or quality on noisy real runbooks.
 - The model-backed ablation has no remote model result because no provider was configured; its numbers are deterministic control-flow values.
 - The durability spike is not a Temporal benchmark because no Temporal server was available locally.
 - The B0 stress fixture uses exact keys and case noise, not semantic paraphrases or a language model.
-- The live embedding attempt produced no valid semantic-model result.
+- The provider probe found no local model endpoint or configured remote provider.
 - The Temporal smoke test does not establish production operations, throughput, or migration safety.
 - The bounded RSI result does not establish model self-improvement.
 - No result justifies online RL or an unrestricted multi-agent swarm yet.
 
 ## Next seven-workday sequence
 
-1. **Real embedding gate (0.5–1 day).** Replace TF-IDF with one small local or hosted embedding provider, keep the exact 60 queries, and require improvement in citation precision and root-cause hit without a large latency increase.
+1. **Real embedding gate (0.5 day).** The fastembed path is now reproducible; rerun it on noisy/versioned real runbooks and decide whether the 100ms-scale p50 latency is justified by citation and root-cause gains.
 2. **RAG evidence gate (0.5 day).** Add chunk IDs, version filters, and citation entailment checks. Stop if retrieval gains do not transfer to evidence-supported diagnosis.
 3. **Memory semantic/OOD gate (1 day).** Add paraphrases, conflicting versions, stale facts, deletion probes, and unseen service names to the B0 dataset. Keep B0 only if conflict and deletion gates remain clean.
 4. **Model-backed specialist ablation (1 day).** Replicate the deterministic single/parallel/verifier result with the same model, prompts, budget, and hidden incidents. Keep parallel specialists only if the coverage and verifier gains survive.
