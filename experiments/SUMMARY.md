@@ -33,12 +33,16 @@ cd ..\memory
 python semantic_ood.py
 cd ..\rl
 python observation_policy.py
+python offline_bandit.py
 cd ..\orchestration
 ..\..\.venv-lg\Scripts\python.exe durable_compare.py
 cd ..\model_ablation
 python larger_hidden_ablation.py
 cd ..\rag
 .\.venv-noisy-embed\Scripts\python.exe noisy_embedding_gate.py
+python claim_generalization_eval.py
+cd ..\memory
+.\.venv-noisy-embed\Scripts\python.exe real_embedding_memory.py
 ```
 
 The LangGraph command is optional and uses the isolated environment created by the capability gate.
@@ -58,10 +62,12 @@ The LangGraph command is optional and uses the isolated environment created by t
 | Larger hidden DeepSeek Flash harness | single vs two specialists on 20 held-out synthetic incidents, 60 requests; parallel outputs rescored with typed gate | coverage/root hit `1.0`; strict unsupported `0.7625 -> 0.6816` raw; raw stale `0.0100 -> 0.0509`; typed gate rejected all stale IDs; p50/p95 `3721/4838 -> 6339/8318ms`; cost `$0.02013` off-peak | Keep the gate mandatory and specialists feature-flagged; no multi-agent quality gain is established because all arms hit root cause `1.0` |
 | Real DeepSeek RAG citation grounding | generation vs generation+verifier on 12 synthetic cases, 24 requests | current-runbook recall `1.0`; strict runbook-only precision `0.3333` in both modes; verifier accepted current source in `1.0` but did not improve claim-level precision; observed usage 51,768 tokens, about `$0.0211` off-peak | Keep RAG as a first-class path; build deterministic claim-to-span/source typing checks before promoting an LLM verifier |
 | Deterministic claim-to-span gate | 20 versioned runbook pairs / 40 sources / 100 claims covering supported, partial, unsupported, stale, and unknown citations | supported precision/recall `1.0`; unsupported false-accept `0`; stale/unknown rejection `1.0`; p50/p95 `0.0279/0.0384ms` | Keep as an offline evidence gate; add paraphrase, negation, and human-checked claims before wiring it into the live diagnosis path |
+| Claim-to-span generalization gate | 20 services / 100 typed sources / 200 claims with paraphrase, negation, numeric/time conflict, cross-source, partial, stale, and unknown cases | mixed exact status accuracy `0.50`; supported precision/recall `0.25/0.3333`; paraphrase recall `0`; negation/numeric/temporal false accept `1.0`; cross-source recall `0`; stale/unknown rejection `1.0` | Keep out of live path until polarity, numeric/time normalization, cross-source composition, and human-checked labels exist |
 | Durability contract | stdlib append-only journal with 6 crash/duplicate cases | All cases recovered `COMPLETED`; 3 evidence records; side effect count `1`; duplicate-safe | Keep the idempotency/replay contract; defer Temporal until process-independent waits or workflow versioning are required |
 | Temporal server | pinned `temporalio/temporal:1.4.1` + `temporalio==1.35.0`; retryable Activity, approval Signal, duplicate start/signal | Activity attempts `2`; workflow `COMPLETED`; duplicate start rejected; duplicate signal safe; evidence `metrics/logs/deploy` | Temporal is technically viable for cross-process waits/retries; still a focused smoke test, not load/operations proof |
 | Memory stress/OOD | B0 on 1,000 facts, 100 updates, 1,000 exact, 200 case-noise, 100 temporal, 100 OOD queries | exact/noise/temporal hit `1.0`; stale use `0`; deletion residual `0`; OOD false positive `0`; p95 `1.80ms` | Keep B0 semantics; add semantic paraphrase and indexed storage before claiming memory quality |
 | Memory semantic/OOD gate | 1,000 active facts + 100 conflict + 100 deletion + 100 OOD + 200 paraphrase queries | B0 paraphrase hit `0`; conflict current `1.0`; deletion abstention `1.0`/residual `0`; OOD abstention `1.0`/FP `0`; char-TFIDF paraphrase `1.0` but deletion/OOD FP `1.0` | Keep B0 as authority; semantic retrieval may only candidate-generate behind status/version/service/abstention gates |
+| Real embedding memory gate | 1,000 active facts + 100 conflict + 100 deletion + 100 OOD + 200 paraphrase queries, FastEmbed BGE-small | exact/paraphrase/conflict hit `1.0`; deleted/OOD abstention `1.0`; false positive `0`; superseded use `0`; p50/p95 `11.87/33.38ms`; build `20.4s` | FastEmbed is a safe opt-in candidate generator after active/service/version filters; memory-augmented synthesis remains untested |
 | Bounded RSI | 28 traces: train/dev/hidden; proposal→replay→promotion with immutable model/tool/permission/evaluator gates | good proposal promoted; unsafe shortcut rolled back; tool-schema mutation rejected; 3 tests pass | Keep as a control-plane experiment only; real model traces and held-out incidents are required before policy promotion |
 | Real embedding | live direct install of `fastembed==0.9.1`, `BAAI/bge-small-en-v1.5` (384d, ~67.2MB cache) on fixed 30-document/60-query corpus | A0-RRF+fastembed Recall@5 `1.0000`; MRR `0.8167`; citation precision `0.2`; root hit@1 `0.6333`; p50 `112.8ms`, p95 `198.6ms` | Real semantic arm works through direct access; keep TF-IDF as offline fallback and accept the latency tradeoff only when quality gates require it |
 | Noisy/versioned embedding gate | 70 docs / 80 queries with current, superseded, irrelevant, paraphrase, stale-trap, and OOD cases | filtered TF-IDF: Recall/MRR/root-hit `1.0/1.0/1.0`, stale/OOD FP `0/0`, p50/p95 `0.17/0.18ms`; filtered FastEmbed: `1.0/0.9417/0.8833`, stale/OOD FP `0/0`, p50/p95 `14.96/35.35ms`; unfiltered FastEmbed stale/OOD FP `1.0/1.0` | Keep metadata/version/status/abstention gates mandatory; TF-IDF remains default and FastEmbed stays opt-in |
@@ -69,6 +75,7 @@ The LangGraph command is optional and uses the isolated environment created by t
 | Temporal adapter | optional app adapter with lazy import and fallback | default in-process path remains offline; Temporal backend is selected only by config and records fallback reason | Keep the adapter boundary; use the pinned Temporal smoke path when cross-process waits/retries are needed |
 | FSM vs LangGraph durable gate | same typed state, SQLite checkpoint store, 6 failure points, approval resume, duplicate approval | both adapters recovery `1.0`, duplicate side-effect cases `0`, trace completeness `1.0`, p50 checkpoint writes `8` | No winner yet; LangGraph is viable but adds no measured benefit in this gate, so keep explicit FSM as control plane and treat LangGraph as optional adapter |
 | RL data contract | 500 deterministic trajectories; heuristic vs random offline replay | heuristic hit `1.0`, mean reward `0.9796`; random hit `0.15`, mean reward `0.1291`; state/action/reward hashes persist in SQLite | Keep logging only; collect real/human-reviewed traces before LinUCB/Thompson or offline RL |
+| Offline contextual bandit gate | 250 train + 250 held-out synthetic trajectories; heuristic vs contextual UCB vs random with IPS | heuristic direct hit/reward `1.0/0.9799`; UCB `0.836/0.815`; random `0.204/0.183`; IPS high variance | Keep the data contract and evaluator; do not claim policy improvement or online exploration from this closed-world fixture |
 
 ## What is established
 
@@ -81,6 +88,7 @@ The LangGraph command is optional and uses the isolated environment created by t
 - The larger hidden run shows typed/version filtering removes stale citation IDs without extra model calls, while parallel specialists roughly double latency and do not improve root-cause hit on the fixture.
 - The real citation-grounding run measured usage and cache counters without persisting the API key or raw response.
 - The noisy/versioned embedding gate confirms that metadata and abstention filters are more important than the choice between TF-IDF and FastEmbed for stale/OOD safety.
+- FastEmbed can safely retrieve controlled semantic memory candidates when only active records are indexed and service/version/abstention filters are applied, but model consumption is still untested.
 - The deterministic claim-to-span gate handles exact supported/partial/unsupported and stale/unknown cases on its controlled fixture with no false accepts.
 - The durability contract is implementable with an append-only journal and idempotency keys before introducing an external workflow service.
 - A pinned Temporal server and SDK can execute retryable Activities, approval Signals, and duplicate-safe workflow boundaries in a focused smoke test.
@@ -100,6 +108,7 @@ The LangGraph command is optional and uses the isolated environment created by t
 - The ordinary and hidden model-backed ablations are small synthetic evaluations; they do not establish production incident quality, multi-agent superiority, or robust entailment.
 - The larger hidden multi-agent run still uses synthetic incidents; typed filtering improves citation safety but does not demonstrate a diagnosis-quality gain from parallel reasoning.
 - The claim-to-span gate is lexical and controlled; it does not yet handle negation, complex paraphrase, cross-source composition, or real runbook language.
+- The generalization gate confirms these limitations: lexical overlap accepts negation and numeric/time conflicts and misses paraphrases and cross-source support.
 - The citation verifier did not improve strict precision on the RAG fixture and did not remove noisy/stale citations on the hidden fixture; an LLM verifier alone is not a sufficient evidence gate.
 - The durability spike is not a Temporal benchmark because no Temporal server was available locally.
 - The B0 stress fixture uses exact keys and case noise, not semantic paraphrases or a language model.
@@ -110,12 +119,13 @@ The LangGraph command is optional and uses the isolated environment created by t
 - The bounded RSI result does not establish model self-improvement.
 - No result justifies online RL or an unrestricted multi-agent swarm yet.
 - The observation-policy replay is a schema/replay smoke test; its heuristic advantage is built into the synthetic fixture and is not a policy-quality result.
+- The contextual-bandit replay is also synthetic; IPS has high variance and the UCB arm does not beat the hand-written heuristic.
 
 ## Next seven-workday sequence
 
-1. **RAG generalization gate (0.5–1 day).** Extend the deterministic claim-to-span evaluator with negation, cross-source and human-checked claims. The noisy embedding gate is complete; TF-IDF remains default and FastEmbed remains opt-in.
-2. **Memory real-embedding gate (0.5–1 day).** Rerun the semantic/OOD fixture with one pinned embedding model and lifecycle/service/version filtering; then run a small held-out memory-consumption comparison.
-3. **Offline observation policy gate (0.5–1 day).** Collect real or human-reviewed decision traces and compare heuristic, LinUCB/Thompson, and abstention policies with off-policy evaluation. No online exploration yet.
+1. **RAG generalization gate (0.5–1 day).** The first generalization run is complete and is a failure analysis. Add polarity, numeric/time normalization, cross-source composition, and human-checked labels before any live claim rejection.
+2. **Memory consumption gate (0.5–1 day).** The real embedding candidate gate is complete. Next compare no-memory versus memory-augmented synthesis on held-out facts, with claim grounding and cost recorded.
+3. **Offline observation policy gate (0.5–1 day).** The synthetic UCB/IPS gate is complete. Collect real or human-reviewed decision traces with propensities, abstention cases, and held-out incident families before comparing policies again.
 4. **Model-backed specialist ablation (1 day).** The first real and hidden runs are complete. Keep parallel specialists behind a feature flag until a larger hidden set shows a quality gain that pays for the extra latency and calls.
 5. **Durability comparison (1–2 days).** The SQLite same-contract gate is complete and shows no winner. Only move to Postgres/native checkpointers if the product needs cross-process workers, then compare crash recovery, duplicate side effects, trace completeness, and debugging effort.
 6. **Evaluate the Temporal smoke test against real deployment needs (0.5–1 day).** The SDK/server path now works; only keep the dependency if cross-process waits, retries, or workflow versioning are required.
