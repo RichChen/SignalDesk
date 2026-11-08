@@ -5,30 +5,30 @@
     "mrr": 0.5833,
     "citation_precision_at_5": 0.1333,
     "root_cause_hit_at_1": 0.5,
-    "p50_latency_ms": 0.25,
-    "p95_latency_ms": 0.3025,
+    "p50_latency_ms": 0.2871,
+    "p95_latency_ms": 0.4627,
     "embedding_provider": {
-      "name": "tfidf-fallback",
-      "backend": "tfidf",
-      "dimension": 93,
-      "fallback": true,
-      "model": null
+      "name": "fastembed",
+      "backend": "fastembed",
+      "dimension": 384,
+      "fallback": false,
+      "model": "BAAI/bge-small-en-v1.5"
     }
   },
   "a0_rrf": {
     "queries": 60,
     "recall_at_5": 1.0,
-    "mrr": 0.8333,
+    "mrr": 0.8167,
     "citation_precision_at_5": 0.2,
-    "root_cause_hit_at_1": 0.6667,
-    "p50_latency_ms": 0.2195,
-    "p95_latency_ms": 0.2447,
+    "root_cause_hit_at_1": 0.6333,
+    "p50_latency_ms": 112.7849,
+    "p95_latency_ms": 198.6233,
     "embedding_provider": {
-      "name": "tfidf-fallback",
-      "backend": "tfidf",
-      "dimension": 93,
-      "fallback": true,
-      "model": null
+      "name": "fastembed",
+      "backend": "fastembed",
+      "dimension": 384,
+      "fallback": false,
+      "model": "BAAI/bge-small-en-v1.5"
     }
   }
 }

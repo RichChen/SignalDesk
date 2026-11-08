@@ -1,12 +1,12 @@
 # RAG experiment results
 
 Synthetic corpus: 30 documents (5 services × 6 incident scenarios), 60 queries (2 per document).
-Embedding backend: `tfidf`. Optional neural backends download models only when explicitly selected.
+Embedding backend: `fastembed`. Optional neural backends download models only when explicitly selected.
 
 | method | Recall@5 | MRR | citation precision@5 | root-cause hit@1 | p50 ms | p95 ms |
 |---|---:|---:|---:|---:|---:|---:|
-| bm25 | 0.6667 | 0.5833 | 0.1333 | 0.5000 | 0.2500 | 0.3025 |
-| a0_rrf | 1.0000 | 0.8333 | 0.2000 | 0.6667 | 0.2195 | 0.2447 |
+| bm25 | 0.6667 | 0.5833 | 0.1333 | 0.5000 | 0.2871 | 0.4627 |
+| a0_rrf | 1.0000 | 0.8167 | 0.2000 | 0.6333 | 112.7849 | 198.6233 |
 
 ## Interpretation
 

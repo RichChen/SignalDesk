@@ -24,5 +24,16 @@ The last completed run remains the only valid metric result:
 | BM25 | 0.6667 | 0.5833 | 0.1333 | 0.5000 | 0.25 ms |
 | A0-RRF + TF-IDF fallback | 1.0000 | 0.8333 | 0.2000 | 0.6667 | 0.22 ms |
 
-No real embedding metrics are reported. The next valid attempt should use a pre-cached model or a reachable local inference endpoint, record model/version/dimension/download size/load time/p50/p95, and rerun the same script without changing the labels.
+## Successful direct-route retry
+
+The machine's proxy environment points at a SOCKS endpoint, but the active `httpx` environment lacks `socksio`. A direct connection (`trust_env=False`) reached PyPI successfully, so the retry cleared proxy variables only for the isolated process and did not change system settings.
+
+`fastembed==0.9.1` installed successfully. The first model load downloaded `BAAI/bge-small-en-v1.5` (384 dimensions; approximately 67.2 MB cached) and completed the fixed 30-document/60-query run:
+
+| Backend | Recall@5 | MRR | Citation precision@5 | Root-cause hit@1 | p50 latency | p95 latency |
+|---|---:|---:|---:|---:|---:|---:|
+| BM25 | 0.6667 | 0.5833 | 0.1333 | 0.5000 | 0.2871 ms | 0.4627 ms |
+| A0-RRF + fastembed | 1.0000 | 0.8167 | 0.2000 | 0.6333 | 112.7849 ms | 198.6233 ms |
+
+This is a valid real-embedding result. It preserves Recall@5 and citation precision relative to the TF-IDF fallback, while adding roughly 113 ms p50 query latency on this machine. The fallback remains useful for tests and offline startup; production can choose the provider explicitly.
 
