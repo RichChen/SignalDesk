@@ -2,6 +2,12 @@
 
 SignalDesk should not begin by training an end-to-end policy that can change production. The safe boundary is to learn which read-only observation to request next, how to rank evidence, and when to abstain. Any mutation remains behind hard policy checks and human approval.
 
+The first data-contract slice now exists: `policy_decisions` stores a hashed
+state, candidate read-only actions, the chosen action, observation IDs, policy
+version, latency/token cost, reward, completion flag, and outcome. The 500-trace
+replay in `experiments/rl/RESULTS.md` is only a schema and evaluator smoke test;
+its synthetic heuristic advantage is not evidence for a production policy.
+
 ## 1. Contextual bandit for observation selection
 
 At each investigation step, the state contains the incident summary, service and dependency identifiers, evidence already covered, remaining time/cost budget, current confidence, and candidate connector metadata. The action is one read-only observation: metrics window, log query, deploy diff, health check, runbook search, or `ask_human`/`stop`.

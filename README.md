@@ -89,7 +89,7 @@ The application is split into small seams so real integrations can replace the d
 
 The reproducible controls and the explicitly marked synthetic DeepSeek Flash
 runs are summarized in [`experiments/SUMMARY.md`](experiments/SUMMARY.md).
-The most relevant reports are [`experiments/model_ablation/HIDDEN_RESULTS.md`](experiments/model_ablation/HIDDEN_RESULTS.md) and [`experiments/rag/REAL_CITATION_RESULTS.md`](experiments/rag/REAL_CITATION_RESULTS.md).
+The most relevant reports are [`experiments/model_ablation/HIDDEN_RESULTS.md`](experiments/model_ablation/HIDDEN_RESULTS.md), [`experiments/rag/REAL_CITATION_RESULTS.md`](experiments/rag/REAL_CITATION_RESULTS.md), [`experiments/rag/CLAIM_SPAN_RESULTS.md`](experiments/rag/CLAIM_SPAN_RESULTS.md), [`experiments/memory/SEMANTIC_RESULTS.md`](experiments/memory/SEMANTIC_RESULTS.md), and [`experiments/rl/RESULTS.md`](experiments/rl/RESULTS.md).
 They show why RAG remains a first-class path, while a free-form LLM verifier
 alone is not sufficient for citation entailment or stale-version filtering.
 

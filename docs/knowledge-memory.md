@@ -19,6 +19,14 @@ event exposes its accepted citations. The event retains rejection reasons for
 review. This is a source/version integrity check; claim-to-span entailment
 still needs a separate deterministic evaluator and human spot review.
 
+`experiments/rag/claim_span_eval.py` now supplies that evaluator for a
+controlled set of supported, partial, unsupported, stale, and unknown claims.
+It remains an experimental tool until paraphrase, negation, cross-source
+claims, and human-reviewed runbooks are covered. The memory semantic gate also
+shows that character TF-IDF can recover controlled paraphrases but can resurrect
+deleted or OOD facts without lifecycle and abstention filters; B0 remains the
+authoritative memory layer.
+
 ## Optional local embeddings
 
 The application exposes a small `EmbeddingProvider` interface. The default `_TfidfFallback` is dependency-free and reports `fallback: true` in every search result. Local neural providers are opt-in:
