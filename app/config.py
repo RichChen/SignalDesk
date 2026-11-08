@@ -12,6 +12,10 @@ class Settings:
     llm_api_key: str = os.getenv("SIGNALDESK_LLM_API_KEY", "")
     llm_model: str = os.getenv("SIGNALDESK_LLM_MODEL", "")
     llm_timeout_seconds: float = float(os.getenv("SIGNALDESK_LLM_TIMEOUT_SECONDS", "30"))
+    workflow_backend: str = os.getenv("SIGNALDESK_WORKFLOW_BACKEND", "inprocess")
+    temporal_target: str = os.getenv("SIGNALDESK_TEMPORAL_TARGET", "127.0.0.1:7233")
+    temporal_namespace: str = os.getenv("SIGNALDESK_TEMPORAL_NAMESPACE", "default")
+    temporal_task_queue: str = os.getenv("SIGNALDESK_TEMPORAL_TASK_QUEUE", "signaldsk")
 
 
 settings = Settings()

@@ -17,6 +17,7 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest>=8.0,<9", "httpx>=0.27,<1"]
 embeddings = ["sentence-transformers>=3.0,<6", "fastembed>=0.4,<1"]
+temporal = ["temporalio>=1.35,<2"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -20,6 +20,7 @@ from .model_provider import provider_from_settings
 from .memory import MemoryService
 from .multiagent import MultiSpecialistService
 from .retrieval import A0RRFKnowledgeRetriever
+from .workflow_adapter import build_workflow_adapter
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -27,6 +28,7 @@ FRONTEND_DIR = BASE_DIR / "frontend"
 db = Database(settings.db_path)
 seed_demo(db)
 engine = InvestigationEngine(db, provider=provider_from_settings(settings))
+workflow_adapter = build_workflow_adapter(settings, engine)
 knowledge = A0RRFKnowledgeRetriever(db)
 memories = MemoryService(db)
 specialists = MultiSpecialistService(db)
@@ -82,7 +84,7 @@ def index() -> FileResponse:
 
 @app.get("/api/health")
 def health() -> dict[str, str]:
-    return {"status": "ok", "service": "signaldesk"}
+    return {"status": "ok", "service": "signaldesk", "workflow_backend": workflow_adapter.backend}
 
 
 @app.get("/api/demo")
