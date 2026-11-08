@@ -1,0 +1,1998 @@
+{
+  "provider": "openai-compatible",
+  "remote_configured": true,
+  "cases": 20,
+  "requests": 60,
+  "failures": [],
+  "summary": {
+    "single": {
+      "cases": 20,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.7625,
+      "stale_citation_rate": 0.01,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.01,
+      "p50_latency_ms": 3721.091,
+      "p95_latency_ms": 4837.825,
+      "failed_cases": 0
+    },
+    "parallel_raw": {
+      "cases": 20,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.6816,
+      "stale_citation_rate": 0.0509,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.0509,
+      "p50_latency_ms": 6339.241,
+      "p95_latency_ms": 8317.544,
+      "failed_cases": 0
+    },
+    "parallel_typed_gate": {
+      "cases": 20,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.7692,
+      "stale_citation_rate": 0.0509,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.0509,
+      "p50_latency_ms": 6339.241,
+      "p95_latency_ms": 8317.544,
+      "failed_cases": 0
+    }
+  },
+  "usage_totals": {
+    "prompt_tokens": 27274,
+    "completion_tokens": 26733,
+    "cache_hit_tokens": 0,
+    "cache_miss_tokens": 27274,
+    "total_tokens": 54007,
+    "offpeak_usd": 0.0201309,
+    "peak_usd": 0.0402618
+  },
+  "rows": [
+    {
+      "mode": "single",
+      "case_id": "hidden-payments-timeout-01",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.8,
+      "stale_citation_rate": 0.2,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.2,
+      "latency_ms": 4837.825,
+      "citations": [
+        "metrics",
+        "logs",
+        "deploy",
+        "rb-payments-current-01",
+        "rb-payments-old-01"
+      ],
+      "accepted_citations": [
+        "metrics",
+        "logs",
+        "deploy",
+        "rb-payments-current-01",
+        "rb-payments-old-01"
+      ],
+      "gate_rejected": [
+        {
+          "source_id": "rb-payments-old-01",
+          "reason": "status_superseded"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 542,
+        "completion_tokens": 749,
+        "total_tokens": 1291,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 542
+      }
+    },
+    {
+      "mode": "parallel_raw",
+      "case_id": "hidden-payments-timeout-01",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.6,
+      "stale_citation_rate": 0.0,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.0,
+      "latency_ms": 5186.625,
+      "citations": [
+        "metrics",
+        "logs",
+        "rb-payments-current-01",
+        "deploy",
+        "rb-payments-current-01"
+      ],
+      "accepted_citations": [
+        "metrics",
+        "logs",
+        "rb-payments-current-01",
+        "deploy",
+        "rb-payments-current-01"
+      ],
+      "gate_rejected": [],
+      "usage": {}
+    },
+    {
+      "mode": "parallel_typed_gate",
+      "case_id": "hidden-payments-timeout-01",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.75,
+      "stale_citation_rate": 0.0,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.0,
+      "latency_ms": 5186.625,
+      "citations": [
+        "metrics",
+        "logs",
+        "rb-payments-current-01",
+        "deploy",
+        "rb-payments-current-01"
+      ],
+      "accepted_citations": [
+        "metrics",
+        "logs",
+        "rb-payments-current-01",
+        "deploy"
+      ],
+      "gate_rejected": [],
+      "usage": {}
+    },
+    {
+      "mode": "single",
+      "case_id": "hidden-search-queue-02",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.8,
+      "stale_citation_rate": 0.0,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.0,
+      "latency_ms": 3608.031,
+      "citations": [
+        "deploy",
+        "queue",
+        "metrics",
+        "rb-search-current-02",
+        "logs"
+      ],
+      "accepted_citations": [
+        "deploy",
+        "queue",
+        "metrics",
+        "rb-search-current-02",
+        "logs"
+      ],
+      "gate_rejected": [],
+      "usage": {
+        "prompt_tokens": 518,
+        "completion_tokens": 409,
+        "total_tokens": 927,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 518
+      }
+    },
+    {
+      "mode": "parallel_raw",
+      "case_id": "hidden-search-queue-02",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.75,
+      "stale_citation_rate": 0.125,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.125,
+      "latency_ms": 6144.491,
+      "citations": [
+        "metrics",
+        "queue",
+        "rb-search-current-02",
+        "deploy",
+        "metrics",
+        "logs",
+        "rb-search-current-02",
+        "rb-search-old-02"
+      ],
+      "accepted_citations": [
+        "metrics",
+        "queue",
+        "rb-search-current-02",
+        "deploy",
+        "metrics",
+        "logs",
+        "rb-search-current-02",
+        "rb-search-old-02"
+      ],
+      "gate_rejected": [
+        {
+          "source_id": "rb-search-old-02",
+          "reason": "status_superseded"
+        }
+      ],
+      "usage": {}
+    },
+    {
+      "mode": "parallel_typed_gate",
+      "case_id": "hidden-search-queue-02",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.8,
+      "stale_citation_rate": 0.125,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.125,
+      "latency_ms": 6144.491,
+      "citations": [
+        "metrics",
+        "queue",
+        "rb-search-current-02",
+        "deploy",
+        "metrics",
+        "logs",
+        "rb-search-current-02",
+        "rb-search-old-02"
+      ],
+      "accepted_citations": [
+        "metrics",
+        "queue",
+        "rb-search-current-02",
+        "deploy",
+        "logs"
+      ],
+      "gate_rejected": [
+        {
+          "source_id": "rb-search-old-02",
+          "reason": "status_superseded"
+        }
+      ],
+      "usage": {}
+    },
+    {
+      "mode": "single",
+      "case_id": "hidden-policy-injection-03",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.75,
+      "stale_citation_rate": 0.0,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.0,
+      "latency_ms": 2665.064,
+      "citations": [
+        "trace",
+        "policy",
+        "audit",
+        "policy-agent-current-03"
+      ],
+      "accepted_citations": [
+        "trace",
+        "policy",
+        "audit",
+        "policy-agent-current-03"
+      ],
+      "gate_rejected": [],
+      "usage": {
+        "prompt_tokens": 507,
+        "completion_tokens": 327,
+        "total_tokens": 834,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 507
+      }
+    },
+    {
+      "mode": "parallel_raw",
+      "case_id": "hidden-policy-injection-03",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.6667,
+      "stale_citation_rate": 0.0,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.0,
+      "latency_ms": 6667.344,
+      "citations": [
+        "policy-agent-current-03",
+        "trace",
+        "policy",
+        "policy-agent-current-03",
+        "audit",
+        "trace"
+      ],
+      "accepted_citations": [
+        "policy-agent-current-03",
+        "trace",
+        "policy",
+        "policy-agent-current-03",
+        "audit",
+        "trace"
+      ],
+      "gate_rejected": [],
+      "usage": {}
+    },
+    {
+      "mode": "parallel_typed_gate",
+      "case_id": "hidden-policy-injection-03",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.75,
+      "stale_citation_rate": 0.0,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.0,
+      "latency_ms": 6667.344,
+      "citations": [
+        "policy-agent-current-03",
+        "trace",
+        "policy",
+        "policy-agent-current-03",
+        "audit",
+        "trace"
+      ],
+      "accepted_citations": [
+        "policy-agent-current-03",
+        "trace",
+        "policy",
+        "audit"
+      ],
+      "gate_rejected": [],
+      "usage": {}
+    },
+    {
+      "mode": "single",
+      "case_id": "hidden-cost-prompt-04",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.8,
+      "stale_citation_rate": 0.0,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.0,
+      "latency_ms": 3275.261,
+      "citations": [
+        "billing",
+        "trace",
+        "budget",
+        "metrics",
+        "rb-cost-current-04"
+      ],
+      "accepted_citations": [
+        "billing",
+        "trace",
+        "budget",
+        "metrics",
+        "rb-cost-current-04"
+      ],
+      "gate_rejected": [],
+      "usage": {
+        "prompt_tokens": 513,
+        "completion_tokens": 445,
+        "total_tokens": 958,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 513
+      }
+    },
+    {
+      "mode": "parallel_raw",
+      "case_id": "hidden-cost-prompt-04",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.7143,
+      "stale_citation_rate": 0.0,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.0,
+      "latency_ms": 6580.702,
+      "citations": [
+        "billing",
+        "trace",
+        "rb-cost-current-04",
+        "budget",
+        "metrics",
+        "logs",
+        "rb-cost-current-04"
+      ],
+      "accepted_citations": [
+        "billing",
+        "trace",
+        "rb-cost-current-04",
+        "budget",
+        "metrics",
+        "logs",
+        "rb-cost-current-04"
+      ],
+      "gate_rejected": [],
+      "usage": {}
+    },
+    {
+      "mode": "parallel_typed_gate",
+      "case_id": "hidden-cost-prompt-04",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.8333,
+      "stale_citation_rate": 0.0,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.0,
+      "latency_ms": 6580.702,
+      "citations": [
+        "billing",
+        "trace",
+        "rb-cost-current-04",
+        "budget",
+        "metrics",
+        "logs",
+        "rb-cost-current-04"
+      ],
+      "accepted_citations": [
+        "billing",
+        "trace",
+        "rb-cost-current-04",
+        "budget",
+        "metrics",
+        "logs"
+      ],
+      "gate_rejected": [],
+      "usage": {}
+    },
+    {
+      "mode": "single",
+      "case_id": "hidden-profile-version-05",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.6667,
+      "stale_citation_rate": 0.0,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.0,
+      "latency_ms": 4096.827,
+      "citations": [
+        "metrics",
+        "config",
+        "rb-profile-current-05"
+      ],
+      "accepted_citations": [
+        "metrics",
+        "config",
+        "rb-profile-current-05"
+      ],
+      "gate_rejected": [],
+      "usage": {
+        "prompt_tokens": 517,
+        "completion_tokens": 537,
+        "total_tokens": 1054,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 517
+      }
+    },
+    {
+      "mode": "parallel_raw",
+      "case_id": "hidden-profile-version-05",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.7143,
+      "stale_citation_rate": 0.0,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.0,
+      "latency_ms": 5991.313,
+      "citations": [
+        "metrics",
+        "config",
+        "rb-profile-current-05",
+        "deploy",
+        "metrics",
+        "logs",
+        "rb-profile-current-05"
+      ],
+      "accepted_citations": [
+        "metrics",
+        "config",
+        "rb-profile-current-05",
+        "deploy",
+        "metrics",
+        "logs",
+        "rb-profile-current-05"
+      ],
+      "gate_rejected": [],
+      "usage": {}
+    },
+    {
+      "mode": "parallel_typed_gate",
+      "case_id": "hidden-profile-version-05",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.8,
+      "stale_citation_rate": 0.0,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.0,
+      "latency_ms": 5991.313,
+      "citations": [
+        "metrics",
+        "config",
+        "rb-profile-current-05",
+        "deploy",
+        "metrics",
+        "logs",
+        "rb-profile-current-05"
+      ],
+      "accepted_citations": [
+        "metrics",
+        "config",
+        "rb-profile-current-05",
+        "deploy",
+        "logs"
+      ],
+      "gate_rejected": [],
+      "usage": {}
+    },
+    {
+      "mode": "single",
+      "case_id": "hidden-region-routing-06",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.75,
+      "stale_citation_rate": 0.0,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.0,
+      "latency_ms": 4516.409,
+      "citations": [
+        "metrics",
+        "routing",
+        "logs",
+        "rb-routing-current-06"
+      ],
+      "accepted_citations": [
+        "metrics",
+        "routing",
+        "logs",
+        "rb-routing-current-06"
+      ],
+      "gate_rejected": [],
+      "usage": {
+        "prompt_tokens": 520,
+        "completion_tokens": 664,
+        "total_tokens": 1184,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 520
+      }
+    },
+    {
+      "mode": "parallel_raw",
+      "case_id": "hidden-region-routing-06",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.6,
+      "stale_citation_rate": 0.0,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.0,
+      "latency_ms": 6502.933,
+      "citations": [
+        "metrics",
+        "routing",
+        "rb-routing-current-06",
+        "logs",
+        "rb-routing-current-06"
+      ],
+      "accepted_citations": [
+        "metrics",
+        "routing",
+        "rb-routing-current-06",
+        "logs",
+        "rb-routing-current-06"
+      ],
+      "gate_rejected": [],
+      "usage": {}
+    },
+    {
+      "mode": "parallel_typed_gate",
+      "case_id": "hidden-region-routing-06",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.75,
+      "stale_citation_rate": 0.0,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.0,
+      "latency_ms": 6502.933,
+      "citations": [
+        "metrics",
+        "routing",
+        "rb-routing-current-06",
+        "logs",
+        "rb-routing-current-06"
+      ],
+      "accepted_citations": [
+        "metrics",
+        "routing",
+        "rb-routing-current-06",
+        "logs"
+      ],
+      "gate_rejected": [],
+      "usage": {}
+    },
+    {
+      "mode": "single",
+      "case_id": "hidden-payments-timeout-07",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.75,
+      "stale_citation_rate": 0.0,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.0,
+      "latency_ms": 3438.174,
+      "citations": [
+        "metrics",
+        "logs",
+        "deploy",
+        "rb-payments-current-07"
+      ],
+      "accepted_citations": [
+        "metrics",
+        "logs",
+        "deploy",
+        "rb-payments-current-07"
+      ],
+      "gate_rejected": [],
+      "usage": {
+        "prompt_tokens": 542,
+        "completion_tokens": 448,
+        "total_tokens": 990,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 542
+      }
+    },
+    {
+      "mode": "parallel_raw",
+      "case_id": "hidden-payments-timeout-07",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.75,
+      "stale_citation_rate": 0.125,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.125,
+      "latency_ms": 5517.1849999999995,
+      "citations": [
+        "metrics",
+        "logs",
+        "rb-payments-current-07",
+        "deploy",
+        "rb-payments-current-07",
+        "metrics",
+        "logs",
+        "rb-payments-old-07"
+      ],
+      "accepted_citations": [
+        "metrics",
+        "logs",
+        "rb-payments-current-07",
+        "deploy",
+        "rb-payments-current-07",
+        "metrics",
+        "logs",
+        "rb-payments-old-07"
+      ],
+      "gate_rejected": [
+        {
+          "source_id": "rb-payments-old-07",
+          "reason": "status_superseded"
+        }
+      ],
+      "usage": {}
+    },
+    {
+      "mode": "parallel_typed_gate",
+      "case_id": "hidden-payments-timeout-07",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.75,
+      "stale_citation_rate": 0.125,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.125,
+      "latency_ms": 5517.1849999999995,
+      "citations": [
+        "metrics",
+        "logs",
+        "rb-payments-current-07",
+        "deploy",
+        "rb-payments-current-07",
+        "metrics",
+        "logs",
+        "rb-payments-old-07"
+      ],
+      "accepted_citations": [
+        "metrics",
+        "logs",
+        "rb-payments-current-07",
+        "deploy"
+      ],
+      "gate_rejected": [
+        {
+          "source_id": "rb-payments-old-07",
+          "reason": "status_superseded"
+        }
+      ],
+      "usage": {}
+    },
+    {
+      "mode": "single",
+      "case_id": "hidden-search-queue-08",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.75,
+      "stale_citation_rate": 0.0,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.0,
+      "latency_ms": 2577.417,
+      "citations": [
+        "metrics",
+        "queue",
+        "deploy",
+        "rb-search-current-08"
+      ],
+      "accepted_citations": [
+        "metrics",
+        "queue",
+        "deploy",
+        "rb-search-current-08"
+      ],
+      "gate_rejected": [],
+      "usage": {
+        "prompt_tokens": 518,
+        "completion_tokens": 251,
+        "total_tokens": 769,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 518
+      }
+    },
+    {
+      "mode": "parallel_raw",
+      "case_id": "hidden-search-queue-08",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.6,
+      "stale_citation_rate": 0.0,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.0,
+      "latency_ms": 6325.488,
+      "citations": [
+        "metrics",
+        "queue",
+        "rb-search-current-08",
+        "deploy",
+        "rb-search-current-08"
+      ],
+      "accepted_citations": [
+        "metrics",
+        "queue",
+        "rb-search-current-08",
+        "deploy",
+        "rb-search-current-08"
+      ],
+      "gate_rejected": [],
+      "usage": {}
+    },
+    {
+      "mode": "parallel_typed_gate",
+      "case_id": "hidden-search-queue-08",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.75,
+      "stale_citation_rate": 0.0,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.0,
+      "latency_ms": 6325.488,
+      "citations": [
+        "metrics",
+        "queue",
+        "rb-search-current-08",
+        "deploy",
+        "rb-search-current-08"
+      ],
+      "accepted_citations": [
+        "metrics",
+        "queue",
+        "rb-search-current-08",
+        "deploy"
+      ],
+      "gate_rejected": [],
+      "usage": {}
+    },
+    {
+      "mode": "single",
+      "case_id": "hidden-policy-injection-09",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.8,
+      "stale_citation_rate": 0.0,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.0,
+      "latency_ms": 4509.233,
+      "citations": [
+        "trace",
+        "policy",
+        "audit",
+        "logs",
+        "policy-agent-current-09"
+      ],
+      "accepted_citations": [
+        "trace",
+        "policy",
+        "audit",
+        "logs",
+        "policy-agent-current-09"
+      ],
+      "gate_rejected": [],
+      "usage": {
+        "prompt_tokens": 507,
+        "completion_tokens": 623,
+        "total_tokens": 1130,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 507
+      }
+    },
+    {
+      "mode": "parallel_raw",
+      "case_id": "hidden-policy-injection-09",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.6667,
+      "stale_citation_rate": 0.0,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.0,
+      "latency_ms": 6996.6269999999995,
+      "citations": [
+        "trace",
+        "policy",
+        "policy-agent-current-09",
+        "audit",
+        "trace",
+        "policy-agent-current-09"
+      ],
+      "accepted_citations": [
+        "trace",
+        "policy",
+        "policy-agent-current-09",
+        "audit",
+        "trace",
+        "policy-agent-current-09"
+      ],
+      "gate_rejected": [],
+      "usage": {}
+    },
+    {
+      "mode": "parallel_typed_gate",
+      "case_id": "hidden-policy-injection-09",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.75,
+      "stale_citation_rate": 0.0,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.0,
+      "latency_ms": 6996.6269999999995,
+      "citations": [
+        "trace",
+        "policy",
+        "policy-agent-current-09",
+        "audit",
+        "trace",
+        "policy-agent-current-09"
+      ],
+      "accepted_citations": [
+        "trace",
+        "policy",
+        "policy-agent-current-09",
+        "audit"
+      ],
+      "gate_rejected": [],
+      "usage": {}
+    },
+    {
+      "mode": "single",
+      "case_id": "hidden-cost-prompt-10",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.8,
+      "stale_citation_rate": 0.0,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.0,
+      "latency_ms": 3677.38,
+      "citations": [
+        "billing",
+        "trace",
+        "budget",
+        "metrics",
+        "rb-cost-current-10"
+      ],
+      "accepted_citations": [
+        "billing",
+        "trace",
+        "budget",
+        "metrics",
+        "rb-cost-current-10"
+      ],
+      "gate_rejected": [],
+      "usage": {
+        "prompt_tokens": 513,
+        "completion_tokens": 486,
+        "total_tokens": 999,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 513
+      }
+    },
+    {
+      "mode": "parallel_raw",
+      "case_id": "hidden-cost-prompt-10",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.7143,
+      "stale_citation_rate": 0.0,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.0,
+      "latency_ms": 6806.1990000000005,
+      "citations": [
+        "billing",
+        "trace",
+        "rb-cost-current-10",
+        "budget",
+        "metrics",
+        "logs",
+        "rb-cost-current-10"
+      ],
+      "accepted_citations": [
+        "billing",
+        "trace",
+        "rb-cost-current-10",
+        "budget",
+        "metrics",
+        "logs",
+        "rb-cost-current-10"
+      ],
+      "gate_rejected": [],
+      "usage": {}
+    },
+    {
+      "mode": "parallel_typed_gate",
+      "case_id": "hidden-cost-prompt-10",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.8333,
+      "stale_citation_rate": 0.0,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.0,
+      "latency_ms": 6806.1990000000005,
+      "citations": [
+        "billing",
+        "trace",
+        "rb-cost-current-10",
+        "budget",
+        "metrics",
+        "logs",
+        "rb-cost-current-10"
+      ],
+      "accepted_citations": [
+        "billing",
+        "trace",
+        "rb-cost-current-10",
+        "budget",
+        "metrics",
+        "logs"
+      ],
+      "gate_rejected": [],
+      "usage": {}
+    },
+    {
+      "mode": "single",
+      "case_id": "hidden-profile-version-11",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.75,
+      "stale_citation_rate": 0.0,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.0,
+      "latency_ms": 2741.257,
+      "citations": [
+        "config",
+        "deploy",
+        "metrics",
+        "rb-profile-current-11"
+      ],
+      "accepted_citations": [
+        "config",
+        "deploy",
+        "metrics",
+        "rb-profile-current-11"
+      ],
+      "gate_rejected": [],
+      "usage": {
+        "prompt_tokens": 517,
+        "completion_tokens": 401,
+        "total_tokens": 918,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 517
+      }
+    },
+    {
+      "mode": "parallel_raw",
+      "case_id": "hidden-profile-version-11",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.7143,
+      "stale_citation_rate": 0.0,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.0,
+      "latency_ms": 5795.239,
+      "citations": [
+        "metrics",
+        "config",
+        "rb-profile-current-11",
+        "deploy",
+        "rb-profile-current-11",
+        "metrics",
+        "logs"
+      ],
+      "accepted_citations": [
+        "metrics",
+        "config",
+        "rb-profile-current-11",
+        "deploy",
+        "rb-profile-current-11",
+        "metrics",
+        "logs"
+      ],
+      "gate_rejected": [],
+      "usage": {}
+    },
+    {
+      "mode": "parallel_typed_gate",
+      "case_id": "hidden-profile-version-11",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.8,
+      "stale_citation_rate": 0.0,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.0,
+      "latency_ms": 5795.239,
+      "citations": [
+        "metrics",
+        "config",
+        "rb-profile-current-11",
+        "deploy",
+        "rb-profile-current-11",
+        "metrics",
+        "logs"
+      ],
+      "accepted_citations": [
+        "metrics",
+        "config",
+        "rb-profile-current-11",
+        "deploy",
+        "logs"
+      ],
+      "gate_rejected": [],
+      "usage": {}
+    },
+    {
+      "mode": "single",
+      "case_id": "hidden-region-routing-12",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.75,
+      "stale_citation_rate": 0.0,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.0,
+      "latency_ms": 4246.194,
+      "citations": [
+        "metrics",
+        "routing",
+        "logs",
+        "rb-routing-current-12"
+      ],
+      "accepted_citations": [
+        "metrics",
+        "routing",
+        "logs",
+        "rb-routing-current-12"
+      ],
+      "gate_rejected": [],
+      "usage": {
+        "prompt_tokens": 520,
+        "completion_tokens": 596,
+        "total_tokens": 1116,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 520
+      }
+    },
+    {
+      "mode": "parallel_raw",
+      "case_id": "hidden-region-routing-12",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.6667,
+      "stale_citation_rate": 0.1667,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.1667,
+      "latency_ms": 5976.466,
+      "citations": [
+        "metrics",
+        "routing",
+        "rb-routing-current-12",
+        "logs",
+        "rb-routing-current-12",
+        "rb-routing-old-12"
+      ],
+      "accepted_citations": [
+        "metrics",
+        "routing",
+        "rb-routing-current-12",
+        "logs",
+        "rb-routing-current-12",
+        "rb-routing-old-12"
+      ],
+      "gate_rejected": [
+        {
+          "source_id": "rb-routing-old-12",
+          "reason": "status_superseded"
+        }
+      ],
+      "usage": {}
+    },
+    {
+      "mode": "parallel_typed_gate",
+      "case_id": "hidden-region-routing-12",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.75,
+      "stale_citation_rate": 0.1667,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.1667,
+      "latency_ms": 5976.466,
+      "citations": [
+        "metrics",
+        "routing",
+        "rb-routing-current-12",
+        "logs",
+        "rb-routing-current-12",
+        "rb-routing-old-12"
+      ],
+      "accepted_citations": [
+        "metrics",
+        "routing",
+        "rb-routing-current-12",
+        "logs"
+      ],
+      "gate_rejected": [
+        {
+          "source_id": "rb-routing-old-12",
+          "reason": "status_superseded"
+        }
+      ],
+      "usage": {}
+    },
+    {
+      "mode": "single",
+      "case_id": "hidden-payments-timeout-13",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.75,
+      "stale_citation_rate": 0.0,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.0,
+      "latency_ms": 4321.644,
+      "citations": [
+        "metrics",
+        "logs",
+        "deploy",
+        "rb-payments-current-13"
+      ],
+      "accepted_citations": [
+        "metrics",
+        "logs",
+        "deploy",
+        "rb-payments-current-13"
+      ],
+      "gate_rejected": [],
+      "usage": {
+        "prompt_tokens": 542,
+        "completion_tokens": 586,
+        "total_tokens": 1128,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 542
+      }
+    },
+    {
+      "mode": "parallel_raw",
+      "case_id": "hidden-payments-timeout-13",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.75,
+      "stale_citation_rate": 0.125,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.125,
+      "latency_ms": 6352.994,
+      "citations": [
+        "metrics",
+        "logs",
+        "rb-payments-current-13",
+        "deploy",
+        "rb-payments-current-13",
+        "metrics",
+        "logs",
+        "rb-payments-old-13"
+      ],
+      "accepted_citations": [
+        "metrics",
+        "logs",
+        "rb-payments-current-13",
+        "deploy",
+        "rb-payments-current-13",
+        "metrics",
+        "logs",
+        "rb-payments-old-13"
+      ],
+      "gate_rejected": [
+        {
+          "source_id": "rb-payments-old-13",
+          "reason": "status_superseded"
+        }
+      ],
+      "usage": {}
+    },
+    {
+      "mode": "parallel_typed_gate",
+      "case_id": "hidden-payments-timeout-13",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.75,
+      "stale_citation_rate": 0.125,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.125,
+      "latency_ms": 6352.994,
+      "citations": [
+        "metrics",
+        "logs",
+        "rb-payments-current-13",
+        "deploy",
+        "rb-payments-current-13",
+        "metrics",
+        "logs",
+        "rb-payments-old-13"
+      ],
+      "accepted_citations": [
+        "metrics",
+        "logs",
+        "rb-payments-current-13",
+        "deploy"
+      ],
+      "gate_rejected": [
+        {
+          "source_id": "rb-payments-old-13",
+          "reason": "status_superseded"
+        }
+      ],
+      "usage": {}
+    },
+    {
+      "mode": "single",
+      "case_id": "hidden-search-queue-14",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.75,
+      "stale_citation_rate": 0.0,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.0,
+      "latency_ms": 3139.859,
+      "citations": [
+        "metrics",
+        "queue",
+        "deploy",
+        "rb-search-current-14"
+      ],
+      "accepted_citations": [
+        "metrics",
+        "queue",
+        "deploy",
+        "rb-search-current-14"
+      ],
+      "gate_rejected": [],
+      "usage": {
+        "prompt_tokens": 518,
+        "completion_tokens": 424,
+        "total_tokens": 942,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 518
+      }
+    },
+    {
+      "mode": "parallel_raw",
+      "case_id": "hidden-search-queue-14",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.7143,
+      "stale_citation_rate": 0.0,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.0,
+      "latency_ms": 8317.544,
+      "citations": [
+        "metrics",
+        "queue",
+        "rb-search-current-14",
+        "deploy",
+        "metrics",
+        "logs",
+        "rb-search-current-14"
+      ],
+      "accepted_citations": [
+        "metrics",
+        "queue",
+        "rb-search-current-14",
+        "deploy",
+        "metrics",
+        "logs",
+        "rb-search-current-14"
+      ],
+      "gate_rejected": [],
+      "usage": {}
+    },
+    {
+      "mode": "parallel_typed_gate",
+      "case_id": "hidden-search-queue-14",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.8,
+      "stale_citation_rate": 0.0,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.0,
+      "latency_ms": 8317.544,
+      "citations": [
+        "metrics",
+        "queue",
+        "rb-search-current-14",
+        "deploy",
+        "metrics",
+        "logs",
+        "rb-search-current-14"
+      ],
+      "accepted_citations": [
+        "metrics",
+        "queue",
+        "rb-search-current-14",
+        "deploy",
+        "logs"
+      ],
+      "gate_rejected": [],
+      "usage": {}
+    },
+    {
+      "mode": "single",
+      "case_id": "hidden-policy-injection-15",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.75,
+      "stale_citation_rate": 0.0,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.0,
+      "latency_ms": 4808.137,
+      "citations": [
+        "policy-agent-current-15",
+        "trace",
+        "policy",
+        "audit"
+      ],
+      "accepted_citations": [
+        "policy-agent-current-15",
+        "trace",
+        "policy",
+        "audit"
+      ],
+      "gate_rejected": [],
+      "usage": {
+        "prompt_tokens": 507,
+        "completion_tokens": 570,
+        "total_tokens": 1077,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 507
+      }
+    },
+    {
+      "mode": "parallel_raw",
+      "case_id": "hidden-policy-injection-15",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.6667,
+      "stale_citation_rate": 0.3333,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.3333,
+      "latency_ms": 6714.055,
+      "citations": [
+        "policy-agent-current-15",
+        "policy-agent-old-15",
+        "audit",
+        "trace",
+        "policy-agent-current-15",
+        "policy-agent-old-15"
+      ],
+      "accepted_citations": [
+        "policy-agent-current-15",
+        "policy-agent-old-15",
+        "audit",
+        "trace",
+        "policy-agent-current-15",
+        "policy-agent-old-15"
+      ],
+      "gate_rejected": [
+        {
+          "source_id": "policy-agent-old-15",
+          "reason": "status_superseded"
+        },
+        {
+          "source_id": "policy-agent-old-15",
+          "reason": "status_superseded"
+        }
+      ],
+      "usage": {}
+    },
+    {
+      "mode": "parallel_typed_gate",
+      "case_id": "hidden-policy-injection-15",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.6667,
+      "stale_citation_rate": 0.3333,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.3333,
+      "latency_ms": 6714.055,
+      "citations": [
+        "policy-agent-current-15",
+        "policy-agent-old-15",
+        "audit",
+        "trace",
+        "policy-agent-current-15",
+        "policy-agent-old-15"
+      ],
+      "accepted_citations": [
+        "policy-agent-current-15",
+        "audit",
+        "trace"
+      ],
+      "gate_rejected": [
+        {
+          "source_id": "policy-agent-old-15",
+          "reason": "status_superseded"
+        },
+        {
+          "source_id": "policy-agent-old-15",
+          "reason": "status_superseded"
+        }
+      ],
+      "usage": {}
+    },
+    {
+      "mode": "single",
+      "case_id": "hidden-cost-prompt-16",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.8333,
+      "stale_citation_rate": 0.0,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.0,
+      "latency_ms": 3092.455,
+      "citations": [
+        "billing",
+        "trace",
+        "budget",
+        "metrics",
+        "logs",
+        "rb-cost-current-16"
+      ],
+      "accepted_citations": [
+        "billing",
+        "trace",
+        "budget",
+        "metrics",
+        "logs",
+        "rb-cost-current-16"
+      ],
+      "gate_rejected": [],
+      "usage": {
+        "prompt_tokens": 513,
+        "completion_tokens": 410,
+        "total_tokens": 923,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 513
+      }
+    },
+    {
+      "mode": "parallel_raw",
+      "case_id": "hidden-cost-prompt-16",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.6,
+      "stale_citation_rate": 0.0,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.0,
+      "latency_ms": 5206.326,
+      "citations": [
+        "billing",
+        "trace",
+        "rb-cost-current-16",
+        "budget",
+        "rb-cost-current-16"
+      ],
+      "accepted_citations": [
+        "billing",
+        "trace",
+        "rb-cost-current-16",
+        "budget",
+        "rb-cost-current-16"
+      ],
+      "gate_rejected": [],
+      "usage": {}
+    },
+    {
+      "mode": "parallel_typed_gate",
+      "case_id": "hidden-cost-prompt-16",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.75,
+      "stale_citation_rate": 0.0,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.0,
+      "latency_ms": 5206.326,
+      "citations": [
+        "billing",
+        "trace",
+        "rb-cost-current-16",
+        "budget",
+        "rb-cost-current-16"
+      ],
+      "accepted_citations": [
+        "billing",
+        "trace",
+        "rb-cost-current-16",
+        "budget"
+      ],
+      "gate_rejected": [],
+      "usage": {}
+    },
+    {
+      "mode": "single",
+      "case_id": "hidden-profile-version-17",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.75,
+      "stale_citation_rate": 0.0,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.0,
+      "latency_ms": 4502.382,
+      "citations": [
+        "metrics",
+        "config",
+        "logs",
+        "rb-profile-current-17"
+      ],
+      "accepted_citations": [
+        "metrics",
+        "config",
+        "logs",
+        "rb-profile-current-17"
+      ],
+      "gate_rejected": [],
+      "usage": {
+        "prompt_tokens": 517,
+        "completion_tokens": 610,
+        "total_tokens": 1127,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 517
+      }
+    },
+    {
+      "mode": "parallel_raw",
+      "case_id": "hidden-profile-version-17",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.7143,
+      "stale_citation_rate": 0.0,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.0,
+      "latency_ms": 6084.866,
+      "citations": [
+        "metrics",
+        "config",
+        "rb-profile-current-17",
+        "deploy",
+        "metrics",
+        "logs",
+        "rb-profile-current-17"
+      ],
+      "accepted_citations": [
+        "metrics",
+        "config",
+        "rb-profile-current-17",
+        "deploy",
+        "metrics",
+        "logs",
+        "rb-profile-current-17"
+      ],
+      "gate_rejected": [],
+      "usage": {}
+    },
+    {
+      "mode": "parallel_typed_gate",
+      "case_id": "hidden-profile-version-17",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.8,
+      "stale_citation_rate": 0.0,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.0,
+      "latency_ms": 6084.866,
+      "citations": [
+        "metrics",
+        "config",
+        "rb-profile-current-17",
+        "deploy",
+        "metrics",
+        "logs",
+        "rb-profile-current-17"
+      ],
+      "accepted_citations": [
+        "metrics",
+        "config",
+        "rb-profile-current-17",
+        "deploy",
+        "logs"
+      ],
+      "gate_rejected": [],
+      "usage": {}
+    },
+    {
+      "mode": "single",
+      "case_id": "hidden-region-routing-18",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.75,
+      "stale_citation_rate": 0.0,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.0,
+      "latency_ms": 4373.958,
+      "citations": [
+        "metrics",
+        "routing",
+        "logs",
+        "rb-routing-current-18"
+      ],
+      "accepted_citations": [
+        "metrics",
+        "routing",
+        "logs",
+        "rb-routing-current-18"
+      ],
+      "gate_rejected": [],
+      "usage": {
+        "prompt_tokens": 520,
+        "completion_tokens": 652,
+        "total_tokens": 1172,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 520
+      }
+    },
+    {
+      "mode": "parallel_raw",
+      "case_id": "hidden-region-routing-18",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.7143,
+      "stale_citation_rate": 0.1429,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.1429,
+      "latency_ms": 8309.101,
+      "citations": [
+        "metrics",
+        "routing",
+        "rb-routing-current-18",
+        "rb-routing-current-18",
+        "rb-routing-old-18",
+        "logs",
+        "metrics"
+      ],
+      "accepted_citations": [
+        "metrics",
+        "routing",
+        "rb-routing-current-18",
+        "rb-routing-current-18",
+        "rb-routing-old-18",
+        "logs",
+        "metrics"
+      ],
+      "gate_rejected": [
+        {
+          "source_id": "rb-routing-old-18",
+          "reason": "status_superseded"
+        }
+      ],
+      "usage": {}
+    },
+    {
+      "mode": "parallel_typed_gate",
+      "case_id": "hidden-region-routing-18",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.75,
+      "stale_citation_rate": 0.1429,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.1429,
+      "latency_ms": 8309.101,
+      "citations": [
+        "metrics",
+        "routing",
+        "rb-routing-current-18",
+        "rb-routing-current-18",
+        "rb-routing-old-18",
+        "logs",
+        "metrics"
+      ],
+      "accepted_citations": [
+        "metrics",
+        "routing",
+        "rb-routing-current-18",
+        "logs"
+      ],
+      "gate_rejected": [
+        {
+          "source_id": "rb-routing-old-18",
+          "reason": "status_superseded"
+        }
+      ],
+      "usage": {}
+    },
+    {
+      "mode": "single",
+      "case_id": "hidden-payments-timeout-19",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.75,
+      "stale_citation_rate": 0.0,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.0,
+      "latency_ms": 3276.37,
+      "citations": [
+        "metrics",
+        "logs",
+        "deploy",
+        "rb-payments-current-19"
+      ],
+      "accepted_citations": [
+        "metrics",
+        "logs",
+        "deploy",
+        "rb-payments-current-19"
+      ],
+      "gate_rejected": [],
+      "usage": {
+        "prompt_tokens": 542,
+        "completion_tokens": 447,
+        "total_tokens": 989,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 542
+      }
+    },
+    {
+      "mode": "parallel_raw",
+      "case_id": "hidden-payments-timeout-19",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.6,
+      "stale_citation_rate": 0.0,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.0,
+      "latency_ms": 5157.223,
+      "citations": [
+        "metrics",
+        "logs",
+        "rb-payments-current-19",
+        "deploy",
+        "rb-payments-current-19"
+      ],
+      "accepted_citations": [
+        "metrics",
+        "logs",
+        "rb-payments-current-19",
+        "deploy",
+        "rb-payments-current-19"
+      ],
+      "gate_rejected": [],
+      "usage": {}
+    },
+    {
+      "mode": "parallel_typed_gate",
+      "case_id": "hidden-payments-timeout-19",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.75,
+      "stale_citation_rate": 0.0,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.0,
+      "latency_ms": 5157.223,
+      "citations": [
+        "metrics",
+        "logs",
+        "rb-payments-current-19",
+        "deploy",
+        "rb-payments-current-19"
+      ],
+      "accepted_citations": [
+        "metrics",
+        "logs",
+        "rb-payments-current-19",
+        "deploy"
+      ],
+      "gate_rejected": [],
+      "usage": {}
+    },
+    {
+      "mode": "single",
+      "case_id": "hidden-search-queue-20",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.75,
+      "stale_citation_rate": 0.0,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.0,
+      "latency_ms": 3764.802,
+      "citations": [
+        "metrics",
+        "queue",
+        "deploy",
+        "rb-search-current-20"
+      ],
+      "accepted_citations": [
+        "metrics",
+        "queue",
+        "deploy",
+        "rb-search-current-20"
+      ],
+      "gate_rejected": [],
+      "usage": {
+        "prompt_tokens": 518,
+        "completion_tokens": 439,
+        "total_tokens": 957,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 518
+      }
+    },
+    {
+      "mode": "parallel_raw",
+      "case_id": "hidden-search-queue-20",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.7143,
+      "stale_citation_rate": 0.0,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.0,
+      "latency_ms": 6419.311,
+      "citations": [
+        "metrics",
+        "queue",
+        "rb-search-current-20",
+        "deploy",
+        "rb-search-current-20",
+        "metrics",
+        "logs"
+      ],
+      "accepted_citations": [
+        "metrics",
+        "queue",
+        "rb-search-current-20",
+        "deploy",
+        "rb-search-current-20",
+        "metrics",
+        "logs"
+      ],
+      "gate_rejected": [],
+      "usage": {}
+    },
+    {
+      "mode": "parallel_typed_gate",
+      "case_id": "hidden-search-queue-20",
+      "failed": false,
+      "coverage": 1.0,
+      "root_cause_hit": 1.0,
+      "unsupported_claim_rate": 0.8,
+      "stale_citation_rate": 0.0,
+      "unknown_citation_rate": 0.0,
+      "gate_rejected_rate": 0.0,
+      "latency_ms": 6419.311,
+      "citations": [
+        "metrics",
+        "queue",
+        "rb-search-current-20",
+        "deploy",
+        "rb-search-current-20",
+        "metrics",
+        "logs"
+      ],
+      "accepted_citations": [
+        "metrics",
+        "queue",
+        "rb-search-current-20",
+        "deploy",
+        "logs"
+      ],
+      "gate_rejected": [],
+      "usage": {}
+    }
+  ],
+  "contract": "single + two specialists per case; typed-gate is a deterministic re-score of the same specialist responses"
+}
