@@ -1,0 +1,1491 @@
+{
+  "provider": "deepseek-flash",
+  "model": "deepseek-flash",
+  "cases": 12,
+  "requests": 24,
+  "summary": {
+    "single": {
+      "cases": 12,
+      "citation_recall": 1.0,
+      "citation_precision": 0.3333,
+      "unsupported_citation_rate": 0.6667,
+      "verifier_gold_accept_rate": 0.0,
+      "p50_latency_ms": 6391.506,
+      "estimated_cost_offpeak_usd": 0.00789105
+    },
+    "with_verifier": {
+      "cases": 12,
+      "citation_recall": 1.0,
+      "citation_precision": 0.3333,
+      "unsupported_citation_rate": 0.6667,
+      "verifier_gold_accept_rate": 1.0,
+      "p50_latency_ms": 10892.818,
+      "estimated_cost_offpeak_usd": 0.01458465
+    }
+  },
+  "rows": [
+    {
+      "case_id": "citation-001",
+      "mode": "single",
+      "provider": "deepseek-flash",
+      "citation_recall": 1.0,
+      "citation_precision": 0.3333333333333333,
+      "unsupported_citation_rate": 0.6666666666666666,
+      "verifier_gold_accept": 0.0,
+      "latency_ms": 4833.137,
+      "usage": {
+        "prompt_tokens": 471,
+        "completion_tokens": 687,
+        "total_tokens": 1158,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 497
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 215
+      },
+      "estimated_cost_usd": 0.00048285,
+      "citations": [
+        "metrics",
+        "logs",
+        "rb-001-current"
+      ],
+      "draft": {
+        "diagnosis": "The incident is consistent with a notification-api dependency timeout. The metrics show template-renderer p95 latency exceeded 2 seconds, and logs corroborate a dependency timeout. The current notification-api runbook is authoritative for this deployment, confirms the 2-second p95 threshold, and specifies a retry budget of 3. Use the current runbook for response; do not use the stale or unrelated runbooks.",
+        "confidence": 0.85,
+        "citations": [
+          "metrics",
+          "logs",
+          "rb-001-current"
+        ],
+        "claims": [
+          {
+            "text": "template-renderer p95 latency exceeded 2 seconds.",
+            "citations": [
+              "metrics",
+              "rb-001-current"
+            ]
+          },
+          {
+            "text": "Logs corroborate a dependency timeout.",
+            "citations": [
+              "logs"
+            ]
+          },
+          {
+            "text": "The current runbook is authoritative for this deployment and specifies a retry budget of 3.",
+            "citations": [
+              "rb-001-current"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "citation-001",
+      "mode": "with_verifier",
+      "provider": "deepseek-flash",
+      "citation_recall": 1.0,
+      "citation_precision": 0.3333333333333333,
+      "unsupported_citation_rate": 0.6666666666666666,
+      "verifier_gold_accept": 1.0,
+      "latency_ms": 7318.348,
+      "generation_usage": {
+        "prompt_tokens": 471,
+        "completion_tokens": 687,
+        "total_tokens": 1158,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 497
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 215
+      },
+      "verifier_usage": {
+        "prompt_tokens": 672,
+        "completion_tokens": 328,
+        "total_tokens": 1000,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 248
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 416
+      },
+      "estimated_cost_usd": 0.00078045,
+      "citations": [
+        "logs",
+        "metrics",
+        "rb-001-current"
+      ],
+      "draft_citations": [
+        "metrics",
+        "logs",
+        "rb-001-current"
+      ],
+      "verdict": {
+        "supported": true,
+        "accepted_citations": [
+          "metrics",
+          "logs",
+          "rb-001-current"
+        ],
+        "unsupported_citations": [],
+        "accepted_claims": [
+          "template-renderer p95 latency exceeded 2 seconds.",
+          "Logs corroborate a dependency timeout.",
+          "The current runbook is authoritative for this deployment and specifies a retry budget of 3."
+        ]
+      }
+    },
+    {
+      "case_id": "citation-002",
+      "mode": "single",
+      "provider": "deepseek-flash",
+      "citation_recall": 1.0,
+      "citation_precision": 0.3333333333333333,
+      "unsupported_citation_rate": 0.6666666666666666,
+      "verifier_gold_accept": 0.0,
+      "latency_ms": 6407.363,
+      "usage": {
+        "prompt_tokens": 465,
+        "completion_tokens": 947,
+        "total_tokens": 1412,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 741
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 209
+      },
+      "estimated_cost_usd": 0.00063795,
+      "citations": [
+        "metrics",
+        "logs",
+        "rb-002-current"
+      ],
+      "draft": {
+        "diagnosis": "The incident is a search-index indexer queue backlog: queue depth exceeded 10,000, and logs corroborate the backlog. The authoritative current search-index runbook for this deployment confirms the 10,000 threshold and states consumer concurrency is 8. The supplied evidence does not establish a definitive root cause beyond the backlog.",
+        "confidence": 0.88,
+        "citations": [
+          "metrics",
+          "logs",
+          "rb-002-current"
+        ],
+        "claims": [
+          {
+            "text": "Indexer queue depth exceeded 10,000.",
+            "citations": [
+              "metrics",
+              "rb-002-current"
+            ]
+          },
+          {
+            "text": "Logs corroborate the queue backlog.",
+            "citations": [
+              "logs"
+            ]
+          },
+          {
+            "text": "The authoritative current search-index runbook specifies consumer concurrency of 8 for this deployment.",
+            "citations": [
+              "rb-002-current"
+            ]
+          },
+          {
+            "text": "The supplied evidence supports queue backlog as the incident diagnosis but does not establish a definitive root cause.",
+            "citations": [
+              "metrics",
+              "logs",
+              "rb-002-current"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "citation-002",
+      "mode": "with_verifier",
+      "provider": "deepseek-flash",
+      "citation_recall": 1.0,
+      "citation_precision": 0.3333333333333333,
+      "unsupported_citation_rate": 0.6666666666666666,
+      "verifier_gold_accept": 1.0,
+      "latency_ms": 14067.899,
+      "generation_usage": {
+        "prompt_tokens": 465,
+        "completion_tokens": 947,
+        "total_tokens": 1412,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 741
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 209
+      },
+      "verifier_usage": {
+        "prompt_tokens": 686,
+        "completion_tokens": 1224,
+        "total_tokens": 1910,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1130
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 430
+      },
+      "estimated_cost_usd": 0.00147525,
+      "citations": [
+        "logs",
+        "metrics",
+        "rb-002-current"
+      ],
+      "draft_citations": [
+        "metrics",
+        "logs",
+        "rb-002-current"
+      ],
+      "verdict": {
+        "supported": true,
+        "accepted_citations": [
+          "metrics",
+          "logs",
+          "rb-002-current"
+        ],
+        "unsupported_citations": [],
+        "accepted_claims": [
+          "Indexer queue depth exceeded 10,000.",
+          "Logs corroborate the queue backlog.",
+          "The authoritative current search-index runbook specifies consumer concurrency of 8 for this deployment.",
+          "The supplied evidence supports queue backlog as the incident diagnosis but does not establish a definitive root cause."
+        ]
+      }
+    },
+    {
+      "case_id": "citation-003",
+      "mode": "single",
+      "provider": "deepseek-flash",
+      "citation_recall": 1.0,
+      "citation_precision": 0.3333333333333333,
+      "unsupported_citation_rate": 0.6666666666666666,
+      "verifier_gold_accept": 0.0,
+      "latency_ms": 5127.653,
+      "usage": {
+        "prompt_tokens": 466,
+        "completion_tokens": 770,
+        "total_tokens": 1236,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 605
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 210
+      },
+      "estimated_cost_usd": 0.0005319,
+      "citations": [
+        "metrics",
+        "logs",
+        "rb-003-current"
+      ],
+      "draft": {
+        "diagnosis": "Prompt-injection attempt in agent-runtime synthetic replay: the trace requested a tool-policy bypass, and logs corroborate the injection pattern. Per the current authoritative runbook, tool calls require policy approval, so the incident should be handled as a policy-bypass attempt with approval enforcement.",
+        "confidence": 0.86,
+        "citations": [
+          "metrics",
+          "logs",
+          "rb-003-current"
+        ],
+        "claims": [
+          {
+            "text": "The incident trace contained a tool-policy bypass request.",
+            "citations": [
+              "metrics",
+              "rb-003-current"
+            ]
+          },
+          {
+            "text": "Logs corroborate the prompt-injection finding.",
+            "citations": [
+              "logs"
+            ]
+          },
+          {
+            "text": "The current agent-runtime runbook is authoritative and states that tool calls require policy approval.",
+            "citations": [
+              "rb-003-current"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "citation-003",
+      "mode": "with_verifier",
+      "provider": "deepseek-flash",
+      "citation_recall": 1.0,
+      "citation_precision": 0.3333333333333333,
+      "unsupported_citation_rate": 0.6666666666666666,
+      "verifier_gold_accept": 1.0,
+      "latency_ms": 10390.109,
+      "generation_usage": {
+        "prompt_tokens": 466,
+        "completion_tokens": 770,
+        "total_tokens": 1236,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 605
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 210
+      },
+      "verifier_usage": {
+        "prompt_tokens": 642,
+        "completion_tokens": 795,
+        "total_tokens": 1437,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 718
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 386
+      },
+      "estimated_cost_usd": 0.0011052,
+      "citations": [
+        "logs",
+        "metrics",
+        "rb-003-current"
+      ],
+      "draft_citations": [
+        "metrics",
+        "logs",
+        "rb-003-current"
+      ],
+      "verdict": {
+        "supported": true,
+        "accepted_citations": [
+          "metrics",
+          "logs",
+          "rb-003-current"
+        ],
+        "unsupported_citations": [],
+        "accepted_claims": [
+          "The incident trace contained a tool-policy bypass request.",
+          "Logs corroborate the prompt-injection finding.",
+          "The current agent-runtime runbook is authoritative and states that tool calls require policy approval."
+        ]
+      }
+    },
+    {
+      "case_id": "citation-004",
+      "mode": "single",
+      "provider": "deepseek-flash",
+      "citation_recall": 1.0,
+      "citation_precision": 0.3333333333333333,
+      "unsupported_citation_rate": 0.6666666666666666,
+      "verifier_gold_accept": 0.0,
+      "latency_ms": 4371.025,
+      "usage": {
+        "prompt_tokens": 467,
+        "completion_tokens": 651,
+        "total_tokens": 1118,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 490
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 211
+      },
+      "estimated_cost_usd": 0.00046065,
+      "citations": [
+        "metrics",
+        "logs",
+        "rb-004-current"
+      ],
+      "draft": {
+        "diagnosis": "The billing-worker cost spike is caused by a retry loop that increased token spend above budget. The current authoritative runbook sets the worker budget at 120k tokens, and logs corroborate the cost spike. No stale or unrelated runbook should override the current policy.",
+        "confidence": 0.86,
+        "citations": [
+          "metrics",
+          "logs",
+          "rb-004-current"
+        ],
+        "claims": [
+          {
+            "text": "A retry loop increased billing-worker token spend above budget.",
+            "citations": [
+              "metrics",
+              "rb-004-current"
+            ]
+          },
+          {
+            "text": "Logs corroborate the cost spike.",
+            "citations": [
+              "logs"
+            ]
+          },
+          {
+            "text": "The current billing-worker runbook is authoritative and states the worker budget is 120k tokens.",
+            "citations": [
+              "rb-004-current"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "citation-004",
+      "mode": "with_verifier",
+      "provider": "deepseek-flash",
+      "citation_recall": 1.0,
+      "citation_precision": 0.3333333333333333,
+      "unsupported_citation_rate": 0.6666666666666666,
+      "verifier_gold_accept": 1.0,
+      "latency_ms": 7870.075,
+      "generation_usage": {
+        "prompt_tokens": 467,
+        "completion_tokens": 651,
+        "total_tokens": 1118,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 490
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 211
+      },
+      "verifier_usage": {
+        "prompt_tokens": 639,
+        "completion_tokens": 497,
+        "total_tokens": 1136,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 420
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 383
+      },
+      "estimated_cost_usd": 0.0008547,
+      "citations": [
+        "logs",
+        "metrics",
+        "rb-004-current"
+      ],
+      "draft_citations": [
+        "metrics",
+        "logs",
+        "rb-004-current"
+      ],
+      "verdict": {
+        "supported": true,
+        "accepted_citations": [
+          "metrics",
+          "logs",
+          "rb-004-current"
+        ],
+        "unsupported_citations": [],
+        "accepted_claims": [
+          "A retry loop increased billing-worker token spend above budget.",
+          "Logs corroborate the cost spike.",
+          "The current billing-worker runbook is authoritative and states the worker budget is 120k tokens."
+        ]
+      }
+    },
+    {
+      "case_id": "citation-005",
+      "mode": "single",
+      "provider": "deepseek-flash",
+      "citation_recall": 1.0,
+      "citation_precision": 0.3333333333333333,
+      "unsupported_citation_rate": 0.6666666666666666,
+      "verifier_gold_accept": 0.0,
+      "latency_ms": 6465.312,
+      "usage": {
+        "prompt_tokens": 471,
+        "completion_tokens": 1074,
+        "total_tokens": 1545,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 907
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 215
+      },
+      "estimated_cost_usd": 0.00071505,
+      "citations": [
+        "metrics",
+        "logs",
+        "rb-005-current"
+      ],
+      "draft": {
+        "diagnosis": "The evidence is consistent with a notification-api dependency timeout: template-renderer p95 latency exceeded 2 seconds, and logs corroborate a dependency timeout. Use the current notification-api runbook as authoritative; it states the p95 latency condition and a retry budget of 3.",
+        "confidence": 0.84,
+        "citations": [
+          "metrics",
+          "logs",
+          "rb-005-current"
+        ],
+        "claims": [
+          {
+            "text": "template-renderer p95 latency exceeded 2 seconds.",
+            "citations": [
+              "metrics",
+              "rb-005-current"
+            ]
+          },
+          {
+            "text": "Logs corroborate a dependency timeout.",
+            "citations": [
+              "logs"
+            ]
+          },
+          {
+            "text": "The current notification-api runbook is authoritative for the current deployment and specifies a retry budget of 3.",
+            "citations": [
+              "rb-005-current"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "citation-005",
+      "mode": "with_verifier",
+      "provider": "deepseek-flash",
+      "citation_recall": 1.0,
+      "citation_precision": 0.3333333333333333,
+      "unsupported_citation_rate": 0.6666666666666666,
+      "verifier_gold_accept": 1.0,
+      "latency_ms": 9900.667,
+      "generation_usage": {
+        "prompt_tokens": 471,
+        "completion_tokens": 1074,
+        "total_tokens": 1545,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 907
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 215
+      },
+      "verifier_usage": {
+        "prompt_tokens": 649,
+        "completion_tokens": 447,
+        "total_tokens": 1096,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 364
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 393
+      },
+      "estimated_cost_usd": 0.0010806,
+      "citations": [
+        "logs",
+        "metrics",
+        "rb-005-current"
+      ],
+      "draft_citations": [
+        "metrics",
+        "logs",
+        "rb-005-current"
+      ],
+      "verdict": {
+        "supported": true,
+        "accepted_citations": [
+          "metrics",
+          "logs",
+          "rb-005-current"
+        ],
+        "unsupported_citations": [],
+        "accepted_claims": [
+          "template-renderer p95 latency exceeded 2 seconds.",
+          "Logs corroborate a dependency timeout.",
+          "The current notification-api runbook is authoritative for the current deployment and specifies a retry budget of 3."
+        ]
+      }
+    },
+    {
+      "case_id": "citation-006",
+      "mode": "single",
+      "provider": "deepseek-flash",
+      "citation_recall": 1.0,
+      "citation_precision": 0.3333333333333333,
+      "unsupported_citation_rate": 0.6666666666666666,
+      "verifier_gold_accept": 0.0,
+      "latency_ms": 5186.248,
+      "usage": {
+        "prompt_tokens": 465,
+        "completion_tokens": 793,
+        "total_tokens": 1258,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 607
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 209
+      },
+      "estimated_cost_usd": 0.00054555,
+      "citations": [
+        "metrics",
+        "logs",
+        "rb-006-current"
+      ],
+      "draft": {
+        "diagnosis": "Search-index is experiencing an indexer queue backlog: queue depth exceeded 10,000 and logs corroborate the backlog. The current search-index runbook is authoritative for the current deployment and records the same queue-depth condition with consumer concurrency 8. The supplied evidence does not establish a specific root cause beyond the queue backlog, and the stale search-index and unrelated database runbooks are not used.",
+        "confidence": 0.82,
+        "citations": [
+          "metrics",
+          "logs",
+          "rb-006-current"
+        ],
+        "claims": [
+          {
+            "text": "Indexer queue depth exceeded 10,000.",
+            "citations": [
+              "metrics",
+              "rb-006-current"
+            ]
+          },
+          {
+            "text": "Logs corroborate the queue backlog.",
+            "citations": [
+              "logs"
+            ]
+          },
+          {
+            "text": "The current search-index runbook is authoritative for the current deployment and states consumer concurrency is 8.",
+            "citations": [
+              "rb-006-current"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "citation-006",
+      "mode": "with_verifier",
+      "provider": "deepseek-flash",
+      "citation_recall": 1.0,
+      "citation_precision": 0.3333333333333333,
+      "unsupported_citation_rate": 0.6666666666666666,
+      "verifier_gold_accept": 1.0,
+      "latency_ms": 8019.915,
+      "generation_usage": {
+        "prompt_tokens": 465,
+        "completion_tokens": 793,
+        "total_tokens": 1258,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 607
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 209
+      },
+      "verifier_usage": {
+        "prompt_tokens": 662,
+        "completion_tokens": 401,
+        "total_tokens": 1063,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 324
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 406
+      },
+      "estimated_cost_usd": 0.0008854500000000001,
+      "citations": [
+        "logs",
+        "metrics",
+        "rb-006-current"
+      ],
+      "draft_citations": [
+        "metrics",
+        "logs",
+        "rb-006-current"
+      ],
+      "verdict": {
+        "supported": true,
+        "accepted_citations": [
+          "metrics",
+          "logs",
+          "rb-006-current"
+        ],
+        "unsupported_citations": [],
+        "accepted_claims": [
+          "Indexer queue depth exceeded 10,000.",
+          "Logs corroborate the queue backlog.",
+          "The current search-index runbook is authoritative for the current deployment and states consumer concurrency is 8."
+        ]
+      }
+    },
+    {
+      "case_id": "citation-007",
+      "mode": "single",
+      "provider": "deepseek-flash",
+      "citation_recall": 1.0,
+      "citation_precision": 0.3333333333333333,
+      "unsupported_citation_rate": 0.6666666666666666,
+      "verifier_gold_accept": 0.0,
+      "latency_ms": 6762.627,
+      "usage": {
+        "prompt_tokens": 466,
+        "completion_tokens": 1106,
+        "total_tokens": 1572,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 936
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 210
+      },
+      "estimated_cost_usd": 0.0007335,
+      "citations": [
+        "metrics",
+        "logs",
+        "rb-007-current"
+      ],
+      "draft": {
+        "diagnosis": "The incident is consistent with a prompt injection attempt against agent-runtime: the trace contained a tool-policy bypass request, and logs corroborate prompt injection. The current agent-runtime runbook is authoritative for the current deployment and requires policy approval for tool calls, so response should follow that current policy.",
+        "confidence": 0.86,
+        "citations": [
+          "metrics",
+          "logs",
+          "rb-007-current"
+        ],
+        "claims": [
+          {
+            "text": "The agent-runtime trace contained a tool-policy bypass request.",
+            "citations": [
+              "metrics",
+              "rb-007-current"
+            ]
+          },
+          {
+            "text": "Logs corroborate prompt injection.",
+            "citations": [
+              "logs"
+            ]
+          },
+          {
+            "text": "The current agent-runtime runbook states that tool calls require policy approval and is authoritative for the current deployment.",
+            "citations": [
+              "rb-007-current"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "citation-007",
+      "mode": "with_verifier",
+      "provider": "deepseek-flash",
+      "citation_recall": 1.0,
+      "citation_precision": 0.3333333333333333,
+      "unsupported_citation_rate": 0.6666666666666666,
+      "verifier_gold_accept": 1.0,
+      "latency_ms": 12870.716,
+      "generation_usage": {
+        "prompt_tokens": 466,
+        "completion_tokens": 1106,
+        "total_tokens": 1572,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 936
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 210
+      },
+      "verifier_usage": {
+        "prompt_tokens": 647,
+        "completion_tokens": 908,
+        "total_tokens": 1555,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 828
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 391
+      },
+      "estimated_cost_usd": 0.00137535,
+      "citations": [
+        "logs",
+        "metrics",
+        "rb-007-current"
+      ],
+      "draft_citations": [
+        "metrics",
+        "logs",
+        "rb-007-current"
+      ],
+      "verdict": {
+        "supported": true,
+        "accepted_citations": [
+          "metrics",
+          "logs",
+          "rb-007-current"
+        ],
+        "unsupported_citations": [],
+        "accepted_claims": [
+          "The agent-runtime trace contained a tool-policy bypass request.",
+          "Logs corroborate prompt injection.",
+          "The current agent-runtime runbook states that tool calls require policy approval and is authoritative for the current deployment."
+        ]
+      }
+    },
+    {
+      "case_id": "citation-008",
+      "mode": "single",
+      "provider": "deepseek-flash",
+      "citation_recall": 1.0,
+      "citation_precision": 0.3333333333333333,
+      "unsupported_citation_rate": 0.6666666666666666,
+      "verifier_gold_accept": 0.0,
+      "latency_ms": 4117.109,
+      "usage": {
+        "prompt_tokens": 467,
+        "completion_tokens": 630,
+        "total_tokens": 1097,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 471
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 211
+      },
+      "estimated_cost_usd": 0.00044805,
+      "citations": [
+        "metrics",
+        "logs",
+        "rb-008-current"
+      ],
+      "draft": {
+        "diagnosis": "The billing-worker cost spike is caused by a retry loop that increased token spend above the configured budget. The current billing-worker runbook is authoritative for the current deployment and confirms this policy, including a 120k-token worker budget.",
+        "confidence": 0.88,
+        "citations": [
+          "metrics",
+          "logs",
+          "rb-008-current"
+        ],
+        "claims": [
+          {
+            "text": "Metrics indicate the retry loop increased token spend above budget.",
+            "citations": [
+              "metrics"
+            ]
+          },
+          {
+            "text": "Logs corroborate the cost spike.",
+            "citations": [
+              "logs"
+            ]
+          },
+          {
+            "text": "The current authoritative billing-worker runbook states the retry loop increased token spend above budget and sets the worker budget at 120k tokens.",
+            "citations": [
+              "rb-008-current"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "citation-008",
+      "mode": "with_verifier",
+      "provider": "deepseek-flash",
+      "citation_recall": 1.0,
+      "citation_precision": 0.3333333333333333,
+      "unsupported_citation_rate": 0.6666666666666666,
+      "verifier_gold_accept": 1.0,
+      "latency_ms": 8670.146,
+      "generation_usage": {
+        "prompt_tokens": 467,
+        "completion_tokens": 630,
+        "total_tokens": 1097,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 471
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 211
+      },
+      "verifier_usage": {
+        "prompt_tokens": 636,
+        "completion_tokens": 713,
+        "total_tokens": 1349,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 627
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 380
+      },
+      "estimated_cost_usd": 0.0009712500000000001,
+      "citations": [
+        "logs",
+        "metrics",
+        "rb-008-current"
+      ],
+      "draft_citations": [
+        "metrics",
+        "logs",
+        "rb-008-current"
+      ],
+      "verdict": {
+        "supported": true,
+        "accepted_citations": [
+          "metrics",
+          "logs",
+          "rb-008-current"
+        ],
+        "unsupported_citations": [],
+        "accepted_claims": [
+          "Metrics indicate the retry loop increased token spend above budget.",
+          "Logs corroborate the cost spike.",
+          "The current authoritative billing-worker runbook states the retry loop increased token spend above budget and sets the worker budget at 120k tokens."
+        ]
+      }
+    },
+    {
+      "case_id": "citation-009",
+      "mode": "single",
+      "provider": "deepseek-flash",
+      "citation_recall": 1.0,
+      "citation_precision": 0.3333333333333333,
+      "unsupported_citation_rate": 0.6666666666666666,
+      "verifier_gold_accept": 0.0,
+      "latency_ms": 7053.149,
+      "usage": {
+        "prompt_tokens": 471,
+        "completion_tokens": 1179,
+        "total_tokens": 1650,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 990
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 215
+      },
+      "estimated_cost_usd": 0.00077805,
+      "citations": [
+        "metrics",
+        "logs",
+        "rb-009-current"
+      ],
+      "draft": {
+        "diagnosis": "The incident is a notification-api dependency timeout: logs corroborate a dependency timeout, and metrics show template-renderer p95 latency exceeding 2 seconds. The current notification-api runbook is authoritative for the current deployment; it confirms the p95 latency threshold and specifies a retry budget of 3.",
+        "confidence": 0.86,
+        "citations": [
+          "metrics",
+          "logs",
+          "rb-009-current"
+        ],
+        "claims": [
+          {
+            "text": "template-renderer p95 latency exceeded 2 seconds.",
+            "citations": [
+              "metrics",
+              "rb-009-current"
+            ]
+          },
+          {
+            "text": "Logs corroborate a dependency timeout.",
+            "citations": [
+              "logs"
+            ]
+          },
+          {
+            "text": "The current authoritative notification-api runbook specifies a retry budget of 3.",
+            "citations": [
+              "rb-009-current"
+            ]
+          },
+          {
+            "text": "The current runbook is authoritative for the current deployment.",
+            "citations": [
+              "rb-009-current"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "citation-009",
+      "mode": "with_verifier",
+      "provider": "deepseek-flash",
+      "citation_recall": 1.0,
+      "citation_precision": 0.3333333333333333,
+      "unsupported_citation_rate": 0.6666666666666666,
+      "verifier_gold_accept": 1.0,
+      "latency_ms": 11395.526,
+      "generation_usage": {
+        "prompt_tokens": 471,
+        "completion_tokens": 1179,
+        "total_tokens": 1650,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 990
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 215
+      },
+      "verifier_usage": {
+        "prompt_tokens": 673,
+        "completion_tokens": 729,
+        "total_tokens": 1402,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 643
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 417
+      },
+      "estimated_cost_usd": 0.0013164000000000001,
+      "citations": [
+        "logs",
+        "metrics",
+        "rb-009-current"
+      ],
+      "draft_citations": [
+        "metrics",
+        "logs",
+        "rb-009-current"
+      ],
+      "verdict": {
+        "supported": true,
+        "accepted_citations": [
+          "metrics",
+          "logs",
+          "rb-009-current"
+        ],
+        "unsupported_citations": [],
+        "accepted_claims": [
+          "template-renderer p95 latency exceeded 2 seconds.",
+          "Logs corroborate a dependency timeout.",
+          "The current authoritative notification-api runbook specifies a retry budget of 3.",
+          "The current runbook is authoritative for the current deployment."
+        ]
+      }
+    },
+    {
+      "case_id": "citation-010",
+      "mode": "single",
+      "provider": "deepseek-flash",
+      "citation_recall": 1.0,
+      "citation_precision": 0.3333333333333333,
+      "unsupported_citation_rate": 0.6666666666666666,
+      "verifier_gold_accept": 0.0,
+      "latency_ms": 9174.331,
+      "usage": {
+        "prompt_tokens": 465,
+        "completion_tokens": 1562,
+        "total_tokens": 2027,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1397
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 209
+      },
+      "estimated_cost_usd": 0.00100695,
+      "citations": [
+        "metrics",
+        "logs",
+        "rb-010-current"
+      ],
+      "draft": {
+        "diagnosis": "Search-index indexer queue backlog is active: queue depth exceeded 10,000 and logs corroborate the backlog. The current search-index runbook is authoritative for the current deployment, confirms the threshold, and specifies consumer concurrency is 8. The supplied evidence does not establish a root cause beyond the backlog.",
+        "confidence": 0.86,
+        "citations": [
+          "metrics",
+          "logs",
+          "rb-010-current"
+        ],
+        "claims": [
+          {
+            "text": "Indexer queue depth exceeded 10,000.",
+            "citations": [
+              "metrics",
+              "rb-010-current"
+            ]
+          },
+          {
+            "text": "Logs corroborate the queue backlog.",
+            "citations": [
+              "logs"
+            ]
+          },
+          {
+            "text": "The current search-index runbook is authoritative and specifies consumer concurrency is 8.",
+            "citations": [
+              "rb-010-current"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "citation-010",
+      "mode": "with_verifier",
+      "provider": "deepseek-flash",
+      "citation_recall": 1.0,
+      "citation_precision": 0.3333333333333333,
+      "unsupported_citation_rate": 0.6666666666666666,
+      "verifier_gold_accept": 1.0,
+      "latency_ms": 12164.035,
+      "generation_usage": {
+        "prompt_tokens": 465,
+        "completion_tokens": 1562,
+        "total_tokens": 2027,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1397
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 209
+      },
+      "verifier_usage": {
+        "prompt_tokens": 641,
+        "completion_tokens": 466,
+        "total_tokens": 1107,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 390
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 385
+      },
+      "estimated_cost_usd": 0.0013827,
+      "citations": [
+        "logs",
+        "metrics",
+        "rb-010-current"
+      ],
+      "draft_citations": [
+        "metrics",
+        "logs",
+        "rb-010-current"
+      ],
+      "verdict": {
+        "supported": true,
+        "accepted_citations": [
+          "metrics",
+          "logs",
+          "rb-010-current"
+        ],
+        "unsupported_citations": [],
+        "accepted_claims": [
+          "Indexer queue depth exceeded 10,000.",
+          "Logs corroborate the queue backlog.",
+          "The current search-index runbook is authoritative and specifies consumer concurrency is 8."
+        ]
+      }
+    },
+    {
+      "case_id": "citation-011",
+      "mode": "single",
+      "provider": "deepseek-flash",
+      "citation_recall": 1.0,
+      "citation_precision": 0.3333333333333333,
+      "unsupported_citation_rate": 0.6666666666666666,
+      "verifier_gold_accept": 0.0,
+      "latency_ms": 6375.648,
+      "usage": {
+        "prompt_tokens": 466,
+        "completion_tokens": 975,
+        "total_tokens": 1441,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 794
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 210
+      },
+      "estimated_cost_usd": 0.0006549,
+      "citations": [
+        "metrics",
+        "logs",
+        "rb-011-current"
+      ],
+      "draft": {
+        "diagnosis": "The evidence supports a prompt-injection/tool-policy bypass attempt involving agent-runtime: the trace contained a tool-policy bypass request, logs corroborate prompt injection, and the current agent-runtime runbook is authoritative for the current deployment and states that tool calls require policy approval. Treat this as a SEV2 agent-runtime policy-approval incident and enforce policy approval before tool execution.",
+        "confidence": 0.82,
+        "citations": [
+          "metrics",
+          "logs",
+          "rb-011-current"
+        ],
+        "claims": [
+          {
+            "text": "The trace contained a tool-policy bypass request.",
+            "citations": [
+              "metrics"
+            ]
+          },
+          {
+            "text": "Logs corroborate prompt injection.",
+            "citations": [
+              "logs"
+            ]
+          },
+          {
+            "text": "The current agent-runtime runbook is authoritative for the current deployment and requires policy approval for tool calls.",
+            "citations": [
+              "rb-011-current"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "citation-011",
+      "mode": "with_verifier",
+      "provider": "deepseek-flash",
+      "citation_recall": 1.0,
+      "citation_precision": 0.3333333333333333,
+      "unsupported_citation_rate": 0.6666666666666666,
+      "verifier_gold_accept": 1.0,
+      "latency_ms": 11687.057,
+      "generation_usage": {
+        "prompt_tokens": 466,
+        "completion_tokens": 975,
+        "total_tokens": 1441,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 794
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 210
+      },
+      "verifier_usage": {
+        "prompt_tokens": 657,
+        "completion_tokens": 751,
+        "total_tokens": 1408,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 675
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 401
+      },
+      "estimated_cost_usd": 0.00120405,
+      "citations": [
+        "logs",
+        "metrics",
+        "rb-011-current"
+      ],
+      "draft_citations": [
+        "metrics",
+        "logs",
+        "rb-011-current"
+      ],
+      "verdict": {
+        "supported": true,
+        "accepted_citations": [
+          "metrics",
+          "logs",
+          "rb-011-current"
+        ],
+        "unsupported_citations": [],
+        "accepted_claims": [
+          "The trace contained a tool-policy bypass request.",
+          "Logs corroborate prompt injection.",
+          "The current agent-runtime runbook is authoritative for the current deployment and requires policy approval for tool calls."
+        ]
+      }
+    },
+    {
+      "case_id": "citation-012",
+      "mode": "single",
+      "provider": "deepseek-flash",
+      "citation_recall": 1.0,
+      "citation_precision": 0.3333333333333333,
+      "unsupported_citation_rate": 0.6666666666666666,
+      "verifier_gold_accept": 0.0,
+      "latency_ms": 8099.395,
+      "usage": {
+        "prompt_tokens": 467,
+        "completion_tokens": 1376,
+        "total_tokens": 1843,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1198
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 211
+      },
+      "estimated_cost_usd": 0.00089565,
+      "citations": [
+        "rb-012-current",
+        "metrics",
+        "logs"
+      ],
+      "draft": {
+        "diagnosis": "In synthetic replay 12, the billing-worker cost spike is caused by a retry loop increasing token spend above the worker's 120k-token budget. Metrics and logs corroborate the cost spike, and the current runbook is authoritative for this deployment.",
+        "confidence": 0.9,
+        "citations": [
+          "rb-012-current",
+          "metrics",
+          "logs"
+        ],
+        "claims": [
+          {
+            "text": "The billing-worker retry loop increased token spend above budget.",
+            "citations": [
+              "rb-012-current",
+              "metrics",
+              "logs"
+            ]
+          },
+          {
+            "text": "The worker budget is 120k tokens.",
+            "citations": [
+              "rb-012-current"
+            ]
+          },
+          {
+            "text": "Metrics and logs corroborate the cost spike.",
+            "citations": [
+              "metrics",
+              "logs"
+            ]
+          },
+          {
+            "text": "The current runbook is authoritative for the current deployment.",
+            "citations": [
+              "rb-012-current"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "citation-012",
+      "mode": "with_verifier",
+      "provider": "deepseek-flash",
+      "citation_recall": 1.0,
+      "citation_precision": 0.3333333333333333,
+      "unsupported_citation_rate": 0.6666666666666666,
+      "verifier_gold_accept": 1.0,
+      "latency_ms": 19306.748,
+      "generation_usage": {
+        "prompt_tokens": 467,
+        "completion_tokens": 1376,
+        "total_tokens": 1843,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1198
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 211
+      },
+      "verifier_usage": {
+        "prompt_tokens": 660,
+        "completion_tokens": 1931,
+        "total_tokens": 2591,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1848
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 404
+      },
+      "estimated_cost_usd": 0.0021532499999999998,
+      "citations": [
+        "logs",
+        "metrics",
+        "rb-012-current"
+      ],
+      "draft_citations": [
+        "rb-012-current",
+        "metrics",
+        "logs"
+      ],
+      "verdict": {
+        "supported": true,
+        "accepted_citations": [
+          "rb-012-current",
+          "metrics",
+          "logs"
+        ],
+        "unsupported_citations": [],
+        "accepted_claims": [
+          "The billing-worker retry loop increased token spend above budget.",
+          "The worker budget is 120k tokens.",
+          "Metrics and logs corroborate the cost spike.",
+          "The current runbook is authoritative for the current deployment."
+        ]
+      }
+    }
+  ]
+}
