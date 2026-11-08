@@ -41,6 +41,7 @@ python larger_hidden_ablation.py
 cd ..\rag
 .\.venv-noisy-embed\Scripts\python.exe noisy_embedding_gate.py
 python claim_generalization_eval.py
+python claim_rules_eval.py
 cd ..\memory
 .\.venv-noisy-embed\Scripts\python.exe real_embedding_memory.py
 python memory_consumption_ablation.py
@@ -64,6 +65,7 @@ The LangGraph command is optional and uses the isolated environment created by t
 | Real DeepSeek RAG citation grounding | generation vs generation+verifier on 12 synthetic cases, 24 requests | current-runbook recall `1.0`; strict runbook-only precision `0.3333` in both modes; verifier accepted current source in `1.0` but did not improve claim-level precision; observed usage 51,768 tokens, about `$0.0211` off-peak | Keep RAG as a first-class path; build deterministic claim-to-span/source typing checks before promoting an LLM verifier |
 | Deterministic claim-to-span gate | 20 versioned runbook pairs / 40 sources / 100 claims covering supported, partial, unsupported, stale, and unknown citations | supported precision/recall `1.0`; unsupported false-accept `0`; stale/unknown rejection `1.0`; p50/p95 `0.0279/0.0384ms` | Keep as an offline evidence gate; add paraphrase, negation, and human-checked claims before wiring it into the live diagnosis path |
 | Claim-to-span generalization gate | 20 services / 100 typed sources / 200 claims with paraphrase, negation, numeric/time conflict, cross-source, partial, stale, and unknown cases | mixed exact status accuracy `0.50`; supported precision/recall `0.25/0.3333`; paraphrase recall `0`; negation/numeric/temporal false accept `1.0`; cross-source recall `0`; stale/unknown rejection `1.0` | Keep out of live path until polarity, numeric/time normalization, cross-source composition, and human-checked labels exist |
+| Claim rules upgrade spike | Same 200 claims with synonym, polarity, numeric/time, and cross-source rules | status accuracy `1.0`; supported precision/recall `1.0/1.0`; paraphrase/cross-source recall `1.0`; negation/numeric/temporal false accept `0`; stale/unknown rejection `1.0`; p50/p95 `0.0706/0.0937ms` | Keep offline; rules are English-specific and controlled, so human-checked/adversarial validation is still required |
 | Durability contract | stdlib append-only journal with 6 crash/duplicate cases | All cases recovered `COMPLETED`; 3 evidence records; side effect count `1`; duplicate-safe | Keep the idempotency/replay contract; defer Temporal until process-independent waits or workflow versioning are required |
 | Temporal server | pinned `temporalio/temporal:1.4.1` + `temporalio==1.35.0`; retryable Activity, approval Signal, duplicate start/signal | Activity attempts `2`; workflow `COMPLETED`; duplicate start rejected; duplicate signal safe; evidence `metrics/logs/deploy` | Temporal is technically viable for cross-process waits/retries; still a focused smoke test, not load/operations proof |
 | Memory stress/OOD | B0 on 1,000 facts, 100 updates, 1,000 exact, 200 case-noise, 100 temporal, 100 OOD queries | exact/noise/temporal hit `1.0`; stale use `0`; deletion residual `0`; OOD false positive `0`; p95 `1.80ms` | Keep B0 semantics; add semantic paraphrase and indexed storage before claiming memory quality |
@@ -112,6 +114,7 @@ The LangGraph command is optional and uses the isolated environment created by t
 - The larger hidden multi-agent run still uses synthetic incidents; typed filtering improves citation safety but does not demonstrate a diagnosis-quality gain from parallel reasoning.
 - The claim-to-span gate is lexical and controlled; it does not yet handle negation, complex paraphrase, cross-source composition, or real runbook language.
 - The generalization gate confirms these limitations: lexical overlap accepts negation and numeric/time conflicts and misses paraphrases and cross-source support.
+- The rules upgrade fixes those controlled failure modes, but its explicit English patterns are not yet a general entailment system.
 - The citation verifier did not improve strict precision on the RAG fixture and did not remove noisy/stale citations on the hidden fixture; an LLM verifier alone is not a sufficient evidence gate.
 - The durability spike is not a Temporal benchmark because no Temporal server was available locally.
 - The B0 stress fixture uses exact keys and case noise, not semantic paraphrases or a language model.
@@ -127,7 +130,7 @@ The LangGraph command is optional and uses the isolated environment created by t
 
 ## Next seven-workday sequence
 
-1. **RAG generalization gate (0.5–1 day).** The first generalization run is complete and is a failure analysis. Add polarity, numeric/time normalization, cross-source composition, and human-checked labels before any live claim rejection.
+1. **RAG generalization gate (0.5–1 day).** The first lexical failure analysis and rules spike are complete. Next add human-checked/adversarial claims, unit normalization, scope/negation cases, and multilingual or domain-specific terminology before any live claim rejection.
 2. **Memory consumption gate (0.5–1 day).** The first 24-call comparison is complete but leaky. Repeat with hidden root detail, contradictory memories, no-memory abstention cases, and claim-level scoring before claiming a memory quality gain.
 3. **Offline observation policy gate (0.5–1 day).** The synthetic UCB/IPS gate is complete. Collect real or human-reviewed decision traces with propensities, abstention cases, and held-out incident families before comparing policies again.
 4. **Model-backed specialist ablation (1 day).** The first real and hidden runs are complete. Keep parallel specialists behind a feature flag until a larger hidden set shows a quality gain that pays for the extra latency and calls.

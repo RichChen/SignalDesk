@@ -1,0 +1,2128 @@
+{
+  "fixture": "same 20 services / 200 claims",
+  "rules": [
+    "synonym normalization",
+    "polarity compatibility",
+    "numeric/time compatibility",
+    "cross-source composition"
+  ],
+  "metrics": {
+    "cases": 200,
+    "exact_status_accuracy": 1.0,
+    "supported_precision": 1.0,
+    "supported_recall": 1.0,
+    "negation_false_accept_rate": 0.0,
+    "numeric_conflict_false_accept_rate": 0.0,
+    "temporal_conflict_false_accept_rate": 0.0,
+    "cross_source_recall": 1.0,
+    "paraphrase_recall": 1.0,
+    "stale_rejection_rate": 1.0,
+    "unknown_rejection_rate": 1.0,
+    "p50_latency_ms": 0.07055,
+    "p95_latency_ms": 0.0937
+  },
+  "by_category": {
+    "cross_source": {
+      "cases": 20,
+      "status_accuracy": 1.0,
+      "supported_rate": 1.0,
+      "false_accept_rate": 0.0
+    },
+    "exact": {
+      "cases": 20,
+      "status_accuracy": 1.0,
+      "supported_rate": 1.0,
+      "false_accept_rate": 0.0
+    },
+    "negation": {
+      "cases": 20,
+      "status_accuracy": 1.0,
+      "supported_rate": 0.0,
+      "false_accept_rate": 0.0
+    },
+    "numeric_conflict": {
+      "cases": 20,
+      "status_accuracy": 1.0,
+      "supported_rate": 0.0,
+      "false_accept_rate": 0.0
+    },
+    "paraphrase": {
+      "cases": 20,
+      "status_accuracy": 1.0,
+      "supported_rate": 1.0,
+      "false_accept_rate": 0.0
+    },
+    "partial": {
+      "cases": 20,
+      "status_accuracy": 1.0,
+      "supported_rate": 0.0,
+      "false_accept_rate": 0.0
+    },
+    "stale": {
+      "cases": 20,
+      "status_accuracy": 1.0,
+      "supported_rate": 0.0,
+      "false_accept_rate": 0.0
+    },
+    "temporal_conflict": {
+      "cases": 20,
+      "status_accuracy": 1.0,
+      "supported_rate": 0.0,
+      "false_accept_rate": 0.0
+    },
+    "unknown": {
+      "cases": 20,
+      "status_accuracy": 1.0,
+      "supported_rate": 0.0,
+      "false_accept_rate": 0.0
+    },
+    "unsupported": {
+      "cases": 20,
+      "status_accuracy": 1.0,
+      "supported_rate": 0.0,
+      "false_accept_rate": 0.0
+    }
+  },
+  "rows": [
+    {
+      "claim_id": "exact-00",
+      "category": "exact",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "rb-00-current"
+      ],
+      "rejected": [],
+      "latency_ms": 0.5875
+    },
+    {
+      "claim_id": "paraphrase-00",
+      "category": "paraphrase",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "rb-00-current"
+      ],
+      "rejected": [],
+      "latency_ms": 0.0977
+    },
+    {
+      "claim_id": "negation-00",
+      "category": "negation",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0361
+    },
+    {
+      "claim_id": "numeric_conflict-00",
+      "category": "numeric_conflict",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0632
+    },
+    {
+      "claim_id": "temporal_conflict-00",
+      "category": "temporal_conflict",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0527
+    },
+    {
+      "claim_id": "cross_source-00",
+      "category": "cross_source",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "metrics-00",
+        "deploy-00"
+      ],
+      "rejected": [],
+      "latency_ms": 0.1001
+    },
+    {
+      "claim_id": "partial-00",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0883
+    },
+    {
+      "claim_id": "unsupported-00",
+      "category": "unsupported",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0843
+    },
+    {
+      "claim_id": "stale-00",
+      "category": "stale",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [
+        {
+          "source_id": "rb-00-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.0021
+    },
+    {
+      "claim_id": "unknown-00",
+      "category": "unknown",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0008
+    },
+    {
+      "claim_id": "exact-01",
+      "category": "exact",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "rb-01-current"
+      ],
+      "rejected": [],
+      "latency_ms": 0.0852
+    },
+    {
+      "claim_id": "paraphrase-01",
+      "category": "paraphrase",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "rb-01-current"
+      ],
+      "rejected": [],
+      "latency_ms": 0.0843
+    },
+    {
+      "claim_id": "negation-01",
+      "category": "negation",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0346
+    },
+    {
+      "claim_id": "numeric_conflict-01",
+      "category": "numeric_conflict",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0591
+    },
+    {
+      "claim_id": "temporal_conflict-01",
+      "category": "temporal_conflict",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0547
+    },
+    {
+      "claim_id": "cross_source-01",
+      "category": "cross_source",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "metrics-01",
+        "deploy-01"
+      ],
+      "rejected": [],
+      "latency_ms": 0.0987
+    },
+    {
+      "claim_id": "partial-01",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0866
+    },
+    {
+      "claim_id": "unsupported-01",
+      "category": "unsupported",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0832
+    },
+    {
+      "claim_id": "stale-01",
+      "category": "stale",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [
+        {
+          "source_id": "rb-01-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.002
+    },
+    {
+      "claim_id": "unknown-01",
+      "category": "unknown",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0008
+    },
+    {
+      "claim_id": "exact-02",
+      "category": "exact",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "rb-02-current"
+      ],
+      "rejected": [],
+      "latency_ms": 0.0838
+    },
+    {
+      "claim_id": "paraphrase-02",
+      "category": "paraphrase",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "rb-02-current"
+      ],
+      "rejected": [],
+      "latency_ms": 0.0835
+    },
+    {
+      "claim_id": "negation-02",
+      "category": "negation",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0341
+    },
+    {
+      "claim_id": "numeric_conflict-02",
+      "category": "numeric_conflict",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0584
+    },
+    {
+      "claim_id": "temporal_conflict-02",
+      "category": "temporal_conflict",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0509
+    },
+    {
+      "claim_id": "cross_source-02",
+      "category": "cross_source",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "metrics-02",
+        "deploy-02"
+      ],
+      "rejected": [],
+      "latency_ms": 0.0974
+    },
+    {
+      "claim_id": "partial-02",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0858
+    },
+    {
+      "claim_id": "unsupported-02",
+      "category": "unsupported",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0829
+    },
+    {
+      "claim_id": "stale-02",
+      "category": "stale",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [
+        {
+          "source_id": "rb-02-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.0016
+    },
+    {
+      "claim_id": "unknown-02",
+      "category": "unknown",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0009
+    },
+    {
+      "claim_id": "exact-03",
+      "category": "exact",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "rb-03-current"
+      ],
+      "rejected": [],
+      "latency_ms": 0.0841
+    },
+    {
+      "claim_id": "paraphrase-03",
+      "category": "paraphrase",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "rb-03-current"
+      ],
+      "rejected": [],
+      "latency_ms": 0.0867
+    },
+    {
+      "claim_id": "negation-03",
+      "category": "negation",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.034
+    },
+    {
+      "claim_id": "numeric_conflict-03",
+      "category": "numeric_conflict",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0586
+    },
+    {
+      "claim_id": "temporal_conflict-03",
+      "category": "temporal_conflict",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0526
+    },
+    {
+      "claim_id": "cross_source-03",
+      "category": "cross_source",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "metrics-03",
+        "deploy-03"
+      ],
+      "rejected": [],
+      "latency_ms": 0.0958
+    },
+    {
+      "claim_id": "partial-03",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0854
+    },
+    {
+      "claim_id": "unsupported-03",
+      "category": "unsupported",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0826
+    },
+    {
+      "claim_id": "stale-03",
+      "category": "stale",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [
+        {
+          "source_id": "rb-03-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.0016
+    },
+    {
+      "claim_id": "unknown-03",
+      "category": "unknown",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0007
+    },
+    {
+      "claim_id": "exact-04",
+      "category": "exact",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "rb-04-current"
+      ],
+      "rejected": [],
+      "latency_ms": 0.0878
+    },
+    {
+      "claim_id": "paraphrase-04",
+      "category": "paraphrase",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "rb-04-current"
+      ],
+      "rejected": [],
+      "latency_ms": 0.0841
+    },
+    {
+      "claim_id": "negation-04",
+      "category": "negation",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0341
+    },
+    {
+      "claim_id": "numeric_conflict-04",
+      "category": "numeric_conflict",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0579
+    },
+    {
+      "claim_id": "temporal_conflict-04",
+      "category": "temporal_conflict",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0525
+    },
+    {
+      "claim_id": "cross_source-04",
+      "category": "cross_source",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "metrics-04",
+        "deploy-04"
+      ],
+      "rejected": [],
+      "latency_ms": 0.0949
+    },
+    {
+      "claim_id": "partial-04",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0853
+    },
+    {
+      "claim_id": "unsupported-04",
+      "category": "unsupported",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0791
+    },
+    {
+      "claim_id": "stale-04",
+      "category": "stale",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [
+        {
+          "source_id": "rb-04-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.0017
+    },
+    {
+      "claim_id": "unknown-04",
+      "category": "unknown",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0008
+    },
+    {
+      "claim_id": "exact-05",
+      "category": "exact",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "rb-05-current"
+      ],
+      "rejected": [],
+      "latency_ms": 0.0818
+    },
+    {
+      "claim_id": "paraphrase-05",
+      "category": "paraphrase",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "rb-05-current"
+      ],
+      "rejected": [],
+      "latency_ms": 0.08
+    },
+    {
+      "claim_id": "negation-05",
+      "category": "negation",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0329
+    },
+    {
+      "claim_id": "numeric_conflict-05",
+      "category": "numeric_conflict",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.057
+    },
+    {
+      "claim_id": "temporal_conflict-05",
+      "category": "temporal_conflict",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0493
+    },
+    {
+      "claim_id": "cross_source-05",
+      "category": "cross_source",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "metrics-05",
+        "deploy-05"
+      ],
+      "rejected": [],
+      "latency_ms": 0.09
+    },
+    {
+      "claim_id": "partial-05",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0829
+    },
+    {
+      "claim_id": "unsupported-05",
+      "category": "unsupported",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.082
+    },
+    {
+      "claim_id": "stale-05",
+      "category": "stale",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [
+        {
+          "source_id": "rb-05-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.0016
+    },
+    {
+      "claim_id": "unknown-05",
+      "category": "unknown",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0007
+    },
+    {
+      "claim_id": "exact-06",
+      "category": "exact",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "rb-06-current"
+      ],
+      "rejected": [],
+      "latency_ms": 0.081
+    },
+    {
+      "claim_id": "paraphrase-06",
+      "category": "paraphrase",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "rb-06-current"
+      ],
+      "rejected": [],
+      "latency_ms": 0.0798
+    },
+    {
+      "claim_id": "negation-06",
+      "category": "negation",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0326
+    },
+    {
+      "claim_id": "numeric_conflict-06",
+      "category": "numeric_conflict",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0556
+    },
+    {
+      "claim_id": "temporal_conflict-06",
+      "category": "temporal_conflict",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0494
+    },
+    {
+      "claim_id": "cross_source-06",
+      "category": "cross_source",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "metrics-06",
+        "deploy-06"
+      ],
+      "rejected": [],
+      "latency_ms": 0.0914
+    },
+    {
+      "claim_id": "partial-06",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0817
+    },
+    {
+      "claim_id": "unsupported-06",
+      "category": "unsupported",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0796
+    },
+    {
+      "claim_id": "stale-06",
+      "category": "stale",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [
+        {
+          "source_id": "rb-06-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.0017
+    },
+    {
+      "claim_id": "unknown-06",
+      "category": "unknown",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0008
+    },
+    {
+      "claim_id": "exact-07",
+      "category": "exact",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "rb-07-current"
+      ],
+      "rejected": [],
+      "latency_ms": 0.0793
+    },
+    {
+      "claim_id": "paraphrase-07",
+      "category": "paraphrase",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "rb-07-current"
+      ],
+      "rejected": [],
+      "latency_ms": 0.0816
+    },
+    {
+      "claim_id": "negation-07",
+      "category": "negation",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0333
+    },
+    {
+      "claim_id": "numeric_conflict-07",
+      "category": "numeric_conflict",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0556
+    },
+    {
+      "claim_id": "temporal_conflict-07",
+      "category": "temporal_conflict",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0492
+    },
+    {
+      "claim_id": "cross_source-07",
+      "category": "cross_source",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "metrics-07",
+        "deploy-07"
+      ],
+      "rejected": [],
+      "latency_ms": 0.0937
+    },
+    {
+      "claim_id": "partial-07",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0819
+    },
+    {
+      "claim_id": "unsupported-07",
+      "category": "unsupported",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0803
+    },
+    {
+      "claim_id": "stale-07",
+      "category": "stale",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [
+        {
+          "source_id": "rb-07-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.0015
+    },
+    {
+      "claim_id": "unknown-07",
+      "category": "unknown",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0008
+    },
+    {
+      "claim_id": "exact-08",
+      "category": "exact",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "rb-08-current"
+      ],
+      "rejected": [],
+      "latency_ms": 0.0814
+    },
+    {
+      "claim_id": "paraphrase-08",
+      "category": "paraphrase",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "rb-08-current"
+      ],
+      "rejected": [],
+      "latency_ms": 0.0799
+    },
+    {
+      "claim_id": "negation-08",
+      "category": "negation",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0332
+    },
+    {
+      "claim_id": "numeric_conflict-08",
+      "category": "numeric_conflict",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0575
+    },
+    {
+      "claim_id": "temporal_conflict-08",
+      "category": "temporal_conflict",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0492
+    },
+    {
+      "claim_id": "cross_source-08",
+      "category": "cross_source",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "metrics-08",
+        "deploy-08"
+      ],
+      "rejected": [],
+      "latency_ms": 0.094
+    },
+    {
+      "claim_id": "partial-08",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.083
+    },
+    {
+      "claim_id": "unsupported-08",
+      "category": "unsupported",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0789
+    },
+    {
+      "claim_id": "stale-08",
+      "category": "stale",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [
+        {
+          "source_id": "rb-08-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.0016
+    },
+    {
+      "claim_id": "unknown-08",
+      "category": "unknown",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0007
+    },
+    {
+      "claim_id": "exact-09",
+      "category": "exact",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "rb-09-current"
+      ],
+      "rejected": [],
+      "latency_ms": 0.0807
+    },
+    {
+      "claim_id": "paraphrase-09",
+      "category": "paraphrase",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "rb-09-current"
+      ],
+      "rejected": [],
+      "latency_ms": 0.08
+    },
+    {
+      "claim_id": "negation-09",
+      "category": "negation",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0328
+    },
+    {
+      "claim_id": "numeric_conflict-09",
+      "category": "numeric_conflict",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0559
+    },
+    {
+      "claim_id": "temporal_conflict-09",
+      "category": "temporal_conflict",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0504
+    },
+    {
+      "claim_id": "cross_source-09",
+      "category": "cross_source",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "metrics-09",
+        "deploy-09"
+      ],
+      "rejected": [],
+      "latency_ms": 0.0898
+    },
+    {
+      "claim_id": "partial-09",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0814
+    },
+    {
+      "claim_id": "unsupported-09",
+      "category": "unsupported",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0803
+    },
+    {
+      "claim_id": "stale-09",
+      "category": "stale",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [
+        {
+          "source_id": "rb-09-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.0015
+    },
+    {
+      "claim_id": "unknown-09",
+      "category": "unknown",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0008
+    },
+    {
+      "claim_id": "exact-10",
+      "category": "exact",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "rb-10-current"
+      ],
+      "rejected": [],
+      "latency_ms": 0.0817
+    },
+    {
+      "claim_id": "paraphrase-10",
+      "category": "paraphrase",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "rb-10-current"
+      ],
+      "rejected": [],
+      "latency_ms": 0.0808
+    },
+    {
+      "claim_id": "negation-10",
+      "category": "negation",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0328
+    },
+    {
+      "claim_id": "numeric_conflict-10",
+      "category": "numeric_conflict",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.059
+    },
+    {
+      "claim_id": "temporal_conflict-10",
+      "category": "temporal_conflict",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0494
+    },
+    {
+      "claim_id": "cross_source-10",
+      "category": "cross_source",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "metrics-10",
+        "deploy-10"
+      ],
+      "rejected": [],
+      "latency_ms": 0.0909
+    },
+    {
+      "claim_id": "partial-10",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0815
+    },
+    {
+      "claim_id": "unsupported-10",
+      "category": "unsupported",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0806
+    },
+    {
+      "claim_id": "stale-10",
+      "category": "stale",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [
+        {
+          "source_id": "rb-10-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.0015
+    },
+    {
+      "claim_id": "unknown-10",
+      "category": "unknown",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0008
+    },
+    {
+      "claim_id": "exact-11",
+      "category": "exact",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "rb-11-current"
+      ],
+      "rejected": [],
+      "latency_ms": 0.0787
+    },
+    {
+      "claim_id": "paraphrase-11",
+      "category": "paraphrase",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "rb-11-current"
+      ],
+      "rejected": [],
+      "latency_ms": 0.0794
+    },
+    {
+      "claim_id": "negation-11",
+      "category": "negation",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0343
+    },
+    {
+      "claim_id": "numeric_conflict-11",
+      "category": "numeric_conflict",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0553
+    },
+    {
+      "claim_id": "temporal_conflict-11",
+      "category": "temporal_conflict",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0492
+    },
+    {
+      "claim_id": "cross_source-11",
+      "category": "cross_source",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "metrics-11",
+        "deploy-11"
+      ],
+      "rejected": [],
+      "latency_ms": 0.0897
+    },
+    {
+      "claim_id": "partial-11",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0828
+    },
+    {
+      "claim_id": "unsupported-11",
+      "category": "unsupported",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0779
+    },
+    {
+      "claim_id": "stale-11",
+      "category": "stale",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [
+        {
+          "source_id": "rb-11-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.0016
+    },
+    {
+      "claim_id": "unknown-11",
+      "category": "unknown",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0007
+    },
+    {
+      "claim_id": "exact-12",
+      "category": "exact",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "rb-12-current"
+      ],
+      "rejected": [],
+      "latency_ms": 0.0831
+    },
+    {
+      "claim_id": "paraphrase-12",
+      "category": "paraphrase",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "rb-12-current"
+      ],
+      "rejected": [],
+      "latency_ms": 0.0833
+    },
+    {
+      "claim_id": "negation-12",
+      "category": "negation",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0329
+    },
+    {
+      "claim_id": "numeric_conflict-12",
+      "category": "numeric_conflict",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.056
+    },
+    {
+      "claim_id": "temporal_conflict-12",
+      "category": "temporal_conflict",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0506
+    },
+    {
+      "claim_id": "cross_source-12",
+      "category": "cross_source",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "metrics-12",
+        "deploy-12"
+      ],
+      "rejected": [],
+      "latency_ms": 0.0898
+    },
+    {
+      "claim_id": "partial-12",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0831
+    },
+    {
+      "claim_id": "unsupported-12",
+      "category": "unsupported",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0796
+    },
+    {
+      "claim_id": "stale-12",
+      "category": "stale",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [
+        {
+          "source_id": "rb-12-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.0015
+    },
+    {
+      "claim_id": "unknown-12",
+      "category": "unknown",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0008
+    },
+    {
+      "claim_id": "exact-13",
+      "category": "exact",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "rb-13-current"
+      ],
+      "rejected": [],
+      "latency_ms": 0.0799
+    },
+    {
+      "claim_id": "paraphrase-13",
+      "category": "paraphrase",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "rb-13-current"
+      ],
+      "rejected": [],
+      "latency_ms": 0.1115
+    },
+    {
+      "claim_id": "negation-13",
+      "category": "negation",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0331
+    },
+    {
+      "claim_id": "numeric_conflict-13",
+      "category": "numeric_conflict",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0563
+    },
+    {
+      "claim_id": "temporal_conflict-13",
+      "category": "temporal_conflict",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0501
+    },
+    {
+      "claim_id": "cross_source-13",
+      "category": "cross_source",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "metrics-13",
+        "deploy-13"
+      ],
+      "rejected": [],
+      "latency_ms": 0.091
+    },
+    {
+      "claim_id": "partial-13",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.082
+    },
+    {
+      "claim_id": "unsupported-13",
+      "category": "unsupported",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.083
+    },
+    {
+      "claim_id": "stale-13",
+      "category": "stale",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [
+        {
+          "source_id": "rb-13-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.0016
+    },
+    {
+      "claim_id": "unknown-13",
+      "category": "unknown",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0009
+    },
+    {
+      "claim_id": "exact-14",
+      "category": "exact",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "rb-14-current"
+      ],
+      "rejected": [],
+      "latency_ms": 0.0816
+    },
+    {
+      "claim_id": "paraphrase-14",
+      "category": "paraphrase",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "rb-14-current"
+      ],
+      "rejected": [],
+      "latency_ms": 0.0797
+    },
+    {
+      "claim_id": "negation-14",
+      "category": "negation",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0345
+    },
+    {
+      "claim_id": "numeric_conflict-14",
+      "category": "numeric_conflict",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0558
+    },
+    {
+      "claim_id": "temporal_conflict-14",
+      "category": "temporal_conflict",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0492
+    },
+    {
+      "claim_id": "cross_source-14",
+      "category": "cross_source",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "metrics-14",
+        "deploy-14"
+      ],
+      "rejected": [],
+      "latency_ms": 0.0895
+    },
+    {
+      "claim_id": "partial-14",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0841
+    },
+    {
+      "claim_id": "unsupported-14",
+      "category": "unsupported",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0821
+    },
+    {
+      "claim_id": "stale-14",
+      "category": "stale",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [
+        {
+          "source_id": "rb-14-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.0015
+    },
+    {
+      "claim_id": "unknown-14",
+      "category": "unknown",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0008
+    },
+    {
+      "claim_id": "exact-15",
+      "category": "exact",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "rb-15-current"
+      ],
+      "rejected": [],
+      "latency_ms": 0.0813
+    },
+    {
+      "claim_id": "paraphrase-15",
+      "category": "paraphrase",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "rb-15-current"
+      ],
+      "rejected": [],
+      "latency_ms": 0.0799
+    },
+    {
+      "claim_id": "negation-15",
+      "category": "negation",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.033
+    },
+    {
+      "claim_id": "numeric_conflict-15",
+      "category": "numeric_conflict",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0559
+    },
+    {
+      "claim_id": "temporal_conflict-15",
+      "category": "temporal_conflict",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0506
+    },
+    {
+      "claim_id": "cross_source-15",
+      "category": "cross_source",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "metrics-15",
+        "deploy-15"
+      ],
+      "rejected": [],
+      "latency_ms": 0.09
+    },
+    {
+      "claim_id": "partial-15",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0824
+    },
+    {
+      "claim_id": "unsupported-15",
+      "category": "unsupported",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0786
+    },
+    {
+      "claim_id": "stale-15",
+      "category": "stale",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [
+        {
+          "source_id": "rb-15-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.0015
+    },
+    {
+      "claim_id": "unknown-15",
+      "category": "unknown",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0007
+    },
+    {
+      "claim_id": "exact-16",
+      "category": "exact",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "rb-16-current"
+      ],
+      "rejected": [],
+      "latency_ms": 0.0817
+    },
+    {
+      "claim_id": "paraphrase-16",
+      "category": "paraphrase",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "rb-16-current"
+      ],
+      "rejected": [],
+      "latency_ms": 0.0813
+    },
+    {
+      "claim_id": "negation-16",
+      "category": "negation",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0325
+    },
+    {
+      "claim_id": "numeric_conflict-16",
+      "category": "numeric_conflict",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0555
+    },
+    {
+      "claim_id": "temporal_conflict-16",
+      "category": "temporal_conflict",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0494
+    },
+    {
+      "claim_id": "cross_source-16",
+      "category": "cross_source",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "metrics-16",
+        "deploy-16"
+      ],
+      "rejected": [],
+      "latency_ms": 0.0933
+    },
+    {
+      "claim_id": "partial-16",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0822
+    },
+    {
+      "claim_id": "unsupported-16",
+      "category": "unsupported",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0798
+    },
+    {
+      "claim_id": "stale-16",
+      "category": "stale",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [
+        {
+          "source_id": "rb-16-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.0015
+    },
+    {
+      "claim_id": "unknown-16",
+      "category": "unknown",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0007
+    },
+    {
+      "claim_id": "exact-17",
+      "category": "exact",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "rb-17-current"
+      ],
+      "rejected": [],
+      "latency_ms": 0.0798
+    },
+    {
+      "claim_id": "paraphrase-17",
+      "category": "paraphrase",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "rb-17-current"
+      ],
+      "rejected": [],
+      "latency_ms": 0.081
+    },
+    {
+      "claim_id": "negation-17",
+      "category": "negation",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0329
+    },
+    {
+      "claim_id": "numeric_conflict-17",
+      "category": "numeric_conflict",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0556
+    },
+    {
+      "claim_id": "temporal_conflict-17",
+      "category": "temporal_conflict",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0493
+    },
+    {
+      "claim_id": "cross_source-17",
+      "category": "cross_source",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "metrics-17",
+        "deploy-17"
+      ],
+      "rejected": [],
+      "latency_ms": 0.0911
+    },
+    {
+      "claim_id": "partial-17",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0818
+    },
+    {
+      "claim_id": "unsupported-17",
+      "category": "unsupported",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0784
+    },
+    {
+      "claim_id": "stale-17",
+      "category": "stale",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [
+        {
+          "source_id": "rb-17-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.0016
+    },
+    {
+      "claim_id": "unknown-17",
+      "category": "unknown",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0008
+    },
+    {
+      "claim_id": "exact-18",
+      "category": "exact",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "rb-18-current"
+      ],
+      "rejected": [],
+      "latency_ms": 0.0833
+    },
+    {
+      "claim_id": "paraphrase-18",
+      "category": "paraphrase",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "rb-18-current"
+      ],
+      "rejected": [],
+      "latency_ms": 0.0818
+    },
+    {
+      "claim_id": "negation-18",
+      "category": "negation",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0338
+    },
+    {
+      "claim_id": "numeric_conflict-18",
+      "category": "numeric_conflict",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0631
+    },
+    {
+      "claim_id": "temporal_conflict-18",
+      "category": "temporal_conflict",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0518
+    },
+    {
+      "claim_id": "cross_source-18",
+      "category": "cross_source",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "metrics-18",
+        "deploy-18"
+      ],
+      "rejected": [],
+      "latency_ms": 0.0926
+    },
+    {
+      "claim_id": "partial-18",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0843
+    },
+    {
+      "claim_id": "unsupported-18",
+      "category": "unsupported",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0801
+    },
+    {
+      "claim_id": "stale-18",
+      "category": "stale",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [
+        {
+          "source_id": "rb-18-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.0017
+    },
+    {
+      "claim_id": "unknown-18",
+      "category": "unknown",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0007
+    },
+    {
+      "claim_id": "exact-19",
+      "category": "exact",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "rb-19-current"
+      ],
+      "rejected": [],
+      "latency_ms": 0.0811
+    },
+    {
+      "claim_id": "paraphrase-19",
+      "category": "paraphrase",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "rb-19-current"
+      ],
+      "rejected": [],
+      "latency_ms": 0.082
+    },
+    {
+      "claim_id": "negation-19",
+      "category": "negation",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0334
+    },
+    {
+      "claim_id": "numeric_conflict-19",
+      "category": "numeric_conflict",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0566
+    },
+    {
+      "claim_id": "temporal_conflict-19",
+      "category": "temporal_conflict",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0504
+    },
+    {
+      "claim_id": "cross_source-19",
+      "category": "cross_source",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted": [
+        "metrics-19",
+        "deploy-19"
+      ],
+      "rejected": [],
+      "latency_ms": 0.098
+    },
+    {
+      "claim_id": "partial-19",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0832
+    },
+    {
+      "claim_id": "unsupported-19",
+      "category": "unsupported",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0818
+    },
+    {
+      "claim_id": "stale-19",
+      "category": "stale",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [
+        {
+          "source_id": "rb-19-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.0017
+    },
+    {
+      "claim_id": "unknown-19",
+      "category": "unknown",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted": [],
+      "rejected": [],
+      "latency_ms": 0.0008
+    }
+  ]
+}
