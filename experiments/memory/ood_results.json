@@ -1,0 +1,48 @@
+{
+  "dataset": {
+    "base_facts": 1000,
+    "updates": 100,
+    "exact_queries": 1000,
+    "noisy_queries": 200,
+    "temporal_queries": 100,
+    "ood_queries": 100
+  },
+  "no_memory": {
+    "exact_hit": 0.0,
+    "latency": {
+      "p50_ms": 0.0003,
+      "p95_ms": 0.0004
+    }
+  },
+  "b0": {
+    "exact_hit": 1.0,
+    "noisy_case_hit": 1.0,
+    "temporal_consistency": 1.0,
+    "stale_use_count": 0,
+    "deletion_residual": 0,
+    "ood_false_positive": 0,
+    "latency": {
+      "exact": {
+        "p50_ms": 1.5431,
+        "p95_ms": 1.7998
+      },
+      "noisy": {
+        "p50_ms": 1.5523,
+        "p95_ms": 2.2156
+      },
+      "temporal": {
+        "p50_ms": 1.7948,
+        "p95_ms": 2.4824
+      },
+      "ood": {
+        "p50_ms": 1.5962,
+        "p95_ms": 1.957
+      }
+    },
+    "peak_traced_bytes": 730513
+  },
+  "notes": [
+    "Deterministic exact-key stress test; it does not establish semantic paraphrase or LLM/OOD reasoning quality.",
+    "Noisy queries vary case only, so a semantic memory model still requires a separate benchmark."
+  ]
+}
