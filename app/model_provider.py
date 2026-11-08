@@ -15,6 +15,49 @@ class SynthesisResult(BaseModel):
     citations: list[str] = Field(default_factory=list)
 
 
+def normalize_usage(usage: Any) -> dict[str, int]:
+    """Extract provider usage counters without retaining raw responses.
+
+    OpenAI-compatible providers expose slightly different cache fields. This
+    helper keeps only non-negative integer counters and accepts both the
+    OpenAI ``prompt_tokens_details.cached_tokens`` shape and DeepSeek's
+    top-level cache counters. It deliberately drops all other response data.
+    """
+    if not isinstance(usage, dict):
+        return {}
+
+    def integer(*values: Any) -> int | None:
+        for value in values:
+            if isinstance(value, bool):
+                continue
+            try:
+                candidate = int(value)
+            except (TypeError, ValueError):
+                continue
+            if candidate >= 0:
+                return candidate
+        return None
+
+    details = usage.get("prompt_tokens_details")
+    details = details if isinstance(details, dict) else {}
+    normalized: dict[str, int] = {}
+    mappings = {
+        "prompt_tokens": (usage.get("prompt_tokens"), usage.get("input_tokens")),
+        "completion_tokens": (usage.get("completion_tokens"), usage.get("output_tokens")),
+        "total_tokens": (usage.get("total_tokens"),),
+        "cached_tokens": (usage.get("cached_tokens"), details.get("cached_tokens"), usage.get("prompt_cache_hit_tokens")),
+        "cache_hit_tokens": (usage.get("cache_hit_tokens"), usage.get("prompt_cache_hit_tokens")),
+        "cache_miss_tokens": (usage.get("cache_miss_tokens"), usage.get("prompt_cache_miss_tokens")),
+    }
+    for key, candidates in mappings.items():
+        value = integer(*candidates)
+        if value is not None:
+            normalized[key] = value
+    if "total_tokens" not in normalized and {"prompt_tokens", "completion_tokens"} <= normalized.keys():
+        normalized["total_tokens"] = normalized["prompt_tokens"] + normalized["completion_tokens"]
+    return normalized
+
+
 class ModelProvider(Protocol):
     name: str
 
@@ -109,6 +152,7 @@ class OpenAICompatibleProvider:
             raise ValueError("provider response did not contain valid structured synthesis JSON") from exc
         # Keep the timing available to callers without polluting the public schema.
         result.__dict__["latency_ms"] = round((time.perf_counter() - started) * 1000, 2)
+        result.__dict__["usage"] = normalize_usage(body.get("usage"))
         return result
 
 

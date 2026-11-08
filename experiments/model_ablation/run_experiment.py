@@ -78,7 +78,7 @@ def evaluate(case: Case, result: SynthesisResult, mode: str, latency_ms: float) 
     unsupported = len([citation for citation in citations if citation not in required]) / max(1, len(citations))
     diagnosis = result.diagnosis.lower()
     root_hit = float(any(term in diagnosis for term in case.root_terms))
-    return {"mode": mode, "case_id": case.case_id, "provider": "configured" if mode else "unknown", "coverage": round(coverage, 4), "unsupported_claim_rate": round(unsupported, 4), "root_cause_hit": root_hit, "latency_ms": latency_ms, "citations": citations}
+    return {"mode": mode, "case_id": case.case_id, "provider": "configured" if mode else "unknown", "coverage": round(coverage, 4), "unsupported_claim_rate": round(unsupported, 4), "root_cause_hit": root_hit, "latency_ms": latency_ms, "citations": citations, "usage": getattr(result, "usage", {})}
 
 
 def run(limit: int = 12) -> dict[str, Any]:
@@ -102,7 +102,11 @@ def run(limit: int = 12) -> dict[str, Any]:
             "root_cause_hit": round(sum(row["root_cause_hit"] for row in current) / len(current), 4),
             "p50_latency_ms": sorted(row["latency_ms"] for row in current)[len(current) // 2],
         }
-    return {"provider": runner.provider_name, "remote_configured": runner.remote, "cases": len(cases), "summary": summary, "rows": rows}
+    usage_totals: dict[str, int] = {}
+    for row in rows:
+        for key, value in row.get("usage", {}).items():
+            usage_totals[key] = usage_totals.get(key, 0) + int(value)
+    return {"provider": runner.provider_name, "remote_configured": runner.remote, "cases": len(cases), "summary": summary, "usage_totals": usage_totals, "rows": rows}
 
 
 if __name__ == "__main__":

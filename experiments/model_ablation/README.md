@@ -16,6 +16,10 @@ $env:SIGNALDESK_LLM_MODEL = "your-model"
 python experiments/model_ablation/run_experiment.py
 ```
 
-The script does not print or persist the API key. It records only the provider
-name, metrics, latency, and whether a remote configuration was present.
+The script does not print or persist the API key. It records the provider name,
+metrics, latency, and whether a remote configuration was present. If the
+endpoint returns usage metadata, it also records normalized token counters in
+`usage_totals` and per-row `usage`; no raw provider response is persisted.
+The existing `REAL_RESULTS.md` run predates this instrumentation, so its cost
+figures are explicitly estimates rather than billing data.
 
