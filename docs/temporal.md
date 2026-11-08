@@ -17,7 +17,7 @@ $env:SIGNALDESK_TEMPORAL_NAMESPACE="default"
 $env:SIGNALDESK_TEMPORAL_TASK_QUEUE="signaldsk"
 ```
 
-The adapter exposes start, pause, resume, and approval signals. It does not connect during module import; a caller must explicitly connect the adapter before starting a workflow. If `temporalio` is not installed or the server is unavailable, the application should report that backend as unavailable and fall back to the in-process adapter at the deployment boundary.
+The adapter exposes start, pause, resume, and approval signals. It does not connect during module import; a caller explicitly attempts the Temporal operation when starting a workflow. If `temporalio` is not installed or the server is unavailable, the adapter records the failure reason and falls back to the in-process adapter so the offline workflow remains usable.
 
 The current workflow is a control-plane seam. Production integration still needs a worker process, Activity implementations for telemetry and evidence persistence, idempotency keys, and a versioned migration plan before the Temporal backend becomes the default.
 

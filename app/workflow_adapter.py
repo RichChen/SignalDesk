@@ -42,6 +42,37 @@ class InProcessWorkflowAdapter:
         return {"workflow_id": workflow_id, "action_id": action_id, "status": "approval_recorded", "backend": self.backend}
 
 
+@dataclass
+class FallbackWorkflowAdapter:
+    """Try Temporal when configured, then preserve the offline workflow contract."""
+
+    primary: WorkflowAdapter
+    fallback: InProcessWorkflowAdapter
+    backend: str = "temporal-with-inprocess-fallback"
+    last_error: str | None = None
+
+    def _call(self, method: str, *args: Any) -> dict[str, Any]:
+        try:
+            return getattr(self.primary, method)(*args)
+        except (WorkflowUnavailable, OSError, TimeoutError) as exc:
+            self.last_error = str(exc)
+            result = getattr(self.fallback, method)(*args)
+            result["fallback_reason"] = self.last_error
+            return result
+
+    def start_sync(self, incident_id: str) -> dict[str, Any]:
+        return self._call("start_sync", incident_id)
+
+    def pause_sync(self, workflow_id: str) -> dict[str, Any]:
+        return self._call("pause_sync", workflow_id)
+
+    def resume_sync(self, workflow_id: str) -> dict[str, Any]:
+        return self._call("resume_sync", workflow_id)
+
+    def approve_sync(self, workflow_id: str, action_id: str) -> dict[str, Any]:
+        return self._call("approve_sync", workflow_id, action_id)
+
+
 def _temporal_workflow_class():
     try:
         from temporalio import workflow
@@ -97,7 +128,10 @@ class TemporalWorkflowAdapter:
             from temporalio.client import Client
         except ModuleNotFoundError as exc:  # pragma: no cover - optional dependency
             raise WorkflowUnavailable("Temporal backend requires: pip install -e '.[temporal]'") from exc
-        self._client = await Client.connect(self.target, namespace=self.namespace)
+        try:
+            self._client = await Client.connect(self.target, namespace=self.namespace)
+        except Exception as exc:  # pragma: no cover - depends on external server
+            raise WorkflowUnavailable(f"Temporal server unavailable at {self.target}: {exc}") from exc
 
     def _require_client(self) -> Any:
         if self._client is None:
@@ -131,10 +165,12 @@ class TemporalWorkflowAdapter:
 
 def build_workflow_adapter(settings: Any, engine: Any) -> WorkflowAdapter:
     if settings.workflow_backend == "temporal":
-        return TemporalWorkflowAdapter(
+        fallback = InProcessWorkflowAdapter(engine)
+        primary = TemporalWorkflowAdapter(
             target=settings.temporal_target,
             namespace=settings.temporal_namespace,
             task_queue=settings.temporal_task_queue,
         )
+        return FallbackWorkflowAdapter(primary, fallback)
     return InProcessWorkflowAdapter(engine)
 
