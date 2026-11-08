@@ -43,6 +43,7 @@ cd ..\rag
 python claim_generalization_eval.py
 cd ..\memory
 .\.venv-noisy-embed\Scripts\python.exe real_embedding_memory.py
+python memory_consumption_ablation.py
 ```
 
 The LangGraph command is optional and uses the isolated environment created by the capability gate.
@@ -68,6 +69,7 @@ The LangGraph command is optional and uses the isolated environment created by t
 | Memory stress/OOD | B0 on 1,000 facts, 100 updates, 1,000 exact, 200 case-noise, 100 temporal, 100 OOD queries | exact/noise/temporal hit `1.0`; stale use `0`; deletion residual `0`; OOD false positive `0`; p95 `1.80ms` | Keep B0 semantics; add semantic paraphrase and indexed storage before claiming memory quality |
 | Memory semantic/OOD gate | 1,000 active facts + 100 conflict + 100 deletion + 100 OOD + 200 paraphrase queries | B0 paraphrase hit `0`; conflict current `1.0`; deletion abstention `1.0`/residual `0`; OOD abstention `1.0`/FP `0`; char-TFIDF paraphrase `1.0` but deletion/OOD FP `1.0` | Keep B0 as authority; semantic retrieval may only candidate-generate behind status/version/service/abstention gates |
 | Real embedding memory gate | 1,000 active facts + 100 conflict + 100 deletion + 100 OOD + 200 paraphrase queries, FastEmbed BGE-small | exact/paraphrase/conflict hit `1.0`; deleted/OOD abstention `1.0`; false positive `0`; superseded use `0`; p50/p95 `11.87/33.38ms`; build `20.4s` | FastEmbed is a safe opt-in candidate generator after active/service/version filters; memory-augmented synthesis remains untested |
+| DeepSeek memory-consumption ablation | 8 held-out synthetic incidents × 3 contexts, 24 requests | root hit `1.0` for no-memory/B0/FastEmbed; memory citation `0 -> 1.0`; unsupported citation `0.6667 -> 0.5000/0.5208`; stale/deleted use `0`; p50 `2358/3512/2559ms`; observed cost about `$0.00674` off-peak | Safety and citation path work, but diagnosis gain is unproven because the fixture leaks root-cause terms; repeat with hidden root detail and contradictory memories |
 | Bounded RSI | 28 traces: train/dev/hidden; proposal→replay→promotion with immutable model/tool/permission/evaluator gates | good proposal promoted; unsafe shortcut rolled back; tool-schema mutation rejected; 3 tests pass | Keep as a control-plane experiment only; real model traces and held-out incidents are required before policy promotion |
 | Real embedding | live direct install of `fastembed==0.9.1`, `BAAI/bge-small-en-v1.5` (384d, ~67.2MB cache) on fixed 30-document/60-query corpus | A0-RRF+fastembed Recall@5 `1.0000`; MRR `0.8167`; citation precision `0.2`; root hit@1 `0.6333`; p50 `112.8ms`, p95 `198.6ms` | Real semantic arm works through direct access; keep TF-IDF as offline fallback and accept the latency tradeoff only when quality gates require it |
 | Noisy/versioned embedding gate | 70 docs / 80 queries with current, superseded, irrelevant, paraphrase, stale-trap, and OOD cases | filtered TF-IDF: Recall/MRR/root-hit `1.0/1.0/1.0`, stale/OOD FP `0/0`, p50/p95 `0.17/0.18ms`; filtered FastEmbed: `1.0/0.9417/0.8833`, stale/OOD FP `0/0`, p50/p95 `14.96/35.35ms`; unfiltered FastEmbed stale/OOD FP `1.0/1.0` | Keep metadata/version/status/abstention gates mandatory; TF-IDF remains default and FastEmbed stays opt-in |
@@ -89,6 +91,7 @@ The LangGraph command is optional and uses the isolated environment created by t
 - The real citation-grounding run measured usage and cache counters without persisting the API key or raw response.
 - The noisy/versioned embedding gate confirms that metadata and abstention filters are more important than the choice between TF-IDF and FastEmbed for stale/OOD safety.
 - FastEmbed can safely retrieve controlled semantic memory candidates when only active records are indexed and service/version/abstention filters are applied, but model consumption is still untested.
+- The first real memory-consumption run shows approved memory enters the context and is cited without stale/deleted use, but it does not improve root-cause hit on the current fixture.
 - The deterministic claim-to-span gate handles exact supported/partial/unsupported and stale/unknown cases on its controlled fixture with no false accepts.
 - The durability contract is implementable with an append-only journal and idempotency keys before introducing an external workflow service.
 - A pinned Temporal server and SDK can execute retryable Activities, approval Signals, and duplicate-safe workflow boundaries in a focused smoke test.
@@ -113,6 +116,7 @@ The LangGraph command is optional and uses the isolated environment created by t
 - The durability spike is not a Temporal benchmark because no Temporal server was available locally.
 - The B0 stress fixture uses exact keys and case noise, not semantic paraphrases or a language model.
 - The memory semantic gate uses a character TF-IDF proxy, not a neural embedding, and does not prove that an LLM benefits from long-term memory.
+- The DeepSeek memory-consumption fixture exposes root-cause terms outside the memory context, so equal root-cause hit is not evidence that memory helped.
 - The initial provider probe found no endpoint before the project `.env` was configured; later DeepSeek runs used the project `.env` without printing the key.
 - The Temporal smoke test does not establish production operations, throughput, or migration safety.
 - The FSM/LangGraph durable gate uses a shared SQLite checkpoint contract; it does not compare Postgres, LangGraph-native persistence, multi-worker operations, or load.
@@ -124,7 +128,7 @@ The LangGraph command is optional and uses the isolated environment created by t
 ## Next seven-workday sequence
 
 1. **RAG generalization gate (0.5–1 day).** The first generalization run is complete and is a failure analysis. Add polarity, numeric/time normalization, cross-source composition, and human-checked labels before any live claim rejection.
-2. **Memory consumption gate (0.5–1 day).** The real embedding candidate gate is complete. Next compare no-memory versus memory-augmented synthesis on held-out facts, with claim grounding and cost recorded.
+2. **Memory consumption gate (0.5–1 day).** The first 24-call comparison is complete but leaky. Repeat with hidden root detail, contradictory memories, no-memory abstention cases, and claim-level scoring before claiming a memory quality gain.
 3. **Offline observation policy gate (0.5–1 day).** The synthetic UCB/IPS gate is complete. Collect real or human-reviewed decision traces with propensities, abstention cases, and held-out incident families before comparing policies again.
 4. **Model-backed specialist ablation (1 day).** The first real and hidden runs are complete. Keep parallel specialists behind a feature flag until a larger hidden set shows a quality gain that pays for the extra latency and calls.
 5. **Durability comparison (1–2 days).** The SQLite same-contract gate is complete and shows no winner. Only move to Postgres/native checkpointers if the product needs cross-process workers, then compare crash recovery, duplicate side effects, trace completeness, and debugging effort.
