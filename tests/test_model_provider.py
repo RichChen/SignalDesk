@@ -32,4 +32,3 @@ def test_provider_factory_is_offline_by_default():
         llm_timeout_seconds = 1
 
     assert isinstance(provider_from_settings(Empty()), DeterministicMockProvider)
-

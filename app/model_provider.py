@@ -122,4 +122,3 @@ def provider_from_settings(settings: Any) -> ModelProvider:
             timeout_seconds=settings.llm_timeout_seconds,
         )
     return DeterministicMockProvider()
-
