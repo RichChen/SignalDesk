@@ -37,6 +37,14 @@ This reuses the strongest lessons from the existing code-GRPO project: strict ro
 
 ## Data contract to add before training
 
+The first version of this contract is now implemented in
+`app/decision_log.py` and the `policy_decisions` SQLite table. The investigation
+records the state hash and JSON, candidate read-only actions, chosen action,
+policy/version, latency, token cost, reward, terminal flag, observation IDs,
+and outcome. The offline replay fixture is in
+`experiments/rl/observation_policy.py`; its synthetic heuristic win is a schema
+smoke test, not a production policy result.
+
 Each decision should eventually persist:
 
 | Field | Purpose |

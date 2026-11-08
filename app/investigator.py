@@ -9,6 +9,7 @@ from typing import Any, Callable
 
 from .db import Database, utc_now
 from .citation_gate import sources_from_evidence, validate_citations
+from .decision_log import ObservationCandidate, ObservationDecisionLogger
 from .model_provider import DeterministicMockProvider, ModelProvider
 from .retrieval import RunbookRetriever
 from .telemetry import DemoTelemetry
@@ -17,12 +18,13 @@ from .telemetry import DemoTelemetry
 class InvestigationEngine:
     STEPS = ["triage", "telemetry", "runbook", "synthesis", "policy_gate"]
 
-    def __init__(self, db: Database, telemetry: DemoTelemetry | None = None, sleeper: Callable[[float], None] = time.sleep, provider: ModelProvider | None = None):
+    def __init__(self, db: Database, telemetry: DemoTelemetry | None = None, sleeper: Callable[[float], None] = time.sleep, provider: ModelProvider | None = None, decision_logger: ObservationDecisionLogger | None = None):
         self.db = db
         self.telemetry = telemetry or DemoTelemetry()
         self.retriever = RunbookRetriever(db)
         self.sleeper = sleeper
         self.provider = provider or DeterministicMockProvider()
+        self.decision_logger = decision_logger or ObservationDecisionLogger(db)
 
     def start(self, incident_id: str) -> dict[str, Any]:
         incident = self.db.get_incident(incident_id)
@@ -51,7 +53,33 @@ class InvestigationEngine:
 
             self.db.update_run(run_id, current_step="telemetry")
             self._event(incident, run_id, "step", "Read-only telemetry sweep started across metrics, logs, health, and deploys.")
+            telemetry_started = time.perf_counter()
             observations = self.telemetry.inspect(incident)
+            telemetry_latency_ms = (time.perf_counter() - telemetry_started) * 1000
+            decision = self.decision_logger.record(
+                incident_id=incident["id"],
+                run_id=run_id,
+                state={
+                    "incident_id": incident["id"],
+                    "service": incident["service"],
+                    "severity": incident["severity"],
+                    "summary": incident["summary"],
+                    "current_step": "telemetry",
+                    "evidence_count": 0,
+                },
+                candidates=[
+                    ObservationCandidate("telemetry.inspect", expected_cost=0.0),
+                    ObservationCandidate("runbook.search", expected_cost=0.0),
+                    ObservationCandidate("ask_human", expected_cost=0.0),
+                    ObservationCandidate("stop", expected_cost=0.0),
+                ],
+                chosen_action="telemetry.inspect",
+                observation_ids=[item.source for item in observations],
+                latency_ms=telemetry_latency_ms,
+                token_cost=0.0,
+                reward=float(len(observations)) - telemetry_latency_ms / 1000,
+                outcome={"phase": "telemetry", "observation_count": len(observations)},
+            )
             for observation in observations:
                 evidence, previous_hash = self._evidence(incident, run_id, observation.source, observation.claim, observation.detail, observation.confidence, previous_hash)
                 self._event(incident, run_id, "evidence", observation.claim, {"evidence_id": evidence["id"], "source": observation.source})
@@ -103,6 +131,16 @@ class InvestigationEngine:
             self._event(incident, run_id, "approval", "A medium-risk action is waiting for human approval; no mutation was executed.", {"action_id": action["id"]})
             self.db.update_run(run_id, status="AWAITING_APPROVAL", current_step="policy_gate", diagnosis=diagnosis, confidence=confidence)
             self.db.update_incident(incident["id"], status="AWAITING_APPROVAL")
+            self.db.update_policy_decision(
+                decision["id"],
+                done=True,
+                outcome={
+                    "phase": "investigation",
+                    "status": "AWAITING_APPROVAL",
+                    "observation_count": len(observations),
+                    "diagnosis_confidence": confidence,
+                },
+            )
         except Exception as exc:  # pragma: no cover - defensive worker boundary
             self.db.update_run(run_id, status="FAILED", current_step="failed", error=str(exc), finished_at=utc_now())
             self._event(incident, run_id, "error", "Investigation failed before completion.", {"error": str(exc)})

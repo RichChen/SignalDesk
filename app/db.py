@@ -109,6 +109,24 @@ class Database:
                     updated_at TEXT NOT NULL,
                     tombstoned_at TEXT
                 );
+                CREATE TABLE IF NOT EXISTS policy_decisions (
+                    id TEXT PRIMARY KEY,
+                    incident_id TEXT NOT NULL REFERENCES incidents(id),
+                    run_id TEXT REFERENCES runs(id),
+                    state_hash TEXT NOT NULL,
+                    state_json TEXT NOT NULL,
+                    candidate_actions_json TEXT NOT NULL,
+                    chosen_action TEXT NOT NULL,
+                    observation_ids_json TEXT NOT NULL,
+                    policy_name TEXT NOT NULL,
+                    policy_version TEXT NOT NULL,
+                    latency_ms REAL NOT NULL DEFAULT 0,
+                    token_cost REAL NOT NULL DEFAULT 0,
+                    reward REAL NOT NULL DEFAULT 0,
+                    done INTEGER NOT NULL DEFAULT 0,
+                    outcome_json TEXT NOT NULL,
+                    created_at TEXT NOT NULL
+                );
                 """
             )
             # Keep existing SQLite demo databases compatible with the richer
@@ -219,6 +237,80 @@ class Database:
             item["metadata"] = json.loads(item.pop("metadata_json"))
             result.append(item)
         return result
+
+    def add_policy_decision(self, decision: dict[str, Any]) -> dict[str, Any]:
+        """Persist one read-only observation-selection decision for replay."""
+        with self._lock, self.connect() as conn:
+            conn.execute(
+                """INSERT INTO policy_decisions
+                (id, incident_id, run_id, state_hash, state_json,
+                 candidate_actions_json, chosen_action, observation_ids_json,
+                 policy_name, policy_version, latency_ms, token_cost, reward,
+                 done, outcome_json, created_at)
+                VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                (
+                    decision["id"], decision["incident_id"], decision.get("run_id"),
+                    decision["state_hash"], self._json(decision["state_json"]),
+                    self._json(decision.get("candidate_actions", [])), decision["chosen_action"],
+                    self._json(decision.get("observation_ids", [])), decision["policy_name"],
+                    decision["policy_version"], float(decision.get("latency_ms", 0)),
+                    float(decision.get("token_cost", 0)), float(decision.get("reward", 0)),
+                    int(bool(decision.get("done", False))), self._json(decision.get("outcome", {})),
+                    decision["created_at"],
+                ),
+            )
+        return dict(decision)
+
+    def update_policy_decision(self, decision_id: str, **fields: Any) -> dict[str, Any] | None:
+        """Update terminal reward/outcome fields after an investigation completes."""
+        json_fields = {"state_json", "candidate_actions", "observation_ids", "outcome"}
+        assignments: list[str] = []
+        values: list[Any] = []
+        for key, value in fields.items():
+            column = {"candidate_actions": "candidate_actions_json", "observation_ids": "observation_ids_json", "state_json": "state_json", "outcome": "outcome_json"}.get(key, key)
+            if key in json_fields:
+                value = self._json(value)
+            if key == "done":
+                value = int(bool(value))
+            assignments.append(f"{column} = ?")
+            values.append(value)
+        if not assignments:
+            return self.get_policy_decision(decision_id)
+        with self._lock, self.connect() as conn:
+            conn.execute(f"UPDATE policy_decisions SET {', '.join(assignments)} WHERE id = ?", (*values, decision_id))
+            row = conn.execute("SELECT * FROM policy_decisions WHERE id = ?", (decision_id,)).fetchone()
+        return self._decode_policy_decision(row)
+
+    def get_policy_decision(self, decision_id: str) -> dict[str, Any] | None:
+        with self._lock, self.connect() as conn:
+            row = conn.execute("SELECT * FROM policy_decisions WHERE id = ?", (decision_id,)).fetchone()
+        return self._decode_policy_decision(row)
+
+    def list_policy_decisions(self, incident_id: str | None = None, run_id: str | None = None) -> list[dict[str, Any]]:
+        query = "SELECT * FROM policy_decisions WHERE 1 = 1"
+        params: list[Any] = []
+        if incident_id:
+            query += " AND incident_id = ?"
+            params.append(incident_id)
+        if run_id:
+            query += " AND run_id = ?"
+            params.append(run_id)
+        query += " ORDER BY created_at, id"
+        with self._lock, self.connect() as conn:
+            rows = conn.execute(query, params).fetchall()
+        return [self._decode_policy_decision(row) for row in rows]
+
+    @staticmethod
+    def _decode_policy_decision(row: sqlite3.Row | None) -> dict[str, Any] | None:
+        if not row:
+            return None
+        item = dict(row)
+        item["state_json"] = json.loads(item.pop("state_json"))
+        item["candidate_actions"] = json.loads(item.pop("candidate_actions_json"))
+        item["observation_ids"] = json.loads(item.pop("observation_ids_json"))
+        item["outcome"] = json.loads(item.pop("outcome_json"))
+        item["done"] = bool(item["done"])
+        return item
 
     def add_evidence(self, evidence: dict[str, Any]) -> dict[str, Any]:
         with self._lock, self.connect() as conn:

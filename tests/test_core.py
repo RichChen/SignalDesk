@@ -19,6 +19,11 @@ def test_investigation_builds_hash_chained_evidence(tmp_path: Path):
         assert current["previous_hash"] == previous["hash"]
     assert db.get_run("run-test")["status"] == "AWAITING_APPROVAL"
     assert db.list_actions("inc-001")[0]["status"] == "PENDING"
+    decisions = db.list_policy_decisions("inc-001", "run-test")
+    assert len(decisions) == 1
+    assert decisions[0]["chosen_action"] == "telemetry.inspect"
+    assert decisions[0]["done"] is True
+    assert decisions[0]["observation_ids"]
     diagnosis = [item for item in db.list_timeline("inc-001", "run-test") if item["kind"] == "diagnosis"][0]
     assert "rb-001" in diagnosis["metadata"]["citations"]
     assert diagnosis["metadata"]["citation_gate"]["rejected"] == []
