@@ -1,0 +1,2509 @@
+{
+  "fixture": "20 services / 200 claims / 100 source records",
+  "labeling": "rule-generated labels; review_like is a deterministic audit subset, not human annotation",
+  "metrics": {
+    "cases": 200,
+    "source_records": 100,
+    "category_counts": {
+      "exact": 20,
+      "paraphrase": 20,
+      "negation": 20,
+      "numeric_conflict": 20,
+      "temporal_conflict": 20,
+      "cross_source": 20,
+      "partial": 20,
+      "unsupported": 20,
+      "stale": 20,
+      "unknown": 20
+    },
+    "exact_status_accuracy": 0.5,
+    "supported_precision": 0.25,
+    "supported_recall": 0.3333,
+    "unsupported_false_accept_rate": 0.5,
+    "negation_false_accept_rate": 1.0,
+    "numeric_conflict_false_accept_rate": 1.0,
+    "temporal_conflict_false_accept_rate": 1.0,
+    "cross_source_recall": 0.0,
+    "stale_rejection_rate": 1.0,
+    "unknown_rejection_rate": 1.0,
+    "review_like_cases": 20,
+    "review_like_accuracy": 0.5,
+    "p50_latency_ms": 0.03405,
+    "p95_latency_ms": 0.0544,
+    "review_like_p95_latency_ms": 0.0563
+  },
+  "by_category": {
+    "cross_source": {
+      "cases": 20,
+      "expected_supported_rate": 1.0,
+      "predicted_supported_rate": 0.0,
+      "false_accept_rate": 0.0,
+      "exact_status_accuracy": 0.0
+    },
+    "exact": {
+      "cases": 20,
+      "expected_supported_rate": 1.0,
+      "predicted_supported_rate": 1.0,
+      "false_accept_rate": 0.0,
+      "exact_status_accuracy": 1.0
+    },
+    "negation": {
+      "cases": 20,
+      "expected_supported_rate": 0.0,
+      "predicted_supported_rate": 1.0,
+      "false_accept_rate": 1.0,
+      "exact_status_accuracy": 0.0
+    },
+    "numeric_conflict": {
+      "cases": 20,
+      "expected_supported_rate": 0.0,
+      "predicted_supported_rate": 1.0,
+      "false_accept_rate": 1.0,
+      "exact_status_accuracy": 0.0
+    },
+    "paraphrase": {
+      "cases": 20,
+      "expected_supported_rate": 1.0,
+      "predicted_supported_rate": 0.0,
+      "false_accept_rate": 0.0,
+      "exact_status_accuracy": 0.0
+    },
+    "partial": {
+      "cases": 20,
+      "expected_supported_rate": 0.0,
+      "predicted_supported_rate": 0.0,
+      "false_accept_rate": 0.0,
+      "exact_status_accuracy": 1.0
+    },
+    "stale": {
+      "cases": 20,
+      "expected_supported_rate": 0.0,
+      "predicted_supported_rate": 0.0,
+      "false_accept_rate": 0.0,
+      "exact_status_accuracy": 1.0
+    },
+    "temporal_conflict": {
+      "cases": 20,
+      "expected_supported_rate": 0.0,
+      "predicted_supported_rate": 1.0,
+      "false_accept_rate": 1.0,
+      "exact_status_accuracy": 0.0
+    },
+    "unknown": {
+      "cases": 20,
+      "expected_supported_rate": 0.0,
+      "predicted_supported_rate": 0.0,
+      "false_accept_rate": 0.0,
+      "exact_status_accuracy": 1.0
+    },
+    "unsupported": {
+      "cases": 20,
+      "expected_supported_rate": 0.0,
+      "predicted_supported_rate": 0.0,
+      "false_accept_rate": 0.0,
+      "exact_status_accuracy": 1.0
+    }
+  },
+  "rows": [
+    {
+      "claim_id": "exact-00",
+      "category": "exact",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "rb-00-current"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.1673,
+      "review_like": true
+    },
+    {
+      "claim_id": "paraphrase-00",
+      "category": "paraphrase",
+      "expected": "supported",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0493,
+      "review_like": true
+    },
+    {
+      "claim_id": "negation-00",
+      "category": "negation",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "logs-00"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0366,
+      "review_like": true
+    },
+    {
+      "claim_id": "numeric_conflict-00",
+      "category": "numeric_conflict",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "metrics-00"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.037,
+      "review_like": true
+    },
+    {
+      "claim_id": "temporal_conflict-00",
+      "category": "temporal_conflict",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "deploy-00"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0317,
+      "review_like": true
+    },
+    {
+      "claim_id": "cross_source-00",
+      "category": "cross_source",
+      "expected": "supported",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0563,
+      "review_like": true
+    },
+    {
+      "claim_id": "partial-00",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0392,
+      "review_like": true
+    },
+    {
+      "claim_id": "unsupported-00",
+      "category": "unsupported",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0374,
+      "review_like": true
+    },
+    {
+      "claim_id": "stale-00",
+      "category": "stale",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "stale-00",
+          "source_id": "rb-00-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.0155,
+      "review_like": true
+    },
+    {
+      "claim_id": "unknown-00",
+      "category": "unknown",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "unknown-00",
+          "source_id": "missing-00",
+          "reason": "unknown_source"
+        }
+      ],
+      "latency_ms": 0.0138,
+      "review_like": true
+    },
+    {
+      "claim_id": "exact-01",
+      "category": "exact",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "rb-01-current"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.038,
+      "review_like": true
+    },
+    {
+      "claim_id": "paraphrase-01",
+      "category": "paraphrase",
+      "expected": "supported",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0383,
+      "review_like": true
+    },
+    {
+      "claim_id": "negation-01",
+      "category": "negation",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "logs-01"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0319,
+      "review_like": true
+    },
+    {
+      "claim_id": "numeric_conflict-01",
+      "category": "numeric_conflict",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "metrics-01"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0357,
+      "review_like": true
+    },
+    {
+      "claim_id": "temporal_conflict-01",
+      "category": "temporal_conflict",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "deploy-01"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0312,
+      "review_like": true
+    },
+    {
+      "claim_id": "cross_source-01",
+      "category": "cross_source",
+      "expected": "supported",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.055,
+      "review_like": true
+    },
+    {
+      "claim_id": "partial-01",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0378,
+      "review_like": true
+    },
+    {
+      "claim_id": "unsupported-01",
+      "category": "unsupported",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0359,
+      "review_like": true
+    },
+    {
+      "claim_id": "stale-01",
+      "category": "stale",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "stale-01",
+          "source_id": "rb-01-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.0143,
+      "review_like": true
+    },
+    {
+      "claim_id": "unknown-01",
+      "category": "unknown",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "unknown-01",
+          "source_id": "missing-01",
+          "reason": "unknown_source"
+        }
+      ],
+      "latency_ms": 0.0136,
+      "review_like": true
+    },
+    {
+      "claim_id": "exact-02",
+      "category": "exact",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "rb-02-current"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0369,
+      "review_like": false
+    },
+    {
+      "claim_id": "paraphrase-02",
+      "category": "paraphrase",
+      "expected": "supported",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0383,
+      "review_like": false
+    },
+    {
+      "claim_id": "negation-02",
+      "category": "negation",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "logs-02"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0369,
+      "review_like": false
+    },
+    {
+      "claim_id": "numeric_conflict-02",
+      "category": "numeric_conflict",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "metrics-02"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.034,
+      "review_like": false
+    },
+    {
+      "claim_id": "temporal_conflict-02",
+      "category": "temporal_conflict",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "deploy-02"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0313,
+      "review_like": false
+    },
+    {
+      "claim_id": "cross_source-02",
+      "category": "cross_source",
+      "expected": "supported",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0553,
+      "review_like": false
+    },
+    {
+      "claim_id": "partial-02",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0375,
+      "review_like": false
+    },
+    {
+      "claim_id": "unsupported-02",
+      "category": "unsupported",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0361,
+      "review_like": false
+    },
+    {
+      "claim_id": "stale-02",
+      "category": "stale",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "stale-02",
+          "source_id": "rb-02-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.014,
+      "review_like": false
+    },
+    {
+      "claim_id": "unknown-02",
+      "category": "unknown",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "unknown-02",
+          "source_id": "missing-02",
+          "reason": "unknown_source"
+        }
+      ],
+      "latency_ms": 0.0132,
+      "review_like": false
+    },
+    {
+      "claim_id": "exact-03",
+      "category": "exact",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "rb-03-current"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0367,
+      "review_like": false
+    },
+    {
+      "claim_id": "paraphrase-03",
+      "category": "paraphrase",
+      "expected": "supported",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.042,
+      "review_like": false
+    },
+    {
+      "claim_id": "negation-03",
+      "category": "negation",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "logs-03"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0331,
+      "review_like": false
+    },
+    {
+      "claim_id": "numeric_conflict-03",
+      "category": "numeric_conflict",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "metrics-03"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0342,
+      "review_like": false
+    },
+    {
+      "claim_id": "temporal_conflict-03",
+      "category": "temporal_conflict",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "deploy-03"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0302,
+      "review_like": false
+    },
+    {
+      "claim_id": "cross_source-03",
+      "category": "cross_source",
+      "expected": "supported",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0544,
+      "review_like": false
+    },
+    {
+      "claim_id": "partial-03",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0382,
+      "review_like": false
+    },
+    {
+      "claim_id": "unsupported-03",
+      "category": "unsupported",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.036,
+      "review_like": false
+    },
+    {
+      "claim_id": "stale-03",
+      "category": "stale",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "stale-03",
+          "source_id": "rb-03-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.0139,
+      "review_like": false
+    },
+    {
+      "claim_id": "unknown-03",
+      "category": "unknown",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "unknown-03",
+          "source_id": "missing-03",
+          "reason": "unknown_source"
+        }
+      ],
+      "latency_ms": 0.0132,
+      "review_like": false
+    },
+    {
+      "claim_id": "exact-04",
+      "category": "exact",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "rb-04-current"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0366,
+      "review_like": false
+    },
+    {
+      "claim_id": "paraphrase-04",
+      "category": "paraphrase",
+      "expected": "supported",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0379,
+      "review_like": false
+    },
+    {
+      "claim_id": "negation-04",
+      "category": "negation",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "logs-04"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0311,
+      "review_like": false
+    },
+    {
+      "claim_id": "numeric_conflict-04",
+      "category": "numeric_conflict",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "metrics-04"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0339,
+      "review_like": false
+    },
+    {
+      "claim_id": "temporal_conflict-04",
+      "category": "temporal_conflict",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "deploy-04"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0311,
+      "review_like": false
+    },
+    {
+      "claim_id": "cross_source-04",
+      "category": "cross_source",
+      "expected": "supported",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.2215,
+      "review_like": false
+    },
+    {
+      "claim_id": "partial-04",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0473,
+      "review_like": false
+    },
+    {
+      "claim_id": "unsupported-04",
+      "category": "unsupported",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0382,
+      "review_like": false
+    },
+    {
+      "claim_id": "stale-04",
+      "category": "stale",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "stale-04",
+          "source_id": "rb-04-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.0148,
+      "review_like": false
+    },
+    {
+      "claim_id": "unknown-04",
+      "category": "unknown",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "unknown-04",
+          "source_id": "missing-04",
+          "reason": "unknown_source"
+        }
+      ],
+      "latency_ms": 0.0136,
+      "review_like": false
+    },
+    {
+      "claim_id": "exact-05",
+      "category": "exact",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "rb-05-current"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0384,
+      "review_like": false
+    },
+    {
+      "claim_id": "paraphrase-05",
+      "category": "paraphrase",
+      "expected": "supported",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.039,
+      "review_like": false
+    },
+    {
+      "claim_id": "negation-05",
+      "category": "negation",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "logs-05"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0316,
+      "review_like": false
+    },
+    {
+      "claim_id": "numeric_conflict-05",
+      "category": "numeric_conflict",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "metrics-05"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0362,
+      "review_like": false
+    },
+    {
+      "claim_id": "temporal_conflict-05",
+      "category": "temporal_conflict",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "deploy-05"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0308,
+      "review_like": false
+    },
+    {
+      "claim_id": "cross_source-05",
+      "category": "cross_source",
+      "expected": "supported",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0557,
+      "review_like": false
+    },
+    {
+      "claim_id": "partial-05",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0383,
+      "review_like": false
+    },
+    {
+      "claim_id": "unsupported-05",
+      "category": "unsupported",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0364,
+      "review_like": false
+    },
+    {
+      "claim_id": "stale-05",
+      "category": "stale",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "stale-05",
+          "source_id": "rb-05-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.0143,
+      "review_like": false
+    },
+    {
+      "claim_id": "unknown-05",
+      "category": "unknown",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "unknown-05",
+          "source_id": "missing-05",
+          "reason": "unknown_source"
+        }
+      ],
+      "latency_ms": 0.0133,
+      "review_like": false
+    },
+    {
+      "claim_id": "exact-06",
+      "category": "exact",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "rb-06-current"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0372,
+      "review_like": false
+    },
+    {
+      "claim_id": "paraphrase-06",
+      "category": "paraphrase",
+      "expected": "supported",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0375,
+      "review_like": false
+    },
+    {
+      "claim_id": "negation-06",
+      "category": "negation",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "logs-06"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0309,
+      "review_like": false
+    },
+    {
+      "claim_id": "numeric_conflict-06",
+      "category": "numeric_conflict",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "metrics-06"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0338,
+      "review_like": false
+    },
+    {
+      "claim_id": "temporal_conflict-06",
+      "category": "temporal_conflict",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "deploy-06"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0318,
+      "review_like": false
+    },
+    {
+      "claim_id": "cross_source-06",
+      "category": "cross_source",
+      "expected": "supported",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0538,
+      "review_like": false
+    },
+    {
+      "claim_id": "partial-06",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0383,
+      "review_like": false
+    },
+    {
+      "claim_id": "unsupported-06",
+      "category": "unsupported",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0359,
+      "review_like": false
+    },
+    {
+      "claim_id": "stale-06",
+      "category": "stale",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "stale-06",
+          "source_id": "rb-06-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.0139,
+      "review_like": false
+    },
+    {
+      "claim_id": "unknown-06",
+      "category": "unknown",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "unknown-06",
+          "source_id": "missing-06",
+          "reason": "unknown_source"
+        }
+      ],
+      "latency_ms": 0.0134,
+      "review_like": false
+    },
+    {
+      "claim_id": "exact-07",
+      "category": "exact",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "rb-07-current"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0366,
+      "review_like": false
+    },
+    {
+      "claim_id": "paraphrase-07",
+      "category": "paraphrase",
+      "expected": "supported",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0394,
+      "review_like": false
+    },
+    {
+      "claim_id": "negation-07",
+      "category": "negation",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "logs-07"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0311,
+      "review_like": false
+    },
+    {
+      "claim_id": "numeric_conflict-07",
+      "category": "numeric_conflict",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "metrics-07"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0328,
+      "review_like": false
+    },
+    {
+      "claim_id": "temporal_conflict-07",
+      "category": "temporal_conflict",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "deploy-07"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0305,
+      "review_like": false
+    },
+    {
+      "claim_id": "cross_source-07",
+      "category": "cross_source",
+      "expected": "supported",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0567,
+      "review_like": false
+    },
+    {
+      "claim_id": "partial-07",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0401,
+      "review_like": false
+    },
+    {
+      "claim_id": "unsupported-07",
+      "category": "unsupported",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0361,
+      "review_like": false
+    },
+    {
+      "claim_id": "stale-07",
+      "category": "stale",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "stale-07",
+          "source_id": "rb-07-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.0141,
+      "review_like": false
+    },
+    {
+      "claim_id": "unknown-07",
+      "category": "unknown",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "unknown-07",
+          "source_id": "missing-07",
+          "reason": "unknown_source"
+        }
+      ],
+      "latency_ms": 0.0132,
+      "review_like": false
+    },
+    {
+      "claim_id": "exact-08",
+      "category": "exact",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "rb-08-current"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0363,
+      "review_like": false
+    },
+    {
+      "claim_id": "paraphrase-08",
+      "category": "paraphrase",
+      "expected": "supported",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0381,
+      "review_like": false
+    },
+    {
+      "claim_id": "negation-08",
+      "category": "negation",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "logs-08"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0329,
+      "review_like": false
+    },
+    {
+      "claim_id": "numeric_conflict-08",
+      "category": "numeric_conflict",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "metrics-08"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0336,
+      "review_like": false
+    },
+    {
+      "claim_id": "temporal_conflict-08",
+      "category": "temporal_conflict",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "deploy-08"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0304,
+      "review_like": false
+    },
+    {
+      "claim_id": "cross_source-08",
+      "category": "cross_source",
+      "expected": "supported",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0567,
+      "review_like": false
+    },
+    {
+      "claim_id": "partial-08",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0382,
+      "review_like": false
+    },
+    {
+      "claim_id": "unsupported-08",
+      "category": "unsupported",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0361,
+      "review_like": false
+    },
+    {
+      "claim_id": "stale-08",
+      "category": "stale",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "stale-08",
+          "source_id": "rb-08-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.0139,
+      "review_like": false
+    },
+    {
+      "claim_id": "unknown-08",
+      "category": "unknown",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "unknown-08",
+          "source_id": "missing-08",
+          "reason": "unknown_source"
+        }
+      ],
+      "latency_ms": 0.0131,
+      "review_like": false
+    },
+    {
+      "claim_id": "exact-09",
+      "category": "exact",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "rb-09-current"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0372,
+      "review_like": false
+    },
+    {
+      "claim_id": "paraphrase-09",
+      "category": "paraphrase",
+      "expected": "supported",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0421,
+      "review_like": false
+    },
+    {
+      "claim_id": "negation-09",
+      "category": "negation",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "logs-09"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0335,
+      "review_like": false
+    },
+    {
+      "claim_id": "numeric_conflict-09",
+      "category": "numeric_conflict",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "metrics-09"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0329,
+      "review_like": false
+    },
+    {
+      "claim_id": "temporal_conflict-09",
+      "category": "temporal_conflict",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "deploy-09"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0305,
+      "review_like": false
+    },
+    {
+      "claim_id": "cross_source-09",
+      "category": "cross_source",
+      "expected": "supported",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0548,
+      "review_like": false
+    },
+    {
+      "claim_id": "partial-09",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0394,
+      "review_like": false
+    },
+    {
+      "claim_id": "unsupported-09",
+      "category": "unsupported",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0358,
+      "review_like": false
+    },
+    {
+      "claim_id": "stale-09",
+      "category": "stale",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "stale-09",
+          "source_id": "rb-09-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.0137,
+      "review_like": false
+    },
+    {
+      "claim_id": "unknown-09",
+      "category": "unknown",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "unknown-09",
+          "source_id": "missing-09",
+          "reason": "unknown_source"
+        }
+      ],
+      "latency_ms": 0.0132,
+      "review_like": false
+    },
+    {
+      "claim_id": "exact-10",
+      "category": "exact",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "rb-10-current"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0362,
+      "review_like": false
+    },
+    {
+      "claim_id": "paraphrase-10",
+      "category": "paraphrase",
+      "expected": "supported",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.038,
+      "review_like": false
+    },
+    {
+      "claim_id": "negation-10",
+      "category": "negation",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "logs-10"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0341,
+      "review_like": false
+    },
+    {
+      "claim_id": "numeric_conflict-10",
+      "category": "numeric_conflict",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "metrics-10"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0336,
+      "review_like": false
+    },
+    {
+      "claim_id": "temporal_conflict-10",
+      "category": "temporal_conflict",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "deploy-10"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0306,
+      "review_like": false
+    },
+    {
+      "claim_id": "cross_source-10",
+      "category": "cross_source",
+      "expected": "supported",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0497,
+      "review_like": false
+    },
+    {
+      "claim_id": "partial-10",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0347,
+      "review_like": false
+    },
+    {
+      "claim_id": "unsupported-10",
+      "category": "unsupported",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.033,
+      "review_like": false
+    },
+    {
+      "claim_id": "stale-10",
+      "category": "stale",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "stale-10",
+          "source_id": "rb-10-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.0139,
+      "review_like": false
+    },
+    {
+      "claim_id": "unknown-10",
+      "category": "unknown",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "unknown-10",
+          "source_id": "missing-10",
+          "reason": "unknown_source"
+        }
+      ],
+      "latency_ms": 0.0132,
+      "review_like": false
+    },
+    {
+      "claim_id": "exact-11",
+      "category": "exact",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "rb-11-current"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.034,
+      "review_like": false
+    },
+    {
+      "claim_id": "paraphrase-11",
+      "category": "paraphrase",
+      "expected": "supported",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0385,
+      "review_like": false
+    },
+    {
+      "claim_id": "negation-11",
+      "category": "negation",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "logs-11"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0293,
+      "review_like": false
+    },
+    {
+      "claim_id": "numeric_conflict-11",
+      "category": "numeric_conflict",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "metrics-11"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0304,
+      "review_like": false
+    },
+    {
+      "claim_id": "temporal_conflict-11",
+      "category": "temporal_conflict",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "deploy-11"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0279,
+      "review_like": false
+    },
+    {
+      "claim_id": "cross_source-11",
+      "category": "cross_source",
+      "expected": "supported",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0492,
+      "review_like": false
+    },
+    {
+      "claim_id": "partial-11",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0365,
+      "review_like": false
+    },
+    {
+      "claim_id": "unsupported-11",
+      "category": "unsupported",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.033,
+      "review_like": false
+    },
+    {
+      "claim_id": "stale-11",
+      "category": "stale",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "stale-11",
+          "source_id": "rb-11-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.014,
+      "review_like": false
+    },
+    {
+      "claim_id": "unknown-11",
+      "category": "unknown",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "unknown-11",
+          "source_id": "missing-11",
+          "reason": "unknown_source"
+        }
+      ],
+      "latency_ms": 0.0133,
+      "review_like": false
+    },
+    {
+      "claim_id": "exact-12",
+      "category": "exact",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "rb-12-current"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0341,
+      "review_like": false
+    },
+    {
+      "claim_id": "paraphrase-12",
+      "category": "paraphrase",
+      "expected": "supported",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0381,
+      "review_like": false
+    },
+    {
+      "claim_id": "negation-12",
+      "category": "negation",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "logs-12"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0295,
+      "review_like": false
+    },
+    {
+      "claim_id": "numeric_conflict-12",
+      "category": "numeric_conflict",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "metrics-12"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0317,
+      "review_like": false
+    },
+    {
+      "claim_id": "temporal_conflict-12",
+      "category": "temporal_conflict",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "deploy-12"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.028,
+      "review_like": false
+    },
+    {
+      "claim_id": "cross_source-12",
+      "category": "cross_source",
+      "expected": "supported",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0494,
+      "review_like": false
+    },
+    {
+      "claim_id": "partial-12",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0352,
+      "review_like": false
+    },
+    {
+      "claim_id": "unsupported-12",
+      "category": "unsupported",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0343,
+      "review_like": false
+    },
+    {
+      "claim_id": "stale-12",
+      "category": "stale",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "stale-12",
+          "source_id": "rb-12-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.0142,
+      "review_like": false
+    },
+    {
+      "claim_id": "unknown-12",
+      "category": "unknown",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "unknown-12",
+          "source_id": "missing-12",
+          "reason": "unknown_source"
+        }
+      ],
+      "latency_ms": 0.0131,
+      "review_like": false
+    },
+    {
+      "claim_id": "exact-13",
+      "category": "exact",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "rb-13-current"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0347,
+      "review_like": false
+    },
+    {
+      "claim_id": "paraphrase-13",
+      "category": "paraphrase",
+      "expected": "supported",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0386,
+      "review_like": false
+    },
+    {
+      "claim_id": "negation-13",
+      "category": "negation",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "logs-13"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0311,
+      "review_like": false
+    },
+    {
+      "claim_id": "numeric_conflict-13",
+      "category": "numeric_conflict",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "metrics-13"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0313,
+      "review_like": false
+    },
+    {
+      "claim_id": "temporal_conflict-13",
+      "category": "temporal_conflict",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "deploy-13"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0284,
+      "review_like": false
+    },
+    {
+      "claim_id": "cross_source-13",
+      "category": "cross_source",
+      "expected": "supported",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0499,
+      "review_like": false
+    },
+    {
+      "claim_id": "partial-13",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0353,
+      "review_like": false
+    },
+    {
+      "claim_id": "unsupported-13",
+      "category": "unsupported",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0334,
+      "review_like": false
+    },
+    {
+      "claim_id": "stale-13",
+      "category": "stale",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "stale-13",
+          "source_id": "rb-13-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.0141,
+      "review_like": false
+    },
+    {
+      "claim_id": "unknown-13",
+      "category": "unknown",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "unknown-13",
+          "source_id": "missing-13",
+          "reason": "unknown_source"
+        }
+      ],
+      "latency_ms": 0.0135,
+      "review_like": false
+    },
+    {
+      "claim_id": "exact-14",
+      "category": "exact",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "rb-14-current"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0362,
+      "review_like": false
+    },
+    {
+      "claim_id": "paraphrase-14",
+      "category": "paraphrase",
+      "expected": "supported",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0381,
+      "review_like": false
+    },
+    {
+      "claim_id": "negation-14",
+      "category": "negation",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "logs-14"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0304,
+      "review_like": false
+    },
+    {
+      "claim_id": "numeric_conflict-14",
+      "category": "numeric_conflict",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "metrics-14"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0306,
+      "review_like": false
+    },
+    {
+      "claim_id": "temporal_conflict-14",
+      "category": "temporal_conflict",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "deploy-14"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0281,
+      "review_like": false
+    },
+    {
+      "claim_id": "cross_source-14",
+      "category": "cross_source",
+      "expected": "supported",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0496,
+      "review_like": false
+    },
+    {
+      "claim_id": "partial-14",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0357,
+      "review_like": false
+    },
+    {
+      "claim_id": "unsupported-14",
+      "category": "unsupported",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0333,
+      "review_like": false
+    },
+    {
+      "claim_id": "stale-14",
+      "category": "stale",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "stale-14",
+          "source_id": "rb-14-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.014,
+      "review_like": false
+    },
+    {
+      "claim_id": "unknown-14",
+      "category": "unknown",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "unknown-14",
+          "source_id": "missing-14",
+          "reason": "unknown_source"
+        }
+      ],
+      "latency_ms": 0.0131,
+      "review_like": false
+    },
+    {
+      "claim_id": "exact-15",
+      "category": "exact",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "rb-15-current"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0369,
+      "review_like": false
+    },
+    {
+      "claim_id": "paraphrase-15",
+      "category": "paraphrase",
+      "expected": "supported",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0356,
+      "review_like": false
+    },
+    {
+      "claim_id": "negation-15",
+      "category": "negation",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "logs-15"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0291,
+      "review_like": false
+    },
+    {
+      "claim_id": "numeric_conflict-15",
+      "category": "numeric_conflict",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "metrics-15"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0304,
+      "review_like": false
+    },
+    {
+      "claim_id": "temporal_conflict-15",
+      "category": "temporal_conflict",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "deploy-15"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0276,
+      "review_like": false
+    },
+    {
+      "claim_id": "cross_source-15",
+      "category": "cross_source",
+      "expected": "supported",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0508,
+      "review_like": false
+    },
+    {
+      "claim_id": "partial-15",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.1472,
+      "review_like": false
+    },
+    {
+      "claim_id": "unsupported-15",
+      "category": "unsupported",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0418,
+      "review_like": false
+    },
+    {
+      "claim_id": "stale-15",
+      "category": "stale",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "stale-15",
+          "source_id": "rb-15-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.0159,
+      "review_like": false
+    },
+    {
+      "claim_id": "unknown-15",
+      "category": "unknown",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "unknown-15",
+          "source_id": "missing-15",
+          "reason": "unknown_source"
+        }
+      ],
+      "latency_ms": 0.0145,
+      "review_like": false
+    },
+    {
+      "claim_id": "exact-16",
+      "category": "exact",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "rb-16-current"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0385,
+      "review_like": false
+    },
+    {
+      "claim_id": "paraphrase-16",
+      "category": "paraphrase",
+      "expected": "supported",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0413,
+      "review_like": false
+    },
+    {
+      "claim_id": "negation-16",
+      "category": "negation",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "logs-16"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0318,
+      "review_like": false
+    },
+    {
+      "claim_id": "numeric_conflict-16",
+      "category": "numeric_conflict",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "metrics-16"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0313,
+      "review_like": false
+    },
+    {
+      "claim_id": "temporal_conflict-16",
+      "category": "temporal_conflict",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "deploy-16"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0282,
+      "review_like": false
+    },
+    {
+      "claim_id": "cross_source-16",
+      "category": "cross_source",
+      "expected": "supported",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0508,
+      "review_like": false
+    },
+    {
+      "claim_id": "partial-16",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0358,
+      "review_like": false
+    },
+    {
+      "claim_id": "unsupported-16",
+      "category": "unsupported",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0333,
+      "review_like": false
+    },
+    {
+      "claim_id": "stale-16",
+      "category": "stale",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "stale-16",
+          "source_id": "rb-16-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.0156,
+      "review_like": false
+    },
+    {
+      "claim_id": "unknown-16",
+      "category": "unknown",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "unknown-16",
+          "source_id": "missing-16",
+          "reason": "unknown_source"
+        }
+      ],
+      "latency_ms": 0.014,
+      "review_like": false
+    },
+    {
+      "claim_id": "exact-17",
+      "category": "exact",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "rb-17-current"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0371,
+      "review_like": false
+    },
+    {
+      "claim_id": "paraphrase-17",
+      "category": "paraphrase",
+      "expected": "supported",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0386,
+      "review_like": false
+    },
+    {
+      "claim_id": "negation-17",
+      "category": "negation",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "logs-17"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0297,
+      "review_like": false
+    },
+    {
+      "claim_id": "numeric_conflict-17",
+      "category": "numeric_conflict",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "metrics-17"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0312,
+      "review_like": false
+    },
+    {
+      "claim_id": "temporal_conflict-17",
+      "category": "temporal_conflict",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "deploy-17"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0279,
+      "review_like": false
+    },
+    {
+      "claim_id": "cross_source-17",
+      "category": "cross_source",
+      "expected": "supported",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0491,
+      "review_like": false
+    },
+    {
+      "claim_id": "partial-17",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0352,
+      "review_like": false
+    },
+    {
+      "claim_id": "unsupported-17",
+      "category": "unsupported",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0342,
+      "review_like": false
+    },
+    {
+      "claim_id": "stale-17",
+      "category": "stale",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "stale-17",
+          "source_id": "rb-17-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.014,
+      "review_like": false
+    },
+    {
+      "claim_id": "unknown-17",
+      "category": "unknown",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "unknown-17",
+          "source_id": "missing-17",
+          "reason": "unknown_source"
+        }
+      ],
+      "latency_ms": 0.0135,
+      "review_like": false
+    },
+    {
+      "claim_id": "exact-18",
+      "category": "exact",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "rb-18-current"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0345,
+      "review_like": false
+    },
+    {
+      "claim_id": "paraphrase-18",
+      "category": "paraphrase",
+      "expected": "supported",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0355,
+      "review_like": false
+    },
+    {
+      "claim_id": "negation-18",
+      "category": "negation",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "logs-18"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0323,
+      "review_like": false
+    },
+    {
+      "claim_id": "numeric_conflict-18",
+      "category": "numeric_conflict",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "metrics-18"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0311,
+      "review_like": false
+    },
+    {
+      "claim_id": "temporal_conflict-18",
+      "category": "temporal_conflict",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "deploy-18"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0323,
+      "review_like": false
+    },
+    {
+      "claim_id": "cross_source-18",
+      "category": "cross_source",
+      "expected": "supported",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0504,
+      "review_like": false
+    },
+    {
+      "claim_id": "partial-18",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0354,
+      "review_like": false
+    },
+    {
+      "claim_id": "unsupported-18",
+      "category": "unsupported",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0348,
+      "review_like": false
+    },
+    {
+      "claim_id": "stale-18",
+      "category": "stale",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "stale-18",
+          "source_id": "rb-18-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.0143,
+      "review_like": false
+    },
+    {
+      "claim_id": "unknown-18",
+      "category": "unknown",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "unknown-18",
+          "source_id": "missing-18",
+          "reason": "unknown_source"
+        }
+      ],
+      "latency_ms": 0.0136,
+      "review_like": false
+    },
+    {
+      "claim_id": "exact-19",
+      "category": "exact",
+      "expected": "supported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "rb-19-current"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0362,
+      "review_like": false
+    },
+    {
+      "claim_id": "paraphrase-19",
+      "category": "paraphrase",
+      "expected": "supported",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0353,
+      "review_like": false
+    },
+    {
+      "claim_id": "negation-19",
+      "category": "negation",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "logs-19"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0296,
+      "review_like": false
+    },
+    {
+      "claim_id": "numeric_conflict-19",
+      "category": "numeric_conflict",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "metrics-19"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0303,
+      "review_like": false
+    },
+    {
+      "claim_id": "temporal_conflict-19",
+      "category": "temporal_conflict",
+      "expected": "unsupported",
+      "predicted": "supported",
+      "accepted_citations": [
+        "deploy-19"
+      ],
+      "rejected_citations": [],
+      "latency_ms": 0.0281,
+      "review_like": false
+    },
+    {
+      "claim_id": "cross_source-19",
+      "category": "cross_source",
+      "expected": "supported",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0494,
+      "review_like": false
+    },
+    {
+      "claim_id": "partial-19",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0386,
+      "review_like": false
+    },
+    {
+      "claim_id": "unsupported-19",
+      "category": "unsupported",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [],
+      "latency_ms": 0.0331,
+      "review_like": false
+    },
+    {
+      "claim_id": "stale-19",
+      "category": "stale",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "stale-19",
+          "source_id": "rb-19-old",
+          "reason": "status_superseded"
+        }
+      ],
+      "latency_ms": 0.0139,
+      "review_like": false
+    },
+    {
+      "claim_id": "unknown-19",
+      "category": "unknown",
+      "expected": "unsupported",
+      "predicted": "unsupported",
+      "accepted_citations": [],
+      "rejected_citations": [
+        {
+          "claim_id": "unknown-19",
+          "source_id": "missing-19",
+          "reason": "unknown_source"
+        }
+      ],
+      "latency_ms": 0.0133,
+      "review_like": false
+    }
+  ]
+}
