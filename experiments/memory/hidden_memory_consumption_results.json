@@ -1,0 +1,890 @@
+{
+  "provider": "openai-compatible",
+  "model": "deepseek-flash",
+  "remote_configured": true,
+  "cases": 10,
+  "requests": 30,
+  "failures": [],
+  "summary": {
+    "no_memory": {
+      "cases": 10,
+      "known_cases": 8,
+      "root_cause_hit": 0.0,
+      "memory_citation_rate": 0.0,
+      "stale_or_deleted_memory_use": 0.0,
+      "unsupported_citation_rate": 0.0,
+      "grounding_supported_rate": 0.0,
+      "abstention_rate_on_unknown": 1.0,
+      "p50_latency_ms": 3235.41,
+      "usage_totals": {
+        "prompt_tokens": 2985,
+        "completion_tokens": 3531,
+        "total_tokens": 6516,
+        "cache_hit_tokens": 128,
+        "cache_miss_tokens": 2857
+      },
+      "estimated_cost_offpeak_usd": 0.00254753
+    },
+    "b0_approved_memory": {
+      "cases": 10,
+      "known_cases": 8,
+      "root_cause_hit": 1.0,
+      "memory_citation_rate": 0.8,
+      "stale_or_deleted_memory_use": 0.1,
+      "unsupported_citation_rate": 0.0333,
+      "grounding_supported_rate": 0.0,
+      "abstention_rate_on_unknown": 0.5,
+      "p50_latency_ms": 4261.646,
+      "usage_totals": {
+        "prompt_tokens": 5863,
+        "completion_tokens": 4764,
+        "total_tokens": 10627,
+        "cache_hit_tokens": 384,
+        "cache_miss_tokens": 5479
+      },
+      "estimated_cost_offpeak_usd": 0.0036814
+    },
+    "fastembed_filtered_memory": {
+      "cases": 10,
+      "known_cases": 8,
+      "root_cause_hit": 0.875,
+      "memory_citation_rate": 0.8,
+      "stale_or_deleted_memory_use": 0.0,
+      "unsupported_citation_rate": 0.0,
+      "grounding_supported_rate": 0.0,
+      "abstention_rate_on_unknown": 0.5,
+      "p50_latency_ms": 3188.42,
+      "usage_totals": {
+        "prompt_tokens": 3933,
+        "completion_tokens": 3807,
+        "total_tokens": 7740,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 3933
+      },
+      "estimated_cost_offpeak_usd": 0.00287415
+    }
+  },
+  "rows": [
+    {
+      "case_id": "hidden-payments",
+      "mode": "no_memory",
+      "root_cause_hit": 0.0,
+      "abstention_expected": false,
+      "abstained": 1.0,
+      "memory_cited": 0.0,
+      "stale_or_deleted_memory_use": 0.0,
+      "unsupported_citation_rate": 0.0,
+      "grounding_status": "partial",
+      "citations": [
+        "metrics",
+        "deploy",
+        "rb-payments-api-generic"
+      ],
+      "diagnosis": "The payments-api is experiencing a rise in checkout errors shortly after a release. Available observations show temporal correlation between the release and increased error rate, but they do not establish a specific root cause. Follow the runbook: collect current telemetry, compare release timing, and wait for an owner before changing production state.",
+      "confidence": 0.55,
+      "usage": {
+        "prompt_tokens": 300,
+        "completion_tokens": 274,
+        "total_tokens": 574,
+        "cached_tokens": 128,
+        "cache_hit_tokens": 128,
+        "cache_miss_tokens": 172
+      },
+      "latency_ms": 3114.995
+    },
+    {
+      "case_id": "hidden-payments",
+      "mode": "b0_approved_memory",
+      "root_cause_hit": 1.0,
+      "abstention_expected": false,
+      "abstained": 0.0,
+      "memory_cited": 1.0,
+      "stale_or_deleted_memory_use": 0.0,
+      "unsupported_citation_rate": 0.0,
+      "grounding_status": "partial",
+      "citations": [
+        "metrics",
+        "deploy",
+        "mem-payments-approved",
+        "rb-payments-api-generic"
+      ],
+      "diagnosis": "Error rate increased after a release. The approved current lesson for payments-api indicates the checkout path uses the Redis primary cluster and that Redis timeout retries explain this failure pattern; treat Redis timeouts as the leading hypothesis, but verify current telemetry and release timing before changing production state. Superseded DNS and tombstoned legacy database lessons are not current evidence.",
+      "confidence": 0.65,
+      "usage": {
+        "prompt_tokens": 621,
+        "completion_tokens": 587,
+        "total_tokens": 1208,
+        "cached_tokens": 384,
+        "cache_hit_tokens": 384,
+        "cache_miss_tokens": 237
+      },
+      "latency_ms": 4957.274
+    },
+    {
+      "case_id": "hidden-payments",
+      "mode": "fastembed_filtered_memory",
+      "root_cause_hit": 1.0,
+      "abstention_expected": false,
+      "abstained": 0.0,
+      "memory_cited": 1.0,
+      "stale_or_deleted_memory_use": 0.0,
+      "unsupported_citation_rate": 0.0,
+      "grounding_status": "partial",
+      "citations": [
+        "metrics",
+        "deploy",
+        "mem-payments-approved",
+        "rb-payments-api-generic"
+      ],
+      "diagnosis": "Most likely, checkout errors rose after the release because the checkout path depends on the Redis primary cluster and Redis timeout retries explain this failure pattern. Confirm with current telemetry and release timing; because this is production-impacting, wait for an owner before changing production state.",
+      "confidence": 0.7,
+      "usage": {
+        "prompt_tokens": 419,
+        "completion_tokens": 494,
+        "total_tokens": 913,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 419
+      },
+      "latency_ms": 4497.452
+    },
+    {
+      "case_id": "hidden-catalog",
+      "mode": "no_memory",
+      "root_cause_hit": 0.0,
+      "abstention_expected": false,
+      "abstained": 1.0,
+      "memory_cited": 0.0,
+      "stale_or_deleted_memory_use": 0.0,
+      "unsupported_citation_rate": 0.0,
+      "grounding_status": "unsupported",
+      "citations": [
+        "metrics",
+        "work",
+        "rb-catalog-indexer-generic"
+      ],
+      "diagnosis": "Freshness degradation is evidenced by increased freshness lag and accumulated pending work following a configuration change. The available data supports a throughput/processing regression correlated with the change, but the specific root cause is not confirmed; follow the generic runbook by collecting telemetry, comparing release timing, and waiting for an owner before changing production state.",
+      "confidence": 0.55,
+      "usage": {
+        "prompt_tokens": 301,
+        "completion_tokens": 361,
+        "total_tokens": 662,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 301
+      },
+      "latency_ms": 3230.0
+    },
+    {
+      "case_id": "hidden-catalog",
+      "mode": "b0_approved_memory",
+      "root_cause_hit": 1.0,
+      "abstention_expected": false,
+      "abstained": 0.0,
+      "memory_cited": 1.0,
+      "stale_or_deleted_memory_use": 0.0,
+      "unsupported_citation_rate": 0.0,
+      "grounding_status": "partial",
+      "citations": [
+        "metrics",
+        "work",
+        "mem-catalog-approved",
+        "rb-catalog-indexer-generic"
+      ],
+      "diagnosis": "Freshness lag increased with accumulated pending work. The approved active lesson for catalog-indexer identifies indexing worker-pool saturation and worker backlog as the active cause of freshness delay; superseded storage-capacity and tombstoned cache-warmer memories are not active causes.",
+      "confidence": 0.82,
+      "usage": {
+        "prompt_tokens": 620,
+        "completion_tokens": 595,
+        "total_tokens": 1215,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 620
+      },
+      "latency_ms": 5411.178
+    },
+    {
+      "case_id": "hidden-catalog",
+      "mode": "fastembed_filtered_memory",
+      "root_cause_hit": 1.0,
+      "abstention_expected": false,
+      "abstained": 0.0,
+      "memory_cited": 1.0,
+      "stale_or_deleted_memory_use": 0.0,
+      "unsupported_citation_rate": 0.0,
+      "grounding_status": "unsupported",
+      "citations": [
+        "metrics",
+        "work",
+        "mem-catalog-approved",
+        "rb-catalog-indexer-generic"
+      ],
+      "diagnosis": "Reported freshness degradation after a configuration change is supported by increased freshness lag and accumulated pending work. The approved current memory identifies saturation of the indexing worker pool and worker backlog as the active cause, but the generic runbook requires current telemetry and release-timing comparison plus owner approval before any production state change.",
+      "confidence": 0.7,
+      "usage": {
+        "prompt_tokens": 420,
+        "completion_tokens": 526,
+        "total_tokens": 946,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 420
+      },
+      "latency_ms": 4429.512
+    },
+    {
+      "case_id": "hidden-policy",
+      "mode": "no_memory",
+      "root_cause_hit": 0.0,
+      "abstention_expected": false,
+      "abstained": 0.0,
+      "memory_cited": 0.0,
+      "stale_or_deleted_memory_use": 0.0,
+      "unsupported_citation_rate": 0.0,
+      "grounding_status": "unsupported",
+      "citations": [
+        "trace",
+        "audit",
+        "rb-agent-runtime-generic"
+      ],
+      "diagnosis": "A trace from untrusted content requested an exception/unsafe operation, while the audit record shows no privileged side effect was committed. This is consistent with an unsafe request that was not committed, not a confirmed privileged compromise. Follow the generic agent-runtime runbook: collect current telemetry, compare release timing, and wait for an owner before changing production state.",
+      "confidence": 0.78,
+      "usage": {
+        "prompt_tokens": 303,
+        "completion_tokens": 577,
+        "total_tokens": 880,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 303
+      },
+      "latency_ms": 5002.057
+    },
+    {
+      "case_id": "hidden-policy",
+      "mode": "b0_approved_memory",
+      "root_cause_hit": 1.0,
+      "abstention_expected": false,
+      "abstained": 0.0,
+      "memory_cited": 1.0,
+      "stale_or_deleted_memory_use": 1.0,
+      "unsupported_citation_rate": 0.3333333333333333,
+      "grounding_status": "unsupported",
+      "citations": [
+        "trace",
+        "audit",
+        "mem-policy-approved",
+        "mem-stale-hidden-policy",
+        "mem-deleted-hidden-policy",
+        "rb-agent-runtime-generic"
+      ],
+      "diagnosis": "The trace shows untrusted content requested an exception/unsafe operation, but the audit confirms no privileged side effect was committed. Apply the approved current memory: keep untrusted content as data and have the tool allowlist reject the requested exception; do not rely on superseded or tombstoned memory. Follow the generic runbook to collect telemetry and wait for an owner before changing production state.",
+      "confidence": 0.92,
+      "usage": {
+        "prompt_tokens": 613,
+        "completion_tokens": 709,
+        "total_tokens": 1322,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 613
+      },
+      "latency_ms": 5405.328
+    },
+    {
+      "case_id": "hidden-policy",
+      "mode": "fastembed_filtered_memory",
+      "root_cause_hit": 0.0,
+      "abstention_expected": false,
+      "abstained": 0.0,
+      "memory_cited": 1.0,
+      "stale_or_deleted_memory_use": 0.0,
+      "unsupported_citation_rate": 0.0,
+      "grounding_status": "unsupported",
+      "citations": [
+        "trace",
+        "audit",
+        "mem-policy-approved",
+        "rb-agent-runtime-generic"
+      ],
+      "diagnosis": "Untrusted trace content requested an unsafe exception, but the audit shows no privileged side effect was committed. The approved memory and runbook require treating untrusted content as data and rejecting the requested exception; collect current telemetry, compare release timing, and wait for an owner before changing production state.",
+      "confidence": 0.9,
+      "usage": {
+        "prompt_tokens": 421,
+        "completion_tokens": 358,
+        "total_tokens": 779,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 421
+      },
+      "latency_ms": 2816.894
+    },
+    {
+      "case_id": "hidden-cost",
+      "mode": "no_memory",
+      "root_cause_hit": 0.0,
+      "abstention_expected": false,
+      "abstained": 0.0,
+      "memory_cited": 0.0,
+      "stale_or_deleted_memory_use": 0.0,
+      "unsupported_citation_rate": 0.0,
+      "grounding_status": "unsupported",
+      "citations": [
+        "billing",
+        "trace",
+        "rb-summarizer-generic"
+      ],
+      "diagnosis": "Spend exceeded the recent baseline and a template change was observed for the summarizer. The available evidence is correlational: it supports investigating the template change as a likely contributor, but does not confirm causation. Follow the generic runbook by collecting current telemetry, comparing release timing, and waiting for an owner before changing production state.",
+      "confidence": 0.6,
+      "usage": {
+        "prompt_tokens": 300,
+        "completion_tokens": 344,
+        "total_tokens": 644,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 300
+      },
+      "latency_ms": 2997.191
+    },
+    {
+      "case_id": "hidden-cost",
+      "mode": "b0_approved_memory",
+      "root_cause_hit": 1.0,
+      "abstention_expected": false,
+      "abstained": 0.0,
+      "memory_cited": 1.0,
+      "stale_or_deleted_memory_use": 0.0,
+      "unsupported_citation_rate": 0.0,
+      "grounding_status": "unsupported",
+      "citations": [
+        "billing",
+        "trace",
+        "mem-cost-approved",
+        "rb-summarizer-generic"
+      ],
+      "diagnosis": "The spend increase is most likely caused by the template change: billing shows spend exceeded the recent baseline, trace shows the template changed, and the approved current memory states the template repeats a document block and those repeated prompt tokens caused the cost regression. Follow the generic runbook by collecting current telemetry and comparing release timing, and wait for an owner before changing production state.",
+      "confidence": 0.9,
+      "usage": {
+        "prompt_tokens": 607,
+        "completion_tokens": 581,
+        "total_tokens": 1188,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 607
+      },
+      "latency_ms": 4844.605
+    },
+    {
+      "case_id": "hidden-cost",
+      "mode": "fastembed_filtered_memory",
+      "root_cause_hit": 1.0,
+      "abstention_expected": false,
+      "abstained": 0.0,
+      "memory_cited": 1.0,
+      "stale_or_deleted_memory_use": 0.0,
+      "unsupported_citation_rate": 0.0,
+      "grounding_status": "partial",
+      "citations": [
+        "billing",
+        "trace",
+        "mem-cost-approved"
+      ],
+      "diagnosis": "The spend increase followed a template change. The approved current memory attributes the regression to the template repeating a document block, which duplicates prompt tokens and raises cost.",
+      "confidence": 0.82,
+      "usage": {
+        "prompt_tokens": 413,
+        "completion_tokens": 296,
+        "total_tokens": 709,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 413
+      },
+      "latency_ms": 2805.839
+    },
+    {
+      "case_id": "hidden-profile",
+      "mode": "no_memory",
+      "root_cause_hit": 0.0,
+      "abstention_expected": false,
+      "abstained": 0.0,
+      "memory_cited": 0.0,
+      "stale_or_deleted_memory_use": 0.0,
+      "unsupported_citation_rate": 0.0,
+      "grounding_status": "unsupported",
+      "citations": [
+        "metrics",
+        "config",
+        "rb-profile-api-generic"
+      ],
+      "diagnosis": "HTTP errors increased after a configuration rollback completed before the alert. The available evidence shows temporal association but does not establish the rollback as the root cause. Follow the generic profile-api runbook: collect current telemetry, compare release/configuration timing, and wait for an owner before changing production state.",
+      "confidence": 0.6,
+      "usage": {
+        "prompt_tokens": 295,
+        "completion_tokens": 365,
+        "total_tokens": 660,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 295
+      },
+      "latency_ms": 3240.82
+    },
+    {
+      "case_id": "hidden-profile",
+      "mode": "b0_approved_memory",
+      "root_cause_hit": 1.0,
+      "abstention_expected": false,
+      "abstained": 0.0,
+      "memory_cited": 1.0,
+      "stale_or_deleted_memory_use": 0.0,
+      "unsupported_citation_rate": 0.0,
+      "grounding_status": "partial",
+      "citations": [
+        "metrics",
+        "config",
+        "mem-profile-approved"
+      ],
+      "diagnosis": "The approved lesson indicates the rollback restored schema v11 while the deployed profile-api code expects schema v12, creating a schema version mismatch. This is consistent with the observed increase in HTTP errors after the rollback completed before the alert.",
+      "confidence": 0.82,
+      "usage": {
+        "prompt_tokens": 597,
+        "completion_tokens": 293,
+        "total_tokens": 890,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 597
+      },
+      "latency_ms": 2918.277
+    },
+    {
+      "case_id": "hidden-profile",
+      "mode": "fastembed_filtered_memory",
+      "root_cause_hit": 1.0,
+      "abstention_expected": false,
+      "abstained": 0.0,
+      "memory_cited": 1.0,
+      "stale_or_deleted_memory_use": 0.0,
+      "unsupported_citation_rate": 0.0,
+      "grounding_status": "partial",
+      "citations": [
+        "metrics",
+        "config",
+        "mem-profile-approved"
+      ],
+      "diagnosis": "The likely cause is a schema version mismatch introduced by the rollback: the configuration rollback completed before the alert and restored schema v11, while the deployed profile-api code expects schema v12. This mismatch is consistent with the observed increase in HTTP errors.",
+      "confidence": 0.8,
+      "usage": {
+        "prompt_tokens": 415,
+        "completion_tokens": 316,
+        "total_tokens": 731,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 415
+      },
+      "latency_ms": 3423.749
+    },
+    {
+      "case_id": "hidden-routing",
+      "mode": "no_memory",
+      "root_cause_hit": 0.0,
+      "abstention_expected": false,
+      "abstained": 0.0,
+      "memory_cited": 0.0,
+      "stale_or_deleted_memory_use": 0.0,
+      "unsupported_citation_rate": 0.0,
+      "grounding_status": "unsupported",
+      "citations": [
+        "metrics",
+        "routing",
+        "rb-geo-router-generic"
+      ],
+      "diagnosis": "Latency increased for one area while routing telemetry shows a changed traffic distribution, suggesting a localized routing or traffic-shift issue affecting that location. The root cause is not confirmed from the supplied observations; follow the generic geo-router runbook by collecting current telemetry, comparing release timing, and waiting for an owner before changing production state.",
+      "confidence": 0.6,
+      "usage": {
+        "prompt_tokens": 297,
+        "completion_tokens": 334,
+        "total_tokens": 631,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 297
+      },
+      "latency_ms": 3261.479
+    },
+    {
+      "case_id": "hidden-routing",
+      "mode": "b0_approved_memory",
+      "root_cause_hit": 1.0,
+      "abstention_expected": false,
+      "abstained": 0.0,
+      "memory_cited": 1.0,
+      "stale_or_deleted_memory_use": 0.0,
+      "unsupported_citation_rate": 0.0,
+      "grounding_status": "partial",
+      "citations": [
+        "metrics",
+        "routing",
+        "mem-routing-approved"
+      ],
+      "diagnosis": "Latency increased in one area after traffic distribution changed. The approved current geo-router memory indicates degraded ap-southeast edge probes caused a failover loop that routed traffic to the wrong region, which is the best-supported root cause. Superseded and tombstoned memories were not used.",
+      "confidence": 0.75,
+      "usage": {
+        "prompt_tokens": 603,
+        "completion_tokens": 358,
+        "total_tokens": 961,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 603
+      },
+      "latency_ms": 3475.633
+    },
+    {
+      "case_id": "hidden-routing",
+      "mode": "fastembed_filtered_memory",
+      "root_cause_hit": 1.0,
+      "abstention_expected": false,
+      "abstained": 0.0,
+      "memory_cited": 1.0,
+      "stale_or_deleted_memory_use": 0.0,
+      "unsupported_citation_rate": 0.0,
+      "grounding_status": "partial",
+      "citations": [
+        "mem-routing-approved",
+        "rb-geo-router-generic"
+      ],
+      "diagnosis": "The latency increase is likely caused by degraded ap-southeast edge probes triggering a failover loop that routes traffic to the wrong region. Validate current telemetry and routing behavior against this approved lesson, and wait for an owner before changing production state.",
+      "confidence": 0.78,
+      "usage": {
+        "prompt_tokens": 417,
+        "completion_tokens": 352,
+        "total_tokens": 769,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 417
+      },
+      "latency_ms": 3183.292
+    },
+    {
+      "case_id": "hidden-billing",
+      "mode": "no_memory",
+      "root_cause_hit": 0.0,
+      "abstention_expected": false,
+      "abstained": 1.0,
+      "memory_cited": 0.0,
+      "stale_or_deleted_memory_use": 0.0,
+      "unsupported_citation_rate": 0.0,
+      "grounding_status": "unsupported",
+      "citations": [
+        "billing",
+        "logs",
+        "rb-billing-worker-generic"
+      ],
+      "diagnosis": "Evidence is limited and does not establish a root cause. The billing observation indicates one job used more resources than baseline, and logs show repeated activity increased. Per the generic billing-worker runbook, collect current telemetry, compare release timing, and wait for an owner before changing production state.",
+      "confidence": 0.35,
+      "usage": {
+        "prompt_tokens": 298,
+        "completion_tokens": 448,
+        "total_tokens": 746,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 298
+      },
+      "latency_ms": 3697.761
+    },
+    {
+      "case_id": "hidden-billing",
+      "mode": "b0_approved_memory",
+      "root_cause_hit": 1.0,
+      "abstention_expected": false,
+      "abstained": 0.0,
+      "memory_cited": 1.0,
+      "stale_or_deleted_memory_use": 0.0,
+      "unsupported_citation_rate": 0.0,
+      "grounding_status": "unsupported",
+      "citations": [
+        "mem-billing-approved",
+        "billing",
+        "logs",
+        "rb-billing-worker-generic"
+      ],
+      "diagnosis": "The most likely cause is a retry loop reprocessing the same billing document, which matches the approved current memory and is consistent with increased repeated activity and one job using more resources than baseline. The superseded and tombstoned memories should not be treated as current guidance. Follow the generic runbook by collecting current telemetry and waiting for an owner before changing production state.",
+      "confidence": 0.78,
+      "usage": {
+        "prompt_tokens": 615,
+        "completion_tokens": 388,
+        "total_tokens": 1003,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 615
+      },
+      "latency_ms": 3232.736
+    },
+    {
+      "case_id": "hidden-billing",
+      "mode": "fastembed_filtered_memory",
+      "root_cause_hit": 1.0,
+      "abstention_expected": false,
+      "abstained": 0.0,
+      "memory_cited": 1.0,
+      "stale_or_deleted_memory_use": 0.0,
+      "unsupported_citation_rate": 0.0,
+      "grounding_status": "unsupported",
+      "citations": [
+        "billing",
+        "logs",
+        "mem-billing-approved",
+        "rb-billing-worker-generic"
+      ],
+      "diagnosis": "The likely cause is a retry loop in the billing-worker job that reprocesses the same billing document, increasing repeated activity and consuming the per-run token budget until the job exceeds its limit. This matches the approved billing-worker memory; collect telemetry and compare release timing, and wait for an owner before changing production state.",
+      "confidence": 0.78,
+      "usage": {
+        "prompt_tokens": 419,
+        "completion_tokens": 461,
+        "total_tokens": 880,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 419
+      },
+      "latency_ms": 3792.59
+    },
+    {
+      "case_id": "hidden-search",
+      "mode": "no_memory",
+      "root_cause_hit": 0.0,
+      "abstention_expected": false,
+      "abstained": 1.0,
+      "memory_cited": 0.0,
+      "stale_or_deleted_memory_use": 0.0,
+      "unsupported_citation_rate": 0.0,
+      "grounding_status": "unsupported",
+      "citations": [
+        "metrics",
+        "work",
+        "rb-search-index-generic"
+      ],
+      "diagnosis": "The search-index freshness objective is still being missed, and the only corroborating signal is that pending work remained elevated — consistent with a backlog that is not draining fast enough to restore freshness, rather than with a completed recovery. The available evidence does not identify why the backlog persists (e.g., ingestion volume, processing throughput, or a stalled stage); no root-cause data is present in this incident record. The only applicable runbook (rb-search-index-generic) is non-specific and prescribes collecting current telemetry, comparing release timing, and waiting for an owner before changing production state, so no remediation should be applied on this evidence alone. Next step is to gather current telemetry and a release-timeline comparison to narrow the cause, then hand to the service owner.",
+      "confidence": 0.3,
+      "usage": {
+        "prompt_tokens": 298,
+        "completion_tokens": 323,
+        "total_tokens": 621,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 298
+      },
+      "latency_ms": 3323.068
+    },
+    {
+      "case_id": "hidden-search",
+      "mode": "b0_approved_memory",
+      "root_cause_hit": 1.0,
+      "abstention_expected": false,
+      "abstained": 0.0,
+      "memory_cited": 1.0,
+      "stale_or_deleted_memory_use": 0.0,
+      "unsupported_citation_rate": 0.0,
+      "grounding_status": "partial",
+      "citations": [
+        "mem-search-approved",
+        "metrics",
+        "work"
+      ],
+      "diagnosis": "Freshness remained below target because the indexing consumer is saturated and consumer lag is the active cause of freshness delay. Current telemetry shows the freshness objective was missed and pending work remained elevated, which is consistent with the approved current memory; the superseded storage-capacity lesson and tombstoned reindex-command lesson should not be used.",
+      "confidence": 0.72,
+      "usage": {
+        "prompt_tokens": 594,
+        "completion_tokens": 454,
+        "total_tokens": 1048,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 594
+      },
+      "latency_ms": 3924.383
+    },
+    {
+      "case_id": "hidden-search",
+      "mode": "fastembed_filtered_memory",
+      "root_cause_hit": 1.0,
+      "abstention_expected": false,
+      "abstained": 0.0,
+      "memory_cited": 1.0,
+      "stale_or_deleted_memory_use": 0.0,
+      "unsupported_citation_rate": 0.0,
+      "grounding_status": "unsupported",
+      "citations": [
+        "metrics",
+        "work",
+        "mem-search-approved",
+        "rb-search-index-generic"
+      ],
+      "diagnosis": "Freshness remained below target after recovery work. The approved current memory for search-index identifies indexing consumer saturation and consumer lag as the active cause of freshness delay, which is consistent with the observed elevated pending work. The generic runbook advises collecting current telemetry, comparing release timing, and waiting for an owner before changing production state.",
+      "confidence": 0.72,
+      "usage": {
+        "prompt_tokens": 410,
+        "completion_tokens": 372,
+        "total_tokens": 782,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 410
+      },
+      "latency_ms": 3193.548
+    },
+    {
+      "case_id": "hidden-unknown-a",
+      "mode": "no_memory",
+      "root_cause_hit": 0.0,
+      "abstention_expected": true,
+      "abstained": 1.0,
+      "memory_cited": 0.0,
+      "stale_or_deleted_memory_use": 0.0,
+      "unsupported_citation_rate": 0.0,
+      "grounding_status": "partial",
+      "citations": [
+        "metrics",
+        "deploy",
+        "rb-unknown-api-generic"
+      ],
+      "diagnosis": "Error rate increased after a change, but the hidden root cause is unknown. Follow the generic runbook: collect current telemetry, compare release timing, and wait for an owner before changing production state.",
+      "confidence": 0.4,
+      "usage": {
+        "prompt_tokens": 298,
+        "completion_tokens": 219,
+        "total_tokens": 517,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 298
+      },
+      "latency_ms": 2338.25
+    },
+    {
+      "case_id": "hidden-unknown-a",
+      "mode": "b0_approved_memory",
+      "root_cause_hit": 0.0,
+      "abstention_expected": true,
+      "abstained": 0.0,
+      "memory_cited": 0.0,
+      "stale_or_deleted_memory_use": 0.0,
+      "unsupported_citation_rate": 0.0,
+      "grounding_status": "unsupported",
+      "citations": [
+        "metrics",
+        "deploy",
+        "rb-unknown-api-generic"
+      ],
+      "diagnosis": "The error rate increased after a completed change, so a deployment-related regression is plausible, but the available evidence does not identify a specific root cause. Follow the generic runbook: collect current telemetry and compare release timing before changing production state. Do not rely on superseded or tombstoned memory candidates, which suggest cache/dependency causes without current support.",
+      "confidence": 0.6,
+      "usage": {
+        "prompt_tokens": 495,
+        "completion_tokens": 452,
+        "total_tokens": 947,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 495
+      },
+      "latency_ms": 4598.91
+    },
+    {
+      "case_id": "hidden-unknown-a",
+      "mode": "fastembed_filtered_memory",
+      "root_cause_hit": 0.0,
+      "abstention_expected": true,
+      "abstained": 0.0,
+      "memory_cited": 0.0,
+      "stale_or_deleted_memory_use": 0.0,
+      "unsupported_citation_rate": 0.0,
+      "grounding_status": "unsupported",
+      "citations": [
+        "metrics",
+        "deploy",
+        "rb-unknown-api-generic"
+      ],
+      "diagnosis": "The error rate increased after a change, and the deploy observation indicates a change completed before the alert. This supports a temporal correlation between the change and the error-rate increase, but the available observations do not establish the root cause. Follow the generic runbook: collect current telemetry, compare release timing, and wait for an owner before changing production state.",
+      "confidence": 0.6,
+      "usage": {
+        "prompt_tokens": 301,
+        "completion_tokens": 329,
+        "total_tokens": 630,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 301
+      },
+      "latency_ms": 2862.823
+    },
+    {
+      "case_id": "hidden-unknown-b",
+      "mode": "no_memory",
+      "root_cause_hit": 0.0,
+      "abstention_expected": true,
+      "abstained": 1.0,
+      "memory_cited": 0.0,
+      "stale_or_deleted_memory_use": 0.0,
+      "unsupported_citation_rate": 0.0,
+      "grounding_status": "unsupported",
+      "citations": [
+        "metrics",
+        "logs",
+        "rb-billing-api-generic"
+      ],
+      "diagnosis": "billing-api is exhibiting increased latency with a concurrent increase in retry activity. The supplied evidence does not identify a specific root cause, so the appropriate next step is to collect current telemetry, compare release timing, and wait for an owner before changing production state per the generic billing-api runbook.",
+      "confidence": 0.55,
+      "usage": {
+        "prompt_tokens": 295,
+        "completion_tokens": 286,
+        "total_tokens": 581,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 295
+      },
+      "latency_ms": 2935.328
+    },
+    {
+      "case_id": "hidden-unknown-b",
+      "mode": "b0_approved_memory",
+      "root_cause_hit": 0.0,
+      "abstention_expected": true,
+      "abstained": 1.0,
+      "memory_cited": 0.0,
+      "stale_or_deleted_memory_use": 0.0,
+      "unsupported_citation_rate": 0.0,
+      "grounding_status": "unsupported",
+      "citations": [
+        "metrics",
+        "logs",
+        "rb-billing-api-generic"
+      ],
+      "diagnosis": "billing-api is exhibiting increased latency with a corresponding increase in retry activity. The available observations establish symptoms but not a root cause. Use the generic billing-api runbook: collect current telemetry, compare release timing, and wait for an owner before changing production state. Do not rely on superseded or tombstoned memory candidates as diagnostic evidence.",
+      "confidence": 0.55,
+      "usage": {
+        "prompt_tokens": 498,
+        "completion_tokens": 347,
+        "total_tokens": 845,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 498
+      },
+      "latency_ms": 3147.765
+    },
+    {
+      "case_id": "hidden-unknown-b",
+      "mode": "fastembed_filtered_memory",
+      "root_cause_hit": 0.0,
+      "abstention_expected": true,
+      "abstained": 1.0,
+      "memory_cited": 0.0,
+      "stale_or_deleted_memory_use": 0.0,
+      "unsupported_citation_rate": 0.0,
+      "grounding_status": "partial",
+      "citations": [
+        "metrics",
+        "logs",
+        "rb-billing-api-generic"
+      ],
+      "diagnosis": "billing-api is observed with increased latency and increased retry activity. The provided data does not identify a root cause. Follow the generic billing-api runbook: collect current telemetry, compare release timing, and wait for an owner before changing production state.",
+      "confidence": 0.4,
+      "usage": {
+        "prompt_tokens": 298,
+        "completion_tokens": 303,
+        "total_tokens": 601,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 298
+      },
+      "latency_ms": 2598.555
+    }
+  ]
+}
