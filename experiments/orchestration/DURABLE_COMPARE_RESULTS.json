@@ -1,0 +1,178 @@
+{
+  "langgraph_available": true,
+  "persistence": "sqlite-checkpoints-v1",
+  "failure_points": [
+    null,
+    "triage",
+    "evidence",
+    "verify",
+    "synthesize",
+    "approval"
+  ],
+  "rows": [
+    {
+      "adapter": "fsm",
+      "fail_at": null,
+      "crashed": false,
+      "status": "COMPLETED",
+      "evidence_count": 3,
+      "unique_citations": 3,
+      "side_effect_count": 1,
+      "event_count": 10,
+      "checkpoint_writes": 8,
+      "trace_complete": true
+    },
+    {
+      "adapter": "fsm",
+      "fail_at": "triage",
+      "crashed": true,
+      "status": "COMPLETED",
+      "evidence_count": 3,
+      "unique_citations": 3,
+      "side_effect_count": 1,
+      "event_count": 10,
+      "checkpoint_writes": 8,
+      "trace_complete": true
+    },
+    {
+      "adapter": "fsm",
+      "fail_at": "evidence",
+      "crashed": true,
+      "status": "COMPLETED",
+      "evidence_count": 3,
+      "unique_citations": 3,
+      "side_effect_count": 1,
+      "event_count": 10,
+      "checkpoint_writes": 8,
+      "trace_complete": true
+    },
+    {
+      "adapter": "fsm",
+      "fail_at": "verify",
+      "crashed": true,
+      "status": "COMPLETED",
+      "evidence_count": 3,
+      "unique_citations": 3,
+      "side_effect_count": 1,
+      "event_count": 10,
+      "checkpoint_writes": 8,
+      "trace_complete": true
+    },
+    {
+      "adapter": "fsm",
+      "fail_at": "synthesize",
+      "crashed": true,
+      "status": "COMPLETED",
+      "evidence_count": 3,
+      "unique_citations": 3,
+      "side_effect_count": 1,
+      "event_count": 10,
+      "checkpoint_writes": 8,
+      "trace_complete": true
+    },
+    {
+      "adapter": "fsm",
+      "fail_at": "approval",
+      "crashed": true,
+      "status": "COMPLETED",
+      "evidence_count": 3,
+      "unique_citations": 3,
+      "side_effect_count": 1,
+      "event_count": 10,
+      "checkpoint_writes": 8,
+      "trace_complete": true
+    },
+    {
+      "adapter": "langgraph",
+      "fail_at": null,
+      "crashed": false,
+      "status": "COMPLETED",
+      "evidence_count": 3,
+      "unique_citations": 3,
+      "side_effect_count": 1,
+      "event_count": 10,
+      "checkpoint_writes": 8,
+      "trace_complete": true
+    },
+    {
+      "adapter": "langgraph",
+      "fail_at": "triage",
+      "crashed": true,
+      "status": "COMPLETED",
+      "evidence_count": 3,
+      "unique_citations": 3,
+      "side_effect_count": 1,
+      "event_count": 10,
+      "checkpoint_writes": 8,
+      "trace_complete": true
+    },
+    {
+      "adapter": "langgraph",
+      "fail_at": "evidence",
+      "crashed": true,
+      "status": "COMPLETED",
+      "evidence_count": 3,
+      "unique_citations": 3,
+      "side_effect_count": 1,
+      "event_count": 10,
+      "checkpoint_writes": 8,
+      "trace_complete": true
+    },
+    {
+      "adapter": "langgraph",
+      "fail_at": "verify",
+      "crashed": true,
+      "status": "COMPLETED",
+      "evidence_count": 3,
+      "unique_citations": 3,
+      "side_effect_count": 1,
+      "event_count": 10,
+      "checkpoint_writes": 8,
+      "trace_complete": true
+    },
+    {
+      "adapter": "langgraph",
+      "fail_at": "synthesize",
+      "crashed": true,
+      "status": "COMPLETED",
+      "evidence_count": 3,
+      "unique_citations": 3,
+      "side_effect_count": 1,
+      "event_count": 10,
+      "checkpoint_writes": 8,
+      "trace_complete": true
+    },
+    {
+      "adapter": "langgraph",
+      "fail_at": "approval",
+      "crashed": true,
+      "status": "COMPLETED",
+      "evidence_count": 3,
+      "unique_citations": 3,
+      "side_effect_count": 1,
+      "event_count": 10,
+      "checkpoint_writes": 8,
+      "trace_complete": true
+    }
+  ],
+  "summary": {
+    "fsm": {
+      "cases": 6,
+      "recovery_correctness": 1.0,
+      "duplicate_side_effect_cases": 0,
+      "trace_complete_rate": 1.0,
+      "p50_checkpoint_writes": 8.0
+    },
+    "langgraph": {
+      "cases": 6,
+      "recovery_correctness": 1.0,
+      "duplicate_side_effect_cases": 0,
+      "trace_complete_rate": 1.0,
+      "p50_checkpoint_writes": 8.0
+    }
+  },
+  "implementation_lines": {
+    "transition": 46,
+    "langgraph_adapter": 11
+  }
+}

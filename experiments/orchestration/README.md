@@ -13,5 +13,5 @@ python -m pytest -q
 python fsm_spike.py
 ```
 
-The current environment has no `langgraph` or `langchain_core` package installed. A framework comparison is therefore recorded as a capability gate in `RESULTS.md`; this spike does not install a large dependency just to produce an artificial benchmark.
+The capability gate in `LANGGRAPH_GATE.md` confirms that LangGraph can express interrupt/checkpoint/resume. The durable comparison in `DURABLE_COMPARE_RESULTS.md` runs both adapters against the same SQLite checkpoint table and fault-injection cases. It uses an ignored project `.venv-lg` with `langgraph==1.2.20`; the default FSM path stays dependency-free.
 
