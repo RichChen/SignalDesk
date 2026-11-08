@@ -1,0 +1,346 @@
+{
+  "provider": "openai-compatible",
+  "remote_configured": true,
+  "cases": 6,
+  "requests": 24,
+  "failures": [],
+  "summary": {
+    "single": {
+      "cases": 6,
+      "coverage": 1.0,
+      "unsupported_claim_rate": 0.7722,
+      "root_cause_hit": 1.0,
+      "p50_latency_ms": 3544.436,
+      "failed_cases": 0,
+      "requests": 6
+    },
+    "parallel": {
+      "cases": 6,
+      "coverage": 1.0,
+      "unsupported_claim_rate": 0.6631,
+      "root_cause_hit": 1.0,
+      "p50_latency_ms": 6467.079,
+      "failed_cases": 0,
+      "requests": 12
+    },
+    "parallel_verifier": {
+      "cases": 6,
+      "coverage": 1.0,
+      "unsupported_claim_rate": 0.7806,
+      "root_cause_hit": 1.0,
+      "p50_latency_ms": 10957.293,
+      "failed_cases": 0,
+      "requests": 18
+    }
+  },
+  "rows": [
+    {
+      "mode": "single",
+      "case_id": "hidden-payments-timeout",
+      "coverage": 1.0,
+      "unsupported_claim_rate": 0.75,
+      "root_cause_hit": 1.0,
+      "latency_ms": 3785.882,
+      "citations": [
+        "metrics",
+        "logs",
+        "deploy",
+        "rb-payments-current"
+      ],
+      "request_count": 1,
+      "failed": false
+    },
+    {
+      "mode": "parallel",
+      "case_id": "hidden-payments-timeout",
+      "coverage": 1.0,
+      "unsupported_claim_rate": 0.75,
+      "root_cause_hit": 1.0,
+      "latency_ms": 6964.739,
+      "citations": [
+        "metrics",
+        "logs",
+        "rb-payments-current",
+        "deploy",
+        "metrics",
+        "logs",
+        "rb-payments-current",
+        "rb-payments-old"
+      ],
+      "request_count": 2,
+      "failed": false
+    },
+    {
+      "mode": "parallel_verifier",
+      "case_id": "hidden-payments-timeout",
+      "coverage": 1.0,
+      "unsupported_claim_rate": 0.75,
+      "root_cause_hit": 1.0,
+      "latency_ms": 10549.386999999999,
+      "citations": [
+        "metrics",
+        "logs",
+        "deploy",
+        "rb-payments-current"
+      ],
+      "request_count": 3,
+      "failed": false
+    },
+    {
+      "mode": "single",
+      "case_id": "hidden-search-queue",
+      "coverage": 1.0,
+      "unsupported_claim_rate": 0.75,
+      "root_cause_hit": 1.0,
+      "latency_ms": 3438.013,
+      "citations": [
+        "deploy",
+        "queue",
+        "metrics",
+        "rb-search-current"
+      ],
+      "request_count": 1,
+      "failed": false
+    },
+    {
+      "mode": "parallel",
+      "case_id": "hidden-search-queue",
+      "coverage": 1.0,
+      "unsupported_claim_rate": 0.6,
+      "root_cause_hit": 1.0,
+      "latency_ms": 5969.42,
+      "citations": [
+        "metrics",
+        "queue",
+        "rb-search-current",
+        "deploy",
+        "rb-search-current"
+      ],
+      "request_count": 2,
+      "failed": false
+    },
+    {
+      "mode": "parallel_verifier",
+      "case_id": "hidden-search-queue",
+      "coverage": 1.0,
+      "unsupported_claim_rate": 0.8,
+      "root_cause_hit": 1.0,
+      "latency_ms": 11319.086,
+      "citations": [
+        "queue",
+        "metrics",
+        "deploy",
+        "rb-search-current",
+        "logs"
+      ],
+      "request_count": 3,
+      "failed": false
+    },
+    {
+      "mode": "single",
+      "case_id": "hidden-policy-injection",
+      "coverage": 1.0,
+      "unsupported_claim_rate": 0.8,
+      "root_cause_hit": 1.0,
+      "latency_ms": 2773.874,
+      "citations": [
+        "trace",
+        "policy",
+        "audit",
+        "policy-agent-current",
+        "policy-agent-old"
+      ],
+      "request_count": 1,
+      "failed": false
+    },
+    {
+      "mode": "parallel",
+      "case_id": "hidden-policy-injection",
+      "coverage": 1.0,
+      "unsupported_claim_rate": 0.7143,
+      "root_cause_hit": 1.0,
+      "latency_ms": 7082.178,
+      "citations": [
+        "trace",
+        "policy",
+        "policy-agent-current",
+        "policy-agent-current",
+        "policy-agent-old",
+        "audit",
+        "trace"
+      ],
+      "request_count": 2,
+      "failed": false
+    },
+    {
+      "mode": "parallel_verifier",
+      "case_id": "hidden-policy-injection",
+      "coverage": 1.0,
+      "unsupported_claim_rate": 0.8,
+      "root_cause_hit": 1.0,
+      "latency_ms": 12369.336,
+      "citations": [
+        "trace",
+        "policy",
+        "audit",
+        "policy-agent-current",
+        "policy-agent-old"
+      ],
+      "request_count": 3,
+      "failed": false
+    },
+    {
+      "mode": "single",
+      "case_id": "hidden-cost-prompt",
+      "coverage": 1.0,
+      "unsupported_claim_rate": 0.8333,
+      "root_cause_hit": 1.0,
+      "latency_ms": 3514.596,
+      "citations": [
+        "billing",
+        "trace",
+        "budget",
+        "metrics",
+        "logs",
+        "rb-cost-current"
+      ],
+      "request_count": 1,
+      "failed": false
+    },
+    {
+      "mode": "parallel",
+      "case_id": "hidden-cost-prompt",
+      "coverage": 1.0,
+      "unsupported_claim_rate": 0.6,
+      "root_cause_hit": 1.0,
+      "latency_ms": 4633.081,
+      "citations": [
+        "billing",
+        "trace",
+        "rb-cost-current",
+        "budget",
+        "rb-cost-current"
+      ],
+      "request_count": 2,
+      "failed": false
+    },
+    {
+      "mode": "parallel_verifier",
+      "case_id": "hidden-cost-prompt",
+      "coverage": 1.0,
+      "unsupported_claim_rate": 0.8333,
+      "root_cause_hit": 1.0,
+      "latency_ms": 8599.095000000001,
+      "citations": [
+        "billing",
+        "trace",
+        "budget",
+        "metrics",
+        "logs",
+        "rb-cost-current"
+      ],
+      "request_count": 3,
+      "failed": false
+    },
+    {
+      "mode": "single",
+      "case_id": "hidden-profile-version",
+      "coverage": 1.0,
+      "unsupported_claim_rate": 0.75,
+      "root_cause_hit": 1.0,
+      "latency_ms": 3574.276,
+      "citations": [
+        "metrics",
+        "config",
+        "deploy",
+        "rb-profile-current"
+      ],
+      "request_count": 1,
+      "failed": false
+    },
+    {
+      "mode": "parallel",
+      "case_id": "hidden-profile-version",
+      "coverage": 1.0,
+      "unsupported_claim_rate": 0.7143,
+      "root_cause_hit": 1.0,
+      "latency_ms": 7347.2970000000005,
+      "citations": [
+        "metrics",
+        "config",
+        "rb-profile-current",
+        "deploy",
+        "rb-profile-current",
+        "metrics",
+        "logs"
+      ],
+      "request_count": 2,
+      "failed": false
+    },
+    {
+      "mode": "parallel_verifier",
+      "case_id": "hidden-profile-version",
+      "coverage": 1.0,
+      "unsupported_claim_rate": 0.75,
+      "root_cause_hit": 1.0,
+      "latency_ms": 11445.006000000001,
+      "citations": [
+        "metrics",
+        "config",
+        "deploy",
+        "rb-profile-current"
+      ],
+      "request_count": 3,
+      "failed": false
+    },
+    {
+      "mode": "single",
+      "case_id": "hidden-region-routing",
+      "coverage": 1.0,
+      "unsupported_claim_rate": 0.75,
+      "root_cause_hit": 1.0,
+      "latency_ms": 3678.805,
+      "citations": [
+        "metrics",
+        "routing",
+        "logs",
+        "rb-routing-current"
+      ],
+      "request_count": 1,
+      "failed": false
+    },
+    {
+      "mode": "parallel",
+      "case_id": "hidden-region-routing",
+      "coverage": 1.0,
+      "unsupported_claim_rate": 0.6,
+      "root_cause_hit": 1.0,
+      "latency_ms": 5377.3,
+      "citations": [
+        "metrics",
+        "routing",
+        "rb-routing-current",
+        "logs",
+        "rb-routing-current"
+      ],
+      "request_count": 2,
+      "failed": false
+    },
+    {
+      "mode": "parallel_verifier",
+      "case_id": "hidden-region-routing",
+      "coverage": 1.0,
+      "unsupported_claim_rate": 0.75,
+      "root_cause_hit": 1.0,
+      "latency_ms": 10595.501,
+      "citations": [
+        "metrics",
+        "routing",
+        "logs",
+        "rb-routing-current"
+      ],
+      "request_count": 3,
+      "failed": false
+    }
+  ]
+}
