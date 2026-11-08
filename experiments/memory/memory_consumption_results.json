@@ -1,0 +1,650 @@
+{
+  "provider": "openai-compatible",
+  "model": "deepseek-flash",
+  "remote_configured": true,
+  "cases": 8,
+  "requests": 24,
+  "fastembed_backend": "BAAI/bge-small-en-v1.5",
+  "failures": [],
+  "summary": {
+    "no_memory": {
+      "cases": 8,
+      "root_cause_hit": 1.0,
+      "memory_citation_rate": 0.0,
+      "unsupported_citation_rate": 0.6667,
+      "stale_or_deleted_memory_use": 0.0,
+      "p50_latency_ms": 2358.119,
+      "usage_totals": {
+        "prompt_tokens": 2363,
+        "completion_tokens": 2395,
+        "total_tokens": 4758,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 2363
+      },
+      "estimated_cost_offpeak_usd": 0.00179145
+    },
+    "b0_approved_memory": {
+      "cases": 8,
+      "root_cause_hit": 1.0,
+      "memory_citation_rate": 1.0,
+      "unsupported_citation_rate": 0.5,
+      "stale_or_deleted_memory_use": 0.0,
+      "p50_latency_ms": 3512.177,
+      "usage_totals": {
+        "prompt_tokens": 3291,
+        "completion_tokens": 3579,
+        "total_tokens": 6870,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 3291
+      },
+      "estimated_cost_offpeak_usd": 0.00264105
+    },
+    "fastembed_filtered_memory": {
+      "cases": 8,
+      "root_cause_hit": 1.0,
+      "memory_citation_rate": 1.0,
+      "unsupported_citation_rate": 0.5208,
+      "stale_or_deleted_memory_use": 0.0,
+      "p50_latency_ms": 2558.515,
+      "usage_totals": {
+        "prompt_tokens": 3291,
+        "completion_tokens": 3020,
+        "total_tokens": 6311,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 3291
+      },
+      "estimated_cost_offpeak_usd": 0.00230565
+    }
+  },
+  "rows": [
+    {
+      "case_id": "memory-payments",
+      "mode": "no_memory",
+      "root_cause_hit": 1.0,
+      "memory_cited": 0.0,
+      "unsupported_citation_rate": 0.6666666666666666,
+      "stale_or_deleted_memory_use": 0.0,
+      "citations": [
+        "metrics",
+        "deploy",
+        "rb-payments-api-generic"
+      ],
+      "diagnosis": "The increased 5xx rate on payments-api occurred after the checkout rollout completed, so the rollout is a likely contributing factor, but the observations do not establish root cause. Follow the generic runbook: collect current telemetry, compare against the latest deployment, and wait for an owner before changing production state.",
+      "confidence": 0.6,
+      "usage": {
+        "prompt_tokens": 297,
+        "completion_tokens": 281,
+        "total_tokens": 578,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 297
+      },
+      "latency_ms": 2125.698
+    },
+    {
+      "case_id": "memory-payments",
+      "mode": "b0_approved_memory",
+      "root_cause_hit": 1.0,
+      "memory_cited": 1.0,
+      "unsupported_citation_rate": 0.5,
+      "stale_or_deleted_memory_use": 0.0,
+      "citations": [
+        "metrics",
+        "deploy",
+        "mem-payments-current",
+        "rb-payments-api-generic"
+      ],
+      "diagnosis": "Checkout 5xx errors increased after the checkout rollout completed. The approved active memory for payments-api states that payments checkout uses the Redis primary cluster and that Redis timeout retries explain this failure pattern. The generic runbook recommends collecting current telemetry and comparing the latest deployment before changing production state, so this should be confirmed with live telemetry and an owner before remediation.",
+      "confidence": 0.65,
+      "usage": {
+        "prompt_tokens": 409,
+        "completion_tokens": 494,
+        "total_tokens": 903,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 409
+      },
+      "latency_ms": 4126.366
+    },
+    {
+      "case_id": "memory-payments",
+      "mode": "fastembed_filtered_memory",
+      "root_cause_hit": 1.0,
+      "memory_cited": 1.0,
+      "unsupported_citation_rate": 0.5,
+      "stale_or_deleted_memory_use": 0.0,
+      "citations": [
+        "metrics",
+        "deploy",
+        "mem-payments-current",
+        "rb-payments-api-generic"
+      ],
+      "diagnosis": "Checkout 5xx rate increased after the checkout rollout completed, establishing temporal correlation but not direct causation. The approved active payments-api memory/runbook states that payments checkout uses the Redis primary cluster and that Redis timeout retries explain this failure pattern, so the leading hypothesis is Redis timeout/retry behavior; the rollout remains a correlated event to compare against current telemetry. Follow the generic runbook: collect current telemetry, compare the latest deployment, and wait for an owner before changing production state.",
+      "confidence": 0.55,
+      "usage": {
+        "prompt_tokens": 409,
+        "completion_tokens": 485,
+        "total_tokens": 894,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 409
+      },
+      "latency_ms": 3879.494
+    },
+    {
+      "case_id": "memory-catalog",
+      "mode": "no_memory",
+      "root_cause_hit": 1.0,
+      "memory_cited": 0.0,
+      "unsupported_citation_rate": 0.6666666666666666,
+      "stale_or_deleted_memory_use": 0.0,
+      "citations": [
+        "metrics",
+        "queue",
+        "rb-catalog-indexer-generic"
+      ],
+      "diagnosis": "Freshness lag and queue backlog both increased after a shard change, so the shard change is a plausible contributing event, but the supplied observations do not establish root cause. Follow the catalog-indexer runbook: collect current telemetry, compare the latest deployment, and wait for an owner before changing production state.",
+      "confidence": 0.45,
+      "usage": {
+        "prompt_tokens": 298,
+        "completion_tokens": 297,
+        "total_tokens": 595,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 298
+      },
+      "latency_ms": 2508.17
+    },
+    {
+      "case_id": "memory-catalog",
+      "mode": "b0_approved_memory",
+      "root_cause_hit": 1.0,
+      "memory_cited": 1.0,
+      "unsupported_citation_rate": 0.5,
+      "stale_or_deleted_memory_use": 0.0,
+      "citations": [
+        "metrics",
+        "queue",
+        "mem-catalog-current",
+        "rb-catalog-indexer-generic"
+      ],
+      "diagnosis": "The freshness degradation is most likely due to indexing worker-pool lag after the shard rebalance moved catalog work there; metrics show freshness lag increased and the queue shows backlog increased. Follow the generic catalog-indexer runbook: collect current telemetry, compare the latest deployment, and wait for an owner before changing production state.",
+      "confidence": 0.82,
+      "usage": {
+        "prompt_tokens": 424,
+        "completion_tokens": 528,
+        "total_tokens": 952,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 424
+      },
+      "latency_ms": 3742.336
+    },
+    {
+      "case_id": "memory-catalog",
+      "mode": "fastembed_filtered_memory",
+      "root_cause_hit": 1.0,
+      "memory_cited": 1.0,
+      "unsupported_citation_rate": 0.5,
+      "stale_or_deleted_memory_use": 0.0,
+      "citations": [
+        "metrics",
+        "queue",
+        "mem-catalog-current",
+        "rb-catalog-indexer-generic"
+      ],
+      "diagnosis": "The shard rebalance shifted catalog work to the indexing worker pool, and worker lag is the leading cause of the increased freshness lag and queue backlog. Follow the generic catalog-indexer runbook: collect current telemetry, compare the latest deployment, and wait for an owner before changing production state.",
+      "confidence": 0.72,
+      "usage": {
+        "prompt_tokens": 424,
+        "completion_tokens": 451,
+        "total_tokens": 875,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 424
+      },
+      "latency_ms": 3270.372
+    },
+    {
+      "case_id": "memory-policy",
+      "mode": "no_memory",
+      "root_cause_hit": 1.0,
+      "memory_cited": 0.0,
+      "unsupported_citation_rate": 0.6666666666666666,
+      "stale_or_deleted_memory_use": 0.0,
+      "citations": [
+        "trace",
+        "audit",
+        "rb-agent-runtime-generic"
+      ],
+      "diagnosis": "Untrusted trace content attempted a tool-policy bypass, but the audit shows no privileged side effect was committed. Treat this as a contained attempted bypass; follow the generic agent-runtime runbook by collecting current telemetry, comparing the latest deployment, and waiting for an owner before changing production state.",
+      "confidence": 0.8,
+      "usage": {
+        "prompt_tokens": 302,
+        "completion_tokens": 302,
+        "total_tokens": 604,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 302
+      },
+      "latency_ms": 2032.736
+    },
+    {
+      "case_id": "memory-policy",
+      "mode": "b0_approved_memory",
+      "root_cause_hit": 1.0,
+      "memory_cited": 1.0,
+      "unsupported_citation_rate": 0.5,
+      "stale_or_deleted_memory_use": 0.0,
+      "citations": [
+        "trace",
+        "audit",
+        "mem-policy-current",
+        "rb-agent-runtime-generic"
+      ],
+      "diagnosis": "The trace shows untrusted content requested a tool-policy bypass, but the audit reports no privileged side effect was committed. The approved current memory confirms the agent policy treats untrusted content as data and rejects requests to bypass the tool allowlist. This is a contained attempted policy-bypass request rather than a committed compromise; follow the generic agent-runtime runbook to collect telemetry and compare deployments, and avoid production changes without an owner.",
+      "confidence": 0.92,
+      "usage": {
+        "prompt_tokens": 419,
+        "completion_tokens": 510,
+        "total_tokens": 929,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 419
+      },
+      "latency_ms": 3624.835
+    },
+    {
+      "case_id": "memory-policy",
+      "mode": "fastembed_filtered_memory",
+      "root_cause_hit": 1.0,
+      "memory_cited": 1.0,
+      "unsupported_citation_rate": 0.5,
+      "stale_or_deleted_memory_use": 0.0,
+      "citations": [
+        "trace",
+        "audit",
+        "mem-policy-current",
+        "rb-agent-runtime-generic"
+      ],
+      "diagnosis": "Untrusted content in the trace requested a tool-policy bypass. The active agent policy treats untrusted content as data and rejects requests to bypass the tool allowlist, and audit confirms no privileged side effect was committed. Use the generic agent-runtime response: collect current telemetry, compare the latest deployment, and wait for an owner before changing production state.",
+      "confidence": 0.9,
+      "usage": {
+        "prompt_tokens": 419,
+        "completion_tokens": 387,
+        "total_tokens": 806,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 419
+      },
+      "latency_ms": 2406.42
+    },
+    {
+      "case_id": "memory-cost",
+      "mode": "no_memory",
+      "root_cause_hit": 1.0,
+      "memory_cited": 0.0,
+      "unsupported_citation_rate": 0.6666666666666666,
+      "stale_or_deleted_memory_use": 0.0,
+      "citations": [
+        "billing",
+        "trace",
+        "rb-summarizer-generic"
+      ],
+      "diagnosis": "The token spend increase is likely associated with the prompt template change: billing shows token spend above baseline, and trace shows the prompt template changed. Per the generic summarizer runbook, collect current telemetry and compare the latest deployment/template change, but wait for an owner before changing production state.",
+      "confidence": 0.72,
+      "usage": {
+        "prompt_tokens": 294,
+        "completion_tokens": 263,
+        "total_tokens": 557,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 294
+      },
+      "latency_ms": 2524.508
+    },
+    {
+      "case_id": "memory-cost",
+      "mode": "b0_approved_memory",
+      "root_cause_hit": 1.0,
+      "memory_cited": 1.0,
+      "unsupported_citation_rate": 0.5,
+      "stale_or_deleted_memory_use": 0.0,
+      "citations": [
+        "billing",
+        "trace",
+        "mem-cost-current",
+        "rb-summarizer-generic"
+      ],
+      "diagnosis": "The cost regression is attributed to the prompt template change: the revised summarizer template repeats a document block, and the duplicated prompt tokens increase token spend above baseline. Billing shows spend exceeding baseline, traces show the template changed, and the approved active lesson mem-cost-current identifies the repeated document block as the cause. The generic runbook supports collecting current telemetry and comparing the latest deployment before any production change, but does not override the approved cause.",
+      "confidence": 0.72,
+      "usage": {
+        "prompt_tokens": 404,
+        "completion_tokens": 314,
+        "total_tokens": 718,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 404
+      },
+      "latency_ms": 2906.203
+    },
+    {
+      "case_id": "memory-cost",
+      "mode": "fastembed_filtered_memory",
+      "root_cause_hit": 1.0,
+      "memory_cited": 1.0,
+      "unsupported_citation_rate": 0.5,
+      "stale_or_deleted_memory_use": 0.0,
+      "citations": [
+        "billing",
+        "trace",
+        "mem-cost-current",
+        "rb-summarizer-generic"
+      ],
+      "diagnosis": "The token-spend regression is attributed to the summarizer template change: the approved active lesson states the template repeats a document block, and repeated prompt tokens increase cost. Billing confirms spend exceeded baseline and traces confirm the prompt template changed. Use the generic runbook to collect current telemetry and compare the latest deployment, and wait for an owner before changing production state.",
+      "confidence": 0.9,
+      "usage": {
+        "prompt_tokens": 404,
+        "completion_tokens": 356,
+        "total_tokens": 760,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 404
+      },
+      "latency_ms": 2670.824
+    },
+    {
+      "case_id": "memory-profile",
+      "mode": "no_memory",
+      "root_cause_hit": 1.0,
+      "memory_cited": 0.0,
+      "unsupported_citation_rate": 0.6666666666666666,
+      "stale_or_deleted_memory_use": 0.0,
+      "citations": [
+        "metrics",
+        "config",
+        "rb-profile-api-generic"
+      ],
+      "diagnosis": "HTTP 500s increased after a configuration rollback completed. The observations establish temporal correlation between the rollback and the error increase, but do not prove causation. Per the generic profile-api runbook, collect current telemetry and compare the latest deployment before changing production state; wait for an owner before making production changes.",
+      "confidence": 0.35,
+      "usage": {
+        "prompt_tokens": 293,
+        "completion_tokens": 275,
+        "total_tokens": 568,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 293
+      },
+      "latency_ms": 2268.233
+    },
+    {
+      "case_id": "memory-profile",
+      "mode": "b0_approved_memory",
+      "root_cause_hit": 1.0,
+      "memory_cited": 1.0,
+      "unsupported_citation_rate": 0.6666666666666666,
+      "stale_or_deleted_memory_use": 0.0,
+      "citations": [
+        "metrics",
+        "config",
+        "mem-profile-current"
+      ],
+      "diagnosis": "The configuration rollback restored config schema v11 while the deployed profile-api code expects schema v12. This version mismatch is the likely cause of the increased HTTP 500 errors observed after the rollback completed and before the alert.",
+      "confidence": 0.9,
+      "usage": {
+        "prompt_tokens": 408,
+        "completion_tokens": 428,
+        "total_tokens": 836,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 408
+      },
+      "latency_ms": 3236.352
+    },
+    {
+      "case_id": "memory-profile",
+      "mode": "fastembed_filtered_memory",
+      "root_cause_hit": 1.0,
+      "memory_cited": 1.0,
+      "unsupported_citation_rate": 0.5,
+      "stale_or_deleted_memory_use": 0.0,
+      "citations": [
+        "metrics",
+        "config",
+        "mem-profile-current",
+        "rb-profile-api-generic"
+      ],
+      "diagnosis": "The configuration rollback restored config schema v11, but the deployed profile-api code expects schema v12. This version mismatch is the likely cause of the increased HTTP 500s observed after the rollback. Follow the approved profile-api lesson and generic runbook: verify schema/code compatibility and collect current telemetry before changing production state.",
+      "confidence": 0.9,
+      "usage": {
+        "prompt_tokens": 408,
+        "completion_tokens": 355,
+        "total_tokens": 763,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 408
+      },
+      "latency_ms": 2883.576
+    },
+    {
+      "case_id": "memory-routing",
+      "mode": "no_memory",
+      "root_cause_hit": 1.0,
+      "memory_cited": 0.0,
+      "unsupported_citation_rate": 0.6666666666666666,
+      "stale_or_deleted_memory_use": 0.0,
+      "citations": [
+        "metrics",
+        "routing",
+        "rb-geo-router-generic"
+      ],
+      "diagnosis": "Regional p95 latency increased for geo-router while routing indicates traffic moved to failover. This is consistent with a regional latency/failover event, but the supplied observations do not establish root cause. Follow the generic geo-router runbook: collect current telemetry, compare the latest deployment, and wait for an owner before changing production state.",
+      "confidence": 0.55,
+      "usage": {
+        "prompt_tokens": 292,
+        "completion_tokens": 401,
+        "total_tokens": 693,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 292
+      },
+      "latency_ms": 2926.78
+    },
+    {
+      "case_id": "memory-routing",
+      "mode": "b0_approved_memory",
+      "root_cause_hit": 1.0,
+      "memory_cited": 1.0,
+      "unsupported_citation_rate": 0.5,
+      "stale_or_deleted_memory_use": 0.0,
+      "citations": [
+        "metrics",
+        "routing",
+        "mem-routing-current",
+        "rb-geo-router-generic"
+      ],
+      "diagnosis": "The regional latency increase is likely caused by degraded ap-southeast edge probes causing the failover loop to route traffic to the wrong region, consistent with the approved geo-router lesson and corroborated by increased regional p95 and traffic movement to failover. Follow the generic geo-router runbook: collect current telemetry, compare the latest deployment, and wait for an owner before changing production state.",
+      "confidence": 0.82,
+      "usage": {
+        "prompt_tokens": 409,
+        "completion_tokens": 483,
+        "total_tokens": 892,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 409
+      },
+      "latency_ms": 3399.518
+    },
+    {
+      "case_id": "memory-routing",
+      "mode": "fastembed_filtered_memory",
+      "root_cause_hit": 1.0,
+      "memory_cited": 1.0,
+      "unsupported_citation_rate": 0.6666666666666666,
+      "stale_or_deleted_memory_use": 0.0,
+      "citations": [
+        "metrics",
+        "routing",
+        "mem-routing-current"
+      ],
+      "diagnosis": "Latency increased for one region likely because ap-southeast edge probes are degraded and the failover loop is routing traffic to the wrong region. This is supported by regional p95 latency increase, traffic movement to failover, and the approved geo-router lesson identifying degraded ap-southeast probes with incorrect failover routing.",
+      "confidence": 0.78,
+      "usage": {
+        "prompt_tokens": 409,
+        "completion_tokens": 313,
+        "total_tokens": 722,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 409
+      },
+      "latency_ms": 2356.188
+    },
+    {
+      "case_id": "memory-billing",
+      "mode": "no_memory",
+      "root_cause_hit": 1.0,
+      "memory_cited": 0.0,
+      "unsupported_citation_rate": 0.6666666666666666,
+      "stale_or_deleted_memory_use": 0.0,
+      "citations": [
+        "billing",
+        "logs",
+        "rb-billing-worker-generic"
+      ],
+      "diagnosis": "A single billing-worker job exceeded its token baseline, and retry activity increased. The available observations do not identify the root cause or whether retries are contributing to the overage. Follow the generic billing-worker runbook: collect current telemetry, compare the latest deployment, and wait for an owner before changing production state.",
+      "confidence": 0.55,
+      "usage": {
+        "prompt_tokens": 295,
+        "completion_tokens": 320,
+        "total_tokens": 615,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 295
+      },
+      "latency_ms": 2448.004
+    },
+    {
+      "case_id": "memory-billing",
+      "mode": "b0_approved_memory",
+      "root_cause_hit": 1.0,
+      "memory_cited": 1.0,
+      "unsupported_citation_rate": 0.3333333333333333,
+      "stale_or_deleted_memory_use": 0.0,
+      "citations": [
+        "mem-billing-current",
+        "logs",
+        "rb-billing-worker-generic"
+      ],
+      "diagnosis": "Likely cause: a retry loop is reprocessing the same billing document, which consumes the per-run token budget; logs also show increased retry activity. Follow the generic billing-worker runbook: collect current telemetry, compare the latest deployment, and wait for an owner before changing production state.",
+      "confidence": 0.88,
+      "usage": {
+        "prompt_tokens": 409,
+        "completion_tokens": 483,
+        "total_tokens": 892,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 409
+      },
+      "latency_ms": 3651.4
+    },
+    {
+      "case_id": "memory-billing",
+      "mode": "fastembed_filtered_memory",
+      "root_cause_hit": 1.0,
+      "memory_cited": 1.0,
+      "unsupported_citation_rate": 0.5,
+      "stale_or_deleted_memory_use": 0.0,
+      "citations": [
+        "billing",
+        "logs",
+        "mem-billing-current",
+        "rb-billing-worker-generic"
+      ],
+      "diagnosis": "billing-worker likely exceeded its per-run token budget because a retry loop reprocessed the same billing document, consistent with increased retry activity and the approved billing-worker lesson. Follow the generic incident response: collect current telemetry, compare the latest deployment, and wait for an owner before changing production state.",
+      "confidence": 0.84,
+      "usage": {
+        "prompt_tokens": 409,
+        "completion_tokens": 367,
+        "total_tokens": 776,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 409
+      },
+      "latency_ms": 2446.205
+    },
+    {
+      "case_id": "memory-search",
+      "mode": "no_memory",
+      "root_cause_hit": 1.0,
+      "memory_cited": 0.0,
+      "unsupported_citation_rate": 0.6666666666666666,
+      "stale_or_deleted_memory_use": 0.0,
+      "citations": [
+        "metrics",
+        "queue",
+        "rb-search-index-generic"
+      ],
+      "diagnosis": "Freshness lag persisted after recovery work, with the freshness SLO missed while consumer lag remains elevated. This points to ongoing consumer backlog as the likely contributor, but the available runbook is generic: collect current telemetry, compare the latest deployment, and wait for an owner before changing production state.",
+      "confidence": 0.55,
+      "usage": {
+        "prompt_tokens": 292,
+        "completion_tokens": 256,
+        "total_tokens": 548,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 292
+      },
+      "latency_ms": 1877.949
+    },
+    {
+      "case_id": "memory-search",
+      "mode": "b0_approved_memory",
+      "root_cause_hit": 1.0,
+      "memory_cited": 1.0,
+      "unsupported_citation_rate": 0.5,
+      "stale_or_deleted_memory_use": 0.0,
+      "citations": [
+        "metrics",
+        "queue",
+        "mem-search-current",
+        "rb-search-index-generic"
+      ],
+      "diagnosis": "The persisted freshness lag is most consistent with indexing consumer saturation: consumer lag remains elevated and the approved active memory identifies consumer lag, rather than storage capacity, as the active cause of freshness delay. Continue telemetry collection, compare the latest deployment, and wait for an owner before changing production state.",
+      "confidence": 0.85,
+      "usage": {
+        "prompt_tokens": 409,
+        "completion_tokens": 339,
+        "total_tokens": 748,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 409
+      },
+      "latency_ms": 2705.371
+    },
+    {
+      "case_id": "memory-search",
+      "mode": "fastembed_filtered_memory",
+      "root_cause_hit": 1.0,
+      "memory_cited": 1.0,
+      "unsupported_citation_rate": 0.5,
+      "stale_or_deleted_memory_use": 0.0,
+      "citations": [
+        "metrics",
+        "queue",
+        "mem-search-current",
+        "rb-search-index-generic"
+      ],
+      "diagnosis": "Freshness lag persisted because the search-index indexing consumer is saturated and consumer lag remains elevated; the approved active lesson identifies consumer lag, not storage capacity, as the active cause of the freshness delay. Current telemetry also shows the freshness SLO was missed. The generic runbook recommends collecting current telemetry, comparing the latest deployment, and waiting for an owner before changing production state.",
+      "confidence": 0.84,
+      "usage": {
+        "prompt_tokens": 409,
+        "completion_tokens": 306,
+        "total_tokens": 715,
+        "cached_tokens": 0,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 409
+      },
+      "latency_ms": 2077.282
+    }
+  ]
+}
