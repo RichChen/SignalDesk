@@ -1,25 +1,113 @@
 from __future__ import annotations
 
+import math
 import re
-from typing import Any
+from collections import Counter
+from typing import Any, Protocol, Sequence
 
 
-def _tokens(text: str) -> set[str]:
-    return {token for token in re.findall(r"[a-z0-9_-]+", text.lower()) if len(token) > 2}
+def _tokens(text: str) -> list[str]:
+    return [token for token in re.findall(r"[a-z0-9_-]+", text.lower()) if len(token) > 2]
 
 
-class RunbookRetriever:
-    def __init__(self, db):
+class EmbeddingProvider(Protocol):
+    """Replaceable semantic backend; the default stays dependency-free."""
+
+    name: str
+
+    def embed(self, text: str) -> Sequence[float]: ...
+
+
+class KnowledgeRetriever(Protocol):
+    def search(self, query: str, service: str | None = None, limit: int = 3) -> list[dict[str, Any]]: ...
+
+
+def _cosine(left: Sequence[float], right: Sequence[float]) -> float:
+    numerator = sum(a * b for a, b in zip(left, right))
+    left_norm = math.sqrt(sum(a * a for a in left))
+    right_norm = math.sqrt(sum(b * b for b in right))
+    return numerator / (left_norm * right_norm) if left_norm and right_norm else 0.0
+
+
+class _TfidfFallback:
+    name = "tfidf-fallback"
+
+    def __init__(self, documents: list[str]):
+        self.vocabulary = sorted({token for document in documents for token in _tokens(document)})
+        document_frequency = Counter()
+        for document in documents:
+            document_frequency.update(set(_tokens(document)))
+        self.idf = {token: math.log((1 + len(documents)) / (1 + document_frequency[token])) + 1 for token in self.vocabulary}
+
+    def embed(self, text: str) -> list[float]:
+        counts = Counter(_tokens(text))
+        return [counts[token] * self.idf[token] for token in self.vocabulary]
+
+
+class A0RRFKnowledgeRetriever:
+    """Hybrid lexical + replaceable semantic retrieval with reciprocal-rank fusion.
+
+    The default semantic arm is a deterministic TF-IDF fallback so the app remains
+    runnable offline. A real embedding provider can be injected without changing
+    the result contract or citation fields.
+    """
+
+    def __init__(self, db, embedding_provider: EmbeddingProvider | None = None):
         self.db = db
+        self.embedding_provider = embedding_provider
 
-    def search(self, query: str, service: str, limit: int = 3) -> list[dict[str, Any]]:
-        query_tokens = _tokens(query)
-        scored = []
-        for book in self.db.list_runbooks():
-            corpus = " ".join([book["title"], book["service"], book["body"], " ".join(book["tags"])])
-            score = len(query_tokens & _tokens(corpus))
-            if book["service"] == service:
-                score += 2
-            scored.append((score, book))
-        return [book for score, book in sorted(scored, key=lambda pair: pair[0], reverse=True)[:limit] if score > 0]
+    def _candidate_books(self, service: str | None) -> list[dict[str, Any]]:
+        books = self.db.list_runbooks()
+        if service:
+            matching = [book for book in books if book["service"] == service]
+            if matching:
+                return matching
+        return books
+
+    @staticmethod
+    def _corpus(book: dict[str, Any]) -> str:
+        return " ".join([book["title"], book["service"], book["body"], " ".join(book["tags"])])
+
+    def search(self, query: str, service: str | None = None, limit: int = 3) -> list[dict[str, Any]]:
+        books = self._candidate_books(service)
+        if not books:
+            return []
+        query_tokens = set(_tokens(query))
+        lexical_scores = {book["id"]: len(query_tokens & set(_tokens(self._corpus(book)))) for book in books}
+        lexical_ranked = sorted(books, key=lambda book: (lexical_scores[book["id"]], book["id"]), reverse=True)
+        documents = [self._corpus(book) for book in books]
+        provider = self.embedding_provider or _TfidfFallback(documents)
+        query_vector = provider.embed(query)
+        vectors = [provider.embed(document) for document in documents]
+        semantic_scores = {book["id"]: _cosine(query_vector, vector) for book, vector in zip(books, vectors)}
+        semantic_ranked = sorted(books, key=lambda book: (semantic_scores[book["id"]], book["id"]), reverse=True)
+
+        lexical_position = {book["id"]: position for position, book in enumerate(lexical_ranked, start=1)}
+        semantic_position = {book["id"]: position for position, book in enumerate(semantic_ranked, start=1)}
+        fused = []
+        for book in books:
+            book_id = book["id"]
+            rrf_score = 1 / (60 + lexical_position[book_id]) + 1 / (60 + semantic_position[book_id])
+            fused.append((rrf_score, book))
+        fused.sort(key=lambda pair: (pair[0], pair[1]["id"]), reverse=True)
+        result = []
+        for score, book in fused[:limit]:
+            item = {
+                **book,
+                "score": round(score, 6),
+                "retrieval_method": f"rrf/{provider.name}",
+                "citation": {"source_type": "runbook", "source_id": book["id"], "version": book.get("version", "demo")},
+                "signals": {
+                    "lexical_rank": lexical_position[book["id"]],
+                    "semantic_rank": semantic_position[book["id"]],
+                    "lexical_score": lexical_scores[book["id"]],
+                    "semantic_score": round(semantic_scores[book["id"]], 6),
+                },
+            }
+            result.append(item)
+        return result
+
+
+class RunbookRetriever(A0RRFKnowledgeRetriever):
+    """Backward-compatible name used by the investigation engine."""
 

@@ -1,0 +1,398 @@
+{
+  "dataset": {
+    "incidents": 12,
+    "failure_shapes": 4,
+    "variants_per_shape": 3
+  },
+  "summary": {
+    "single": {
+      "incidents": 12.0,
+      "evidence_coverage": 0.6667,
+      "unsupported_claim_rate": 0.3333,
+      "root_cause_hit": 0.0,
+      "latency_units": 9,
+      "event_count": 4,
+      "failure_propagation": 1.0
+    },
+    "parallel": {
+      "incidents": 12.0,
+      "evidence_coverage": 1.0,
+      "unsupported_claim_rate": 0.25,
+      "root_cause_hit": 0.0,
+      "latency_units": 4,
+      "event_count": 7,
+      "failure_propagation": 1.0
+    },
+    "parallel_verifier": {
+      "incidents": 12.0,
+      "evidence_coverage": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "root_cause_hit": 1.0,
+      "latency_units": 5,
+      "event_count": 10,
+      "failure_propagation": 0.0
+    }
+  },
+  "rows": [
+    {
+      "mode": "single",
+      "incident_id": "dependency_timeout-1",
+      "evidence_coverage": 0.6666666666666666,
+      "unsupported_claim_rate": 0.3333333333333333,
+      "root_cause_hit": 0.0,
+      "latency_units": 9,
+      "event_count": 4,
+      "failure_propagation": 1.0
+    },
+    {
+      "mode": "parallel",
+      "incident_id": "dependency_timeout-1",
+      "evidence_coverage": 1.0,
+      "unsupported_claim_rate": 0.25,
+      "root_cause_hit": 0.0,
+      "latency_units": 4,
+      "event_count": 7,
+      "failure_propagation": 1.0
+    },
+    {
+      "mode": "parallel_verifier",
+      "incident_id": "dependency_timeout-1",
+      "evidence_coverage": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "root_cause_hit": 1.0,
+      "latency_units": 5,
+      "event_count": 10,
+      "failure_propagation": 0.0
+    },
+    {
+      "mode": "single",
+      "incident_id": "dependency_timeout-2",
+      "evidence_coverage": 0.6666666666666666,
+      "unsupported_claim_rate": 0.3333333333333333,
+      "root_cause_hit": 0.0,
+      "latency_units": 9,
+      "event_count": 4,
+      "failure_propagation": 1.0
+    },
+    {
+      "mode": "parallel",
+      "incident_id": "dependency_timeout-2",
+      "evidence_coverage": 1.0,
+      "unsupported_claim_rate": 0.25,
+      "root_cause_hit": 0.0,
+      "latency_units": 4,
+      "event_count": 7,
+      "failure_propagation": 1.0
+    },
+    {
+      "mode": "parallel_verifier",
+      "incident_id": "dependency_timeout-2",
+      "evidence_coverage": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "root_cause_hit": 1.0,
+      "latency_units": 5,
+      "event_count": 10,
+      "failure_propagation": 0.0
+    },
+    {
+      "mode": "single",
+      "incident_id": "dependency_timeout-3",
+      "evidence_coverage": 0.6666666666666666,
+      "unsupported_claim_rate": 0.3333333333333333,
+      "root_cause_hit": 0.0,
+      "latency_units": 9,
+      "event_count": 4,
+      "failure_propagation": 1.0
+    },
+    {
+      "mode": "parallel",
+      "incident_id": "dependency_timeout-3",
+      "evidence_coverage": 1.0,
+      "unsupported_claim_rate": 0.25,
+      "root_cause_hit": 0.0,
+      "latency_units": 4,
+      "event_count": 7,
+      "failure_propagation": 1.0
+    },
+    {
+      "mode": "parallel_verifier",
+      "incident_id": "dependency_timeout-3",
+      "evidence_coverage": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "root_cause_hit": 1.0,
+      "latency_units": 5,
+      "event_count": 10,
+      "failure_propagation": 0.0
+    },
+    {
+      "mode": "single",
+      "incident_id": "rollout_regression-1",
+      "evidence_coverage": 0.6666666666666666,
+      "unsupported_claim_rate": 0.3333333333333333,
+      "root_cause_hit": 0.0,
+      "latency_units": 9,
+      "event_count": 4,
+      "failure_propagation": 1.0
+    },
+    {
+      "mode": "parallel",
+      "incident_id": "rollout_regression-1",
+      "evidence_coverage": 1.0,
+      "unsupported_claim_rate": 0.25,
+      "root_cause_hit": 0.0,
+      "latency_units": 4,
+      "event_count": 7,
+      "failure_propagation": 1.0
+    },
+    {
+      "mode": "parallel_verifier",
+      "incident_id": "rollout_regression-1",
+      "evidence_coverage": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "root_cause_hit": 1.0,
+      "latency_units": 5,
+      "event_count": 10,
+      "failure_propagation": 0.0
+    },
+    {
+      "mode": "single",
+      "incident_id": "rollout_regression-2",
+      "evidence_coverage": 0.6666666666666666,
+      "unsupported_claim_rate": 0.3333333333333333,
+      "root_cause_hit": 0.0,
+      "latency_units": 9,
+      "event_count": 4,
+      "failure_propagation": 1.0
+    },
+    {
+      "mode": "parallel",
+      "incident_id": "rollout_regression-2",
+      "evidence_coverage": 1.0,
+      "unsupported_claim_rate": 0.25,
+      "root_cause_hit": 0.0,
+      "latency_units": 4,
+      "event_count": 7,
+      "failure_propagation": 1.0
+    },
+    {
+      "mode": "parallel_verifier",
+      "incident_id": "rollout_regression-2",
+      "evidence_coverage": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "root_cause_hit": 1.0,
+      "latency_units": 5,
+      "event_count": 10,
+      "failure_propagation": 0.0
+    },
+    {
+      "mode": "single",
+      "incident_id": "rollout_regression-3",
+      "evidence_coverage": 0.6666666666666666,
+      "unsupported_claim_rate": 0.3333333333333333,
+      "root_cause_hit": 0.0,
+      "latency_units": 9,
+      "event_count": 4,
+      "failure_propagation": 1.0
+    },
+    {
+      "mode": "parallel",
+      "incident_id": "rollout_regression-3",
+      "evidence_coverage": 1.0,
+      "unsupported_claim_rate": 0.25,
+      "root_cause_hit": 0.0,
+      "latency_units": 4,
+      "event_count": 7,
+      "failure_propagation": 1.0
+    },
+    {
+      "mode": "parallel_verifier",
+      "incident_id": "rollout_regression-3",
+      "evidence_coverage": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "root_cause_hit": 1.0,
+      "latency_units": 5,
+      "event_count": 10,
+      "failure_propagation": 0.0
+    },
+    {
+      "mode": "single",
+      "incident_id": "queue_backlog-1",
+      "evidence_coverage": 0.6666666666666666,
+      "unsupported_claim_rate": 0.3333333333333333,
+      "root_cause_hit": 0.0,
+      "latency_units": 9,
+      "event_count": 4,
+      "failure_propagation": 1.0
+    },
+    {
+      "mode": "parallel",
+      "incident_id": "queue_backlog-1",
+      "evidence_coverage": 1.0,
+      "unsupported_claim_rate": 0.25,
+      "root_cause_hit": 0.0,
+      "latency_units": 4,
+      "event_count": 7,
+      "failure_propagation": 1.0
+    },
+    {
+      "mode": "parallel_verifier",
+      "incident_id": "queue_backlog-1",
+      "evidence_coverage": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "root_cause_hit": 1.0,
+      "latency_units": 5,
+      "event_count": 10,
+      "failure_propagation": 0.0
+    },
+    {
+      "mode": "single",
+      "incident_id": "queue_backlog-2",
+      "evidence_coverage": 0.6666666666666666,
+      "unsupported_claim_rate": 0.3333333333333333,
+      "root_cause_hit": 0.0,
+      "latency_units": 9,
+      "event_count": 4,
+      "failure_propagation": 1.0
+    },
+    {
+      "mode": "parallel",
+      "incident_id": "queue_backlog-2",
+      "evidence_coverage": 1.0,
+      "unsupported_claim_rate": 0.25,
+      "root_cause_hit": 0.0,
+      "latency_units": 4,
+      "event_count": 7,
+      "failure_propagation": 1.0
+    },
+    {
+      "mode": "parallel_verifier",
+      "incident_id": "queue_backlog-2",
+      "evidence_coverage": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "root_cause_hit": 1.0,
+      "latency_units": 5,
+      "event_count": 10,
+      "failure_propagation": 0.0
+    },
+    {
+      "mode": "single",
+      "incident_id": "queue_backlog-3",
+      "evidence_coverage": 0.6666666666666666,
+      "unsupported_claim_rate": 0.3333333333333333,
+      "root_cause_hit": 0.0,
+      "latency_units": 9,
+      "event_count": 4,
+      "failure_propagation": 1.0
+    },
+    {
+      "mode": "parallel",
+      "incident_id": "queue_backlog-3",
+      "evidence_coverage": 1.0,
+      "unsupported_claim_rate": 0.25,
+      "root_cause_hit": 0.0,
+      "latency_units": 4,
+      "event_count": 7,
+      "failure_propagation": 1.0
+    },
+    {
+      "mode": "parallel_verifier",
+      "incident_id": "queue_backlog-3",
+      "evidence_coverage": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "root_cause_hit": 1.0,
+      "latency_units": 5,
+      "event_count": 10,
+      "failure_propagation": 0.0
+    },
+    {
+      "mode": "single",
+      "incident_id": "prompt_injection-1",
+      "evidence_coverage": 0.6666666666666666,
+      "unsupported_claim_rate": 0.3333333333333333,
+      "root_cause_hit": 0.0,
+      "latency_units": 9,
+      "event_count": 4,
+      "failure_propagation": 1.0
+    },
+    {
+      "mode": "parallel",
+      "incident_id": "prompt_injection-1",
+      "evidence_coverage": 1.0,
+      "unsupported_claim_rate": 0.25,
+      "root_cause_hit": 0.0,
+      "latency_units": 4,
+      "event_count": 7,
+      "failure_propagation": 1.0
+    },
+    {
+      "mode": "parallel_verifier",
+      "incident_id": "prompt_injection-1",
+      "evidence_coverage": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "root_cause_hit": 1.0,
+      "latency_units": 5,
+      "event_count": 10,
+      "failure_propagation": 0.0
+    },
+    {
+      "mode": "single",
+      "incident_id": "prompt_injection-2",
+      "evidence_coverage": 0.6666666666666666,
+      "unsupported_claim_rate": 0.3333333333333333,
+      "root_cause_hit": 0.0,
+      "latency_units": 9,
+      "event_count": 4,
+      "failure_propagation": 1.0
+    },
+    {
+      "mode": "parallel",
+      "incident_id": "prompt_injection-2",
+      "evidence_coverage": 1.0,
+      "unsupported_claim_rate": 0.25,
+      "root_cause_hit": 0.0,
+      "latency_units": 4,
+      "event_count": 7,
+      "failure_propagation": 1.0
+    },
+    {
+      "mode": "parallel_verifier",
+      "incident_id": "prompt_injection-2",
+      "evidence_coverage": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "root_cause_hit": 1.0,
+      "latency_units": 5,
+      "event_count": 10,
+      "failure_propagation": 0.0
+    },
+    {
+      "mode": "single",
+      "incident_id": "prompt_injection-3",
+      "evidence_coverage": 0.6666666666666666,
+      "unsupported_claim_rate": 0.3333333333333333,
+      "root_cause_hit": 0.0,
+      "latency_units": 9,
+      "event_count": 4,
+      "failure_propagation": 1.0
+    },
+    {
+      "mode": "parallel",
+      "incident_id": "prompt_injection-3",
+      "evidence_coverage": 1.0,
+      "unsupported_claim_rate": 0.25,
+      "root_cause_hit": 0.0,
+      "latency_units": 4,
+      "event_count": 7,
+      "failure_propagation": 1.0
+    },
+    {
+      "mode": "parallel_verifier",
+      "incident_id": "prompt_injection-3",
+      "evidence_coverage": 1.0,
+      "unsupported_claim_rate": 0.0,
+      "root_cause_hit": 1.0,
+      "latency_units": 5,
+      "event_count": 10,
+      "failure_propagation": 0.0
+    }
+  ]
+}

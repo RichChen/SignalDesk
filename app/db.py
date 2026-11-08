@@ -93,6 +93,19 @@ class Database:
                     body TEXT NOT NULL,
                     tags_json TEXT NOT NULL
                 );
+                CREATE TABLE IF NOT EXISTS memories (
+                    id TEXT PRIMARY KEY,
+                    content TEXT NOT NULL,
+                    service TEXT,
+                    status TEXT NOT NULL,
+                    source_event TEXT NOT NULL,
+                    effective_at TEXT NOT NULL,
+                    confidence REAL NOT NULL,
+                    supersedes_id TEXT,
+                    created_at TEXT NOT NULL,
+                    updated_at TEXT NOT NULL,
+                    tombstoned_at TEXT
+                );
                 """
             )
 
@@ -259,4 +272,42 @@ class Database:
             item["tags"] = json.loads(item.pop("tags_json"))
             result.append(item)
         return result
+
+    def create_memory(self, memory: dict[str, Any]) -> None:
+        with self._lock, self.connect() as conn:
+            conn.execute(
+                """INSERT INTO memories
+                (id,content,service,status,source_event,effective_at,confidence,supersedes_id,created_at,updated_at,tombstoned_at)
+                VALUES (?,?,?,?,?,?,?,?,?,?,?)""",
+                (memory["id"], memory["content"], memory.get("service"), memory["status"], memory["source_event"], memory["effective_at"], memory["confidence"], memory.get("supersedes_id"), memory["created_at"], memory["updated_at"], memory.get("tombstoned_at")),
+            )
+
+    def get_memory(self, memory_id: str) -> dict[str, Any] | None:
+        with self._lock, self.connect() as conn:
+            row = conn.execute("SELECT * FROM memories WHERE id = ?", (memory_id,)).fetchone()
+        return self._row(row)
+
+    def list_memories(self, status: str | None = None, service: str | None = None) -> list[dict[str, Any]]:
+        query = "SELECT * FROM memories WHERE 1 = 1"
+        params: list[Any] = []
+        if status:
+            query += " AND status = ?"
+            params.append(status)
+        if service:
+            query += " AND (service = ? OR service IS NULL)"
+            params.append(service)
+        query += " ORDER BY effective_at DESC, created_at DESC"
+        with self._lock, self.connect() as conn:
+            rows = conn.execute(query, params).fetchall()
+        return [dict(row) for row in rows]
+
+    def update_memory_status(self, memory_id: str, status: str) -> dict[str, Any]:
+        now = utc_now()
+        tombstoned_at = now if status == "tombstone" else None
+        with self._lock, self.connect() as conn:
+            conn.execute("UPDATE memories SET status = ?, updated_at = ?, tombstoned_at = ? WHERE id = ?", (status, now, tombstoned_at, memory_id))
+            row = conn.execute("SELECT * FROM memories WHERE id = ?", (memory_id,)).fetchone()
+        if not row:
+            raise KeyError(memory_id)
+        return dict(row)
 

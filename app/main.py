@@ -3,7 +3,7 @@ from __future__ import annotations
 import asyncio
 import json
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 from fastapi import BackgroundTasks, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -16,6 +16,9 @@ from .agentops import ingest_agent_trace
 from .db import Database
 from .demo import seed_demo
 from .investigator import InvestigationEngine
+from .memory import MemoryService
+from .multiagent import MultiSpecialistService
+from .retrieval import A0RRFKnowledgeRetriever
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -23,6 +26,9 @@ FRONTEND_DIR = BASE_DIR / "frontend"
 db = Database(settings.db_path)
 seed_demo(db)
 engine = InvestigationEngine(db)
+knowledge = A0RRFKnowledgeRetriever(db)
+memories = MemoryService(db)
+specialists = MultiSpecialistService(db)
 
 app = FastAPI(title="SignalDesk", version="0.1.0", description="Evidence-first incident response copilot")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
@@ -53,6 +59,19 @@ class AgentTraceIn(BaseModel):
     provider: str = "unknown"
     model: str = "unknown"
     events: list[TraceEventIn]
+
+
+class MemoryIn(BaseModel):
+    content: str
+    source_event: str
+    effective_at: str | None = None
+    service: str | None = None
+    confidence: float = Field(default=0.5, ge=0, le=1)
+    supersedes_id: str | None = None
+
+
+class MemoryTransitionIn(BaseModel):
+    status: Literal["candidate", "verified", "approved", "active", "superseded", "tombstone"]
 
 
 @app.get("/", include_in_schema=False)
@@ -95,6 +114,41 @@ def ingest_trace(body: AgentTraceIn) -> dict[str, Any]:
     return ingest_agent_trace(db, body.model_dump())
 
 
+@app.get("/api/knowledge/search")
+def search_knowledge(q: str, service: str | None = None, limit: int = 3) -> dict[str, Any]:
+    if not q.strip():
+        raise HTTPException(400, "q must not be empty")
+    if not 1 <= limit <= 20:
+        raise HTTPException(400, "limit must be between 1 and 20")
+    return {"query": q, "service": service, "retrieval": "a0-rrf/tfidf-fallback", "results": knowledge.search(q, service, limit)}
+
+
+@app.post("/api/memories", status_code=201)
+def create_memory(body: MemoryIn) -> dict[str, Any]:
+    try:
+        return memories.create(**body.model_dump())
+    except ValueError as exc:
+        raise HTTPException(400, str(exc))
+
+
+@app.get("/api/memories")
+def list_memories(status: str | None = None, service: str | None = None) -> list[dict[str, Any]]:
+    try:
+        return memories.list(status=status, service=service)
+    except ValueError as exc:
+        raise HTTPException(400, str(exc))
+
+
+@app.post("/api/memories/{memory_id}/transition")
+def transition_memory(memory_id: str, body: MemoryTransitionIn) -> dict[str, Any]:
+    try:
+        return memories.transition(memory_id, body.status)
+    except KeyError:
+        raise HTTPException(404, "memory not found")
+    except ValueError as exc:
+        raise HTTPException(400, str(exc))
+
+
 @app.get("/api/incidents/{incident_id}")
 def get_incident(incident_id: str) -> dict[str, Any]:
     incident = db.get_incident(incident_id)
@@ -121,6 +175,14 @@ def investigate(incident_id: str, background_tasks: BackgroundTasks) -> dict[str
     except KeyError:
         raise HTTPException(404, "incident not found")
     return run
+
+
+@app.post("/api/incidents/{incident_id}/investigate/specialists")
+def investigate_specialists(incident_id: str) -> dict[str, Any]:
+    try:
+        return specialists.run(incident_id)
+    except KeyError:
+        raise HTTPException(404, "incident not found")
 
 
 @app.get("/api/runs/{run_id}")

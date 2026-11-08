@@ -1,0 +1,23 @@
+{
+  "dataset": {
+    "incidents": 30,
+    "base_queries": 60,
+    "temporal_probes": 20,
+    "updates": 10
+  },
+  "no_memory": {
+    "factual_hit": 0.0,
+    "p50_latency_ms": 0.0002
+  },
+  "b0": {
+    "factual_hit": 1.0,
+    "time_consistency": 1.0,
+    "conflict_resolution": 1.0,
+    "deletion_residual": 0,
+    "p50_latency_ms": 0.0162
+  },
+  "notes": [
+    "Synthetic deterministic experiment; no model or external service used.",
+    "A real memory decision still needs noisy paraphrase, OOD and larger-scale evaluation."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "bm25": {
+    "queries": 60,
+    "recall_at_5": 0.6667,
+    "mrr": 0.5833,
+    "citation_precision_at_5": 0.1333,
+    "root_cause_hit_at_1": 0.5,
+    "p50_latency_ms": 0.2514,
+    "p95_latency_ms": 0.3032
+  },
+  "a0_rrf": {
+    "queries": 60,
+    "recall_at_5": 1.0,
+    "mrr": 0.8333,
+    "citation_precision_at_5": 0.2,
+    "root_cause_hit_at_1": 0.6667,
+    "p50_latency_ms": 0.218,
+    "p95_latency_ms": 0.2585
+  }
+}
