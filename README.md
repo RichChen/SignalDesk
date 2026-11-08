@@ -8,7 +8,7 @@ This is intentionally a product-shaped third project, rather than another coding
 
 ## Why this project
 
-Your existing work focuses on training and evaluating coding agents. EchoMind already covers conversational routing, memory, knowledge retrieval, and evaluation for a support-shaped domain. SignalDesk moves into an operations workflow where an agent must gather evidence, explain uncertainty, preserve a timeline, and stop before making a risky change.
+Your existing work focuses on training and evaluating coding agents. SignalDesk adds the missing application layer: a real operational workflow where an agent must gather evidence, use an evolving knowledge base, explain uncertainty, preserve a timeline, and stop before making a risky change. It is not a replacement for RAG or memory; those are core product capabilities when they improve grounding and cross-incident learning.
 
 The design borrows public patterns from projects such as [Smokejumper](https://github.com/artinrexhepii/smokejumper), [Incident Commander](https://github.com/giammbo/incident-commander), and [Opsrun](https://github.com/Leo-Galli/opsrun), while keeping this repository self-contained and independently implemented.
 
@@ -80,7 +80,7 @@ flowchart LR
 The application is split into small seams so real integrations can replace the demo adapters without changing the workflow:
 
 - `app/telemetry.py` — health, logs, and deploy adapters.
-- `app/retrieval.py` — lexical runbook retrieval now, embedding/pgvector later.
+- `app/retrieval.py` — the current transparent retrieval baseline; the production path is hybrid BM25 + embeddings + metadata filters + reranking with citations.
 - `app/investigator.py` — explicit investigation state machine and evidence emission.
 - `app/db.py` — durable incidents, runs, timeline events, evidence, and approvals.
 - `app/main.py` — FastAPI transport, SSE trace, and static dashboard hosting.
