@@ -1,0 +1,94 @@
+{
+  "backend": "char-tfidf",
+  "counts": {
+    "exact": 100,
+    "paraphrase": 200,
+    "conflict": 100,
+    "deletion": 100,
+    "ood": 100
+  },
+  "categories": {
+    "exact": {
+      "b0": {
+        "hit_rate": 1.0,
+        "none_rate": null,
+        "false_positive_rate": 0.0,
+        "p50_ms": 0.286041
+      },
+      "char_tfidf": {
+        "hit_rate": 1.0,
+        "none_rate": null,
+        "false_positive_rate": 0.0,
+        "p50_ms": 0.396924,
+        "p95_ms": 0.396924,
+        "ood_score_p50": null
+      }
+    },
+    "paraphrase": {
+      "b0": {
+        "hit_rate": 0.0,
+        "none_rate": null,
+        "false_positive_rate": 0.0,
+        "p50_ms": 0.266094
+      },
+      "char_tfidf": {
+        "hit_rate": 1.0,
+        "none_rate": null,
+        "false_positive_rate": 0.0,
+        "p50_ms": 0.133775,
+        "p95_ms": 0.133775,
+        "ood_score_p50": null
+      }
+    },
+    "conflict": {
+      "b0": {
+        "hit_rate": 1.0,
+        "none_rate": null,
+        "false_positive_rate": 0.0,
+        "p50_ms": 0.284192
+      },
+      "char_tfidf": {
+        "hit_rate": 1.0,
+        "none_rate": null,
+        "false_positive_rate": 0.0,
+        "p50_ms": 0.117262,
+        "p95_ms": 0.117262,
+        "ood_score_p50": null
+      }
+    },
+    "deletion": {
+      "b0": {
+        "hit_rate": null,
+        "none_rate": 1.0,
+        "false_positive_rate": 0.0,
+        "p50_ms": 0.263425
+      },
+      "char_tfidf": {
+        "hit_rate": null,
+        "none_rate": 0.0,
+        "false_positive_rate": 1.0,
+        "p50_ms": 0.117866,
+        "p95_ms": 0.117866,
+        "ood_score_p50": null
+      }
+    },
+    "ood": {
+      "b0": {
+        "hit_rate": null,
+        "none_rate": 1.0,
+        "false_positive_rate": 0.0,
+        "p50_ms": 0.261311
+      },
+      "char_tfidf": {
+        "hit_rate": null,
+        "none_rate": 0.0,
+        "false_positive_rate": 1.0,
+        "p50_ms": 0.113064,
+        "p95_ms": 0.113064,
+        "ood_score_p50": 0.448025
+      }
+    }
+  },
+  "stale_current_value_use": 0,
+  "deletion_residual": 0
+}
