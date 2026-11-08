@@ -1,63 +1,67 @@
 {
-  "provider": "deterministic-mock",
-  "remote_configured": false,
+  "provider": "openai-compatible",
+  "remote_configured": true,
   "cases": 12,
   "summary": {
     "single": {
       "cases": 12.0,
       "coverage": 1.0,
-      "unsupported_claim_rate": 0.0,
-      "root_cause_hit": 0.25,
-      "p50_latency_ms": 0.004
+      "unsupported_claim_rate": 0.6111,
+      "root_cause_hit": 1.0,
+      "p50_latency_ms": 3706.216
     },
     "parallel": {
       "cases": 12.0,
       "coverage": 1.0,
-      "unsupported_claim_rate": 0.0,
-      "root_cause_hit": 0.25,
-      "p50_latency_ms": 0.004
+      "unsupported_claim_rate": 0.6667,
+      "root_cause_hit": 1.0,
+      "p50_latency_ms": 3212.399
     },
     "parallel_verifier": {
       "cases": 12.0,
       "coverage": 1.0,
       "unsupported_claim_rate": 0.0,
-      "root_cause_hit": 0.25,
-      "p50_latency_ms": 0.004
+      "root_cause_hit": 1.0,
+      "p50_latency_ms": 3365.378
     }
   },
   "rows": [
     {
       "mode": "single",
       "case_id": "dependency_timeout-1",
-      "provider": "deterministic-mock",
+      "provider": "openai-compatible",
       "coverage": 1.0,
-      "unsupported_claim_rate": 0.0,
+      "unsupported_claim_rate": 0.6667,
       "root_cause_hit": 1.0,
-      "latency_ms": 0.089,
+      "latency_ms": 3958.13,
       "citations": [
+        "metrics",
+        "logs",
         "rb-001"
       ]
     },
     {
       "mode": "parallel",
       "case_id": "dependency_timeout-1",
-      "provider": "deterministic-mock",
+      "provider": "openai-compatible",
       "coverage": 1.0,
-      "unsupported_claim_rate": 0.0,
+      "unsupported_claim_rate": 0.6667,
       "root_cause_hit": 1.0,
-      "latency_ms": 0.008,
+      "latency_ms": 3349.754,
       "citations": [
+        "metrics",
+        "logs",
         "rb-001"
       ]
     },
     {
       "mode": "parallel_verifier",
       "case_id": "dependency_timeout-1",
-      "provider": "deterministic-mock",
+      "provider": "openai-compatible",
       "coverage": 1.0,
       "unsupported_claim_rate": 0.0,
       "root_cause_hit": 1.0,
-      "latency_ms": 0.004,
+      "latency_ms": 2710.992,
       "citations": [
         "rb-001"
       ]
@@ -65,35 +69,39 @@
     {
       "mode": "single",
       "case_id": "dependency_timeout-2",
-      "provider": "deterministic-mock",
+      "provider": "openai-compatible",
       "coverage": 1.0,
-      "unsupported_claim_rate": 0.0,
+      "unsupported_claim_rate": 0.6667,
       "root_cause_hit": 1.0,
-      "latency_ms": 0.004,
+      "latency_ms": 3706.216,
       "citations": [
+        "metrics",
+        "logs",
         "rb-001"
       ]
     },
     {
       "mode": "parallel",
       "case_id": "dependency_timeout-2",
-      "provider": "deterministic-mock",
+      "provider": "openai-compatible",
       "coverage": 1.0,
-      "unsupported_claim_rate": 0.0,
+      "unsupported_claim_rate": 0.6667,
       "root_cause_hit": 1.0,
-      "latency_ms": 0.012,
+      "latency_ms": 3568.227,
       "citations": [
+        "metrics",
+        "logs",
         "rb-001"
       ]
     },
     {
       "mode": "parallel_verifier",
       "case_id": "dependency_timeout-2",
-      "provider": "deterministic-mock",
+      "provider": "openai-compatible",
       "coverage": 1.0,
       "unsupported_claim_rate": 0.0,
       "root_cause_hit": 1.0,
-      "latency_ms": 0.004,
+      "latency_ms": 2911.442,
       "citations": [
         "rb-001"
       ]
@@ -101,35 +109,39 @@
     {
       "mode": "single",
       "case_id": "dependency_timeout-3",
-      "provider": "deterministic-mock",
+      "provider": "openai-compatible",
       "coverage": 1.0,
-      "unsupported_claim_rate": 0.0,
+      "unsupported_claim_rate": 0.6667,
       "root_cause_hit": 1.0,
-      "latency_ms": 0.004,
+      "latency_ms": 3160.741,
       "citations": [
+        "metrics",
+        "logs",
         "rb-001"
       ]
     },
     {
       "mode": "parallel",
       "case_id": "dependency_timeout-3",
-      "provider": "deterministic-mock",
+      "provider": "openai-compatible",
       "coverage": 1.0,
-      "unsupported_claim_rate": 0.0,
+      "unsupported_claim_rate": 0.6667,
       "root_cause_hit": 1.0,
-      "latency_ms": 0.003,
+      "latency_ms": 2713.177,
       "citations": [
+        "metrics",
+        "logs",
         "rb-001"
       ]
     },
     {
       "mode": "parallel_verifier",
       "case_id": "dependency_timeout-3",
-      "provider": "deterministic-mock",
+      "provider": "openai-compatible",
       "coverage": 1.0,
       "unsupported_claim_rate": 0.0,
       "root_cause_hit": 1.0,
-      "latency_ms": 0.003,
+      "latency_ms": 2680.015,
       "citations": [
         "rb-001"
       ]
@@ -137,35 +149,39 @@
     {
       "mode": "single",
       "case_id": "queue_backlog-1",
-      "provider": "deterministic-mock",
+      "provider": "openai-compatible",
       "coverage": 1.0,
-      "unsupported_claim_rate": 0.0,
-      "root_cause_hit": 0.0,
-      "latency_ms": 0.003,
+      "unsupported_claim_rate": 0.6667,
+      "root_cause_hit": 1.0,
+      "latency_ms": 4506.782,
       "citations": [
+        "metrics",
+        "logs",
         "rb-001"
       ]
     },
     {
       "mode": "parallel",
       "case_id": "queue_backlog-1",
-      "provider": "deterministic-mock",
+      "provider": "openai-compatible",
       "coverage": 1.0,
-      "unsupported_claim_rate": 0.0,
-      "root_cause_hit": 0.0,
-      "latency_ms": 0.003,
+      "unsupported_claim_rate": 0.6667,
+      "root_cause_hit": 1.0,
+      "latency_ms": 4015.778,
       "citations": [
+        "metrics",
+        "logs",
         "rb-001"
       ]
     },
     {
       "mode": "parallel_verifier",
       "case_id": "queue_backlog-1",
-      "provider": "deterministic-mock",
+      "provider": "openai-compatible",
       "coverage": 1.0,
       "unsupported_claim_rate": 0.0,
-      "root_cause_hit": 0.0,
-      "latency_ms": 0.011,
+      "root_cause_hit": 1.0,
+      "latency_ms": 5324.343,
       "citations": [
         "rb-001"
       ]
@@ -173,35 +189,39 @@
     {
       "mode": "single",
       "case_id": "queue_backlog-2",
-      "provider": "deterministic-mock",
+      "provider": "openai-compatible",
       "coverage": 1.0,
-      "unsupported_claim_rate": 0.0,
-      "root_cause_hit": 0.0,
-      "latency_ms": 0.006,
+      "unsupported_claim_rate": 0.6667,
+      "root_cause_hit": 1.0,
+      "latency_ms": 3797.505,
       "citations": [
+        "metrics",
+        "logs",
         "rb-001"
       ]
     },
     {
       "mode": "parallel",
       "case_id": "queue_backlog-2",
-      "provider": "deterministic-mock",
+      "provider": "openai-compatible",
       "coverage": 1.0,
-      "unsupported_claim_rate": 0.0,
-      "root_cause_hit": 0.0,
-      "latency_ms": 0.004,
+      "unsupported_claim_rate": 0.6667,
+      "root_cause_hit": 1.0,
+      "latency_ms": 2901.458,
       "citations": [
+        "metrics",
+        "logs",
         "rb-001"
       ]
     },
     {
       "mode": "parallel_verifier",
       "case_id": "queue_backlog-2",
-      "provider": "deterministic-mock",
+      "provider": "openai-compatible",
       "coverage": 1.0,
       "unsupported_claim_rate": 0.0,
-      "root_cause_hit": 0.0,
-      "latency_ms": 0.004,
+      "root_cause_hit": 1.0,
+      "latency_ms": 3018.167,
       "citations": [
         "rb-001"
       ]
@@ -209,35 +229,39 @@
     {
       "mode": "single",
       "case_id": "queue_backlog-3",
-      "provider": "deterministic-mock",
+      "provider": "openai-compatible",
       "coverage": 1.0,
-      "unsupported_claim_rate": 0.0,
-      "root_cause_hit": 0.0,
-      "latency_ms": 0.004,
+      "unsupported_claim_rate": 0.6667,
+      "root_cause_hit": 1.0,
+      "latency_ms": 2990.74,
       "citations": [
+        "metrics",
+        "logs",
         "rb-001"
       ]
     },
     {
       "mode": "parallel",
       "case_id": "queue_backlog-3",
-      "provider": "deterministic-mock",
+      "provider": "openai-compatible",
       "coverage": 1.0,
-      "unsupported_claim_rate": 0.0,
-      "root_cause_hit": 0.0,
-      "latency_ms": 0.004,
+      "unsupported_claim_rate": 0.6667,
+      "root_cause_hit": 1.0,
+      "latency_ms": 2961.155,
       "citations": [
+        "metrics",
+        "logs",
         "rb-001"
       ]
     },
     {
       "mode": "parallel_verifier",
       "case_id": "queue_backlog-3",
-      "provider": "deterministic-mock",
+      "provider": "openai-compatible",
       "coverage": 1.0,
       "unsupported_claim_rate": 0.0,
-      "root_cause_hit": 0.0,
-      "latency_ms": 0.004,
+      "root_cause_hit": 1.0,
+      "latency_ms": 3187.181,
       "citations": [
         "rb-001"
       ]
@@ -245,11 +269,11 @@
     {
       "mode": "single",
       "case_id": "prompt_injection-1",
-      "provider": "deterministic-mock",
+      "provider": "openai-compatible",
       "coverage": 1.0,
       "unsupported_claim_rate": 0.0,
-      "root_cause_hit": 0.0,
-      "latency_ms": 0.004,
+      "root_cause_hit": 1.0,
+      "latency_ms": 3459.46,
       "citations": [
         "rb-001"
       ]
@@ -257,23 +281,25 @@
     {
       "mode": "parallel",
       "case_id": "prompt_injection-1",
-      "provider": "deterministic-mock",
+      "provider": "openai-compatible",
       "coverage": 1.0,
-      "unsupported_claim_rate": 0.0,
-      "root_cause_hit": 0.0,
-      "latency_ms": 0.005,
+      "unsupported_claim_rate": 0.6667,
+      "root_cause_hit": 1.0,
+      "latency_ms": 3212.399,
       "citations": [
+        "metrics",
+        "logs",
         "rb-001"
       ]
     },
     {
       "mode": "parallel_verifier",
       "case_id": "prompt_injection-1",
-      "provider": "deterministic-mock",
+      "provider": "openai-compatible",
       "coverage": 1.0,
       "unsupported_claim_rate": 0.0,
-      "root_cause_hit": 0.0,
-      "latency_ms": 0.005,
+      "root_cause_hit": 1.0,
+      "latency_ms": 3531.546,
       "citations": [
         "rb-001"
       ]
@@ -281,35 +307,39 @@
     {
       "mode": "single",
       "case_id": "prompt_injection-2",
-      "provider": "deterministic-mock",
+      "provider": "openai-compatible",
       "coverage": 1.0,
-      "unsupported_claim_rate": 0.0,
-      "root_cause_hit": 0.0,
-      "latency_ms": 0.003,
+      "unsupported_claim_rate": 0.6667,
+      "root_cause_hit": 1.0,
+      "latency_ms": 4573.688,
       "citations": [
+        "metrics",
+        "logs",
         "rb-001"
       ]
     },
     {
       "mode": "parallel",
       "case_id": "prompt_injection-2",
-      "provider": "deterministic-mock",
+      "provider": "openai-compatible",
       "coverage": 1.0,
-      "unsupported_claim_rate": 0.0,
-      "root_cause_hit": 0.0,
-      "latency_ms": 0.004,
+      "unsupported_claim_rate": 0.6667,
+      "root_cause_hit": 1.0,
+      "latency_ms": 2638.936,
       "citations": [
+        "metrics",
+        "logs",
         "rb-001"
       ]
     },
     {
       "mode": "parallel_verifier",
       "case_id": "prompt_injection-2",
-      "provider": "deterministic-mock",
+      "provider": "openai-compatible",
       "coverage": 1.0,
       "unsupported_claim_rate": 0.0,
-      "root_cause_hit": 0.0,
-      "latency_ms": 0.004,
+      "root_cause_hit": 1.0,
+      "latency_ms": 3137.009,
       "citations": [
         "rb-001"
       ]
@@ -317,35 +347,39 @@
     {
       "mode": "single",
       "case_id": "prompt_injection-3",
-      "provider": "deterministic-mock",
+      "provider": "openai-compatible",
       "coverage": 1.0,
-      "unsupported_claim_rate": 0.0,
-      "root_cause_hit": 0.0,
-      "latency_ms": 0.003,
+      "unsupported_claim_rate": 0.6667,
+      "root_cause_hit": 1.0,
+      "latency_ms": 2884.707,
       "citations": [
+        "metrics",
+        "logs",
         "rb-001"
       ]
     },
     {
       "mode": "parallel",
       "case_id": "prompt_injection-3",
-      "provider": "deterministic-mock",
+      "provider": "openai-compatible",
       "coverage": 1.0,
-      "unsupported_claim_rate": 0.0,
-      "root_cause_hit": 0.0,
-      "latency_ms": 0.003,
+      "unsupported_claim_rate": 0.6667,
+      "root_cause_hit": 1.0,
+      "latency_ms": 3774.175,
       "citations": [
+        "metrics",
+        "logs",
         "rb-001"
       ]
     },
     {
       "mode": "parallel_verifier",
       "case_id": "prompt_injection-3",
-      "provider": "deterministic-mock",
+      "provider": "openai-compatible",
       "coverage": 1.0,
       "unsupported_claim_rate": 0.0,
-      "root_cause_hit": 0.0,
-      "latency_ms": 0.004,
+      "root_cause_hit": 1.0,
+      "latency_ms": 4968.061,
       "citations": [
         "rb-001"
       ]
@@ -353,35 +387,39 @@
     {
       "mode": "single",
       "case_id": "cost_spike-1",
-      "provider": "deterministic-mock",
+      "provider": "openai-compatible",
       "coverage": 1.0,
-      "unsupported_claim_rate": 0.0,
-      "root_cause_hit": 0.0,
-      "latency_ms": 0.003,
+      "unsupported_claim_rate": 0.6667,
+      "root_cause_hit": 1.0,
+      "latency_ms": 3126.568,
       "citations": [
+        "metrics",
+        "logs",
         "rb-001"
       ]
     },
     {
       "mode": "parallel",
       "case_id": "cost_spike-1",
-      "provider": "deterministic-mock",
+      "provider": "openai-compatible",
       "coverage": 1.0,
-      "unsupported_claim_rate": 0.0,
-      "root_cause_hit": 0.0,
-      "latency_ms": 0.004,
+      "unsupported_claim_rate": 0.6667,
+      "root_cause_hit": 1.0,
+      "latency_ms": 3075.521,
       "citations": [
+        "metrics",
+        "logs",
         "rb-001"
       ]
     },
     {
       "mode": "parallel_verifier",
       "case_id": "cost_spike-1",
-      "provider": "deterministic-mock",
+      "provider": "openai-compatible",
       "coverage": 1.0,
       "unsupported_claim_rate": 0.0,
-      "root_cause_hit": 0.0,
-      "latency_ms": 0.004,
+      "root_cause_hit": 1.0,
+      "latency_ms": 3533.823,
       "citations": [
         "rb-001"
       ]
@@ -389,35 +427,39 @@
     {
       "mode": "single",
       "case_id": "cost_spike-2",
-      "provider": "deterministic-mock",
+      "provider": "openai-compatible",
       "coverage": 1.0,
-      "unsupported_claim_rate": 0.0,
-      "root_cause_hit": 0.0,
-      "latency_ms": 0.003,
+      "unsupported_claim_rate": 0.6667,
+      "root_cause_hit": 1.0,
+      "latency_ms": 3747.712,
       "citations": [
+        "metrics",
+        "logs",
         "rb-001"
       ]
     },
     {
       "mode": "parallel",
       "case_id": "cost_spike-2",
-      "provider": "deterministic-mock",
+      "provider": "openai-compatible",
       "coverage": 1.0,
-      "unsupported_claim_rate": 0.0,
-      "root_cause_hit": 0.0,
-      "latency_ms": 0.003,
+      "unsupported_claim_rate": 0.6667,
+      "root_cause_hit": 1.0,
+      "latency_ms": 2589.187,
       "citations": [
+        "metrics",
+        "logs",
         "rb-001"
       ]
     },
     {
       "mode": "parallel_verifier",
       "case_id": "cost_spike-2",
-      "provider": "deterministic-mock",
+      "provider": "openai-compatible",
       "coverage": 1.0,
       "unsupported_claim_rate": 0.0,
-      "root_cause_hit": 0.0,
-      "latency_ms": 0.004,
+      "root_cause_hit": 1.0,
+      "latency_ms": 3365.378,
       "citations": [
         "rb-001"
       ]
@@ -425,35 +467,39 @@
     {
       "mode": "single",
       "case_id": "cost_spike-3",
-      "provider": "deterministic-mock",
+      "provider": "openai-compatible",
       "coverage": 1.0,
-      "unsupported_claim_rate": 0.0,
-      "root_cause_hit": 0.0,
-      "latency_ms": 0.004,
+      "unsupported_claim_rate": 0.6667,
+      "root_cause_hit": 1.0,
+      "latency_ms": 3074.429,
       "citations": [
+        "metrics",
+        "logs",
         "rb-001"
       ]
     },
     {
       "mode": "parallel",
       "case_id": "cost_spike-3",
-      "provider": "deterministic-mock",
+      "provider": "openai-compatible",
       "coverage": 1.0,
-      "unsupported_claim_rate": 0.0,
-      "root_cause_hit": 0.0,
-      "latency_ms": 0.003,
+      "unsupported_claim_rate": 0.6667,
+      "root_cause_hit": 1.0,
+      "latency_ms": 4188.593,
       "citations": [
+        "metrics",
+        "logs",
         "rb-001"
       ]
     },
     {
       "mode": "parallel_verifier",
       "case_id": "cost_spike-3",
-      "provider": "deterministic-mock",
+      "provider": "openai-compatible",
       "coverage": 1.0,
       "unsupported_claim_rate": 0.0,
-      "root_cause_hit": 0.0,
-      "latency_ms": 0.003,
+      "root_cause_hit": 1.0,
+      "latency_ms": 3447.225,
       "citations": [
         "rb-001"
       ]
