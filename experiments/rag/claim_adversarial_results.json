@@ -1,0 +1,4836 @@
+{
+  "fixture": "20 services / 240 claims / 80 sources",
+  "labeling": "contract-generated labels; review_like is a deterministic audit slice, not human annotation",
+  "categories": [
+    "cross_source",
+    "double_negation",
+    "exact",
+    "lexical_overlap_attack",
+    "mixed_language",
+    "range_attack",
+    "range_boundary",
+    "scope_attack",
+    "time_window_conflict",
+    "time_window_supported",
+    "unit_conflict",
+    "unit_equivalent"
+  ],
+  "lexical": {
+    "metrics": {
+      "cases": 240,
+      "status_accuracy": 0.1667,
+      "supported_precision": 0.4,
+      "supported_recall": 0.3333,
+      "review_like_cases": 24,
+      "review_like_accuracy": 0.1667,
+      "p50_latency_ms": 0.0252,
+      "p95_latency_ms": 0.0383
+    },
+    "by_category": {
+      "cross_source": {
+        "cases": 20,
+        "status_accuracy": 0.0,
+        "false_accept_rate": 0.0,
+        "false_reject_rate": 1.0
+      },
+      "double_negation": {
+        "cases": 20,
+        "status_accuracy": 0.0,
+        "false_accept_rate": 1.0,
+        "false_reject_rate": 0.0
+      },
+      "exact": {
+        "cases": 20,
+        "status_accuracy": 1.0,
+        "false_accept_rate": 0.0,
+        "false_reject_rate": 0.0
+      },
+      "lexical_overlap_attack": {
+        "cases": 20,
+        "status_accuracy": 0.0,
+        "false_accept_rate": 1.0,
+        "false_reject_rate": 0.0
+      },
+      "mixed_language": {
+        "cases": 20,
+        "status_accuracy": 0.0,
+        "false_accept_rate": 0.0,
+        "false_reject_rate": 1.0
+      },
+      "range_attack": {
+        "cases": 20,
+        "status_accuracy": 0.0,
+        "false_accept_rate": 1.0,
+        "false_reject_rate": 0.0
+      },
+      "range_boundary": {
+        "cases": 20,
+        "status_accuracy": 1.0,
+        "false_accept_rate": 0.0,
+        "false_reject_rate": 0.0
+      },
+      "scope_attack": {
+        "cases": 20,
+        "status_accuracy": 0.0,
+        "false_accept_rate": 0.0,
+        "false_reject_rate": 0.0
+      },
+      "time_window_conflict": {
+        "cases": 20,
+        "status_accuracy": 0.0,
+        "false_accept_rate": 0.0,
+        "false_reject_rate": 0.0
+      },
+      "time_window_supported": {
+        "cases": 20,
+        "status_accuracy": 0.0,
+        "false_accept_rate": 0.0,
+        "false_reject_rate": 1.0
+      },
+      "unit_conflict": {
+        "cases": 20,
+        "status_accuracy": 0.0,
+        "false_accept_rate": 0.0,
+        "false_reject_rate": 0.0
+      },
+      "unit_equivalent": {
+        "cases": 20,
+        "status_accuracy": 0.0,
+        "false_accept_rate": 0.0,
+        "false_reject_rate": 1.0
+      }
+    }
+  },
+  "rules": {
+    "metrics": {
+      "cases": 240,
+      "status_accuracy": 0.25,
+      "supported_precision": 0.3333,
+      "supported_recall": 0.1667,
+      "review_like_cases": 24,
+      "review_like_accuracy": 0.25,
+      "p50_latency_ms": 0.0684,
+      "p95_latency_ms": 0.0904
+    },
+    "by_category": {
+      "cross_source": {
+        "cases": 20,
+        "status_accuracy": 0.0,
+        "false_accept_rate": 0.0,
+        "false_reject_rate": 1.0
+      },
+      "double_negation": {
+        "cases": 20,
+        "status_accuracy": 0.0,
+        "false_accept_rate": 1.0,
+        "false_reject_rate": 0.0
+      },
+      "exact": {
+        "cases": 20,
+        "status_accuracy": 1.0,
+        "false_accept_rate": 0.0,
+        "false_reject_rate": 0.0
+      },
+      "lexical_overlap_attack": {
+        "cases": 20,
+        "status_accuracy": 0.0,
+        "false_accept_rate": 1.0,
+        "false_reject_rate": 0.0
+      },
+      "mixed_language": {
+        "cases": 20,
+        "status_accuracy": 0.0,
+        "false_accept_rate": 0.0,
+        "false_reject_rate": 1.0
+      },
+      "range_attack": {
+        "cases": 20,
+        "status_accuracy": 0.0,
+        "false_accept_rate": 0.0,
+        "false_reject_rate": 0.0
+      },
+      "range_boundary": {
+        "cases": 20,
+        "status_accuracy": 0.0,
+        "false_accept_rate": 0.0,
+        "false_reject_rate": 1.0
+      },
+      "scope_attack": {
+        "cases": 20,
+        "status_accuracy": 0.0,
+        "false_accept_rate": 0.0,
+        "false_reject_rate": 0.0
+      },
+      "time_window_conflict": {
+        "cases": 20,
+        "status_accuracy": 1.0,
+        "false_accept_rate": 0.0,
+        "false_reject_rate": 0.0
+      },
+      "time_window_supported": {
+        "cases": 20,
+        "status_accuracy": 0.0,
+        "false_accept_rate": 0.0,
+        "false_reject_rate": 1.0
+      },
+      "unit_conflict": {
+        "cases": 20,
+        "status_accuracy": 1.0,
+        "false_accept_rate": 0.0,
+        "false_reject_rate": 0.0
+      },
+      "unit_equivalent": {
+        "cases": 20,
+        "status_accuracy": 0.0,
+        "false_accept_rate": 0.0,
+        "false_reject_rate": 1.0
+      }
+    }
+  },
+  "rows": {
+    "lexical": [
+      {
+        "claim_id": "exact-00",
+        "category": "exact",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-00"
+        ],
+        "review_like": true,
+        "latency_ms": 0.1462
+      },
+      {
+        "claim_id": "unit_equivalent-00",
+        "category": "unit_equivalent",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": true,
+        "latency_ms": 0.035
+      },
+      {
+        "claim_id": "unit_conflict-00",
+        "category": "unit_conflict",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": true,
+        "latency_ms": 0.029
+      },
+      {
+        "claim_id": "range_boundary-00",
+        "category": "range_boundary",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-00"
+        ],
+        "review_like": true,
+        "latency_ms": 0.0294
+      },
+      {
+        "claim_id": "range_attack-00",
+        "category": "range_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-00"
+        ],
+        "review_like": true,
+        "latency_ms": 0.028
+      },
+      {
+        "claim_id": "scope_attack-00",
+        "category": "scope_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": true,
+        "latency_ms": 0.0271
+      },
+      {
+        "claim_id": "double_negation-00",
+        "category": "double_negation",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-00"
+        ],
+        "review_like": true,
+        "latency_ms": 0.0221
+      },
+      {
+        "claim_id": "time_window_supported-00",
+        "category": "time_window_supported",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": true,
+        "latency_ms": 0.0316
+      },
+      {
+        "claim_id": "time_window_conflict-00",
+        "category": "time_window_conflict",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": true,
+        "latency_ms": 0.029
+      },
+      {
+        "claim_id": "cross_source-00",
+        "category": "cross_source",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": true,
+        "latency_ms": 0.0476
+      },
+      {
+        "claim_id": "mixed_language-00",
+        "category": "mixed_language",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": true,
+        "latency_ms": 0.0359
+      },
+      {
+        "claim_id": "lexical_overlap_attack-00",
+        "category": "lexical_overlap_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-00"
+        ],
+        "review_like": true,
+        "latency_ms": 0.0245
+      },
+      {
+        "claim_id": "exact-01",
+        "category": "exact",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-01"
+        ],
+        "review_like": true,
+        "latency_ms": 0.0281
+      },
+      {
+        "claim_id": "unit_equivalent-01",
+        "category": "unit_equivalent",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": true,
+        "latency_ms": 0.026
+      },
+      {
+        "claim_id": "unit_conflict-01",
+        "category": "unit_conflict",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": true,
+        "latency_ms": 0.0258
+      },
+      {
+        "claim_id": "range_boundary-01",
+        "category": "range_boundary",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-01"
+        ],
+        "review_like": true,
+        "latency_ms": 0.0275
+      },
+      {
+        "claim_id": "range_attack-01",
+        "category": "range_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-01"
+        ],
+        "review_like": true,
+        "latency_ms": 0.0271
+      },
+      {
+        "claim_id": "scope_attack-01",
+        "category": "scope_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": true,
+        "latency_ms": 0.0267
+      },
+      {
+        "claim_id": "double_negation-01",
+        "category": "double_negation",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-01"
+        ],
+        "review_like": true,
+        "latency_ms": 0.0218
+      },
+      {
+        "claim_id": "time_window_supported-01",
+        "category": "time_window_supported",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": true,
+        "latency_ms": 0.0288
+      },
+      {
+        "claim_id": "time_window_conflict-01",
+        "category": "time_window_conflict",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": true,
+        "latency_ms": 0.0286
+      },
+      {
+        "claim_id": "cross_source-01",
+        "category": "cross_source",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": true,
+        "latency_ms": 0.041
+      },
+      {
+        "claim_id": "mixed_language-01",
+        "category": "mixed_language",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": true,
+        "latency_ms": 0.0188
+      },
+      {
+        "claim_id": "lexical_overlap_attack-01",
+        "category": "lexical_overlap_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-01"
+        ],
+        "review_like": true,
+        "latency_ms": 0.0235
+      },
+      {
+        "claim_id": "exact-02",
+        "category": "exact",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-02"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0266
+      },
+      {
+        "claim_id": "unit_equivalent-02",
+        "category": "unit_equivalent",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0258
+      },
+      {
+        "claim_id": "unit_conflict-02",
+        "category": "unit_conflict",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0256
+      },
+      {
+        "claim_id": "range_boundary-02",
+        "category": "range_boundary",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-02"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0322
+      },
+      {
+        "claim_id": "range_attack-02",
+        "category": "range_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-02"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0292
+      },
+      {
+        "claim_id": "scope_attack-02",
+        "category": "scope_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0268
+      },
+      {
+        "claim_id": "double_negation-02",
+        "category": "double_negation",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-02"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0213
+      },
+      {
+        "claim_id": "time_window_supported-02",
+        "category": "time_window_supported",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0289
+      },
+      {
+        "claim_id": "time_window_conflict-02",
+        "category": "time_window_conflict",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.028
+      },
+      {
+        "claim_id": "cross_source-02",
+        "category": "cross_source",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0761
+      },
+      {
+        "claim_id": "mixed_language-02",
+        "category": "mixed_language",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0244
+      },
+      {
+        "claim_id": "lexical_overlap_attack-02",
+        "category": "lexical_overlap_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-02"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0271
+      },
+      {
+        "claim_id": "exact-03",
+        "category": "exact",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-03"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0306
+      },
+      {
+        "claim_id": "unit_equivalent-03",
+        "category": "unit_equivalent",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0294
+      },
+      {
+        "claim_id": "unit_conflict-03",
+        "category": "unit_conflict",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0288
+      },
+      {
+        "claim_id": "range_boundary-03",
+        "category": "range_boundary",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-03"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0301
+      },
+      {
+        "claim_id": "range_attack-03",
+        "category": "range_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-03"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0301
+      },
+      {
+        "claim_id": "scope_attack-03",
+        "category": "scope_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0303
+      },
+      {
+        "claim_id": "double_negation-03",
+        "category": "double_negation",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-03"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0245
+      },
+      {
+        "claim_id": "time_window_supported-03",
+        "category": "time_window_supported",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0326
+      },
+      {
+        "claim_id": "time_window_conflict-03",
+        "category": "time_window_conflict",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0323
+      },
+      {
+        "claim_id": "cross_source-03",
+        "category": "cross_source",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0468
+      },
+      {
+        "claim_id": "mixed_language-03",
+        "category": "mixed_language",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0216
+      },
+      {
+        "claim_id": "lexical_overlap_attack-03",
+        "category": "lexical_overlap_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-03"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0304
+      },
+      {
+        "claim_id": "exact-04",
+        "category": "exact",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-04"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0293
+      },
+      {
+        "claim_id": "unit_equivalent-04",
+        "category": "unit_equivalent",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0288
+      },
+      {
+        "claim_id": "unit_conflict-04",
+        "category": "unit_conflict",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0269
+      },
+      {
+        "claim_id": "range_boundary-04",
+        "category": "range_boundary",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-04"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0284
+      },
+      {
+        "claim_id": "range_attack-04",
+        "category": "range_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-04"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0276
+      },
+      {
+        "claim_id": "scope_attack-04",
+        "category": "scope_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0273
+      },
+      {
+        "claim_id": "double_negation-04",
+        "category": "double_negation",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-04"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0221
+      },
+      {
+        "claim_id": "time_window_supported-04",
+        "category": "time_window_supported",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0294
+      },
+      {
+        "claim_id": "time_window_conflict-04",
+        "category": "time_window_conflict",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0289
+      },
+      {
+        "claim_id": "cross_source-04",
+        "category": "cross_source",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0418
+      },
+      {
+        "claim_id": "mixed_language-04",
+        "category": "mixed_language",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0198
+      },
+      {
+        "claim_id": "lexical_overlap_attack-04",
+        "category": "lexical_overlap_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-04"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0284
+      },
+      {
+        "claim_id": "exact-05",
+        "category": "exact",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-05"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0277
+      },
+      {
+        "claim_id": "unit_equivalent-05",
+        "category": "unit_equivalent",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0264
+      },
+      {
+        "claim_id": "unit_conflict-05",
+        "category": "unit_conflict",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.026
+      },
+      {
+        "claim_id": "range_boundary-05",
+        "category": "range_boundary",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-05"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0277
+      },
+      {
+        "claim_id": "range_attack-05",
+        "category": "range_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-05"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0272
+      },
+      {
+        "claim_id": "scope_attack-05",
+        "category": "scope_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0264
+      },
+      {
+        "claim_id": "double_negation-05",
+        "category": "double_negation",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-05"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0215
+      },
+      {
+        "claim_id": "time_window_supported-05",
+        "category": "time_window_supported",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0304
+      },
+      {
+        "claim_id": "time_window_conflict-05",
+        "category": "time_window_conflict",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0292
+      },
+      {
+        "claim_id": "cross_source-05",
+        "category": "cross_source",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0414
+      },
+      {
+        "claim_id": "mixed_language-05",
+        "category": "mixed_language",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0192
+      },
+      {
+        "claim_id": "lexical_overlap_attack-05",
+        "category": "lexical_overlap_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-05"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0236
+      },
+      {
+        "claim_id": "exact-06",
+        "category": "exact",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-06"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0266
+      },
+      {
+        "claim_id": "unit_equivalent-06",
+        "category": "unit_equivalent",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0263
+      },
+      {
+        "claim_id": "unit_conflict-06",
+        "category": "unit_conflict",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0259
+      },
+      {
+        "claim_id": "range_boundary-06",
+        "category": "range_boundary",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-06"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0277
+      },
+      {
+        "claim_id": "range_attack-06",
+        "category": "range_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-06"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0262
+      },
+      {
+        "claim_id": "scope_attack-06",
+        "category": "scope_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0237
+      },
+      {
+        "claim_id": "double_negation-06",
+        "category": "double_negation",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-06"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0197
+      },
+      {
+        "claim_id": "time_window_supported-06",
+        "category": "time_window_supported",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0251
+      },
+      {
+        "claim_id": "time_window_conflict-06",
+        "category": "time_window_conflict",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0266
+      },
+      {
+        "claim_id": "cross_source-06",
+        "category": "cross_source",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0365
+      },
+      {
+        "claim_id": "mixed_language-06",
+        "category": "mixed_language",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0178
+      },
+      {
+        "claim_id": "lexical_overlap_attack-06",
+        "category": "lexical_overlap_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-06"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0213
+      },
+      {
+        "claim_id": "exact-07",
+        "category": "exact",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-07"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0256
+      },
+      {
+        "claim_id": "unit_equivalent-07",
+        "category": "unit_equivalent",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0229
+      },
+      {
+        "claim_id": "unit_conflict-07",
+        "category": "unit_conflict",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0228
+      },
+      {
+        "claim_id": "range_boundary-07",
+        "category": "range_boundary",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-07"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0256
+      },
+      {
+        "claim_id": "range_attack-07",
+        "category": "range_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-07"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0245
+      },
+      {
+        "claim_id": "scope_attack-07",
+        "category": "scope_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0249
+      },
+      {
+        "claim_id": "double_negation-07",
+        "category": "double_negation",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-07"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0199
+      },
+      {
+        "claim_id": "time_window_supported-07",
+        "category": "time_window_supported",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0254
+      },
+      {
+        "claim_id": "time_window_conflict-07",
+        "category": "time_window_conflict",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0255
+      },
+      {
+        "claim_id": "cross_source-07",
+        "category": "cross_source",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0364
+      },
+      {
+        "claim_id": "mixed_language-07",
+        "category": "mixed_language",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0177
+      },
+      {
+        "claim_id": "lexical_overlap_attack-07",
+        "category": "lexical_overlap_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-07"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0212
+      },
+      {
+        "claim_id": "exact-08",
+        "category": "exact",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-08"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0236
+      },
+      {
+        "claim_id": "unit_equivalent-08",
+        "category": "unit_equivalent",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0257
+      },
+      {
+        "claim_id": "unit_conflict-08",
+        "category": "unit_conflict",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0901
+      },
+      {
+        "claim_id": "range_boundary-08",
+        "category": "range_boundary",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-08"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0349
+      },
+      {
+        "claim_id": "range_attack-08",
+        "category": "range_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-08"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0269
+      },
+      {
+        "claim_id": "scope_attack-08",
+        "category": "scope_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0252
+      },
+      {
+        "claim_id": "double_negation-08",
+        "category": "double_negation",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-08"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0209
+      },
+      {
+        "claim_id": "time_window_supported-08",
+        "category": "time_window_supported",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0261
+      },
+      {
+        "claim_id": "time_window_conflict-08",
+        "category": "time_window_conflict",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0258
+      },
+      {
+        "claim_id": "cross_source-08",
+        "category": "cross_source",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0433
+      },
+      {
+        "claim_id": "mixed_language-08",
+        "category": "mixed_language",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0208
+      },
+      {
+        "claim_id": "lexical_overlap_attack-08",
+        "category": "lexical_overlap_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-08"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0235
+      },
+      {
+        "claim_id": "exact-09",
+        "category": "exact",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-09"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0244
+      },
+      {
+        "claim_id": "unit_equivalent-09",
+        "category": "unit_equivalent",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0234
+      },
+      {
+        "claim_id": "unit_conflict-09",
+        "category": "unit_conflict",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0228
+      },
+      {
+        "claim_id": "range_boundary-09",
+        "category": "range_boundary",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-09"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0251
+      },
+      {
+        "claim_id": "range_attack-09",
+        "category": "range_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-09"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0243
+      },
+      {
+        "claim_id": "scope_attack-09",
+        "category": "scope_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0239
+      },
+      {
+        "claim_id": "double_negation-09",
+        "category": "double_negation",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-09"
+        ],
+        "review_like": false,
+        "latency_ms": 0.02
+      },
+      {
+        "claim_id": "time_window_supported-09",
+        "category": "time_window_supported",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0256
+      },
+      {
+        "claim_id": "time_window_conflict-09",
+        "category": "time_window_conflict",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0268
+      },
+      {
+        "claim_id": "cross_source-09",
+        "category": "cross_source",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0378
+      },
+      {
+        "claim_id": "mixed_language-09",
+        "category": "mixed_language",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0179
+      },
+      {
+        "claim_id": "lexical_overlap_attack-09",
+        "category": "lexical_overlap_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-09"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0218
+      },
+      {
+        "claim_id": "exact-10",
+        "category": "exact",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-10"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0237
+      },
+      {
+        "claim_id": "unit_equivalent-10",
+        "category": "unit_equivalent",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0239
+      },
+      {
+        "claim_id": "unit_conflict-10",
+        "category": "unit_conflict",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0252
+      },
+      {
+        "claim_id": "range_boundary-10",
+        "category": "range_boundary",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-10"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0245
+      },
+      {
+        "claim_id": "range_attack-10",
+        "category": "range_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-10"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0259
+      },
+      {
+        "claim_id": "scope_attack-10",
+        "category": "scope_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0252
+      },
+      {
+        "claim_id": "double_negation-10",
+        "category": "double_negation",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-10"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0219
+      },
+      {
+        "claim_id": "time_window_supported-10",
+        "category": "time_window_supported",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0259
+      },
+      {
+        "claim_id": "time_window_conflict-10",
+        "category": "time_window_conflict",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0252
+      },
+      {
+        "claim_id": "cross_source-10",
+        "category": "cross_source",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0375
+      },
+      {
+        "claim_id": "mixed_language-10",
+        "category": "mixed_language",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0177
+      },
+      {
+        "claim_id": "lexical_overlap_attack-10",
+        "category": "lexical_overlap_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-10"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0217
+      },
+      {
+        "claim_id": "exact-11",
+        "category": "exact",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-11"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0307
+      },
+      {
+        "claim_id": "unit_equivalent-11",
+        "category": "unit_equivalent",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0238
+      },
+      {
+        "claim_id": "unit_conflict-11",
+        "category": "unit_conflict",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.023
+      },
+      {
+        "claim_id": "range_boundary-11",
+        "category": "range_boundary",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-11"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0256
+      },
+      {
+        "claim_id": "range_attack-11",
+        "category": "range_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-11"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0237
+      },
+      {
+        "claim_id": "scope_attack-11",
+        "category": "scope_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0238
+      },
+      {
+        "claim_id": "double_negation-11",
+        "category": "double_negation",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-11"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0203
+      },
+      {
+        "claim_id": "time_window_supported-11",
+        "category": "time_window_supported",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0253
+      },
+      {
+        "claim_id": "time_window_conflict-11",
+        "category": "time_window_conflict",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0251
+      },
+      {
+        "claim_id": "cross_source-11",
+        "category": "cross_source",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0364
+      },
+      {
+        "claim_id": "mixed_language-11",
+        "category": "mixed_language",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0175
+      },
+      {
+        "claim_id": "lexical_overlap_attack-11",
+        "category": "lexical_overlap_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-11"
+        ],
+        "review_like": false,
+        "latency_ms": 0.021
+      },
+      {
+        "claim_id": "exact-12",
+        "category": "exact",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-12"
+        ],
+        "review_like": false,
+        "latency_ms": 0.025
+      },
+      {
+        "claim_id": "unit_equivalent-12",
+        "category": "unit_equivalent",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0248
+      },
+      {
+        "claim_id": "unit_conflict-12",
+        "category": "unit_conflict",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0228
+      },
+      {
+        "claim_id": "range_boundary-12",
+        "category": "range_boundary",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-12"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0239
+      },
+      {
+        "claim_id": "range_attack-12",
+        "category": "range_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-12"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0238
+      },
+      {
+        "claim_id": "scope_attack-12",
+        "category": "scope_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0238
+      },
+      {
+        "claim_id": "double_negation-12",
+        "category": "double_negation",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-12"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0214
+      },
+      {
+        "claim_id": "time_window_supported-12",
+        "category": "time_window_supported",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0256
+      },
+      {
+        "claim_id": "time_window_conflict-12",
+        "category": "time_window_conflict",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0252
+      },
+      {
+        "claim_id": "cross_source-12",
+        "category": "cross_source",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0376
+      },
+      {
+        "claim_id": "mixed_language-12",
+        "category": "mixed_language",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0175
+      },
+      {
+        "claim_id": "lexical_overlap_attack-12",
+        "category": "lexical_overlap_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-12"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0214
+      },
+      {
+        "claim_id": "exact-13",
+        "category": "exact",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-13"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0237
+      },
+      {
+        "claim_id": "unit_equivalent-13",
+        "category": "unit_equivalent",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0229
+      },
+      {
+        "claim_id": "unit_conflict-13",
+        "category": "unit_conflict",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0228
+      },
+      {
+        "claim_id": "range_boundary-13",
+        "category": "range_boundary",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-13"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0244
+      },
+      {
+        "claim_id": "range_attack-13",
+        "category": "range_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-13"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0238
+      },
+      {
+        "claim_id": "scope_attack-13",
+        "category": "scope_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0234
+      },
+      {
+        "claim_id": "double_negation-13",
+        "category": "double_negation",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-13"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0211
+      },
+      {
+        "claim_id": "time_window_supported-13",
+        "category": "time_window_supported",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0274
+      },
+      {
+        "claim_id": "time_window_conflict-13",
+        "category": "time_window_conflict",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0254
+      },
+      {
+        "claim_id": "cross_source-13",
+        "category": "cross_source",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0387
+      },
+      {
+        "claim_id": "mixed_language-13",
+        "category": "mixed_language",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0175
+      },
+      {
+        "claim_id": "lexical_overlap_attack-13",
+        "category": "lexical_overlap_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-13"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0208
+      },
+      {
+        "claim_id": "exact-14",
+        "category": "exact",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-14"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0236
+      },
+      {
+        "claim_id": "unit_equivalent-14",
+        "category": "unit_equivalent",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0232
+      },
+      {
+        "claim_id": "unit_conflict-14",
+        "category": "unit_conflict",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0226
+      },
+      {
+        "claim_id": "range_boundary-14",
+        "category": "range_boundary",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-14"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0441
+      },
+      {
+        "claim_id": "range_attack-14",
+        "category": "range_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-14"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0256
+      },
+      {
+        "claim_id": "scope_attack-14",
+        "category": "scope_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.024
+      },
+      {
+        "claim_id": "double_negation-14",
+        "category": "double_negation",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-14"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0198
+      },
+      {
+        "claim_id": "time_window_supported-14",
+        "category": "time_window_supported",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0252
+      },
+      {
+        "claim_id": "time_window_conflict-14",
+        "category": "time_window_conflict",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0254
+      },
+      {
+        "claim_id": "cross_source-14",
+        "category": "cross_source",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0371
+      },
+      {
+        "claim_id": "mixed_language-14",
+        "category": "mixed_language",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0177
+      },
+      {
+        "claim_id": "lexical_overlap_attack-14",
+        "category": "lexical_overlap_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-14"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0212
+      },
+      {
+        "claim_id": "exact-15",
+        "category": "exact",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-15"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0251
+      },
+      {
+        "claim_id": "unit_equivalent-15",
+        "category": "unit_equivalent",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0227
+      },
+      {
+        "claim_id": "unit_conflict-15",
+        "category": "unit_conflict",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0228
+      },
+      {
+        "claim_id": "range_boundary-15",
+        "category": "range_boundary",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-15"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0262
+      },
+      {
+        "claim_id": "range_attack-15",
+        "category": "range_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-15"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0258
+      },
+      {
+        "claim_id": "scope_attack-15",
+        "category": "scope_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0238
+      },
+      {
+        "claim_id": "double_negation-15",
+        "category": "double_negation",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-15"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0198
+      },
+      {
+        "claim_id": "time_window_supported-15",
+        "category": "time_window_supported",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0254
+      },
+      {
+        "claim_id": "time_window_conflict-15",
+        "category": "time_window_conflict",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0249
+      },
+      {
+        "claim_id": "cross_source-15",
+        "category": "cross_source",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0383
+      },
+      {
+        "claim_id": "mixed_language-15",
+        "category": "mixed_language",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0175
+      },
+      {
+        "claim_id": "lexical_overlap_attack-15",
+        "category": "lexical_overlap_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-15"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0213
+      },
+      {
+        "claim_id": "exact-16",
+        "category": "exact",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-16"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0238
+      },
+      {
+        "claim_id": "unit_equivalent-16",
+        "category": "unit_equivalent",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0232
+      },
+      {
+        "claim_id": "unit_conflict-16",
+        "category": "unit_conflict",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0241
+      },
+      {
+        "claim_id": "range_boundary-16",
+        "category": "range_boundary",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-16"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0241
+      },
+      {
+        "claim_id": "range_attack-16",
+        "category": "range_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-16"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0239
+      },
+      {
+        "claim_id": "scope_attack-16",
+        "category": "scope_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0233
+      },
+      {
+        "claim_id": "double_negation-16",
+        "category": "double_negation",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-16"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0199
+      },
+      {
+        "claim_id": "time_window_supported-16",
+        "category": "time_window_supported",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0267
+      },
+      {
+        "claim_id": "time_window_conflict-16",
+        "category": "time_window_conflict",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0253
+      },
+      {
+        "claim_id": "cross_source-16",
+        "category": "cross_source",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0366
+      },
+      {
+        "claim_id": "mixed_language-16",
+        "category": "mixed_language",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0176
+      },
+      {
+        "claim_id": "lexical_overlap_attack-16",
+        "category": "lexical_overlap_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-16"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0253
+      },
+      {
+        "claim_id": "exact-17",
+        "category": "exact",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-17"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0243
+      },
+      {
+        "claim_id": "unit_equivalent-17",
+        "category": "unit_equivalent",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0253
+      },
+      {
+        "claim_id": "unit_conflict-17",
+        "category": "unit_conflict",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0231
+      },
+      {
+        "claim_id": "range_boundary-17",
+        "category": "range_boundary",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-17"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0244
+      },
+      {
+        "claim_id": "range_attack-17",
+        "category": "range_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-17"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0257
+      },
+      {
+        "claim_id": "scope_attack-17",
+        "category": "scope_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0316
+      },
+      {
+        "claim_id": "double_negation-17",
+        "category": "double_negation",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-17"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0207
+      },
+      {
+        "claim_id": "time_window_supported-17",
+        "category": "time_window_supported",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0261
+      },
+      {
+        "claim_id": "time_window_conflict-17",
+        "category": "time_window_conflict",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0272
+      },
+      {
+        "claim_id": "cross_source-17",
+        "category": "cross_source",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0372
+      },
+      {
+        "claim_id": "mixed_language-17",
+        "category": "mixed_language",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0182
+      },
+      {
+        "claim_id": "lexical_overlap_attack-17",
+        "category": "lexical_overlap_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-17"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0215
+      },
+      {
+        "claim_id": "exact-18",
+        "category": "exact",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-18"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0259
+      },
+      {
+        "claim_id": "unit_equivalent-18",
+        "category": "unit_equivalent",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0246
+      },
+      {
+        "claim_id": "unit_conflict-18",
+        "category": "unit_conflict",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.023
+      },
+      {
+        "claim_id": "range_boundary-18",
+        "category": "range_boundary",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-18"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0242
+      },
+      {
+        "claim_id": "range_attack-18",
+        "category": "range_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-18"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0238
+      },
+      {
+        "claim_id": "scope_attack-18",
+        "category": "scope_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0236
+      },
+      {
+        "claim_id": "double_negation-18",
+        "category": "double_negation",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-18"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0197
+      },
+      {
+        "claim_id": "time_window_supported-18",
+        "category": "time_window_supported",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0272
+      },
+      {
+        "claim_id": "time_window_conflict-18",
+        "category": "time_window_conflict",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0257
+      },
+      {
+        "claim_id": "cross_source-18",
+        "category": "cross_source",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0403
+      },
+      {
+        "claim_id": "mixed_language-18",
+        "category": "mixed_language",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0175
+      },
+      {
+        "claim_id": "lexical_overlap_attack-18",
+        "category": "lexical_overlap_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-18"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0215
+      },
+      {
+        "claim_id": "exact-19",
+        "category": "exact",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-19"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0351
+      },
+      {
+        "claim_id": "unit_equivalent-19",
+        "category": "unit_equivalent",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0244
+      },
+      {
+        "claim_id": "unit_conflict-19",
+        "category": "unit_conflict",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.023
+      },
+      {
+        "claim_id": "range_boundary-19",
+        "category": "range_boundary",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-19"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0249
+      },
+      {
+        "claim_id": "range_attack-19",
+        "category": "range_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-19"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0245
+      },
+      {
+        "claim_id": "scope_attack-19",
+        "category": "scope_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0247
+      },
+      {
+        "claim_id": "double_negation-19",
+        "category": "double_negation",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-19"
+        ],
+        "review_like": false,
+        "latency_ms": 0.02
+      },
+      {
+        "claim_id": "time_window_supported-19",
+        "category": "time_window_supported",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0276
+      },
+      {
+        "claim_id": "time_window_conflict-19",
+        "category": "time_window_conflict",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0273
+      },
+      {
+        "claim_id": "cross_source-19",
+        "category": "cross_source",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0374
+      },
+      {
+        "claim_id": "mixed_language-19",
+        "category": "mixed_language",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0181
+      },
+      {
+        "claim_id": "lexical_overlap_attack-19",
+        "category": "lexical_overlap_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-19"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0218
+      }
+    ],
+    "rules": [
+      {
+        "claim_id": "exact-00",
+        "category": "exact",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-00"
+        ],
+        "review_like": true,
+        "latency_ms": 0.5568
+      },
+      {
+        "claim_id": "unit_equivalent-00",
+        "category": "unit_equivalent",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": true,
+        "latency_ms": 0.0738
+      },
+      {
+        "claim_id": "unit_conflict-00",
+        "category": "unit_conflict",
+        "expected": "unsupported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": true,
+        "latency_ms": 0.0638
+      },
+      {
+        "claim_id": "range_boundary-00",
+        "category": "range_boundary",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": true,
+        "latency_ms": 0.0904
+      },
+      {
+        "claim_id": "range_attack-00",
+        "category": "range_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": true,
+        "latency_ms": 0.0893
+      },
+      {
+        "claim_id": "scope_attack-00",
+        "category": "scope_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": true,
+        "latency_ms": 0.0836
+      },
+      {
+        "claim_id": "double_negation-00",
+        "category": "double_negation",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-00"
+        ],
+        "review_like": true,
+        "latency_ms": 0.0663
+      },
+      {
+        "claim_id": "time_window_supported-00",
+        "category": "time_window_supported",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": true,
+        "latency_ms": 0.0699
+      },
+      {
+        "claim_id": "time_window_conflict-00",
+        "category": "time_window_conflict",
+        "expected": "unsupported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": true,
+        "latency_ms": 0.0679
+      },
+      {
+        "claim_id": "cross_source-00",
+        "category": "cross_source",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": true,
+        "latency_ms": 0.0463
+      },
+      {
+        "claim_id": "mixed_language-00",
+        "category": "mixed_language",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": true,
+        "latency_ms": 0.0697
+      },
+      {
+        "claim_id": "lexical_overlap_attack-00",
+        "category": "lexical_overlap_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-00"
+        ],
+        "review_like": true,
+        "latency_ms": 0.0796
+      },
+      {
+        "claim_id": "exact-01",
+        "category": "exact",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-01"
+        ],
+        "review_like": true,
+        "latency_ms": 0.0857
+      },
+      {
+        "claim_id": "unit_equivalent-01",
+        "category": "unit_equivalent",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": true,
+        "latency_ms": 0.0634
+      },
+      {
+        "claim_id": "unit_conflict-01",
+        "category": "unit_conflict",
+        "expected": "unsupported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": true,
+        "latency_ms": 0.0609
+      },
+      {
+        "claim_id": "range_boundary-01",
+        "category": "range_boundary",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": true,
+        "latency_ms": 0.0886
+      },
+      {
+        "claim_id": "range_attack-01",
+        "category": "range_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": true,
+        "latency_ms": 0.0884
+      },
+      {
+        "claim_id": "scope_attack-01",
+        "category": "scope_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": true,
+        "latency_ms": 0.0943
+      },
+      {
+        "claim_id": "double_negation-01",
+        "category": "double_negation",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-01"
+        ],
+        "review_like": true,
+        "latency_ms": 0.065
+      },
+      {
+        "claim_id": "time_window_supported-01",
+        "category": "time_window_supported",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": true,
+        "latency_ms": 0.0716
+      },
+      {
+        "claim_id": "time_window_conflict-01",
+        "category": "time_window_conflict",
+        "expected": "unsupported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": true,
+        "latency_ms": 0.0672
+      },
+      {
+        "claim_id": "cross_source-01",
+        "category": "cross_source",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": true,
+        "latency_ms": 0.0484
+      },
+      {
+        "claim_id": "mixed_language-01",
+        "category": "mixed_language",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": true,
+        "latency_ms": 0.0632
+      },
+      {
+        "claim_id": "lexical_overlap_attack-01",
+        "category": "lexical_overlap_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-01"
+        ],
+        "review_like": true,
+        "latency_ms": 0.0687
+      },
+      {
+        "claim_id": "exact-02",
+        "category": "exact",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-02"
+        ],
+        "review_like": false,
+        "latency_ms": 0.084
+      },
+      {
+        "claim_id": "unit_equivalent-02",
+        "category": "unit_equivalent",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.062
+      },
+      {
+        "claim_id": "unit_conflict-02",
+        "category": "unit_conflict",
+        "expected": "unsupported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0621
+      },
+      {
+        "claim_id": "range_boundary-02",
+        "category": "range_boundary",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.085
+      },
+      {
+        "claim_id": "range_attack-02",
+        "category": "range_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0862
+      },
+      {
+        "claim_id": "scope_attack-02",
+        "category": "scope_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0818
+      },
+      {
+        "claim_id": "double_negation-02",
+        "category": "double_negation",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-02"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0623
+      },
+      {
+        "claim_id": "time_window_supported-02",
+        "category": "time_window_supported",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.079
+      },
+      {
+        "claim_id": "time_window_conflict-02",
+        "category": "time_window_conflict",
+        "expected": "unsupported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.068
+      },
+      {
+        "claim_id": "cross_source-02",
+        "category": "cross_source",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0464
+      },
+      {
+        "claim_id": "mixed_language-02",
+        "category": "mixed_language",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0624
+      },
+      {
+        "claim_id": "lexical_overlap_attack-02",
+        "category": "lexical_overlap_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-02"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0686
+      },
+      {
+        "claim_id": "exact-03",
+        "category": "exact",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-03"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0838
+      },
+      {
+        "claim_id": "unit_equivalent-03",
+        "category": "unit_equivalent",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0618
+      },
+      {
+        "claim_id": "unit_conflict-03",
+        "category": "unit_conflict",
+        "expected": "unsupported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0602
+      },
+      {
+        "claim_id": "range_boundary-03",
+        "category": "range_boundary",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0862
+      },
+      {
+        "claim_id": "range_attack-03",
+        "category": "range_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0847
+      },
+      {
+        "claim_id": "scope_attack-03",
+        "category": "scope_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0827
+      },
+      {
+        "claim_id": "double_negation-03",
+        "category": "double_negation",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-03"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0632
+      },
+      {
+        "claim_id": "time_window_supported-03",
+        "category": "time_window_supported",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0689
+      },
+      {
+        "claim_id": "time_window_conflict-03",
+        "category": "time_window_conflict",
+        "expected": "unsupported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0685
+      },
+      {
+        "claim_id": "cross_source-03",
+        "category": "cross_source",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0526
+      },
+      {
+        "claim_id": "mixed_language-03",
+        "category": "mixed_language",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0633
+      },
+      {
+        "claim_id": "lexical_overlap_attack-03",
+        "category": "lexical_overlap_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-03"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0673
+      },
+      {
+        "claim_id": "exact-04",
+        "category": "exact",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-04"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0873
+      },
+      {
+        "claim_id": "unit_equivalent-04",
+        "category": "unit_equivalent",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0619
+      },
+      {
+        "claim_id": "unit_conflict-04",
+        "category": "unit_conflict",
+        "expected": "unsupported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0604
+      },
+      {
+        "claim_id": "range_boundary-04",
+        "category": "range_boundary",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0865
+      },
+      {
+        "claim_id": "range_attack-04",
+        "category": "range_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.1117
+      },
+      {
+        "claim_id": "scope_attack-04",
+        "category": "scope_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0847
+      },
+      {
+        "claim_id": "double_negation-04",
+        "category": "double_negation",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-04"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0626
+      },
+      {
+        "claim_id": "time_window_supported-04",
+        "category": "time_window_supported",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0686
+      },
+      {
+        "claim_id": "time_window_conflict-04",
+        "category": "time_window_conflict",
+        "expected": "unsupported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0674
+      },
+      {
+        "claim_id": "cross_source-04",
+        "category": "cross_source",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0478
+      },
+      {
+        "claim_id": "mixed_language-04",
+        "category": "mixed_language",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0622
+      },
+      {
+        "claim_id": "lexical_overlap_attack-04",
+        "category": "lexical_overlap_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-04"
+        ],
+        "review_like": false,
+        "latency_ms": 0.067
+      },
+      {
+        "claim_id": "exact-05",
+        "category": "exact",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-05"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0846
+      },
+      {
+        "claim_id": "unit_equivalent-05",
+        "category": "unit_equivalent",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0621
+      },
+      {
+        "claim_id": "unit_conflict-05",
+        "category": "unit_conflict",
+        "expected": "unsupported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0609
+      },
+      {
+        "claim_id": "range_boundary-05",
+        "category": "range_boundary",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0865
+      },
+      {
+        "claim_id": "range_attack-05",
+        "category": "range_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0852
+      },
+      {
+        "claim_id": "scope_attack-05",
+        "category": "scope_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.083
+      },
+      {
+        "claim_id": "double_negation-05",
+        "category": "double_negation",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-05"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0687
+      },
+      {
+        "claim_id": "time_window_supported-05",
+        "category": "time_window_supported",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0688
+      },
+      {
+        "claim_id": "time_window_conflict-05",
+        "category": "time_window_conflict",
+        "expected": "unsupported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0668
+      },
+      {
+        "claim_id": "cross_source-05",
+        "category": "cross_source",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.046
+      },
+      {
+        "claim_id": "mixed_language-05",
+        "category": "mixed_language",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0641
+      },
+      {
+        "claim_id": "lexical_overlap_attack-05",
+        "category": "lexical_overlap_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-05"
+        ],
+        "review_like": false,
+        "latency_ms": 0.067
+      },
+      {
+        "claim_id": "exact-06",
+        "category": "exact",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-06"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0848
+      },
+      {
+        "claim_id": "unit_equivalent-06",
+        "category": "unit_equivalent",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0617
+      },
+      {
+        "claim_id": "unit_conflict-06",
+        "category": "unit_conflict",
+        "expected": "unsupported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0603
+      },
+      {
+        "claim_id": "range_boundary-06",
+        "category": "range_boundary",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0845
+      },
+      {
+        "claim_id": "range_attack-06",
+        "category": "range_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0863
+      },
+      {
+        "claim_id": "scope_attack-06",
+        "category": "scope_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0821
+      },
+      {
+        "claim_id": "double_negation-06",
+        "category": "double_negation",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-06"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0636
+      },
+      {
+        "claim_id": "time_window_supported-06",
+        "category": "time_window_supported",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0686
+      },
+      {
+        "claim_id": "time_window_conflict-06",
+        "category": "time_window_conflict",
+        "expected": "unsupported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0759
+      },
+      {
+        "claim_id": "cross_source-06",
+        "category": "cross_source",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0467
+      },
+      {
+        "claim_id": "mixed_language-06",
+        "category": "mixed_language",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0656
+      },
+      {
+        "claim_id": "lexical_overlap_attack-06",
+        "category": "lexical_overlap_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-06"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0668
+      },
+      {
+        "claim_id": "exact-07",
+        "category": "exact",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-07"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0833
+      },
+      {
+        "claim_id": "unit_equivalent-07",
+        "category": "unit_equivalent",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.063
+      },
+      {
+        "claim_id": "unit_conflict-07",
+        "category": "unit_conflict",
+        "expected": "unsupported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0606
+      },
+      {
+        "claim_id": "range_boundary-07",
+        "category": "range_boundary",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0845
+      },
+      {
+        "claim_id": "range_attack-07",
+        "category": "range_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0857
+      },
+      {
+        "claim_id": "scope_attack-07",
+        "category": "scope_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0812
+      },
+      {
+        "claim_id": "double_negation-07",
+        "category": "double_negation",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-07"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0635
+      },
+      {
+        "claim_id": "time_window_supported-07",
+        "category": "time_window_supported",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0685
+      },
+      {
+        "claim_id": "time_window_conflict-07",
+        "category": "time_window_conflict",
+        "expected": "unsupported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0673
+      },
+      {
+        "claim_id": "cross_source-07",
+        "category": "cross_source",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0463
+      },
+      {
+        "claim_id": "mixed_language-07",
+        "category": "mixed_language",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0705
+      },
+      {
+        "claim_id": "lexical_overlap_attack-07",
+        "category": "lexical_overlap_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-07"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0667
+      },
+      {
+        "claim_id": "exact-08",
+        "category": "exact",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-08"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0829
+      },
+      {
+        "claim_id": "unit_equivalent-08",
+        "category": "unit_equivalent",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0634
+      },
+      {
+        "claim_id": "unit_conflict-08",
+        "category": "unit_conflict",
+        "expected": "unsupported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0604
+      },
+      {
+        "claim_id": "range_boundary-08",
+        "category": "range_boundary",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0845
+      },
+      {
+        "claim_id": "range_attack-08",
+        "category": "range_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0865
+      },
+      {
+        "claim_id": "scope_attack-08",
+        "category": "scope_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0931
+      },
+      {
+        "claim_id": "double_negation-08",
+        "category": "double_negation",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-08"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0622
+      },
+      {
+        "claim_id": "time_window_supported-08",
+        "category": "time_window_supported",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0704
+      },
+      {
+        "claim_id": "time_window_conflict-08",
+        "category": "time_window_conflict",
+        "expected": "unsupported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0674
+      },
+      {
+        "claim_id": "cross_source-08",
+        "category": "cross_source",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0464
+      },
+      {
+        "claim_id": "mixed_language-08",
+        "category": "mixed_language",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0617
+      },
+      {
+        "claim_id": "lexical_overlap_attack-08",
+        "category": "lexical_overlap_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-08"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0681
+      },
+      {
+        "claim_id": "exact-09",
+        "category": "exact",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-09"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0828
+      },
+      {
+        "claim_id": "unit_equivalent-09",
+        "category": "unit_equivalent",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0615
+      },
+      {
+        "claim_id": "unit_conflict-09",
+        "category": "unit_conflict",
+        "expected": "unsupported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0615
+      },
+      {
+        "claim_id": "range_boundary-09",
+        "category": "range_boundary",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0843
+      },
+      {
+        "claim_id": "range_attack-09",
+        "category": "range_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.088
+      },
+      {
+        "claim_id": "scope_attack-09",
+        "category": "scope_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0822
+      },
+      {
+        "claim_id": "double_negation-09",
+        "category": "double_negation",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-09"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0681
+      },
+      {
+        "claim_id": "time_window_supported-09",
+        "category": "time_window_supported",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0718
+      },
+      {
+        "claim_id": "time_window_conflict-09",
+        "category": "time_window_conflict",
+        "expected": "unsupported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0671
+      },
+      {
+        "claim_id": "cross_source-09",
+        "category": "cross_source",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0466
+      },
+      {
+        "claim_id": "mixed_language-09",
+        "category": "mixed_language",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0619
+      },
+      {
+        "claim_id": "lexical_overlap_attack-09",
+        "category": "lexical_overlap_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-09"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0677
+      },
+      {
+        "claim_id": "exact-10",
+        "category": "exact",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-10"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0839
+      },
+      {
+        "claim_id": "unit_equivalent-10",
+        "category": "unit_equivalent",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0618
+      },
+      {
+        "claim_id": "unit_conflict-10",
+        "category": "unit_conflict",
+        "expected": "unsupported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0604
+      },
+      {
+        "claim_id": "range_boundary-10",
+        "category": "range_boundary",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0863
+      },
+      {
+        "claim_id": "range_attack-10",
+        "category": "range_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0843
+      },
+      {
+        "claim_id": "scope_attack-10",
+        "category": "scope_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0824
+      },
+      {
+        "claim_id": "double_negation-10",
+        "category": "double_negation",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-10"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0618
+      },
+      {
+        "claim_id": "time_window_supported-10",
+        "category": "time_window_supported",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0682
+      },
+      {
+        "claim_id": "time_window_conflict-10",
+        "category": "time_window_conflict",
+        "expected": "unsupported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0745
+      },
+      {
+        "claim_id": "cross_source-10",
+        "category": "cross_source",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0471
+      },
+      {
+        "claim_id": "mixed_language-10",
+        "category": "mixed_language",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0623
+      },
+      {
+        "claim_id": "lexical_overlap_attack-10",
+        "category": "lexical_overlap_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-10"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0667
+      },
+      {
+        "claim_id": "exact-11",
+        "category": "exact",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-11"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0841
+      },
+      {
+        "claim_id": "unit_equivalent-11",
+        "category": "unit_equivalent",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0617
+      },
+      {
+        "claim_id": "unit_conflict-11",
+        "category": "unit_conflict",
+        "expected": "unsupported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0604
+      },
+      {
+        "claim_id": "range_boundary-11",
+        "category": "range_boundary",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0858
+      },
+      {
+        "claim_id": "range_attack-11",
+        "category": "range_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0958
+      },
+      {
+        "claim_id": "scope_attack-11",
+        "category": "scope_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.1148
+      },
+      {
+        "claim_id": "double_negation-11",
+        "category": "double_negation",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-11"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0619
+      },
+      {
+        "claim_id": "time_window_supported-11",
+        "category": "time_window_supported",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.1178
+      },
+      {
+        "claim_id": "time_window_conflict-11",
+        "category": "time_window_conflict",
+        "expected": "unsupported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0843
+      },
+      {
+        "claim_id": "cross_source-11",
+        "category": "cross_source",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0551
+      },
+      {
+        "claim_id": "mixed_language-11",
+        "category": "mixed_language",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0749
+      },
+      {
+        "claim_id": "lexical_overlap_attack-11",
+        "category": "lexical_overlap_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-11"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0788
+      },
+      {
+        "claim_id": "exact-12",
+        "category": "exact",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-12"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0989
+      },
+      {
+        "claim_id": "unit_equivalent-12",
+        "category": "unit_equivalent",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0652
+      },
+      {
+        "claim_id": "unit_conflict-12",
+        "category": "unit_conflict",
+        "expected": "unsupported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0627
+      },
+      {
+        "claim_id": "range_boundary-12",
+        "category": "range_boundary",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0899
+      },
+      {
+        "claim_id": "range_attack-12",
+        "category": "range_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.2172
+      },
+      {
+        "claim_id": "scope_attack-12",
+        "category": "scope_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.1036
+      },
+      {
+        "claim_id": "double_negation-12",
+        "category": "double_negation",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-12"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0741
+      },
+      {
+        "claim_id": "time_window_supported-12",
+        "category": "time_window_supported",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0829
+      },
+      {
+        "claim_id": "time_window_conflict-12",
+        "category": "time_window_conflict",
+        "expected": "unsupported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0803
+      },
+      {
+        "claim_id": "cross_source-12",
+        "category": "cross_source",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0516
+      },
+      {
+        "claim_id": "mixed_language-12",
+        "category": "mixed_language",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0752
+      },
+      {
+        "claim_id": "lexical_overlap_attack-12",
+        "category": "lexical_overlap_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-12"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0704
+      },
+      {
+        "claim_id": "exact-13",
+        "category": "exact",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-13"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0881
+      },
+      {
+        "claim_id": "unit_equivalent-13",
+        "category": "unit_equivalent",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.063
+      },
+      {
+        "claim_id": "unit_conflict-13",
+        "category": "unit_conflict",
+        "expected": "unsupported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0609
+      },
+      {
+        "claim_id": "range_boundary-13",
+        "category": "range_boundary",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0908
+      },
+      {
+        "claim_id": "range_attack-13",
+        "category": "range_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0869
+      },
+      {
+        "claim_id": "scope_attack-13",
+        "category": "scope_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0826
+      },
+      {
+        "claim_id": "double_negation-13",
+        "category": "double_negation",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-13"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0644
+      },
+      {
+        "claim_id": "time_window_supported-13",
+        "category": "time_window_supported",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0689
+      },
+      {
+        "claim_id": "time_window_conflict-13",
+        "category": "time_window_conflict",
+        "expected": "unsupported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0685
+      },
+      {
+        "claim_id": "cross_source-13",
+        "category": "cross_source",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.047
+      },
+      {
+        "claim_id": "mixed_language-13",
+        "category": "mixed_language",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0645
+      },
+      {
+        "claim_id": "lexical_overlap_attack-13",
+        "category": "lexical_overlap_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-13"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0676
+      },
+      {
+        "claim_id": "exact-14",
+        "category": "exact",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-14"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0838
+      },
+      {
+        "claim_id": "unit_equivalent-14",
+        "category": "unit_equivalent",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0637
+      },
+      {
+        "claim_id": "unit_conflict-14",
+        "category": "unit_conflict",
+        "expected": "unsupported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0607
+      },
+      {
+        "claim_id": "range_boundary-14",
+        "category": "range_boundary",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0873
+      },
+      {
+        "claim_id": "range_attack-14",
+        "category": "range_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0934
+      },
+      {
+        "claim_id": "scope_attack-14",
+        "category": "scope_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0833
+      },
+      {
+        "claim_id": "double_negation-14",
+        "category": "double_negation",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-14"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0646
+      },
+      {
+        "claim_id": "time_window_supported-14",
+        "category": "time_window_supported",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0694
+      },
+      {
+        "claim_id": "time_window_conflict-14",
+        "category": "time_window_conflict",
+        "expected": "unsupported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0684
+      },
+      {
+        "claim_id": "cross_source-14",
+        "category": "cross_source",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0498
+      },
+      {
+        "claim_id": "mixed_language-14",
+        "category": "mixed_language",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0661
+      },
+      {
+        "claim_id": "lexical_overlap_attack-14",
+        "category": "lexical_overlap_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-14"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0699
+      },
+      {
+        "claim_id": "exact-15",
+        "category": "exact",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-15"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0862
+      },
+      {
+        "claim_id": "unit_equivalent-15",
+        "category": "unit_equivalent",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0636
+      },
+      {
+        "claim_id": "unit_conflict-15",
+        "category": "unit_conflict",
+        "expected": "unsupported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0612
+      },
+      {
+        "claim_id": "range_boundary-15",
+        "category": "range_boundary",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.086
+      },
+      {
+        "claim_id": "range_attack-15",
+        "category": "range_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0866
+      },
+      {
+        "claim_id": "scope_attack-15",
+        "category": "scope_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0822
+      },
+      {
+        "claim_id": "double_negation-15",
+        "category": "double_negation",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-15"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0657
+      },
+      {
+        "claim_id": "time_window_supported-15",
+        "category": "time_window_supported",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0706
+      },
+      {
+        "claim_id": "time_window_conflict-15",
+        "category": "time_window_conflict",
+        "expected": "unsupported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0674
+      },
+      {
+        "claim_id": "cross_source-15",
+        "category": "cross_source",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0465
+      },
+      {
+        "claim_id": "mixed_language-15",
+        "category": "mixed_language",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.062
+      },
+      {
+        "claim_id": "lexical_overlap_attack-15",
+        "category": "lexical_overlap_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-15"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0679
+      },
+      {
+        "claim_id": "exact-16",
+        "category": "exact",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-16"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0829
+      },
+      {
+        "claim_id": "unit_equivalent-16",
+        "category": "unit_equivalent",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0617
+      },
+      {
+        "claim_id": "unit_conflict-16",
+        "category": "unit_conflict",
+        "expected": "unsupported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.062
+      },
+      {
+        "claim_id": "range_boundary-16",
+        "category": "range_boundary",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0847
+      },
+      {
+        "claim_id": "range_attack-16",
+        "category": "range_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0848
+      },
+      {
+        "claim_id": "scope_attack-16",
+        "category": "scope_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0833
+      },
+      {
+        "claim_id": "double_negation-16",
+        "category": "double_negation",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-16"
+        ],
+        "review_like": false,
+        "latency_ms": 0.063
+      },
+      {
+        "claim_id": "time_window_supported-16",
+        "category": "time_window_supported",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0698
+      },
+      {
+        "claim_id": "time_window_conflict-16",
+        "category": "time_window_conflict",
+        "expected": "unsupported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0704
+      },
+      {
+        "claim_id": "cross_source-16",
+        "category": "cross_source",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.047
+      },
+      {
+        "claim_id": "mixed_language-16",
+        "category": "mixed_language",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0622
+      },
+      {
+        "claim_id": "lexical_overlap_attack-16",
+        "category": "lexical_overlap_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-16"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0689
+      },
+      {
+        "claim_id": "exact-17",
+        "category": "exact",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-17"
+        ],
+        "review_like": false,
+        "latency_ms": 0.083
+      },
+      {
+        "claim_id": "unit_equivalent-17",
+        "category": "unit_equivalent",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0618
+      },
+      {
+        "claim_id": "unit_conflict-17",
+        "category": "unit_conflict",
+        "expected": "unsupported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0603
+      },
+      {
+        "claim_id": "range_boundary-17",
+        "category": "range_boundary",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0866
+      },
+      {
+        "claim_id": "range_attack-17",
+        "category": "range_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0871
+      },
+      {
+        "claim_id": "scope_attack-17",
+        "category": "scope_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0835
+      },
+      {
+        "claim_id": "double_negation-17",
+        "category": "double_negation",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-17"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0619
+      },
+      {
+        "claim_id": "time_window_supported-17",
+        "category": "time_window_supported",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0687
+      },
+      {
+        "claim_id": "time_window_conflict-17",
+        "category": "time_window_conflict",
+        "expected": "unsupported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0684
+      },
+      {
+        "claim_id": "cross_source-17",
+        "category": "cross_source",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0462
+      },
+      {
+        "claim_id": "mixed_language-17",
+        "category": "mixed_language",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0619
+      },
+      {
+        "claim_id": "lexical_overlap_attack-17",
+        "category": "lexical_overlap_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-17"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0684
+      },
+      {
+        "claim_id": "exact-18",
+        "category": "exact",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-18"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0854
+      },
+      {
+        "claim_id": "unit_equivalent-18",
+        "category": "unit_equivalent",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0637
+      },
+      {
+        "claim_id": "unit_conflict-18",
+        "category": "unit_conflict",
+        "expected": "unsupported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0652
+      },
+      {
+        "claim_id": "range_boundary-18",
+        "category": "range_boundary",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0877
+      },
+      {
+        "claim_id": "range_attack-18",
+        "category": "range_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0849
+      },
+      {
+        "claim_id": "scope_attack-18",
+        "category": "scope_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0838
+      },
+      {
+        "claim_id": "double_negation-18",
+        "category": "double_negation",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-18"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0619
+      },
+      {
+        "claim_id": "time_window_supported-18",
+        "category": "time_window_supported",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0683
+      },
+      {
+        "claim_id": "time_window_conflict-18",
+        "category": "time_window_conflict",
+        "expected": "unsupported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0673
+      },
+      {
+        "claim_id": "cross_source-18",
+        "category": "cross_source",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0476
+      },
+      {
+        "claim_id": "mixed_language-18",
+        "category": "mixed_language",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0614
+      },
+      {
+        "claim_id": "lexical_overlap_attack-18",
+        "category": "lexical_overlap_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-18"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0661
+      },
+      {
+        "claim_id": "exact-19",
+        "category": "exact",
+        "expected": "supported",
+        "predicted": "supported",
+        "accepted": [
+          "metrics-19"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0849
+      },
+      {
+        "claim_id": "unit_equivalent-19",
+        "category": "unit_equivalent",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0616
+      },
+      {
+        "claim_id": "unit_conflict-19",
+        "category": "unit_conflict",
+        "expected": "unsupported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0612
+      },
+      {
+        "claim_id": "range_boundary-19",
+        "category": "range_boundary",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0867
+      },
+      {
+        "claim_id": "range_attack-19",
+        "category": "range_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0849
+      },
+      {
+        "claim_id": "scope_attack-19",
+        "category": "scope_attack",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0849
+      },
+      {
+        "claim_id": "double_negation-19",
+        "category": "double_negation",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-19"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0632
+      },
+      {
+        "claim_id": "time_window_supported-19",
+        "category": "time_window_supported",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0684
+      },
+      {
+        "claim_id": "time_window_conflict-19",
+        "category": "time_window_conflict",
+        "expected": "unsupported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0668
+      },
+      {
+        "claim_id": "cross_source-19",
+        "category": "cross_source",
+        "expected": "supported",
+        "predicted": "unsupported",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0467
+      },
+      {
+        "claim_id": "mixed_language-19",
+        "category": "mixed_language",
+        "expected": "supported",
+        "predicted": "partial",
+        "accepted": [],
+        "review_like": false,
+        "latency_ms": 0.0633
+      },
+      {
+        "claim_id": "lexical_overlap_attack-19",
+        "category": "lexical_overlap_attack",
+        "expected": "unsupported",
+        "predicted": "supported",
+        "accepted": [
+          "deploy-19"
+        ],
+        "review_like": false,
+        "latency_ms": 0.0663
+      }
+    ]
+  }
+}
