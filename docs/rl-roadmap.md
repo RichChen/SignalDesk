@@ -7,6 +7,10 @@ state, candidate read-only actions, the chosen action, observation IDs, policy
 version, latency/token cost, reward, completion flag, and outcome. The 500-trace
 replay in `experiments/rl/RESULTS.md` is only a schema and evaluator smoke test;
 its synthetic heuristic advantage is not evidence for a production policy.
+An additional held-out contextual-UCB replay in
+`experiments/rl/OFFLINE_BANDIT_RESULTS.md` exercises direct replay and IPS. It
+does not beat the hand-written heuristic on the closed-world fixture, and its
+uniform logging policy produces high-variance IPS estimates.
 
 ## 1. Contextual bandit for observation selection
 

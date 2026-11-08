@@ -1,0 +1,61 @@
+{
+  "seed": 20261108,
+  "environment": "synthetic-keyword-observation-v1",
+  "train": 250,
+  "test": 250,
+  "policies": {
+    "heuristic": {
+      "direct_replay": {
+        "traces": 250.0,
+        "hit_rate": 1.0,
+        "abstain_rate": 0.0,
+        "mean_reward": 0.9799
+      },
+      "ips": {
+        "ips_mean_reward": 1.2705,
+        "ips_nonzero_fraction": 0.216
+      }
+    },
+    "contextual_ucb": {
+      "direct_replay": {
+        "traces": 250.0,
+        "hit_rate": 0.836,
+        "abstain_rate": 0.0,
+        "mean_reward": 0.815
+      },
+      "ips": {
+        "ips_mean_reward": 1.0556,
+        "ips_nonzero_fraction": 0.196
+      }
+    },
+    "random": {
+      "direct_replay": {
+        "traces": 250.0,
+        "hit_rate": 0.204,
+        "abstain_rate": 0.0,
+        "mean_reward": 0.183
+      },
+      "ips": {
+        "ips_mean_reward": 0.1474,
+        "ips_nonzero_fraction": 0.164
+      }
+    },
+    "abstention_fallback": {
+      "direct_replay": {
+        "traces": 250.0,
+        "hit_rate": 1.0,
+        "abstain_rate": 0.0,
+        "mean_reward": 0.9799
+      },
+      "ips": {
+        "ips_mean_reward": 1.2705,
+        "ips_nonzero_fraction": 0.216
+      }
+    }
+  },
+  "logging_policy": {
+    "name": "uniform-random",
+    "propensity": 0.166667,
+    "rows": 250
+  }
+}
