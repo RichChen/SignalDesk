@@ -1,0 +1,113 @@
+from __future__ import annotations
+
+import json
+import time
+from dataclasses import dataclass
+from typing import Any, Protocol
+
+import httpx
+from pydantic import BaseModel, Field
+
+
+class SynthesisResult(BaseModel):
+    diagnosis: str = Field(min_length=1)
+    confidence: float = Field(ge=0, le=1)
+    citations: list[str] = Field(default_factory=list)
+
+
+class ModelProvider(Protocol):
+    name: str
+
+    def synthesize(
+        self,
+        incident: dict[str, Any],
+        observations: list[Any],
+        runbooks: list[dict[str, Any]],
+    ) -> SynthesisResult: ...
+
+
+class DeterministicMockProvider:
+    """Offline provider used by tests and the default demo."""
+
+    name = "deterministic-mock"
+
+    def synthesize(self, incident: dict[str, Any], observations: list[Any], runbooks: list[dict[str, Any]]) -> SynthesisResult:
+        if incident["service"] == "notification-api":
+            diagnosis = (
+                "The strongest explanation is a dependency timeout introduced or amplified by the latest rollout: "
+                "template-renderer latency is high, timeout logs are clustered, and the deploy predates the alert by seven minutes."
+            )
+            confidence = 0.89
+        else:
+            diagnosis = "The signal is currently below the critical threshold. Evidence supports monitoring and a follow-up check rather than an immediate change."
+            confidence = 0.74
+        citations = [book["id"] for book in runbooks[:3] if "id" in book]
+        return SynthesisResult(diagnosis=diagnosis, confidence=confidence, citations=citations)
+
+
+@dataclass
+class OpenAICompatibleProvider:
+    """Provider for local, self-hosted, or hosted OpenAI-compatible endpoints.
+
+    No request is made until ``synthesize`` is called explicitly. The provider
+    accepts an injected ``httpx.Client`` so tests never need a real API key.
+    """
+
+    base_url: str
+    api_key: str
+    model: str
+    timeout_seconds: float = 30.0
+    client: httpx.Client | None = None
+    name: str = "openai-compatible"
+
+    def _endpoint(self) -> str:
+        base = self.base_url.rstrip("/")
+        return base if base.endswith("/chat/completions") else f"{base}/chat/completions"
+
+    def synthesize(self, incident: dict[str, Any], observations: list[Any], runbooks: list[dict[str, Any]]) -> SynthesisResult:
+        if not self.base_url or not self.api_key or not self.model:
+            raise ValueError("base_url, api_key, and model are required for OpenAICompatibleProvider")
+        observation_payload = [
+            {
+                "source": getattr(item, "source", item.get("source") if isinstance(item, dict) else "unknown"),
+                "claim": getattr(item, "claim", item.get("claim") if isinstance(item, dict) else ""),
+                "detail": getattr(item, "detail", item.get("detail") if isinstance(item, dict) else ""),
+                "confidence": getattr(item, "confidence", item.get("confidence") if isinstance(item, dict) else 0),
+            }
+            for item in observations
+        ]
+        prompt = {
+            "incident": {key: incident.get(key) for key in ("title", "service", "severity", "summary", "payload")},
+            "observations": observation_payload,
+            "runbooks": [{key: book.get(key) for key in ("id", "title", "service", "body", "tags")} for book in runbooks[:5]],
+            "output_schema": {"diagnosis": "string", "confidence": "number 0..1", "citations": "array of source ids"},
+        }
+        payload = {
+            "model": self.model,
+            "temperature": 0,
+            "messages": [
+                {"role": "system", "content": "Return only valid JSON matching the requested schema. Ground every claim in the supplied observations or runbooks."},
+                {"role": "user", "content": json.dumps(prompt, ensure_ascii=False)},
+            ],
+            "response_format": {"type": "json_object"},
+        }
+        client = self.client or httpx.Client(timeout=self.timeout_seconds)
+        close_client = self.client is None
+        started = time.perf_counter()
+        try:
+            response = client.post(self._endpoint(), headers={"Authorization": f"Bearer {self.api_key}", "Content-Type": "application/json"}, json=payload)
+            response.raise_for_status()
+            body = response.json()
+        finally:
+            if close_client:
+                client.close()
+        try:
+            content = body["choices"][0]["message"]["content"]
+            parsed = json.loads(content) if isinstance(content, str) else content
+            result = SynthesisResult.model_validate(parsed)
+        except (KeyError, IndexError, TypeError, json.JSONDecodeError) as exc:
+            raise ValueError("provider response did not contain valid structured synthesis JSON") from exc
+        # Keep the timing available to callers without polluting the public schema.
+        result.__dict__["latency_ms"] = round((time.perf_counter() - started) * 1000, 2)
+        return result
+

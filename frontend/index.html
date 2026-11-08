@@ -68,7 +68,7 @@
             <div class="investigation-progress"><div class="progress-track"><span id="progressBar" style="width:72%"></span></div><div class="progress-label"><span id="progressText">3 of 4 stages complete</span><span class="mono" id="progressTime">01:42 elapsed</span></div></div>
             <div class="stage-list" id="stageList"></div>
             <div class="hypothesis-card"><div class="hypothesis-head"><span class="hypothesis-tag">LEADING HYPOTHESIS</span><span class="confidence">0.86 confidence</span></div><h3 id="hypothesisTitle">Dependency timeout after rollout in <code>notification-api</code></h3><p id="hypothesisBody">Notification requests are waiting on template-renderer after the latest rollout. Error rate crossed the SLO while the primary process remains healthy.</p><div class="hypothesis-source"><span class="source-icon">⌁</span><span><strong>3 corroborating signals</strong><small>2 logs · 1 deploy diff</small></span><button class="text-button">Inspect evidence →</button></div></div>
-            <div class="action-row"><button class="secondary-button" id="draftButton">Draft update</button><button class="primary-button" id="approveButton">Approve next step <span>→</span></button></div>
+            <div class="action-row"><button class="secondary-button" id="draftButton">Draft update</button><button class="secondary-button" id="specialistButton">Run specialists</button><button class="primary-button" id="approveButton">Approve next step <span>→</span></button></div>
           </section>
         </div>
 
@@ -76,6 +76,18 @@
           <section class="panel timeline-panel" id="activity"><div class="panel-header"><div><h2>Evidence timeline</h2><p>Immutable records · hash <span class="mono">a7f3…9c2</span></p></div><button class="text-button">Open vault →</button></div><div class="timeline" id="timeline"></div></section>
           <section class="panel runbook-panel" id="runbooks"><div class="panel-header"><div><h2>Suggested runbook</h2><p>Matched to the current signals</p></div><span class="match-badge">94% match</span></div><div class="runbook-card"><div class="runbook-icon">▱</div><div><h3>Dependency timeout after rollout</h3><p>4 steps · read-only procedure</p><div class="runbook-tags"><span>safe</span><span>notification-api</span><span>dependency</span></div></div><button class="arrow-button">→</button></div><div class="runbook-note"><span>◈</span> This runbook is read-only until you approve an action.</div></section>
         </div>
+
+        <section class="ops-console" aria-label="Knowledge and memory console">
+          <article class="panel knowledge-panel">
+            <div class="panel-header"><div><h2>Knowledge search</h2><p>Hybrid retrieval with source citations</p></div><span class="match-badge" id="retrievalMode">A0-RRF</span></div>
+            <div class="console-search"><input id="knowledgeQuery" type="search" placeholder="Search runbooks, policies, postmortems…" /><button class="secondary-button" id="knowledgeSearch">Search</button></div>
+            <div class="console-results" id="knowledgeResults"><div class="empty-state">Search the operational knowledge base to inspect cited chunks.</div></div>
+          </article>
+          <article class="panel memory-panel">
+            <div class="panel-header"><div><h2>Memory review</h2><p>Only approved facts affect future runs</p></div><span class="match-badge" id="memoryCount">0 active</span></div>
+            <div class="memory-list" id="memoryList"><div class="empty-state">No pending memory candidates.</div></div>
+          </article>
+        </section>
 
         <footer class="footer"><span>SignalDesk v0.1 · local demo</span><span><span class="footer-dot"></span> Collectors operational</span><span class="footer-right">Evidence is hash-chained and read-only by default.</span></footer>
       </main>

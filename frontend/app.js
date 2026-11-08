@@ -6,8 +6,14 @@ const fallback = {
   ]
 };
 
-let state = { incidents: [], selected: 0 };
+let state = { incidents: [], selected: 0, memories: [], knowledge: [], specialist: null, api: true };
 const $ = (selector) => document.querySelector(selector);
+
+async function apiJson(url, options = {}) {
+  const response = await fetch(url, { headers: { Accept: "application/json", ...(options.headers || {}) }, ...options });
+  if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
+  return response.json();
+}
 
 function timeAgo(iso) {
   if (!iso) return "now";
@@ -35,19 +41,27 @@ function normalizeIncident(raw) {
 
 async function loadData() {
   try {
-    const response = await fetch("/api/demo", { headers: { Accept: "application/json" } });
-    if (!response.ok) throw new Error("API unavailable");
-    state.incidents = ((await response.json()).incidents || fallback.incidents).map(normalizeIncident);
+    const demo = await apiJson("/api/demo");
+    state.incidents = (demo.incidents || fallback.incidents).map(normalizeIncident);
+    state.api = true;
+    await loadMemories();
   } catch (_) {
     state.incidents = fallback.incidents;
+    state.api = false;
+    state.memories = [];
   }
   render();
+}
+
+async function loadMemories() {
+  try { state.memories = await apiJson("/api/memories"); } catch (_) { state.memories = []; }
 }
 
 function render() {
   renderIncidents();
   renderInvestigation(state.incidents[state.selected] || fallback.incidents[0]);
   $("#openCount").textContent = state.incidents.filter((item) => item.status !== "resolved").length;
+  renderMemories();
 }
 
 function renderIncidents() {
@@ -57,7 +71,7 @@ function renderIncidents() {
       <div><strong class="incident-title">${incident.title}</strong><span class="incident-id">${incident.id} · ${incident.service}</span></div>
       <div class="incident-right"><span class="incident-status ${incident.status}"><span>●</span>${incident.status}</span><span class="incident-time">${incident.age} ago</span></div>
     </article>`).join("");
-  document.querySelectorAll(".incident-row").forEach((row) => row.addEventListener("click", () => { state.selected = Number(row.dataset.index); render(); }));
+  document.querySelectorAll(".incident-row").forEach((row) => row.addEventListener("click", () => { state.selected = Number(row.dataset.index); state.specialist = null; render(); }));
 }
 
 function renderInvestigation(incident) {
@@ -76,6 +90,57 @@ function renderInvestigation(incident) {
   $("#timeline").innerHTML = (incident.timeline || []).map((item) => `<div class="timeline-item"><span class="timeline-marker ${item.tone || ""}"></span><span class="timeline-line"></span><div class="timeline-copy"><strong>${item.title}</strong><span>${item.detail}</span></div><span class="timeline-time">${item.time} UTC</span></div>`).join("");
   const pendingAction = incident.actions?.find((item) => item.status === "PENDING");
   $("#approveButton").innerHTML = pendingAction ? "Approve next step <span>→</span>" : "Start investigation <span>→</span>";
+  $("#specialistButton").textContent = state.specialist ? "Specialists complete" : "Run specialists";
+  $("#specialistButton").disabled = Boolean(state.specialist);
+}
+
+function renderMemories() {
+  const active = state.memories.filter((memory) => memory.status === "active").length;
+  $("#memoryCount").textContent = `${active} active`;
+  if (!state.memories.length) {
+    $("#memoryList").innerHTML = `<div class="empty-state">${state.api ? "No pending memory candidates." : "Memory review appears when the API is running."}</div>`;
+    return;
+  }
+  $("#memoryList").innerHTML = state.memories.slice(0, 6).map((memory) => `
+    <div class="memory-item" data-memory-id="${memory.id}">
+      <div><strong>${memory.fact}</strong><span>${memory.service || "global"} · ${memory.status} · confidence ${Number(memory.confidence || 0).toFixed(2)}</span></div>
+      <div class="memory-actions">
+        ${memory.status === "candidate" ? `<button data-memory-action="verified">Verify</button>` : ""}
+        ${memory.status === "verified" ? `<button data-memory-action="approved">Approve</button>` : ""}
+        ${memory.status === "approved" ? `<button data-memory-action="active">Activate</button>` : ""}
+        ${memory.status === "active" ? `<button data-memory-action="tombstone">Tombstone</button>` : ""}
+      </div>
+    </div>`).join("");
+  document.querySelectorAll("[data-memory-action]").forEach((button) => button.addEventListener("click", async () => {
+    const row = button.closest("[data-memory-id]");
+    try {
+      await apiJson(`/api/memories/${row.dataset.memoryId}/transition`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ status: button.dataset.memoryAction }) });
+      await loadMemories(); renderMemories(); showToast(`Memory moved to ${button.dataset.memoryAction}`);
+    } catch (_) { showToast("Memory transition needs the running API"); }
+  }));
+}
+
+function renderKnowledge(results, query) {
+  if (!results?.length) {
+    $("#knowledgeResults").innerHTML = `<div class="empty-state">${query ? "No cited knowledge matches." : "Search the operational knowledge base to inspect cited chunks."}</div>`;
+    return;
+  }
+  $("#knowledgeResults").innerHTML = results.map((item) => `
+    <div class="knowledge-item"><div><strong>${item.title || item.id}</strong><span>${item.service || "global"} · score ${Number(item.score || 0).toFixed(2)}</span></div><p>${item.snippet || item.body || "Source available"}</p><small>${item.source || "runbook"} · ${item.version || "current"}</small></div>`).join("");
+}
+
+async function searchKnowledge() {
+  const query = $("#knowledgeQuery").value.trim();
+  if (!query) return;
+  try {
+    const payload = await apiJson(`/api/knowledge/search?q=${encodeURIComponent(query)}&limit=5`);
+    state.knowledge = payload.results || [];
+    $("#retrievalMode").textContent = payload.retrieval || "A0-RRF";
+    renderKnowledge(state.knowledge, query);
+  } catch (_) {
+    renderKnowledge([], query);
+    showToast("Knowledge search needs the running API");
+  }
 }
 
 function showToast(message) {
@@ -105,6 +170,17 @@ $("#approveButton").addEventListener("click", async () => {
   }
 });
 $("#draftButton").addEventListener("click", () => showToast("Incident update drafted with 3 cited signals"));
+$("#knowledgeSearch").addEventListener("click", searchKnowledge);
+$("#knowledgeQuery").addEventListener("keydown", (event) => { if (event.key === "Enter") searchKnowledge(); });
+$("#specialistButton").addEventListener("click", async () => {
+  const incident = state.incidents[state.selected];
+  if (!incident || !state.api) { showToast("Specialist investigation needs the running API"); return; }
+  try {
+    state.specialist = await apiJson(`/api/incidents/${incident.id}/investigate/specialists`, { method: "POST" });
+    showToast(`Specialists attached ${state.specialist.evidence_count || 0} evidence records`);
+    await loadData();
+  } catch (_) { showToast("Specialist investigation failed"); }
+});
 $("#createIncident").addEventListener("click", () => {
   state.incidents.unshift({ id: `INC-${String(43 + state.incidents.length).padStart(3, "0")}`, title: "Synthetic alert · API error burst", service: "profile-api", severity: "critical", status: "investigating", age: "now", meta: "error rate · 8.4%", progress: 24, stages: ["Alert normalized", "Signals correlating", "Hypothesis ready", "Action review"], timeline: [{ tone: "red", title: "Synthetic alert received", detail: "profile-api · error burst", time: "now" }], hypothesis: "Awaiting corroborating signals", body: "SignalDesk is collecting read-only evidence from logs, deploys, and service health before making a recommendation." });
   state.selected = 0; render(); showToast("Synthetic alert created · investigation started");

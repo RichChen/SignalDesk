@@ -8,6 +8,7 @@ import uuid
 from typing import Any, Callable
 
 from .db import Database, utc_now
+from .model_provider import DeterministicMockProvider, ModelProvider
 from .retrieval import RunbookRetriever
 from .telemetry import DemoTelemetry
 
@@ -15,11 +16,12 @@ from .telemetry import DemoTelemetry
 class InvestigationEngine:
     STEPS = ["triage", "telemetry", "runbook", "synthesis", "policy_gate"]
 
-    def __init__(self, db: Database, telemetry: DemoTelemetry | None = None, sleeper: Callable[[float], None] = time.sleep):
+    def __init__(self, db: Database, telemetry: DemoTelemetry | None = None, sleeper: Callable[[float], None] = time.sleep, provider: ModelProvider | None = None):
         self.db = db
         self.telemetry = telemetry or DemoTelemetry()
         self.retriever = RunbookRetriever(db)
         self.sleeper = sleeper
+        self.provider = provider or DeterministicMockProvider()
 
     def start(self, incident_id: str) -> dict[str, Any]:
         incident = self.db.get_incident(incident_id)
@@ -65,9 +67,10 @@ class InvestigationEngine:
             self.sleeper(0.08)
 
             self.db.update_run(run_id, current_step="synthesis")
-            diagnosis, confidence = self._synthesize(incident, observations, runbooks)
+            synthesis = self.provider.synthesize(incident, observations, runbooks)
+            diagnosis, confidence = synthesis.diagnosis, synthesis.confidence
             evidence, previous_hash = self._evidence(incident, run_id, "synthesis", "Most likely contributing factor", diagnosis, confidence, previous_hash)
-            self._event(incident, run_id, "diagnosis", diagnosis, {"evidence_id": evidence["id"], "confidence": confidence})
+            self._event(incident, run_id, "diagnosis", diagnosis, {"evidence_id": evidence["id"], "confidence": confidence, "provider": getattr(self.provider, "name", "unknown"), "citations": synthesis.citations})
             self.sleeper(0.08)
 
             self.db.update_run(run_id, current_step="policy_gate")
@@ -95,10 +98,4 @@ class InvestigationEngine:
         digest = hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
         evidence = self.db.add_evidence({**payload, "hash": digest})
         return evidence, digest
-
-    @staticmethod
-    def _synthesize(incident: dict[str, Any], observations: list[Any], runbooks: list[dict[str, Any]]) -> tuple[str, float]:
-        if incident["service"] == "notification-api":
-            return ("The strongest explanation is a dependency timeout introduced or amplified by the latest rollout: template-renderer latency is high, timeout logs are clustered, and the deploy predates the alert by seven minutes.", 0.89)
-        return ("The signal is currently below the critical threshold. Evidence supports monitoring and a follow-up check rather than an immediate change.", 0.74)
 

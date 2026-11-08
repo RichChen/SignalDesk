@@ -1,0 +1,25 @@
+import json
+
+import httpx
+
+from app.model_provider import DeterministicMockProvider, OpenAICompatibleProvider
+
+
+def test_mock_provider_is_deterministic():
+    result = DeterministicMockProvider().synthesize({"service": "notification-api"}, [], [{"id": "rb-1"}])
+    assert result.confidence == 0.89
+    assert result.citations == ["rb-1"]
+
+
+def test_openai_compatible_provider_parses_structured_json():
+    def handler(request: httpx.Request) -> httpx.Response:
+        assert request.url.path == "/v1/chat/completions"
+        assert request.headers["authorization"] == "Bearer test-key"
+        return httpx.Response(200, json={"choices": [{"message": {"content": json.dumps({"diagnosis": "dependency timeout", "confidence": 0.8, "citations": ["rb-1"]})}}]})
+
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    provider = OpenAICompatibleProvider("https://example.test/v1", "test-key", "demo", client=client)
+    result = provider.synthesize({"service": "notification-api"}, [], [{"id": "rb-1"}])
+    assert result.diagnosis == "dependency timeout"
+    assert result.citations == ["rb-1"]
+

@@ -1,13 +1,16 @@
 # Minimal RAG experiment
 
-This experiment compares a transparent BM25 baseline with A0-RRF: a service metadata filter plus reciprocal rank fusion over BM25 and a deterministic local TF-IDF semantic arm.
+This experiment compares a transparent BM25 baseline with A0-RRF: a service metadata filter plus reciprocal rank fusion over BM25 and a replaceable semantic arm.
 
-It deliberately avoids model downloads and external APIs. The goal is to make the first retrieval decision measurable in minutes. Replace the `Tfidf` class with a real embedding provider only after this fixed corpus and query set are stable.
+The default deliberately avoids model downloads and external APIs. The goal is to make the first retrieval decision measurable in minutes. Optional neural backends are explicit and preserve the same fixed corpus/query set.
 
 Run from the repository root:
 
 ```powershell
 python experiments/rag/run_experiment.py
+# Optional, after installing the embeddings extra:
+python experiments/rag/run_experiment.py --embedding sentence-transformers
+python experiments/rag/run_experiment.py --embedding fastembed
 ```
 
 Outputs:

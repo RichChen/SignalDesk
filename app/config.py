@@ -11,6 +11,7 @@ class Settings:
     llm_base_url: str = os.getenv("SIGNALDESK_LLM_BASE_URL", "")
     llm_api_key: str = os.getenv("SIGNALDESK_LLM_API_KEY", "")
     llm_model: str = os.getenv("SIGNALDESK_LLM_MODEL", "")
+    llm_timeout_seconds: float = float(os.getenv("SIGNALDESK_LLM_TIMEOUT_SECONDS", "30"))
 
 
 settings = Settings()

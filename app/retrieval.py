@@ -17,6 +17,8 @@ class EmbeddingProvider(Protocol):
 
     def embed(self, text: str) -> Sequence[float]: ...
 
+    def metadata(self) -> dict[str, Any]: ...
+
 
 class KnowledgeRetriever(Protocol):
     def search(self, query: str, service: str | None = None, limit: int = 3) -> list[dict[str, Any]]: ...
@@ -42,6 +44,58 @@ class _TfidfFallback:
     def embed(self, text: str) -> list[float]:
         counts = Counter(_tokens(text))
         return [counts[token] * self.idf[token] for token in self.vocabulary]
+
+    def metadata(self) -> dict[str, Any]:
+        return {
+            "name": self.name,
+            "backend": "tfidf",
+            "dimension": len(self.vocabulary),
+            "fallback": True,
+            "model": None,
+        }
+
+
+class SentenceTransformerProvider:
+    """Optional local provider; importing this class never downloads a model."""
+
+    def __init__(self, model_name: str = "sentence-transformers/all-MiniLM-L6-v2", device: str | None = None):
+        try:
+            from sentence_transformers import SentenceTransformer
+        except ImportError as exc:  # pragma: no cover - optional dependency
+            raise RuntimeError("Install the 'embeddings' extra to use SentenceTransformerProvider") from exc
+        self.name = "sentence-transformers"
+        self.model_name = model_name
+        self._model = SentenceTransformer(model_name, device=device)
+        self._dimension = int(self._model.get_sentence_embedding_dimension())
+
+    def embed(self, text: str) -> list[float]:
+        vector = self._model.encode(text, normalize_embeddings=True)
+        return [float(value) for value in vector]
+
+    def metadata(self) -> dict[str, Any]:
+        return {"name": self.name, "backend": "sentence-transformers", "dimension": self._dimension, "fallback": False, "model": self.model_name}
+
+
+class FastEmbedProvider:
+    """Optional fastembed provider; model download happens only on explicit construction."""
+
+    def __init__(self, model_name: str = "BAAI/bge-small-en-v1.5"):
+        try:
+            from fastembed import TextEmbedding
+        except ImportError as exc:  # pragma: no cover - optional dependency
+            raise RuntimeError("Install the 'embeddings' extra to use FastEmbedProvider") from exc
+        self.name = "fastembed"
+        self.model_name = model_name
+        self._model = TextEmbedding(model_name=model_name)
+        first = next(iter(self._model.embed(["dimension probe"])))
+        self._dimension = len(first)
+
+    def embed(self, text: str) -> list[float]:
+        vector = next(iter(self._model.embed([text])))
+        return [float(value) for value in vector]
+
+    def metadata(self) -> dict[str, Any]:
+        return {"name": self.name, "backend": "fastembed", "dimension": self._dimension, "fallback": False, "model": self.model_name}
 
 
 class A0RRFKnowledgeRetriever:
@@ -79,6 +133,7 @@ class A0RRFKnowledgeRetriever:
         provider = self.embedding_provider or _TfidfFallback(documents)
         query_vector = provider.embed(query)
         vectors = [provider.embed(document) for document in documents]
+        provider_metadata = provider.metadata() if hasattr(provider, "metadata") else {"name": getattr(provider, "name", provider.__class__.__name__), "backend": "custom", "dimension": len(query_vector), "fallback": False, "model": None}
         semantic_scores = {book["id"]: _cosine(query_vector, vector) for book, vector in zip(books, vectors)}
         semantic_ranked = sorted(books, key=lambda book: (semantic_scores[book["id"]], book["id"]), reverse=True)
 
@@ -103,6 +158,7 @@ class A0RRFKnowledgeRetriever:
                     "lexical_score": lexical_scores[book["id"]],
                     "semantic_score": round(semantic_scores[book["id"]], 6),
                 },
+                "embedding_provider": provider_metadata,
             }
             result.append(item)
         return result

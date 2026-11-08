@@ -5,8 +5,15 @@
     "mrr": 0.5833,
     "citation_precision_at_5": 0.1333,
     "root_cause_hit_at_1": 0.5,
-    "p50_latency_ms": 0.2514,
-    "p95_latency_ms": 0.3032
+    "p50_latency_ms": 0.25,
+    "p95_latency_ms": 0.3025,
+    "embedding_provider": {
+      "name": "tfidf-fallback",
+      "backend": "tfidf",
+      "dimension": 93,
+      "fallback": true,
+      "model": null
+    }
   },
   "a0_rrf": {
     "queries": 60,
@@ -14,7 +21,14 @@
     "mrr": 0.8333,
     "citation_precision_at_5": 0.2,
     "root_cause_hit_at_1": 0.6667,
-    "p50_latency_ms": 0.218,
-    "p95_latency_ms": 0.2585
+    "p50_latency_ms": 0.2195,
+    "p95_latency_ms": 0.2447,
+    "embedding_provider": {
+      "name": "tfidf-fallback",
+      "backend": "tfidf",
+      "dimension": 93,
+      "fallback": true,
+      "model": null
+    }
   }
 }

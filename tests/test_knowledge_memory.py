@@ -15,6 +15,8 @@ def test_a0_rrf_returns_citations_and_fallback_backend(tmp_path: Path):
     assert results[0]["id"] == "rb-001"
     assert results[0]["retrieval_method"] == "rrf/tfidf-fallback"
     assert results[0]["citation"]["source_id"] == "rb-001"
+    assert results[0]["embedding_provider"]["fallback"] is True
+    assert results[0]["embedding_provider"]["dimension"] > 0
 
 
 def test_memory_requires_curated_promotion_and_tombstone(tmp_path: Path):
