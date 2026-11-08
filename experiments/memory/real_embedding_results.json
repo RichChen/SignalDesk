@@ -1,0 +1,6052 @@
+{
+  "backend": {
+    "name": "fastembed",
+    "backend": "fastembed",
+    "dimension": 384,
+    "fallback": false,
+    "model": "BAAI/bge-small-en-v1.5"
+  },
+  "threshold": 0.45,
+  "fixture": {
+    "active_index": 1100,
+    "queries": 600
+  },
+  "build_ms": 20429.163,
+  "p50_ms": 11.86545,
+  "p95_ms": 33.3791,
+  "categories": {
+    "conflict": {
+      "queries": 100,
+      "hit_rate": 1.0,
+      "none_rate": 0.0,
+      "false_positive_rate": 0.0
+    },
+    "deletion": {
+      "queries": 100,
+      "hit_rate": 0.0,
+      "none_rate": 1.0,
+      "false_positive_rate": 0.0
+    },
+    "exact": {
+      "queries": 100,
+      "hit_rate": 1.0,
+      "none_rate": 0.0,
+      "false_positive_rate": 0.0
+    },
+    "ood": {
+      "queries": 100,
+      "hit_rate": 0.0,
+      "none_rate": 1.0,
+      "false_positive_rate": 0.0
+    },
+    "paraphrase": {
+      "queries": 200,
+      "hit_rate": 1.0,
+      "none_rate": 0.0,
+      "false_positive_rate": 0.0
+    }
+  },
+  "stale_superseded_use": 0,
+  "rows": [
+    {
+      "query_id": "exact-mem-0000",
+      "category": "exact",
+      "expected_id": "mem-0000",
+      "predicted_id": "mem-0000",
+      "score": 0.801304,
+      "service": "service-0000",
+      "accepted_status": "active",
+      "latency_ms": 11.4063
+    },
+    {
+      "query_id": "para-mem-0000",
+      "category": "paraphrase",
+      "expected_id": "mem-0000",
+      "predicted_id": "mem-0000",
+      "score": 0.864149,
+      "service": "service-0000",
+      "accepted_status": "active",
+      "latency_ms": 17.9922
+    },
+    {
+      "query_id": "exact-mem-0001",
+      "category": "exact",
+      "expected_id": "mem-0001",
+      "predicted_id": "mem-0001",
+      "score": 0.904088,
+      "service": "service-0001",
+      "accepted_status": "active",
+      "latency_ms": 24.5283
+    },
+    {
+      "query_id": "para-mem-0001",
+      "category": "paraphrase",
+      "expected_id": "mem-0001",
+      "predicted_id": "mem-0001",
+      "score": 0.943401,
+      "service": "service-0001",
+      "accepted_status": "active",
+      "latency_ms": 24.1402
+    },
+    {
+      "query_id": "exact-mem-0002",
+      "category": "exact",
+      "expected_id": "mem-0002",
+      "predicted_id": "mem-0002",
+      "score": 0.879932,
+      "service": "service-0002",
+      "accepted_status": "active",
+      "latency_ms": 12.5141
+    },
+    {
+      "query_id": "para-mem-0002",
+      "category": "paraphrase",
+      "expected_id": "mem-0002",
+      "predicted_id": "mem-0002",
+      "score": 0.806914,
+      "service": "service-0002",
+      "accepted_status": "active",
+      "latency_ms": 22.8874
+    },
+    {
+      "query_id": "exact-mem-0003",
+      "category": "exact",
+      "expected_id": "mem-0003",
+      "predicted_id": "mem-0003",
+      "score": 0.937911,
+      "service": "service-0003",
+      "accepted_status": "active",
+      "latency_ms": 22.7374
+    },
+    {
+      "query_id": "para-mem-0003",
+      "category": "paraphrase",
+      "expected_id": "mem-0003",
+      "predicted_id": "mem-0003",
+      "score": 0.838856,
+      "service": "service-0003",
+      "accepted_status": "active",
+      "latency_ms": 19.7351
+    },
+    {
+      "query_id": "exact-mem-0004",
+      "category": "exact",
+      "expected_id": "mem-0004",
+      "predicted_id": "mem-0004",
+      "score": 0.804628,
+      "service": "service-0004",
+      "accepted_status": "active",
+      "latency_ms": 22.1014
+    },
+    {
+      "query_id": "para-mem-0004",
+      "category": "paraphrase",
+      "expected_id": "mem-0004",
+      "predicted_id": "mem-0004",
+      "score": 0.866189,
+      "service": "service-0004",
+      "accepted_status": "active",
+      "latency_ms": 10.6848
+    },
+    {
+      "query_id": "exact-mem-0005",
+      "category": "exact",
+      "expected_id": "mem-0005",
+      "predicted_id": "mem-0005",
+      "score": 0.905629,
+      "service": "service-0005",
+      "accepted_status": "active",
+      "latency_ms": 7.7175
+    },
+    {
+      "query_id": "para-mem-0005",
+      "category": "paraphrase",
+      "expected_id": "mem-0005",
+      "predicted_id": "mem-0005",
+      "score": 0.941273,
+      "service": "service-0005",
+      "accepted_status": "active",
+      "latency_ms": 12.8402
+    },
+    {
+      "query_id": "exact-mem-0006",
+      "category": "exact",
+      "expected_id": "mem-0006",
+      "predicted_id": "mem-0006",
+      "score": 0.882918,
+      "service": "service-0006",
+      "accepted_status": "active",
+      "latency_ms": 15.1695
+    },
+    {
+      "query_id": "para-mem-0006",
+      "category": "paraphrase",
+      "expected_id": "mem-0006",
+      "predicted_id": "mem-0006",
+      "score": 0.802954,
+      "service": "service-0006",
+      "accepted_status": "active",
+      "latency_ms": 16.3088
+    },
+    {
+      "query_id": "exact-mem-0007",
+      "category": "exact",
+      "expected_id": "mem-0007",
+      "predicted_id": "mem-0007",
+      "score": 0.938181,
+      "service": "service-0007",
+      "accepted_status": "active",
+      "latency_ms": 14.8558
+    },
+    {
+      "query_id": "para-mem-0007",
+      "category": "paraphrase",
+      "expected_id": "mem-0007",
+      "predicted_id": "mem-0007",
+      "score": 0.838209,
+      "service": "service-0007",
+      "accepted_status": "active",
+      "latency_ms": 15.4977
+    },
+    {
+      "query_id": "exact-mem-0008",
+      "category": "exact",
+      "expected_id": "mem-0008",
+      "predicted_id": "mem-0008",
+      "score": 0.810494,
+      "service": "service-0008",
+      "accepted_status": "active",
+      "latency_ms": 11.3294
+    },
+    {
+      "query_id": "para-mem-0008",
+      "category": "paraphrase",
+      "expected_id": "mem-0008",
+      "predicted_id": "mem-0008",
+      "score": 0.871173,
+      "service": "service-0008",
+      "accepted_status": "active",
+      "latency_ms": 13.6708
+    },
+    {
+      "query_id": "exact-mem-0009",
+      "category": "exact",
+      "expected_id": "mem-0009",
+      "predicted_id": "mem-0009",
+      "score": 0.905003,
+      "service": "service-0009",
+      "accepted_status": "active",
+      "latency_ms": 11.389
+    },
+    {
+      "query_id": "para-mem-0009",
+      "category": "paraphrase",
+      "expected_id": "mem-0009",
+      "predicted_id": "mem-0009",
+      "score": 0.944192,
+      "service": "service-0009",
+      "accepted_status": "active",
+      "latency_ms": 11.8672
+    },
+    {
+      "query_id": "exact-mem-0010",
+      "category": "exact",
+      "expected_id": "mem-0010",
+      "predicted_id": "mem-0010",
+      "score": 0.890854,
+      "service": "service-0010",
+      "accepted_status": "active",
+      "latency_ms": 15.3502
+    },
+    {
+      "query_id": "para-mem-0010",
+      "category": "paraphrase",
+      "expected_id": "mem-0010",
+      "predicted_id": "mem-0010",
+      "score": 0.8069,
+      "service": "service-0010",
+      "accepted_status": "active",
+      "latency_ms": 16.4103
+    },
+    {
+      "query_id": "exact-mem-0011",
+      "category": "exact",
+      "expected_id": "mem-0011",
+      "predicted_id": "mem-0011",
+      "score": 0.943665,
+      "service": "service-0011",
+      "accepted_status": "active",
+      "latency_ms": 12.6051
+    },
+    {
+      "query_id": "para-mem-0011",
+      "category": "paraphrase",
+      "expected_id": "mem-0011",
+      "predicted_id": "mem-0011",
+      "score": 0.850695,
+      "service": "service-0011",
+      "accepted_status": "active",
+      "latency_ms": 11.7476
+    },
+    {
+      "query_id": "exact-mem-0012",
+      "category": "exact",
+      "expected_id": "mem-0012",
+      "predicted_id": "mem-0012",
+      "score": 0.81445,
+      "service": "service-0012",
+      "accepted_status": "active",
+      "latency_ms": 13.2965
+    },
+    {
+      "query_id": "para-mem-0012",
+      "category": "paraphrase",
+      "expected_id": "mem-0012",
+      "predicted_id": "mem-0012",
+      "score": 0.874734,
+      "service": "service-0012",
+      "accepted_status": "active",
+      "latency_ms": 12.0885
+    },
+    {
+      "query_id": "exact-mem-0013",
+      "category": "exact",
+      "expected_id": "mem-0013",
+      "predicted_id": "mem-0013",
+      "score": 0.911088,
+      "service": "service-0013",
+      "accepted_status": "active",
+      "latency_ms": 7.9965
+    },
+    {
+      "query_id": "para-mem-0013",
+      "category": "paraphrase",
+      "expected_id": "mem-0013",
+      "predicted_id": "mem-0013",
+      "score": 0.944526,
+      "service": "service-0013",
+      "accepted_status": "active",
+      "latency_ms": 18.2173
+    },
+    {
+      "query_id": "exact-mem-0014",
+      "category": "exact",
+      "expected_id": "mem-0014",
+      "predicted_id": "mem-0014",
+      "score": 0.889924,
+      "service": "service-0014",
+      "accepted_status": "active",
+      "latency_ms": 11.6849
+    },
+    {
+      "query_id": "para-mem-0014",
+      "category": "paraphrase",
+      "expected_id": "mem-0014",
+      "predicted_id": "mem-0014",
+      "score": 0.805805,
+      "service": "service-0014",
+      "accepted_status": "active",
+      "latency_ms": 10.4003
+    },
+    {
+      "query_id": "exact-mem-0015",
+      "category": "exact",
+      "expected_id": "mem-0015",
+      "predicted_id": "mem-0015",
+      "score": 0.942856,
+      "service": "service-0015",
+      "accepted_status": "active",
+      "latency_ms": 10.7061
+    },
+    {
+      "query_id": "para-mem-0015",
+      "category": "paraphrase",
+      "expected_id": "mem-0015",
+      "predicted_id": "mem-0015",
+      "score": 0.84932,
+      "service": "service-0015",
+      "accepted_status": "active",
+      "latency_ms": 14.5132
+    },
+    {
+      "query_id": "exact-mem-0016",
+      "category": "exact",
+      "expected_id": "mem-0016",
+      "predicted_id": "mem-0016",
+      "score": 0.813478,
+      "service": "service-0016",
+      "accepted_status": "active",
+      "latency_ms": 12.7053
+    },
+    {
+      "query_id": "para-mem-0016",
+      "category": "paraphrase",
+      "expected_id": "mem-0016",
+      "predicted_id": "mem-0016",
+      "score": 0.875777,
+      "service": "service-0016",
+      "accepted_status": "active",
+      "latency_ms": 12.5069
+    },
+    {
+      "query_id": "exact-mem-0017",
+      "category": "exact",
+      "expected_id": "mem-0017",
+      "predicted_id": "mem-0017",
+      "score": 0.909094,
+      "service": "service-0017",
+      "accepted_status": "active",
+      "latency_ms": 13.1755
+    },
+    {
+      "query_id": "para-mem-0017",
+      "category": "paraphrase",
+      "expected_id": "mem-0017",
+      "predicted_id": "mem-0017",
+      "score": 0.944978,
+      "service": "service-0017",
+      "accepted_status": "active",
+      "latency_ms": 13.5157
+    },
+    {
+      "query_id": "exact-mem-0018",
+      "category": "exact",
+      "expected_id": "mem-0018",
+      "predicted_id": "mem-0018",
+      "score": 0.888616,
+      "service": "service-0018",
+      "accepted_status": "active",
+      "latency_ms": 8.2509
+    },
+    {
+      "query_id": "para-mem-0018",
+      "category": "paraphrase",
+      "expected_id": "mem-0018",
+      "predicted_id": "mem-0018",
+      "score": 0.806467,
+      "service": "service-0018",
+      "accepted_status": "active",
+      "latency_ms": 13.0384
+    },
+    {
+      "query_id": "exact-mem-0019",
+      "category": "exact",
+      "expected_id": "mem-0019",
+      "predicted_id": "mem-0019",
+      "score": 0.943807,
+      "service": "service-0019",
+      "accepted_status": "active",
+      "latency_ms": 11.6509
+    },
+    {
+      "query_id": "para-mem-0019",
+      "category": "paraphrase",
+      "expected_id": "mem-0019",
+      "predicted_id": "mem-0019",
+      "score": 0.849747,
+      "service": "service-0019",
+      "accepted_status": "active",
+      "latency_ms": 29.5684
+    },
+    {
+      "query_id": "exact-mem-0020",
+      "category": "exact",
+      "expected_id": "mem-0020",
+      "predicted_id": "mem-0020",
+      "score": 0.816479,
+      "service": "service-0020",
+      "accepted_status": "active",
+      "latency_ms": 11.1549
+    },
+    {
+      "query_id": "para-mem-0020",
+      "category": "paraphrase",
+      "expected_id": "mem-0020",
+      "predicted_id": "mem-0020",
+      "score": 0.868697,
+      "service": "service-0020",
+      "accepted_status": "active",
+      "latency_ms": 17.432
+    },
+    {
+      "query_id": "exact-mem-0021",
+      "category": "exact",
+      "expected_id": "mem-0021",
+      "predicted_id": "mem-0021",
+      "score": 0.912961,
+      "service": "service-0021",
+      "accepted_status": "active",
+      "latency_ms": 18.7665
+    },
+    {
+      "query_id": "para-mem-0021",
+      "category": "paraphrase",
+      "expected_id": "mem-0021",
+      "predicted_id": "mem-0021",
+      "score": 0.939213,
+      "service": "service-0021",
+      "accepted_status": "active",
+      "latency_ms": 10.5074
+    },
+    {
+      "query_id": "exact-mem-0022",
+      "category": "exact",
+      "expected_id": "mem-0022",
+      "predicted_id": "mem-0022",
+      "score": 0.883074,
+      "service": "service-0022",
+      "accepted_status": "active",
+      "latency_ms": 22.4267
+    },
+    {
+      "query_id": "para-mem-0022",
+      "category": "paraphrase",
+      "expected_id": "mem-0022",
+      "predicted_id": "mem-0022",
+      "score": 0.793339,
+      "service": "service-0022",
+      "accepted_status": "active",
+      "latency_ms": 10.7762
+    },
+    {
+      "query_id": "exact-mem-0023",
+      "category": "exact",
+      "expected_id": "mem-0023",
+      "predicted_id": "mem-0023",
+      "score": 0.934875,
+      "service": "service-0023",
+      "accepted_status": "active",
+      "latency_ms": 10.8617
+    },
+    {
+      "query_id": "para-mem-0023",
+      "category": "paraphrase",
+      "expected_id": "mem-0023",
+      "predicted_id": "mem-0023",
+      "score": 0.818145,
+      "service": "service-0023",
+      "accepted_status": "active",
+      "latency_ms": 13.4969
+    },
+    {
+      "query_id": "exact-mem-0024",
+      "category": "exact",
+      "expected_id": "mem-0024",
+      "predicted_id": "mem-0024",
+      "score": 0.815754,
+      "service": "service-0024",
+      "accepted_status": "active",
+      "latency_ms": 12.1366
+    },
+    {
+      "query_id": "para-mem-0024",
+      "category": "paraphrase",
+      "expected_id": "mem-0024",
+      "predicted_id": "mem-0024",
+      "score": 0.863081,
+      "service": "service-0024",
+      "accepted_status": "active",
+      "latency_ms": 12.6766
+    },
+    {
+      "query_id": "exact-mem-0025",
+      "category": "exact",
+      "expected_id": "mem-0025",
+      "predicted_id": "mem-0025",
+      "score": 0.910684,
+      "service": "service-0025",
+      "accepted_status": "active",
+      "latency_ms": 13.0379
+    },
+    {
+      "query_id": "para-mem-0025",
+      "category": "paraphrase",
+      "expected_id": "mem-0025",
+      "predicted_id": "mem-0025",
+      "score": 0.935317,
+      "service": "service-0025",
+      "accepted_status": "active",
+      "latency_ms": 11.9804
+    },
+    {
+      "query_id": "exact-mem-0026",
+      "category": "exact",
+      "expected_id": "mem-0026",
+      "predicted_id": "mem-0026",
+      "score": 0.881167,
+      "service": "service-0026",
+      "accepted_status": "active",
+      "latency_ms": 15.6106
+    },
+    {
+      "query_id": "para-mem-0026",
+      "category": "paraphrase",
+      "expected_id": "mem-0026",
+      "predicted_id": "mem-0026",
+      "score": 0.789279,
+      "service": "service-0026",
+      "accepted_status": "active",
+      "latency_ms": 14.8778
+    },
+    {
+      "query_id": "exact-mem-0027",
+      "category": "exact",
+      "expected_id": "mem-0027",
+      "predicted_id": "mem-0027",
+      "score": 0.933777,
+      "service": "service-0027",
+      "accepted_status": "active",
+      "latency_ms": 10.2045
+    },
+    {
+      "query_id": "para-mem-0027",
+      "category": "paraphrase",
+      "expected_id": "mem-0027",
+      "predicted_id": "mem-0027",
+      "score": 0.821952,
+      "service": "service-0027",
+      "accepted_status": "active",
+      "latency_ms": 12.113
+    },
+    {
+      "query_id": "exact-mem-0028",
+      "category": "exact",
+      "expected_id": "mem-0028",
+      "predicted_id": "mem-0028",
+      "score": 0.814555,
+      "service": "service-0028",
+      "accepted_status": "active",
+      "latency_ms": 10.589
+    },
+    {
+      "query_id": "para-mem-0028",
+      "category": "paraphrase",
+      "expected_id": "mem-0028",
+      "predicted_id": "mem-0028",
+      "score": 0.867456,
+      "service": "service-0028",
+      "accepted_status": "active",
+      "latency_ms": 11.7356
+    },
+    {
+      "query_id": "exact-mem-0029",
+      "category": "exact",
+      "expected_id": "mem-0029",
+      "predicted_id": "mem-0029",
+      "score": 0.908664,
+      "service": "service-0029",
+      "accepted_status": "active",
+      "latency_ms": 12.1463
+    },
+    {
+      "query_id": "para-mem-0029",
+      "category": "paraphrase",
+      "expected_id": "mem-0029",
+      "predicted_id": "mem-0029",
+      "score": 0.934669,
+      "service": "service-0029",
+      "accepted_status": "active",
+      "latency_ms": 13.8949
+    },
+    {
+      "query_id": "exact-mem-0030",
+      "category": "exact",
+      "expected_id": "mem-0030",
+      "predicted_id": "mem-0030",
+      "score": 0.88601,
+      "service": "service-0030",
+      "accepted_status": "active",
+      "latency_ms": 7.4019
+    },
+    {
+      "query_id": "para-mem-0030",
+      "category": "paraphrase",
+      "expected_id": "mem-0030",
+      "predicted_id": "mem-0030",
+      "score": 0.794289,
+      "service": "service-0030",
+      "accepted_status": "active",
+      "latency_ms": 29.1573
+    },
+    {
+      "query_id": "exact-mem-0031",
+      "category": "exact",
+      "expected_id": "mem-0031",
+      "predicted_id": "mem-0031",
+      "score": 0.931573,
+      "service": "service-0031",
+      "accepted_status": "active",
+      "latency_ms": 13.018
+    },
+    {
+      "query_id": "para-mem-0031",
+      "category": "paraphrase",
+      "expected_id": "mem-0031",
+      "predicted_id": "mem-0031",
+      "score": 0.819103,
+      "service": "service-0031",
+      "accepted_status": "active",
+      "latency_ms": 10.4255
+    },
+    {
+      "query_id": "exact-mem-0032",
+      "category": "exact",
+      "expected_id": "mem-0032",
+      "predicted_id": "mem-0032",
+      "score": 0.822859,
+      "service": "service-0032",
+      "accepted_status": "active",
+      "latency_ms": 19.2027
+    },
+    {
+      "query_id": "para-mem-0032",
+      "category": "paraphrase",
+      "expected_id": "mem-0032",
+      "predicted_id": "mem-0032",
+      "score": 0.872795,
+      "service": "service-0032",
+      "accepted_status": "active",
+      "latency_ms": 14.2619
+    },
+    {
+      "query_id": "exact-mem-0033",
+      "category": "exact",
+      "expected_id": "mem-0033",
+      "predicted_id": "mem-0033",
+      "score": 0.910476,
+      "service": "service-0033",
+      "accepted_status": "active",
+      "latency_ms": 11.1507
+    },
+    {
+      "query_id": "para-mem-0033",
+      "category": "paraphrase",
+      "expected_id": "mem-0033",
+      "predicted_id": "mem-0033",
+      "score": 0.941402,
+      "service": "service-0033",
+      "accepted_status": "active",
+      "latency_ms": 26.3171
+    },
+    {
+      "query_id": "exact-mem-0034",
+      "category": "exact",
+      "expected_id": "mem-0034",
+      "predicted_id": "mem-0034",
+      "score": 0.888016,
+      "service": "service-0034",
+      "accepted_status": "active",
+      "latency_ms": 14.6961
+    },
+    {
+      "query_id": "para-mem-0034",
+      "category": "paraphrase",
+      "expected_id": "mem-0034",
+      "predicted_id": "mem-0034",
+      "score": 0.795176,
+      "service": "service-0034",
+      "accepted_status": "active",
+      "latency_ms": 11.7871
+    },
+    {
+      "query_id": "exact-mem-0035",
+      "category": "exact",
+      "expected_id": "mem-0035",
+      "predicted_id": "mem-0035",
+      "score": 0.933657,
+      "service": "service-0035",
+      "accepted_status": "active",
+      "latency_ms": 18.6731
+    },
+    {
+      "query_id": "para-mem-0035",
+      "category": "paraphrase",
+      "expected_id": "mem-0035",
+      "predicted_id": "mem-0035",
+      "score": 0.827447,
+      "service": "service-0035",
+      "accepted_status": "active",
+      "latency_ms": 19.6217
+    },
+    {
+      "query_id": "exact-mem-0036",
+      "category": "exact",
+      "expected_id": "mem-0036",
+      "predicted_id": "mem-0036",
+      "score": 0.827178,
+      "service": "service-0036",
+      "accepted_status": "active",
+      "latency_ms": 22.365
+    },
+    {
+      "query_id": "para-mem-0036",
+      "category": "paraphrase",
+      "expected_id": "mem-0036",
+      "predicted_id": "mem-0036",
+      "score": 0.875424,
+      "service": "service-0036",
+      "accepted_status": "active",
+      "latency_ms": 34.4351
+    },
+    {
+      "query_id": "exact-mem-0037",
+      "category": "exact",
+      "expected_id": "mem-0037",
+      "predicted_id": "mem-0037",
+      "score": 0.91088,
+      "service": "service-0037",
+      "accepted_status": "active",
+      "latency_ms": 7.7591
+    },
+    {
+      "query_id": "para-mem-0037",
+      "category": "paraphrase",
+      "expected_id": "mem-0037",
+      "predicted_id": "mem-0037",
+      "score": 0.93552,
+      "service": "service-0037",
+      "accepted_status": "active",
+      "latency_ms": 21.7301
+    },
+    {
+      "query_id": "exact-mem-0038",
+      "category": "exact",
+      "expected_id": "mem-0038",
+      "predicted_id": "mem-0038",
+      "score": 0.880706,
+      "service": "service-0038",
+      "accepted_status": "active",
+      "latency_ms": 12.1298
+    },
+    {
+      "query_id": "para-mem-0038",
+      "category": "paraphrase",
+      "expected_id": "mem-0038",
+      "predicted_id": "mem-0038",
+      "score": 0.784529,
+      "service": "service-0038",
+      "accepted_status": "active",
+      "latency_ms": 13.3488
+    },
+    {
+      "query_id": "exact-mem-0039",
+      "category": "exact",
+      "expected_id": "mem-0039",
+      "predicted_id": "mem-0039",
+      "score": 0.936586,
+      "service": "service-0039",
+      "accepted_status": "active",
+      "latency_ms": 17.2075
+    },
+    {
+      "query_id": "para-mem-0039",
+      "category": "paraphrase",
+      "expected_id": "mem-0039",
+      "predicted_id": "mem-0039",
+      "score": 0.828803,
+      "service": "service-0039",
+      "accepted_status": "active",
+      "latency_ms": 14.3205
+    },
+    {
+      "query_id": "exact-mem-0040",
+      "category": "exact",
+      "expected_id": "mem-0040",
+      "predicted_id": "mem-0040",
+      "score": 0.808959,
+      "service": "service-0040",
+      "accepted_status": "active",
+      "latency_ms": 12.431
+    },
+    {
+      "query_id": "para-mem-0040",
+      "category": "paraphrase",
+      "expected_id": "mem-0040",
+      "predicted_id": "mem-0040",
+      "score": 0.863826,
+      "service": "service-0040",
+      "accepted_status": "active",
+      "latency_ms": 41.0635
+    },
+    {
+      "query_id": "exact-mem-0041",
+      "category": "exact",
+      "expected_id": "mem-0041",
+      "predicted_id": "mem-0041",
+      "score": 0.91008,
+      "service": "service-0041",
+      "accepted_status": "active",
+      "latency_ms": 17.0174
+    },
+    {
+      "query_id": "para-mem-0041",
+      "category": "paraphrase",
+      "expected_id": "mem-0041",
+      "predicted_id": "mem-0041",
+      "score": 0.938931,
+      "service": "service-0041",
+      "accepted_status": "active",
+      "latency_ms": 26.0029
+    },
+    {
+      "query_id": "exact-mem-0042",
+      "category": "exact",
+      "expected_id": "mem-0042",
+      "predicted_id": "mem-0042",
+      "score": 0.889282,
+      "service": "service-0042",
+      "accepted_status": "active",
+      "latency_ms": 18.4603
+    },
+    {
+      "query_id": "para-mem-0042",
+      "category": "paraphrase",
+      "expected_id": "mem-0042",
+      "predicted_id": "mem-0042",
+      "score": 0.796833,
+      "service": "service-0042",
+      "accepted_status": "active",
+      "latency_ms": 51.7888
+    },
+    {
+      "query_id": "exact-mem-0043",
+      "category": "exact",
+      "expected_id": "mem-0043",
+      "predicted_id": "mem-0043",
+      "score": 0.935221,
+      "service": "service-0043",
+      "accepted_status": "active",
+      "latency_ms": 12.191
+    },
+    {
+      "query_id": "para-mem-0043",
+      "category": "paraphrase",
+      "expected_id": "mem-0043",
+      "predicted_id": "mem-0043",
+      "score": 0.818801,
+      "service": "service-0043",
+      "accepted_status": "active",
+      "latency_ms": 14.0915
+    },
+    {
+      "query_id": "exact-mem-0044",
+      "category": "exact",
+      "expected_id": "mem-0044",
+      "predicted_id": "mem-0044",
+      "score": 0.827236,
+      "service": "service-0044",
+      "accepted_status": "active",
+      "latency_ms": 24.6014
+    },
+    {
+      "query_id": "para-mem-0044",
+      "category": "paraphrase",
+      "expected_id": "mem-0044",
+      "predicted_id": "mem-0044",
+      "score": 0.873141,
+      "service": "service-0044",
+      "accepted_status": "active",
+      "latency_ms": 17.6042
+    },
+    {
+      "query_id": "exact-mem-0045",
+      "category": "exact",
+      "expected_id": "mem-0045",
+      "predicted_id": "mem-0045",
+      "score": 0.912023,
+      "service": "service-0045",
+      "accepted_status": "active",
+      "latency_ms": 11.969
+    },
+    {
+      "query_id": "para-mem-0045",
+      "category": "paraphrase",
+      "expected_id": "mem-0045",
+      "predicted_id": "mem-0045",
+      "score": 0.935846,
+      "service": "service-0045",
+      "accepted_status": "active",
+      "latency_ms": 23.776
+    },
+    {
+      "query_id": "exact-mem-0046",
+      "category": "exact",
+      "expected_id": "mem-0046",
+      "predicted_id": "mem-0046",
+      "score": 0.880361,
+      "service": "service-0046",
+      "accepted_status": "active",
+      "latency_ms": 12.9253
+    },
+    {
+      "query_id": "para-mem-0046",
+      "category": "paraphrase",
+      "expected_id": "mem-0046",
+      "predicted_id": "mem-0046",
+      "score": 0.786842,
+      "service": "service-0046",
+      "accepted_status": "active",
+      "latency_ms": 8.8698
+    },
+    {
+      "query_id": "exact-mem-0047",
+      "category": "exact",
+      "expected_id": "mem-0047",
+      "predicted_id": "mem-0047",
+      "score": 0.933251,
+      "service": "service-0047",
+      "accepted_status": "active",
+      "latency_ms": 24.7847
+    },
+    {
+      "query_id": "para-mem-0047",
+      "category": "paraphrase",
+      "expected_id": "mem-0047",
+      "predicted_id": "mem-0047",
+      "score": 0.813736,
+      "service": "service-0047",
+      "accepted_status": "active",
+      "latency_ms": 32.1976
+    },
+    {
+      "query_id": "exact-mem-0048",
+      "category": "exact",
+      "expected_id": "mem-0048",
+      "predicted_id": "mem-0048",
+      "score": 0.815616,
+      "service": "service-0048",
+      "accepted_status": "active",
+      "latency_ms": 162.8636
+    },
+    {
+      "query_id": "para-mem-0048",
+      "category": "paraphrase",
+      "expected_id": "mem-0048",
+      "predicted_id": "mem-0048",
+      "score": 0.865572,
+      "service": "service-0048",
+      "accepted_status": "active",
+      "latency_ms": 10.9991
+    },
+    {
+      "query_id": "exact-mem-0049",
+      "category": "exact",
+      "expected_id": "mem-0049",
+      "predicted_id": "mem-0049",
+      "score": 0.911739,
+      "service": "service-0049",
+      "accepted_status": "active",
+      "latency_ms": 12.4645
+    },
+    {
+      "query_id": "para-mem-0049",
+      "category": "paraphrase",
+      "expected_id": "mem-0049",
+      "predicted_id": "mem-0049",
+      "score": 0.935097,
+      "service": "service-0049",
+      "accepted_status": "active",
+      "latency_ms": 62.9041
+    },
+    {
+      "query_id": "exact-mem-0050",
+      "category": "exact",
+      "expected_id": "mem-0050",
+      "predicted_id": "mem-0050",
+      "score": 0.884263,
+      "service": "service-0050",
+      "accepted_status": "active",
+      "latency_ms": 33.3791
+    },
+    {
+      "query_id": "para-mem-0050",
+      "category": "paraphrase",
+      "expected_id": "mem-0050",
+      "predicted_id": "mem-0050",
+      "score": 0.788768,
+      "service": "service-0050",
+      "accepted_status": "active",
+      "latency_ms": 19.024
+    },
+    {
+      "query_id": "exact-mem-0051",
+      "category": "exact",
+      "expected_id": "mem-0051",
+      "predicted_id": "mem-0051",
+      "score": 0.936536,
+      "service": "service-0051",
+      "accepted_status": "active",
+      "latency_ms": 26.3453
+    },
+    {
+      "query_id": "para-mem-0051",
+      "category": "paraphrase",
+      "expected_id": "mem-0051",
+      "predicted_id": "mem-0051",
+      "score": 0.83531,
+      "service": "service-0051",
+      "accepted_status": "active",
+      "latency_ms": 48.64
+    },
+    {
+      "query_id": "exact-mem-0052",
+      "category": "exact",
+      "expected_id": "mem-0052",
+      "predicted_id": "mem-0052",
+      "score": 0.813256,
+      "service": "service-0052",
+      "accepted_status": "active",
+      "latency_ms": 13.3991
+    },
+    {
+      "query_id": "para-mem-0052",
+      "category": "paraphrase",
+      "expected_id": "mem-0052",
+      "predicted_id": "mem-0052",
+      "score": 0.866833,
+      "service": "service-0052",
+      "accepted_status": "active",
+      "latency_ms": 9.1315
+    },
+    {
+      "query_id": "exact-mem-0053",
+      "category": "exact",
+      "expected_id": "mem-0053",
+      "predicted_id": "mem-0053",
+      "score": 0.908355,
+      "service": "service-0053",
+      "accepted_status": "active",
+      "latency_ms": 30.5145
+    },
+    {
+      "query_id": "para-mem-0053",
+      "category": "paraphrase",
+      "expected_id": "mem-0053",
+      "predicted_id": "mem-0053",
+      "score": 0.932034,
+      "service": "service-0053",
+      "accepted_status": "active",
+      "latency_ms": 13.8881
+    },
+    {
+      "query_id": "exact-mem-0054",
+      "category": "exact",
+      "expected_id": "mem-0054",
+      "predicted_id": "mem-0054",
+      "score": 0.880089,
+      "service": "service-0054",
+      "accepted_status": "active",
+      "latency_ms": 9.2251
+    },
+    {
+      "query_id": "para-mem-0054",
+      "category": "paraphrase",
+      "expected_id": "mem-0054",
+      "predicted_id": "mem-0054",
+      "score": 0.783324,
+      "service": "service-0054",
+      "accepted_status": "active",
+      "latency_ms": 28.0052
+    },
+    {
+      "query_id": "exact-mem-0055",
+      "category": "exact",
+      "expected_id": "mem-0055",
+      "predicted_id": "mem-0055",
+      "score": 0.935957,
+      "service": "service-0055",
+      "accepted_status": "active",
+      "latency_ms": 10.6258
+    },
+    {
+      "query_id": "para-mem-0055",
+      "category": "paraphrase",
+      "expected_id": "mem-0055",
+      "predicted_id": "mem-0055",
+      "score": 0.825633,
+      "service": "service-0055",
+      "accepted_status": "active",
+      "latency_ms": 11.5754
+    },
+    {
+      "query_id": "exact-mem-0056",
+      "category": "exact",
+      "expected_id": "mem-0056",
+      "predicted_id": "mem-0056",
+      "score": 0.821695,
+      "service": "service-0056",
+      "accepted_status": "active",
+      "latency_ms": 25.3656
+    },
+    {
+      "query_id": "para-mem-0056",
+      "category": "paraphrase",
+      "expected_id": "mem-0056",
+      "predicted_id": "mem-0056",
+      "score": 0.869023,
+      "service": "service-0056",
+      "accepted_status": "active",
+      "latency_ms": 17.8243
+    },
+    {
+      "query_id": "exact-mem-0057",
+      "category": "exact",
+      "expected_id": "mem-0057",
+      "predicted_id": "mem-0057",
+      "score": 0.907984,
+      "service": "service-0057",
+      "accepted_status": "active",
+      "latency_ms": 22.2441
+    },
+    {
+      "query_id": "para-mem-0057",
+      "category": "paraphrase",
+      "expected_id": "mem-0057",
+      "predicted_id": "mem-0057",
+      "score": 0.938043,
+      "service": "service-0057",
+      "accepted_status": "active",
+      "latency_ms": 18.7465
+    },
+    {
+      "query_id": "exact-mem-0058",
+      "category": "exact",
+      "expected_id": "mem-0058",
+      "predicted_id": "mem-0058",
+      "score": 0.878202,
+      "service": "service-0058",
+      "accepted_status": "active",
+      "latency_ms": 14.757
+    },
+    {
+      "query_id": "para-mem-0058",
+      "category": "paraphrase",
+      "expected_id": "mem-0058",
+      "predicted_id": "mem-0058",
+      "score": 0.782921,
+      "service": "service-0058",
+      "accepted_status": "active",
+      "latency_ms": 30.7433
+    },
+    {
+      "query_id": "exact-mem-0059",
+      "category": "exact",
+      "expected_id": "mem-0059",
+      "predicted_id": "mem-0059",
+      "score": 0.933077,
+      "service": "service-0059",
+      "accepted_status": "active",
+      "latency_ms": 12.1248
+    },
+    {
+      "query_id": "para-mem-0059",
+      "category": "paraphrase",
+      "expected_id": "mem-0059",
+      "predicted_id": "mem-0059",
+      "score": 0.820113,
+      "service": "service-0059",
+      "accepted_status": "active",
+      "latency_ms": 12.0514
+    },
+    {
+      "query_id": "exact-mem-0060",
+      "category": "exact",
+      "expected_id": "mem-0060",
+      "predicted_id": "mem-0060",
+      "score": 0.82021,
+      "service": "service-0060",
+      "accepted_status": "active",
+      "latency_ms": 28.3343
+    },
+    {
+      "query_id": "para-mem-0060",
+      "category": "paraphrase",
+      "expected_id": "mem-0060",
+      "predicted_id": "mem-0060",
+      "score": 0.868537,
+      "service": "service-0060",
+      "accepted_status": "active",
+      "latency_ms": 13.7321
+    },
+    {
+      "query_id": "exact-mem-0061",
+      "category": "exact",
+      "expected_id": "mem-0061",
+      "predicted_id": "mem-0061",
+      "score": 0.90388,
+      "service": "service-0061",
+      "accepted_status": "active",
+      "latency_ms": 11.4299
+    },
+    {
+      "query_id": "para-mem-0061",
+      "category": "paraphrase",
+      "expected_id": "mem-0061",
+      "predicted_id": "mem-0061",
+      "score": 0.936343,
+      "service": "service-0061",
+      "accepted_status": "active",
+      "latency_ms": 52.1705
+    },
+    {
+      "query_id": "exact-mem-0062",
+      "category": "exact",
+      "expected_id": "mem-0062",
+      "predicted_id": "mem-0062",
+      "score": 0.885623,
+      "service": "service-0062",
+      "accepted_status": "active",
+      "latency_ms": 9.1692
+    },
+    {
+      "query_id": "para-mem-0062",
+      "category": "paraphrase",
+      "expected_id": "mem-0062",
+      "predicted_id": "mem-0062",
+      "score": 0.800961,
+      "service": "service-0062",
+      "accepted_status": "active",
+      "latency_ms": 11.5493
+    },
+    {
+      "query_id": "exact-mem-0063",
+      "category": "exact",
+      "expected_id": "mem-0063",
+      "predicted_id": "mem-0063",
+      "score": 0.933183,
+      "service": "service-0063",
+      "accepted_status": "active",
+      "latency_ms": 37.9607
+    },
+    {
+      "query_id": "para-mem-0063",
+      "category": "paraphrase",
+      "expected_id": "mem-0063",
+      "predicted_id": "mem-0063",
+      "score": 0.830734,
+      "service": "service-0063",
+      "accepted_status": "active",
+      "latency_ms": 12.8598
+    },
+    {
+      "query_id": "exact-mem-0064",
+      "category": "exact",
+      "expected_id": "mem-0064",
+      "predicted_id": "mem-0064",
+      "score": 0.817439,
+      "service": "service-0064",
+      "accepted_status": "active",
+      "latency_ms": 43.0567
+    },
+    {
+      "query_id": "para-mem-0064",
+      "category": "paraphrase",
+      "expected_id": "mem-0064",
+      "predicted_id": "mem-0064",
+      "score": 0.866029,
+      "service": "service-0064",
+      "accepted_status": "active",
+      "latency_ms": 26.001
+    },
+    {
+      "query_id": "exact-mem-0065",
+      "category": "exact",
+      "expected_id": "mem-0065",
+      "predicted_id": "mem-0065",
+      "score": 0.910837,
+      "service": "service-0065",
+      "accepted_status": "active",
+      "latency_ms": 36.1079
+    },
+    {
+      "query_id": "para-mem-0065",
+      "category": "paraphrase",
+      "expected_id": "mem-0065",
+      "predicted_id": "mem-0065",
+      "score": 0.937051,
+      "service": "service-0065",
+      "accepted_status": "active",
+      "latency_ms": 13.5532
+    },
+    {
+      "query_id": "exact-mem-0066",
+      "category": "exact",
+      "expected_id": "mem-0066",
+      "predicted_id": "mem-0066",
+      "score": 0.880517,
+      "service": "service-0066",
+      "accepted_status": "active",
+      "latency_ms": 22.2351
+    },
+    {
+      "query_id": "para-mem-0066",
+      "category": "paraphrase",
+      "expected_id": "mem-0066",
+      "predicted_id": "mem-0066",
+      "score": 0.784187,
+      "service": "service-0066",
+      "accepted_status": "active",
+      "latency_ms": 13.0888
+    },
+    {
+      "query_id": "exact-mem-0067",
+      "category": "exact",
+      "expected_id": "mem-0067",
+      "predicted_id": "mem-0067",
+      "score": 0.933275,
+      "service": "service-0067",
+      "accepted_status": "active",
+      "latency_ms": 21.2626
+    },
+    {
+      "query_id": "para-mem-0067",
+      "category": "paraphrase",
+      "expected_id": "mem-0067",
+      "predicted_id": "mem-0067",
+      "score": 0.833429,
+      "service": "service-0067",
+      "accepted_status": "active",
+      "latency_ms": 24.6022
+    },
+    {
+      "query_id": "exact-mem-0068",
+      "category": "exact",
+      "expected_id": "mem-0068",
+      "predicted_id": "mem-0068",
+      "score": 0.816224,
+      "service": "service-0068",
+      "accepted_status": "active",
+      "latency_ms": 11.8643
+    },
+    {
+      "query_id": "para-mem-0068",
+      "category": "paraphrase",
+      "expected_id": "mem-0068",
+      "predicted_id": "mem-0068",
+      "score": 0.867335,
+      "service": "service-0068",
+      "accepted_status": "active",
+      "latency_ms": 28.819
+    },
+    {
+      "query_id": "exact-mem-0069",
+      "category": "exact",
+      "expected_id": "mem-0069",
+      "predicted_id": "mem-0069",
+      "score": 0.909606,
+      "service": "service-0069",
+      "accepted_status": "active",
+      "latency_ms": 12.4667
+    },
+    {
+      "query_id": "para-mem-0069",
+      "category": "paraphrase",
+      "expected_id": "mem-0069",
+      "predicted_id": "mem-0069",
+      "score": 0.937809,
+      "service": "service-0069",
+      "accepted_status": "active",
+      "latency_ms": 11.3418
+    },
+    {
+      "query_id": "exact-mem-0070",
+      "category": "exact",
+      "expected_id": "mem-0070",
+      "predicted_id": "mem-0070",
+      "score": 0.88512,
+      "service": "service-0070",
+      "accepted_status": "active",
+      "latency_ms": 19.7706
+    },
+    {
+      "query_id": "para-mem-0070",
+      "category": "paraphrase",
+      "expected_id": "mem-0070",
+      "predicted_id": "mem-0070",
+      "score": 0.793397,
+      "service": "service-0070",
+      "accepted_status": "active",
+      "latency_ms": 23.8873
+    },
+    {
+      "query_id": "exact-mem-0071",
+      "category": "exact",
+      "expected_id": "mem-0071",
+      "predicted_id": "mem-0071",
+      "score": 0.933276,
+      "service": "service-0071",
+      "accepted_status": "active",
+      "latency_ms": 13.1411
+    },
+    {
+      "query_id": "para-mem-0071",
+      "category": "paraphrase",
+      "expected_id": "mem-0071",
+      "predicted_id": "mem-0071",
+      "score": 0.833576,
+      "service": "service-0071",
+      "accepted_status": "active",
+      "latency_ms": 14.5316
+    },
+    {
+      "query_id": "exact-mem-0072",
+      "category": "exact",
+      "expected_id": "mem-0072",
+      "predicted_id": "mem-0072",
+      "score": 0.817581,
+      "service": "service-0072",
+      "accepted_status": "active",
+      "latency_ms": 12.0498
+    },
+    {
+      "query_id": "para-mem-0072",
+      "category": "paraphrase",
+      "expected_id": "mem-0072",
+      "predicted_id": "mem-0072",
+      "score": 0.867991,
+      "service": "service-0072",
+      "accepted_status": "active",
+      "latency_ms": 8.5599
+    },
+    {
+      "query_id": "exact-mem-0073",
+      "category": "exact",
+      "expected_id": "mem-0073",
+      "predicted_id": "mem-0073",
+      "score": 0.90647,
+      "service": "service-0073",
+      "accepted_status": "active",
+      "latency_ms": 18.0513
+    },
+    {
+      "query_id": "para-mem-0073",
+      "category": "paraphrase",
+      "expected_id": "mem-0073",
+      "predicted_id": "mem-0073",
+      "score": 0.935387,
+      "service": "service-0073",
+      "accepted_status": "active",
+      "latency_ms": 10.9098
+    },
+    {
+      "query_id": "exact-mem-0074",
+      "category": "exact",
+      "expected_id": "mem-0074",
+      "predicted_id": "mem-0074",
+      "score": 0.883907,
+      "service": "service-0074",
+      "accepted_status": "active",
+      "latency_ms": 8.1893
+    },
+    {
+      "query_id": "para-mem-0074",
+      "category": "paraphrase",
+      "expected_id": "mem-0074",
+      "predicted_id": "mem-0074",
+      "score": 0.792004,
+      "service": "service-0074",
+      "accepted_status": "active",
+      "latency_ms": 23.8077
+    },
+    {
+      "query_id": "exact-mem-0075",
+      "category": "exact",
+      "expected_id": "mem-0075",
+      "predicted_id": "mem-0075",
+      "score": 0.930938,
+      "service": "service-0075",
+      "accepted_status": "active",
+      "latency_ms": 16.8937
+    },
+    {
+      "query_id": "para-mem-0075",
+      "category": "paraphrase",
+      "expected_id": "mem-0075",
+      "predicted_id": "mem-0075",
+      "score": 0.815949,
+      "service": "service-0075",
+      "accepted_status": "active",
+      "latency_ms": 7.8952
+    },
+    {
+      "query_id": "exact-mem-0076",
+      "category": "exact",
+      "expected_id": "mem-0076",
+      "predicted_id": "mem-0076",
+      "score": 0.815615,
+      "service": "service-0076",
+      "accepted_status": "active",
+      "latency_ms": 29.1579
+    },
+    {
+      "query_id": "para-mem-0076",
+      "category": "paraphrase",
+      "expected_id": "mem-0076",
+      "predicted_id": "mem-0076",
+      "score": 0.86543,
+      "service": "service-0076",
+      "accepted_status": "active",
+      "latency_ms": 15.5873
+    },
+    {
+      "query_id": "exact-mem-0077",
+      "category": "exact",
+      "expected_id": "mem-0077",
+      "predicted_id": "mem-0077",
+      "score": 0.908199,
+      "service": "service-0077",
+      "accepted_status": "active",
+      "latency_ms": 16.7514
+    },
+    {
+      "query_id": "para-mem-0077",
+      "category": "paraphrase",
+      "expected_id": "mem-0077",
+      "predicted_id": "mem-0077",
+      "score": 0.935892,
+      "service": "service-0077",
+      "accepted_status": "active",
+      "latency_ms": 37.409
+    },
+    {
+      "query_id": "exact-mem-0078",
+      "category": "exact",
+      "expected_id": "mem-0078",
+      "predicted_id": "mem-0078",
+      "score": 0.885482,
+      "service": "service-0078",
+      "accepted_status": "active",
+      "latency_ms": 16.2094
+    },
+    {
+      "query_id": "para-mem-0078",
+      "category": "paraphrase",
+      "expected_id": "mem-0078",
+      "predicted_id": "mem-0078",
+      "score": 0.793379,
+      "service": "service-0078",
+      "accepted_status": "active",
+      "latency_ms": 16.565
+    },
+    {
+      "query_id": "exact-mem-0079",
+      "category": "exact",
+      "expected_id": "mem-0079",
+      "predicted_id": "mem-0079",
+      "score": 0.933338,
+      "service": "service-0079",
+      "accepted_status": "active",
+      "latency_ms": 11.8253
+    },
+    {
+      "query_id": "para-mem-0079",
+      "category": "paraphrase",
+      "expected_id": "mem-0079",
+      "predicted_id": "mem-0079",
+      "score": 0.833494,
+      "service": "service-0079",
+      "accepted_status": "active",
+      "latency_ms": 14.7132
+    },
+    {
+      "query_id": "exact-mem-0080",
+      "category": "exact",
+      "expected_id": "mem-0080",
+      "predicted_id": "mem-0080",
+      "score": 0.815965,
+      "service": "service-0080",
+      "accepted_status": "active",
+      "latency_ms": 15.2303
+    },
+    {
+      "query_id": "para-mem-0080",
+      "category": "paraphrase",
+      "expected_id": "mem-0080",
+      "predicted_id": "mem-0080",
+      "score": 0.870314,
+      "service": "service-0080",
+      "accepted_status": "active",
+      "latency_ms": 8.389
+    },
+    {
+      "query_id": "exact-mem-0081",
+      "category": "exact",
+      "expected_id": "mem-0081",
+      "predicted_id": "mem-0081",
+      "score": 0.906298,
+      "service": "service-0081",
+      "accepted_status": "active",
+      "latency_ms": 24.8457
+    },
+    {
+      "query_id": "para-mem-0081",
+      "category": "paraphrase",
+      "expected_id": "mem-0081",
+      "predicted_id": "mem-0081",
+      "score": 0.937072,
+      "service": "service-0081",
+      "accepted_status": "active",
+      "latency_ms": 15.7677
+    },
+    {
+      "query_id": "exact-mem-0082",
+      "category": "exact",
+      "expected_id": "mem-0082",
+      "predicted_id": "mem-0082",
+      "score": 0.884015,
+      "service": "service-0082",
+      "accepted_status": "active",
+      "latency_ms": 7.4865
+    },
+    {
+      "query_id": "para-mem-0082",
+      "category": "paraphrase",
+      "expected_id": "mem-0082",
+      "predicted_id": "mem-0082",
+      "score": 0.798603,
+      "service": "service-0082",
+      "accepted_status": "active",
+      "latency_ms": 20.3095
+    },
+    {
+      "query_id": "exact-mem-0083",
+      "category": "exact",
+      "expected_id": "mem-0083",
+      "predicted_id": "mem-0083",
+      "score": 0.936951,
+      "service": "service-0083",
+      "accepted_status": "active",
+      "latency_ms": 11.842
+    },
+    {
+      "query_id": "para-mem-0083",
+      "category": "paraphrase",
+      "expected_id": "mem-0083",
+      "predicted_id": "mem-0083",
+      "score": 0.832934,
+      "service": "service-0083",
+      "accepted_status": "active",
+      "latency_ms": 13.2974
+    },
+    {
+      "query_id": "exact-mem-0084",
+      "category": "exact",
+      "expected_id": "mem-0084",
+      "predicted_id": "mem-0084",
+      "score": 0.81256,
+      "service": "service-0084",
+      "accepted_status": "active",
+      "latency_ms": 38.8998
+    },
+    {
+      "query_id": "para-mem-0084",
+      "category": "paraphrase",
+      "expected_id": "mem-0084",
+      "predicted_id": "mem-0084",
+      "score": 0.866888,
+      "service": "service-0084",
+      "accepted_status": "active",
+      "latency_ms": 15.3737
+    },
+    {
+      "query_id": "exact-mem-0085",
+      "category": "exact",
+      "expected_id": "mem-0085",
+      "predicted_id": "mem-0085",
+      "score": 0.916189,
+      "service": "service-0085",
+      "accepted_status": "active",
+      "latency_ms": 11.8274
+    },
+    {
+      "query_id": "para-mem-0085",
+      "category": "paraphrase",
+      "expected_id": "mem-0085",
+      "predicted_id": "mem-0085",
+      "score": 0.940022,
+      "service": "service-0085",
+      "accepted_status": "active",
+      "latency_ms": 20.307
+    },
+    {
+      "query_id": "exact-mem-0086",
+      "category": "exact",
+      "expected_id": "mem-0086",
+      "predicted_id": "mem-0086",
+      "score": 0.885999,
+      "service": "service-0086",
+      "accepted_status": "active",
+      "latency_ms": 12.9289
+    },
+    {
+      "query_id": "para-mem-0086",
+      "category": "paraphrase",
+      "expected_id": "mem-0086",
+      "predicted_id": "mem-0086",
+      "score": 0.813228,
+      "service": "service-0086",
+      "accepted_status": "active",
+      "latency_ms": 9.8288
+    },
+    {
+      "query_id": "exact-mem-0087",
+      "category": "exact",
+      "expected_id": "mem-0087",
+      "predicted_id": "mem-0087",
+      "score": 0.936917,
+      "service": "service-0087",
+      "accepted_status": "active",
+      "latency_ms": 26.1216
+    },
+    {
+      "query_id": "para-mem-0087",
+      "category": "paraphrase",
+      "expected_id": "mem-0087",
+      "predicted_id": "mem-0087",
+      "score": 0.83841,
+      "service": "service-0087",
+      "accepted_status": "active",
+      "latency_ms": 14.6361
+    },
+    {
+      "query_id": "exact-mem-0088",
+      "category": "exact",
+      "expected_id": "mem-0088",
+      "predicted_id": "mem-0088",
+      "score": 0.814826,
+      "service": "service-0088",
+      "accepted_status": "active",
+      "latency_ms": 11.2217
+    },
+    {
+      "query_id": "para-mem-0088",
+      "category": "paraphrase",
+      "expected_id": "mem-0088",
+      "predicted_id": "mem-0088",
+      "score": 0.866805,
+      "service": "service-0088",
+      "accepted_status": "active",
+      "latency_ms": 26.9822
+    },
+    {
+      "query_id": "exact-mem-0089",
+      "category": "exact",
+      "expected_id": "mem-0089",
+      "predicted_id": "mem-0089",
+      "score": 0.909434,
+      "service": "service-0089",
+      "accepted_status": "active",
+      "latency_ms": 22.6083
+    },
+    {
+      "query_id": "para-mem-0089",
+      "category": "paraphrase",
+      "expected_id": "mem-0089",
+      "predicted_id": "mem-0089",
+      "score": 0.937674,
+      "service": "service-0089",
+      "accepted_status": "active",
+      "latency_ms": 17.5259
+    },
+    {
+      "query_id": "exact-mem-0090",
+      "category": "exact",
+      "expected_id": "mem-0090",
+      "predicted_id": "mem-0090",
+      "score": 0.887632,
+      "service": "service-0090",
+      "accepted_status": "active",
+      "latency_ms": 17.2657
+    },
+    {
+      "query_id": "para-mem-0090",
+      "category": "paraphrase",
+      "expected_id": "mem-0090",
+      "predicted_id": "mem-0090",
+      "score": 0.800091,
+      "service": "service-0090",
+      "accepted_status": "active",
+      "latency_ms": 12.4494
+    },
+    {
+      "query_id": "exact-mem-0091",
+      "category": "exact",
+      "expected_id": "mem-0091",
+      "predicted_id": "mem-0091",
+      "score": 0.93447,
+      "service": "service-0091",
+      "accepted_status": "active",
+      "latency_ms": 24.677
+    },
+    {
+      "query_id": "para-mem-0091",
+      "category": "paraphrase",
+      "expected_id": "mem-0091",
+      "predicted_id": "mem-0091",
+      "score": 0.831399,
+      "service": "service-0091",
+      "accepted_status": "active",
+      "latency_ms": 14.8538
+    },
+    {
+      "query_id": "exact-mem-0092",
+      "category": "exact",
+      "expected_id": "mem-0092",
+      "predicted_id": "mem-0092",
+      "score": 0.811683,
+      "service": "service-0092",
+      "accepted_status": "active",
+      "latency_ms": 9.5911
+    },
+    {
+      "query_id": "para-mem-0092",
+      "category": "paraphrase",
+      "expected_id": "mem-0092",
+      "predicted_id": "mem-0092",
+      "score": 0.867708,
+      "service": "service-0092",
+      "accepted_status": "active",
+      "latency_ms": 25.1777
+    },
+    {
+      "query_id": "exact-mem-0093",
+      "category": "exact",
+      "expected_id": "mem-0093",
+      "predicted_id": "mem-0093",
+      "score": 0.908428,
+      "service": "service-0093",
+      "accepted_status": "active",
+      "latency_ms": 13.6142
+    },
+    {
+      "query_id": "para-mem-0093",
+      "category": "paraphrase",
+      "expected_id": "mem-0093",
+      "predicted_id": "mem-0093",
+      "score": 0.937938,
+      "service": "service-0093",
+      "accepted_status": "active",
+      "latency_ms": 10.1917
+    },
+    {
+      "query_id": "exact-mem-0094",
+      "category": "exact",
+      "expected_id": "mem-0094",
+      "predicted_id": "mem-0094",
+      "score": 0.88895,
+      "service": "service-0094",
+      "accepted_status": "active",
+      "latency_ms": 24.5472
+    },
+    {
+      "query_id": "para-mem-0094",
+      "category": "paraphrase",
+      "expected_id": "mem-0094",
+      "predicted_id": "mem-0094",
+      "score": 0.798784,
+      "service": "service-0094",
+      "accepted_status": "active",
+      "latency_ms": 16.1388
+    },
+    {
+      "query_id": "exact-mem-0095",
+      "category": "exact",
+      "expected_id": "mem-0095",
+      "predicted_id": "mem-0095",
+      "score": 0.933339,
+      "service": "service-0095",
+      "accepted_status": "active",
+      "latency_ms": 39.3075
+    },
+    {
+      "query_id": "para-mem-0095",
+      "category": "paraphrase",
+      "expected_id": "mem-0095",
+      "predicted_id": "mem-0095",
+      "score": 0.827434,
+      "service": "service-0095",
+      "accepted_status": "active",
+      "latency_ms": 14.7982
+    },
+    {
+      "query_id": "exact-mem-0096",
+      "category": "exact",
+      "expected_id": "mem-0096",
+      "predicted_id": "mem-0096",
+      "score": 0.812686,
+      "service": "service-0096",
+      "accepted_status": "active",
+      "latency_ms": 13.2653
+    },
+    {
+      "query_id": "para-mem-0096",
+      "category": "paraphrase",
+      "expected_id": "mem-0096",
+      "predicted_id": "mem-0096",
+      "score": 0.866062,
+      "service": "service-0096",
+      "accepted_status": "active",
+      "latency_ms": 19.7329
+    },
+    {
+      "query_id": "exact-mem-0097",
+      "category": "exact",
+      "expected_id": "mem-0097",
+      "predicted_id": "mem-0097",
+      "score": 0.906387,
+      "service": "service-0097",
+      "accepted_status": "active",
+      "latency_ms": 10.8644
+    },
+    {
+      "query_id": "para-mem-0097",
+      "category": "paraphrase",
+      "expected_id": "mem-0097",
+      "predicted_id": "mem-0097",
+      "score": 0.937304,
+      "service": "service-0097",
+      "accepted_status": "active",
+      "latency_ms": 22.2388
+    },
+    {
+      "query_id": "exact-mem-0098",
+      "category": "exact",
+      "expected_id": "mem-0098",
+      "predicted_id": "mem-0098",
+      "score": 0.889312,
+      "service": "service-0098",
+      "accepted_status": "active",
+      "latency_ms": 20.642
+    },
+    {
+      "query_id": "para-mem-0098",
+      "category": "paraphrase",
+      "expected_id": "mem-0098",
+      "predicted_id": "mem-0098",
+      "score": 0.799535,
+      "service": "service-0098",
+      "accepted_status": "active",
+      "latency_ms": 21.1004
+    },
+    {
+      "query_id": "exact-mem-0099",
+      "category": "exact",
+      "expected_id": "mem-0099",
+      "predicted_id": "mem-0099",
+      "score": 0.934723,
+      "service": "service-0099",
+      "accepted_status": "active",
+      "latency_ms": 9.6794
+    },
+    {
+      "query_id": "para-mem-0099",
+      "category": "paraphrase",
+      "expected_id": "mem-0099",
+      "predicted_id": "mem-0099",
+      "score": 0.830605,
+      "service": "service-0099",
+      "accepted_status": "active",
+      "latency_ms": 14.291
+    },
+    {
+      "query_id": "para-mem-0100",
+      "category": "paraphrase",
+      "expected_id": "mem-0100",
+      "predicted_id": "mem-0100",
+      "score": 0.874316,
+      "service": "service-0100",
+      "accepted_status": "active",
+      "latency_ms": 14.6384
+    },
+    {
+      "query_id": "para-mem-0101",
+      "category": "paraphrase",
+      "expected_id": "mem-0101",
+      "predicted_id": "mem-0101",
+      "score": 0.943164,
+      "service": "service-0101",
+      "accepted_status": "active",
+      "latency_ms": 11.8666
+    },
+    {
+      "query_id": "para-mem-0102",
+      "category": "paraphrase",
+      "expected_id": "mem-0102",
+      "predicted_id": "mem-0102",
+      "score": 0.79078,
+      "service": "service-0102",
+      "accepted_status": "active",
+      "latency_ms": 16.3107
+    },
+    {
+      "query_id": "para-mem-0103",
+      "category": "paraphrase",
+      "expected_id": "mem-0103",
+      "predicted_id": "mem-0103",
+      "score": 0.832629,
+      "service": "service-0103",
+      "accepted_status": "active",
+      "latency_ms": 19.4263
+    },
+    {
+      "query_id": "para-mem-0104",
+      "category": "paraphrase",
+      "expected_id": "mem-0104",
+      "predicted_id": "mem-0104",
+      "score": 0.868493,
+      "service": "service-0104",
+      "accepted_status": "active",
+      "latency_ms": 9.7513
+    },
+    {
+      "query_id": "para-mem-0105",
+      "category": "paraphrase",
+      "expected_id": "mem-0105",
+      "predicted_id": "mem-0105",
+      "score": 0.936893,
+      "service": "service-0105",
+      "accepted_status": "active",
+      "latency_ms": 32.9521
+    },
+    {
+      "query_id": "para-mem-0106",
+      "category": "paraphrase",
+      "expected_id": "mem-0106",
+      "predicted_id": "mem-0106",
+      "score": 0.787097,
+      "service": "service-0106",
+      "accepted_status": "active",
+      "latency_ms": 16.9007
+    },
+    {
+      "query_id": "para-mem-0107",
+      "category": "paraphrase",
+      "expected_id": "mem-0107",
+      "predicted_id": "mem-0107",
+      "score": 0.831767,
+      "service": "service-0107",
+      "accepted_status": "active",
+      "latency_ms": 9.3749
+    },
+    {
+      "query_id": "para-mem-0108",
+      "category": "paraphrase",
+      "expected_id": "mem-0108",
+      "predicted_id": "mem-0108",
+      "score": 0.868713,
+      "service": "service-0108",
+      "accepted_status": "active",
+      "latency_ms": 16.1359
+    },
+    {
+      "query_id": "para-mem-0109",
+      "category": "paraphrase",
+      "expected_id": "mem-0109",
+      "predicted_id": "mem-0109",
+      "score": 0.940751,
+      "service": "service-0109",
+      "accepted_status": "active",
+      "latency_ms": 12.8478
+    },
+    {
+      "query_id": "para-mem-0110",
+      "category": "paraphrase",
+      "expected_id": "mem-0110",
+      "predicted_id": "mem-0110",
+      "score": 0.792981,
+      "service": "service-0110",
+      "accepted_status": "active",
+      "latency_ms": 28.9509
+    },
+    {
+      "query_id": "para-mem-0111",
+      "category": "paraphrase",
+      "expected_id": "mem-0111",
+      "predicted_id": "mem-0111",
+      "score": 0.826902,
+      "service": "service-0111",
+      "accepted_status": "active",
+      "latency_ms": 28.8248
+    },
+    {
+      "query_id": "para-mem-0112",
+      "category": "paraphrase",
+      "expected_id": "mem-0112",
+      "predicted_id": "mem-0112",
+      "score": 0.867539,
+      "service": "service-0112",
+      "accepted_status": "active",
+      "latency_ms": 29.5982
+    },
+    {
+      "query_id": "para-mem-0113",
+      "category": "paraphrase",
+      "expected_id": "mem-0113",
+      "predicted_id": "mem-0113",
+      "score": 0.939259,
+      "service": "service-0113",
+      "accepted_status": "active",
+      "latency_ms": 19.7671
+    },
+    {
+      "query_id": "para-mem-0114",
+      "category": "paraphrase",
+      "expected_id": "mem-0114",
+      "predicted_id": "mem-0114",
+      "score": 0.784584,
+      "service": "service-0114",
+      "accepted_status": "active",
+      "latency_ms": 15.9716
+    },
+    {
+      "query_id": "para-mem-0115",
+      "category": "paraphrase",
+      "expected_id": "mem-0115",
+      "predicted_id": "mem-0115",
+      "score": 0.828023,
+      "service": "service-0115",
+      "accepted_status": "active",
+      "latency_ms": 21.1938
+    },
+    {
+      "query_id": "para-mem-0116",
+      "category": "paraphrase",
+      "expected_id": "mem-0116",
+      "predicted_id": "mem-0116",
+      "score": 0.864583,
+      "service": "service-0116",
+      "accepted_status": "active",
+      "latency_ms": 9.6927
+    },
+    {
+      "query_id": "para-mem-0117",
+      "category": "paraphrase",
+      "expected_id": "mem-0117",
+      "predicted_id": "mem-0117",
+      "score": 0.939453,
+      "service": "service-0117",
+      "accepted_status": "active",
+      "latency_ms": 28.2279
+    },
+    {
+      "query_id": "para-mem-0118",
+      "category": "paraphrase",
+      "expected_id": "mem-0118",
+      "predicted_id": "mem-0118",
+      "score": 0.792416,
+      "service": "service-0118",
+      "accepted_status": "active",
+      "latency_ms": 13.6774
+    },
+    {
+      "query_id": "para-mem-0119",
+      "category": "paraphrase",
+      "expected_id": "mem-0119",
+      "predicted_id": "mem-0119",
+      "score": 0.824253,
+      "service": "service-0119",
+      "accepted_status": "active",
+      "latency_ms": 11.2656
+    },
+    {
+      "query_id": "para-mem-0120",
+      "category": "paraphrase",
+      "expected_id": "mem-0120",
+      "predicted_id": "mem-0120",
+      "score": 0.867924,
+      "service": "service-0120",
+      "accepted_status": "active",
+      "latency_ms": 22.5543
+    },
+    {
+      "query_id": "para-mem-0121",
+      "category": "paraphrase",
+      "expected_id": "mem-0121",
+      "predicted_id": "mem-0121",
+      "score": 0.941175,
+      "service": "service-0121",
+      "accepted_status": "active",
+      "latency_ms": 16.7997
+    },
+    {
+      "query_id": "para-mem-0122",
+      "category": "paraphrase",
+      "expected_id": "mem-0122",
+      "predicted_id": "mem-0122",
+      "score": 0.782813,
+      "service": "service-0122",
+      "accepted_status": "active",
+      "latency_ms": 45.5842
+    },
+    {
+      "query_id": "para-mem-0123",
+      "category": "paraphrase",
+      "expected_id": "mem-0123",
+      "predicted_id": "mem-0123",
+      "score": 0.82158,
+      "service": "service-0123",
+      "accepted_status": "active",
+      "latency_ms": 12.7345
+    },
+    {
+      "query_id": "para-mem-0124",
+      "category": "paraphrase",
+      "expected_id": "mem-0124",
+      "predicted_id": "mem-0124",
+      "score": 0.865801,
+      "service": "service-0124",
+      "accepted_status": "active",
+      "latency_ms": 62.8483
+    },
+    {
+      "query_id": "para-mem-0125",
+      "category": "paraphrase",
+      "expected_id": "mem-0125",
+      "predicted_id": "mem-0125",
+      "score": 0.936558,
+      "service": "service-0125",
+      "accepted_status": "active",
+      "latency_ms": 12.2943
+    },
+    {
+      "query_id": "para-mem-0126",
+      "category": "paraphrase",
+      "expected_id": "mem-0126",
+      "predicted_id": "mem-0126",
+      "score": 0.779509,
+      "service": "service-0126",
+      "accepted_status": "active",
+      "latency_ms": 27.1022
+    },
+    {
+      "query_id": "para-mem-0127",
+      "category": "paraphrase",
+      "expected_id": "mem-0127",
+      "predicted_id": "mem-0127",
+      "score": 0.826622,
+      "service": "service-0127",
+      "accepted_status": "active",
+      "latency_ms": 11.017
+    },
+    {
+      "query_id": "para-mem-0128",
+      "category": "paraphrase",
+      "expected_id": "mem-0128",
+      "predicted_id": "mem-0128",
+      "score": 0.869357,
+      "service": "service-0128",
+      "accepted_status": "active",
+      "latency_ms": 28.7359
+    },
+    {
+      "query_id": "para-mem-0129",
+      "category": "paraphrase",
+      "expected_id": "mem-0129",
+      "predicted_id": "mem-0129",
+      "score": 0.936132,
+      "service": "service-0129",
+      "accepted_status": "active",
+      "latency_ms": 15.215
+    },
+    {
+      "query_id": "para-mem-0130",
+      "category": "paraphrase",
+      "expected_id": "mem-0130",
+      "predicted_id": "mem-0130",
+      "score": 0.777535,
+      "service": "service-0130",
+      "accepted_status": "active",
+      "latency_ms": 29.8908
+    },
+    {
+      "query_id": "para-mem-0131",
+      "category": "paraphrase",
+      "expected_id": "mem-0131",
+      "predicted_id": "mem-0131",
+      "score": 0.820336,
+      "service": "service-0131",
+      "accepted_status": "active",
+      "latency_ms": 12.5494
+    },
+    {
+      "query_id": "para-mem-0132",
+      "category": "paraphrase",
+      "expected_id": "mem-0132",
+      "predicted_id": "mem-0132",
+      "score": 0.874275,
+      "service": "service-0132",
+      "accepted_status": "active",
+      "latency_ms": 38.5716
+    },
+    {
+      "query_id": "para-mem-0133",
+      "category": "paraphrase",
+      "expected_id": "mem-0133",
+      "predicted_id": "mem-0133",
+      "score": 0.942403,
+      "service": "service-0133",
+      "accepted_status": "active",
+      "latency_ms": 16.8092
+    },
+    {
+      "query_id": "para-mem-0134",
+      "category": "paraphrase",
+      "expected_id": "mem-0134",
+      "predicted_id": "mem-0134",
+      "score": 0.78748,
+      "service": "service-0134",
+      "accepted_status": "active",
+      "latency_ms": 19.6363
+    },
+    {
+      "query_id": "para-mem-0135",
+      "category": "paraphrase",
+      "expected_id": "mem-0135",
+      "predicted_id": "mem-0135",
+      "score": 0.825368,
+      "service": "service-0135",
+      "accepted_status": "active",
+      "latency_ms": 19.7837
+    },
+    {
+      "query_id": "para-mem-0136",
+      "category": "paraphrase",
+      "expected_id": "mem-0136",
+      "predicted_id": "mem-0136",
+      "score": 0.875938,
+      "service": "service-0136",
+      "accepted_status": "active",
+      "latency_ms": 24.0942
+    },
+    {
+      "query_id": "para-mem-0137",
+      "category": "paraphrase",
+      "expected_id": "mem-0137",
+      "predicted_id": "mem-0137",
+      "score": 0.93561,
+      "service": "service-0137",
+      "accepted_status": "active",
+      "latency_ms": 27.2919
+    },
+    {
+      "query_id": "para-mem-0138",
+      "category": "paraphrase",
+      "expected_id": "mem-0138",
+      "predicted_id": "mem-0138",
+      "score": 0.773095,
+      "service": "service-0138",
+      "accepted_status": "active",
+      "latency_ms": 12.3892
+    },
+    {
+      "query_id": "para-mem-0139",
+      "category": "paraphrase",
+      "expected_id": "mem-0139",
+      "predicted_id": "mem-0139",
+      "score": 0.826311,
+      "service": "service-0139",
+      "accepted_status": "active",
+      "latency_ms": 13.789
+    },
+    {
+      "query_id": "para-mem-0140",
+      "category": "paraphrase",
+      "expected_id": "mem-0140",
+      "predicted_id": "mem-0140",
+      "score": 0.862424,
+      "service": "service-0140",
+      "accepted_status": "active",
+      "latency_ms": 20.9788
+    },
+    {
+      "query_id": "para-mem-0141",
+      "category": "paraphrase",
+      "expected_id": "mem-0141",
+      "predicted_id": "mem-0141",
+      "score": 0.94117,
+      "service": "service-0141",
+      "accepted_status": "active",
+      "latency_ms": 11.3537
+    },
+    {
+      "query_id": "para-mem-0142",
+      "category": "paraphrase",
+      "expected_id": "mem-0142",
+      "predicted_id": "mem-0142",
+      "score": 0.788489,
+      "service": "service-0142",
+      "accepted_status": "active",
+      "latency_ms": 15.4587
+    },
+    {
+      "query_id": "para-mem-0143",
+      "category": "paraphrase",
+      "expected_id": "mem-0143",
+      "predicted_id": "mem-0143",
+      "score": 0.8189,
+      "service": "service-0143",
+      "accepted_status": "active",
+      "latency_ms": 32.3637
+    },
+    {
+      "query_id": "para-mem-0144",
+      "category": "paraphrase",
+      "expected_id": "mem-0144",
+      "predicted_id": "mem-0144",
+      "score": 0.873757,
+      "service": "service-0144",
+      "accepted_status": "active",
+      "latency_ms": 8.4652
+    },
+    {
+      "query_id": "para-mem-0145",
+      "category": "paraphrase",
+      "expected_id": "mem-0145",
+      "predicted_id": "mem-0145",
+      "score": 0.937516,
+      "service": "service-0145",
+      "accepted_status": "active",
+      "latency_ms": 13.6504
+    },
+    {
+      "query_id": "para-mem-0146",
+      "category": "paraphrase",
+      "expected_id": "mem-0146",
+      "predicted_id": "mem-0146",
+      "score": 0.769612,
+      "service": "service-0146",
+      "accepted_status": "active",
+      "latency_ms": 25.0796
+    },
+    {
+      "query_id": "para-mem-0147",
+      "category": "paraphrase",
+      "expected_id": "mem-0147",
+      "predicted_id": "mem-0147",
+      "score": 0.812075,
+      "service": "service-0147",
+      "accepted_status": "active",
+      "latency_ms": 9.0165
+    },
+    {
+      "query_id": "para-mem-0148",
+      "category": "paraphrase",
+      "expected_id": "mem-0148",
+      "predicted_id": "mem-0148",
+      "score": 0.866166,
+      "service": "service-0148",
+      "accepted_status": "active",
+      "latency_ms": 34.669
+    },
+    {
+      "query_id": "para-mem-0149",
+      "category": "paraphrase",
+      "expected_id": "mem-0149",
+      "predicted_id": "mem-0149",
+      "score": 0.938917,
+      "service": "service-0149",
+      "accepted_status": "active",
+      "latency_ms": 40.8229
+    },
+    {
+      "query_id": "para-mem-0150",
+      "category": "paraphrase",
+      "expected_id": "mem-0150",
+      "predicted_id": "mem-0150",
+      "score": 0.775095,
+      "service": "service-0150",
+      "accepted_status": "active",
+      "latency_ms": 10.8205
+    },
+    {
+      "query_id": "para-mem-0151",
+      "category": "paraphrase",
+      "expected_id": "mem-0151",
+      "predicted_id": "mem-0151",
+      "score": 0.835899,
+      "service": "service-0151",
+      "accepted_status": "active",
+      "latency_ms": 10.7047
+    },
+    {
+      "query_id": "para-mem-0152",
+      "category": "paraphrase",
+      "expected_id": "mem-0152",
+      "predicted_id": "mem-0152",
+      "score": 0.868689,
+      "service": "service-0152",
+      "accepted_status": "active",
+      "latency_ms": 31.9981
+    },
+    {
+      "query_id": "para-mem-0153",
+      "category": "paraphrase",
+      "expected_id": "mem-0153",
+      "predicted_id": "mem-0153",
+      "score": 0.933501,
+      "service": "service-0153",
+      "accepted_status": "active",
+      "latency_ms": 13.7845
+    },
+    {
+      "query_id": "para-mem-0154",
+      "category": "paraphrase",
+      "expected_id": "mem-0154",
+      "predicted_id": "mem-0154",
+      "score": 0.771693,
+      "service": "service-0154",
+      "accepted_status": "active",
+      "latency_ms": 16.9733
+    },
+    {
+      "query_id": "para-mem-0155",
+      "category": "paraphrase",
+      "expected_id": "mem-0155",
+      "predicted_id": "mem-0155",
+      "score": 0.826726,
+      "service": "service-0155",
+      "accepted_status": "active",
+      "latency_ms": 15.5092
+    },
+    {
+      "query_id": "para-mem-0156",
+      "category": "paraphrase",
+      "expected_id": "mem-0156",
+      "predicted_id": "mem-0156",
+      "score": 0.871672,
+      "service": "service-0156",
+      "accepted_status": "active",
+      "latency_ms": 16.113
+    },
+    {
+      "query_id": "para-mem-0157",
+      "category": "paraphrase",
+      "expected_id": "mem-0157",
+      "predicted_id": "mem-0157",
+      "score": 0.939954,
+      "service": "service-0157",
+      "accepted_status": "active",
+      "latency_ms": 16.0901
+    },
+    {
+      "query_id": "para-mem-0158",
+      "category": "paraphrase",
+      "expected_id": "mem-0158",
+      "predicted_id": "mem-0158",
+      "score": 0.776244,
+      "service": "service-0158",
+      "accepted_status": "active",
+      "latency_ms": 21.8233
+    },
+    {
+      "query_id": "para-mem-0159",
+      "category": "paraphrase",
+      "expected_id": "mem-0159",
+      "predicted_id": "mem-0159",
+      "score": 0.821184,
+      "service": "service-0159",
+      "accepted_status": "active",
+      "latency_ms": 20.1469
+    },
+    {
+      "query_id": "para-mem-0160",
+      "category": "paraphrase",
+      "expected_id": "mem-0160",
+      "predicted_id": "mem-0160",
+      "score": 0.868778,
+      "service": "service-0160",
+      "accepted_status": "active",
+      "latency_ms": 43.387
+    },
+    {
+      "query_id": "para-mem-0161",
+      "category": "paraphrase",
+      "expected_id": "mem-0161",
+      "predicted_id": "mem-0161",
+      "score": 0.938333,
+      "service": "service-0161",
+      "accepted_status": "active",
+      "latency_ms": 35.1527
+    },
+    {
+      "query_id": "para-mem-0162",
+      "category": "paraphrase",
+      "expected_id": "mem-0162",
+      "predicted_id": "mem-0162",
+      "score": 0.791762,
+      "service": "service-0162",
+      "accepted_status": "active",
+      "latency_ms": 17.9843
+    },
+    {
+      "query_id": "para-mem-0163",
+      "category": "paraphrase",
+      "expected_id": "mem-0163",
+      "predicted_id": "mem-0163",
+      "score": 0.830265,
+      "service": "service-0163",
+      "accepted_status": "active",
+      "latency_ms": 35.9766
+    },
+    {
+      "query_id": "para-mem-0164",
+      "category": "paraphrase",
+      "expected_id": "mem-0164",
+      "predicted_id": "mem-0164",
+      "score": 0.869249,
+      "service": "service-0164",
+      "accepted_status": "active",
+      "latency_ms": 14.0687
+    },
+    {
+      "query_id": "para-mem-0165",
+      "category": "paraphrase",
+      "expected_id": "mem-0165",
+      "predicted_id": "mem-0165",
+      "score": 0.938653,
+      "service": "service-0165",
+      "accepted_status": "active",
+      "latency_ms": 14.5431
+    },
+    {
+      "query_id": "para-mem-0166",
+      "category": "paraphrase",
+      "expected_id": "mem-0166",
+      "predicted_id": "mem-0166",
+      "score": 0.774857,
+      "service": "service-0166",
+      "accepted_status": "active",
+      "latency_ms": 53.4263
+    },
+    {
+      "query_id": "para-mem-0167",
+      "category": "paraphrase",
+      "expected_id": "mem-0167",
+      "predicted_id": "mem-0167",
+      "score": 0.826948,
+      "service": "service-0167",
+      "accepted_status": "active",
+      "latency_ms": 49.5773
+    },
+    {
+      "query_id": "para-mem-0168",
+      "category": "paraphrase",
+      "expected_id": "mem-0168",
+      "predicted_id": "mem-0168",
+      "score": 0.870339,
+      "service": "service-0168",
+      "accepted_status": "active",
+      "latency_ms": 25.0214
+    },
+    {
+      "query_id": "para-mem-0169",
+      "category": "paraphrase",
+      "expected_id": "mem-0169",
+      "predicted_id": "mem-0169",
+      "score": 0.939331,
+      "service": "service-0169",
+      "accepted_status": "active",
+      "latency_ms": 16.3105
+    },
+    {
+      "query_id": "para-mem-0170",
+      "category": "paraphrase",
+      "expected_id": "mem-0170",
+      "predicted_id": "mem-0170",
+      "score": 0.783556,
+      "service": "service-0170",
+      "accepted_status": "active",
+      "latency_ms": 31.0692
+    },
+    {
+      "query_id": "para-mem-0171",
+      "category": "paraphrase",
+      "expected_id": "mem-0171",
+      "predicted_id": "mem-0171",
+      "score": 0.824469,
+      "service": "service-0171",
+      "accepted_status": "active",
+      "latency_ms": 22.278
+    },
+    {
+      "query_id": "para-mem-0172",
+      "category": "paraphrase",
+      "expected_id": "mem-0172",
+      "predicted_id": "mem-0172",
+      "score": 0.870834,
+      "service": "service-0172",
+      "accepted_status": "active",
+      "latency_ms": 22.2676
+    },
+    {
+      "query_id": "para-mem-0173",
+      "category": "paraphrase",
+      "expected_id": "mem-0173",
+      "predicted_id": "mem-0173",
+      "score": 0.937579,
+      "service": "service-0173",
+      "accepted_status": "active",
+      "latency_ms": 16.4487
+    },
+    {
+      "query_id": "para-mem-0174",
+      "category": "paraphrase",
+      "expected_id": "mem-0174",
+      "predicted_id": "mem-0174",
+      "score": 0.780742,
+      "service": "service-0174",
+      "accepted_status": "active",
+      "latency_ms": 20.6782
+    },
+    {
+      "query_id": "para-mem-0175",
+      "category": "paraphrase",
+      "expected_id": "mem-0175",
+      "predicted_id": "mem-0175",
+      "score": 0.813404,
+      "service": "service-0175",
+      "accepted_status": "active",
+      "latency_ms": 17.6083
+    },
+    {
+      "query_id": "para-mem-0176",
+      "category": "paraphrase",
+      "expected_id": "mem-0176",
+      "predicted_id": "mem-0176",
+      "score": 0.869506,
+      "service": "service-0176",
+      "accepted_status": "active",
+      "latency_ms": 27.1269
+    },
+    {
+      "query_id": "para-mem-0177",
+      "category": "paraphrase",
+      "expected_id": "mem-0177",
+      "predicted_id": "mem-0177",
+      "score": 0.939717,
+      "service": "service-0177",
+      "accepted_status": "active",
+      "latency_ms": 24.1705
+    },
+    {
+      "query_id": "para-mem-0178",
+      "category": "paraphrase",
+      "expected_id": "mem-0178",
+      "predicted_id": "mem-0178",
+      "score": 0.783417,
+      "service": "service-0178",
+      "accepted_status": "active",
+      "latency_ms": 10.6824
+    },
+    {
+      "query_id": "para-mem-0179",
+      "category": "paraphrase",
+      "expected_id": "mem-0179",
+      "predicted_id": "mem-0179",
+      "score": 0.824169,
+      "service": "service-0179",
+      "accepted_status": "active",
+      "latency_ms": 38.2622
+    },
+    {
+      "query_id": "para-mem-0180",
+      "category": "paraphrase",
+      "expected_id": "mem-0180",
+      "predicted_id": "mem-0180",
+      "score": 0.871384,
+      "service": "service-0180",
+      "accepted_status": "active",
+      "latency_ms": 22.8473
+    },
+    {
+      "query_id": "para-mem-0181",
+      "category": "paraphrase",
+      "expected_id": "mem-0181",
+      "predicted_id": "mem-0181",
+      "score": 0.938626,
+      "service": "service-0181",
+      "accepted_status": "active",
+      "latency_ms": 17.0713
+    },
+    {
+      "query_id": "para-mem-0182",
+      "category": "paraphrase",
+      "expected_id": "mem-0182",
+      "predicted_id": "mem-0182",
+      "score": 0.787674,
+      "service": "service-0182",
+      "accepted_status": "active",
+      "latency_ms": 34.0869
+    },
+    {
+      "query_id": "para-mem-0183",
+      "category": "paraphrase",
+      "expected_id": "mem-0183",
+      "predicted_id": "mem-0183",
+      "score": 0.831384,
+      "service": "service-0183",
+      "accepted_status": "active",
+      "latency_ms": 23.1679
+    },
+    {
+      "query_id": "para-mem-0184",
+      "category": "paraphrase",
+      "expected_id": "mem-0184",
+      "predicted_id": "mem-0184",
+      "score": 0.869497,
+      "service": "service-0184",
+      "accepted_status": "active",
+      "latency_ms": 17.5869
+    },
+    {
+      "query_id": "para-mem-0185",
+      "category": "paraphrase",
+      "expected_id": "mem-0185",
+      "predicted_id": "mem-0185",
+      "score": 0.941209,
+      "service": "service-0185",
+      "accepted_status": "active",
+      "latency_ms": 29.0124
+    },
+    {
+      "query_id": "para-mem-0186",
+      "category": "paraphrase",
+      "expected_id": "mem-0186",
+      "predicted_id": "mem-0186",
+      "score": 0.798688,
+      "service": "service-0186",
+      "accepted_status": "active",
+      "latency_ms": 52.7591
+    },
+    {
+      "query_id": "para-mem-0187",
+      "category": "paraphrase",
+      "expected_id": "mem-0187",
+      "predicted_id": "mem-0187",
+      "score": 0.831982,
+      "service": "service-0187",
+      "accepted_status": "active",
+      "latency_ms": 16.6812
+    },
+    {
+      "query_id": "para-mem-0188",
+      "category": "paraphrase",
+      "expected_id": "mem-0188",
+      "predicted_id": "mem-0188",
+      "score": 0.86992,
+      "service": "service-0188",
+      "accepted_status": "active",
+      "latency_ms": 11.8839
+    },
+    {
+      "query_id": "para-mem-0189",
+      "category": "paraphrase",
+      "expected_id": "mem-0189",
+      "predicted_id": "mem-0189",
+      "score": 0.938522,
+      "service": "service-0189",
+      "accepted_status": "active",
+      "latency_ms": 9.0973
+    },
+    {
+      "query_id": "para-mem-0190",
+      "category": "paraphrase",
+      "expected_id": "mem-0190",
+      "predicted_id": "mem-0190",
+      "score": 0.792856,
+      "service": "service-0190",
+      "accepted_status": "active",
+      "latency_ms": 37.4639
+    },
+    {
+      "query_id": "para-mem-0191",
+      "category": "paraphrase",
+      "expected_id": "mem-0191",
+      "predicted_id": "mem-0191",
+      "score": 0.829059,
+      "service": "service-0191",
+      "accepted_status": "active",
+      "latency_ms": 8.8844
+    },
+    {
+      "query_id": "para-mem-0192",
+      "category": "paraphrase",
+      "expected_id": "mem-0192",
+      "predicted_id": "mem-0192",
+      "score": 0.871019,
+      "service": "service-0192",
+      "accepted_status": "active",
+      "latency_ms": 20.648
+    },
+    {
+      "query_id": "para-mem-0193",
+      "category": "paraphrase",
+      "expected_id": "mem-0193",
+      "predicted_id": "mem-0193",
+      "score": 0.939131,
+      "service": "service-0193",
+      "accepted_status": "active",
+      "latency_ms": 12.824
+    },
+    {
+      "query_id": "para-mem-0194",
+      "category": "paraphrase",
+      "expected_id": "mem-0194",
+      "predicted_id": "mem-0194",
+      "score": 0.789212,
+      "service": "service-0194",
+      "accepted_status": "active",
+      "latency_ms": 9.9482
+    },
+    {
+      "query_id": "para-mem-0195",
+      "category": "paraphrase",
+      "expected_id": "mem-0195",
+      "predicted_id": "mem-0195",
+      "score": 0.823472,
+      "service": "service-0195",
+      "accepted_status": "active",
+      "latency_ms": 19.533
+    },
+    {
+      "query_id": "para-mem-0196",
+      "category": "paraphrase",
+      "expected_id": "mem-0196",
+      "predicted_id": "mem-0196",
+      "score": 0.869573,
+      "service": "service-0196",
+      "accepted_status": "active",
+      "latency_ms": 15.2901
+    },
+    {
+      "query_id": "para-mem-0197",
+      "category": "paraphrase",
+      "expected_id": "mem-0197",
+      "predicted_id": "mem-0197",
+      "score": 0.938902,
+      "service": "service-0197",
+      "accepted_status": "active",
+      "latency_ms": 10.6581
+    },
+    {
+      "query_id": "para-mem-0198",
+      "category": "paraphrase",
+      "expected_id": "mem-0198",
+      "predicted_id": "mem-0198",
+      "score": 0.789713,
+      "service": "service-0198",
+      "accepted_status": "active",
+      "latency_ms": 22.9831
+    },
+    {
+      "query_id": "para-mem-0199",
+      "category": "paraphrase",
+      "expected_id": "mem-0199",
+      "predicted_id": "mem-0199",
+      "score": 0.827401,
+      "service": "service-0199",
+      "accepted_status": "active",
+      "latency_ms": 15.7993
+    },
+    {
+      "query_id": "conflict-000",
+      "category": "conflict",
+      "expected_id": "conflict-new-000",
+      "predicted_id": "conflict-new-000",
+      "score": 0.881855,
+      "service": "conflict-service-000",
+      "accepted_status": "active",
+      "latency_ms": 7.9455
+    },
+    {
+      "query_id": "conflict-001",
+      "category": "conflict",
+      "expected_id": "conflict-new-001",
+      "predicted_id": "conflict-new-001",
+      "score": 0.89109,
+      "service": "conflict-service-001",
+      "accepted_status": "active",
+      "latency_ms": 18.8976
+    },
+    {
+      "query_id": "conflict-002",
+      "category": "conflict",
+      "expected_id": "conflict-new-002",
+      "predicted_id": "conflict-new-002",
+      "score": 0.898583,
+      "service": "conflict-service-002",
+      "accepted_status": "active",
+      "latency_ms": 31.9478
+    },
+    {
+      "query_id": "conflict-003",
+      "category": "conflict",
+      "expected_id": "conflict-new-003",
+      "predicted_id": "conflict-new-003",
+      "score": 0.895253,
+      "service": "conflict-service-003",
+      "accepted_status": "active",
+      "latency_ms": 30.6061
+    },
+    {
+      "query_id": "conflict-004",
+      "category": "conflict",
+      "expected_id": "conflict-new-004",
+      "predicted_id": "conflict-new-004",
+      "score": 0.894055,
+      "service": "conflict-service-004",
+      "accepted_status": "active",
+      "latency_ms": 12.4436
+    },
+    {
+      "query_id": "conflict-005",
+      "category": "conflict",
+      "expected_id": "conflict-new-005",
+      "predicted_id": "conflict-new-005",
+      "score": 0.895103,
+      "service": "conflict-service-005",
+      "accepted_status": "active",
+      "latency_ms": 67.5224
+    },
+    {
+      "query_id": "conflict-006",
+      "category": "conflict",
+      "expected_id": "conflict-new-006",
+      "predicted_id": "conflict-new-006",
+      "score": 0.893173,
+      "service": "conflict-service-006",
+      "accepted_status": "active",
+      "latency_ms": 26.4867
+    },
+    {
+      "query_id": "conflict-007",
+      "category": "conflict",
+      "expected_id": "conflict-new-007",
+      "predicted_id": "conflict-new-007",
+      "score": 0.895238,
+      "service": "conflict-service-007",
+      "accepted_status": "active",
+      "latency_ms": 12.6893
+    },
+    {
+      "query_id": "conflict-008",
+      "category": "conflict",
+      "expected_id": "conflict-new-008",
+      "predicted_id": "conflict-new-008",
+      "score": 0.892968,
+      "service": "conflict-service-008",
+      "accepted_status": "active",
+      "latency_ms": 12.583
+    },
+    {
+      "query_id": "conflict-009",
+      "category": "conflict",
+      "expected_id": "conflict-new-009",
+      "predicted_id": "conflict-new-009",
+      "score": 0.892179,
+      "service": "conflict-service-009",
+      "accepted_status": "active",
+      "latency_ms": 15.7378
+    },
+    {
+      "query_id": "conflict-010",
+      "category": "conflict",
+      "expected_id": "conflict-new-010",
+      "predicted_id": "conflict-new-010",
+      "score": 0.892013,
+      "service": "conflict-service-010",
+      "accepted_status": "active",
+      "latency_ms": 14.3501
+    },
+    {
+      "query_id": "conflict-011",
+      "category": "conflict",
+      "expected_id": "conflict-new-011",
+      "predicted_id": "conflict-new-011",
+      "score": 0.883307,
+      "service": "conflict-service-011",
+      "accepted_status": "active",
+      "latency_ms": 20.8792
+    },
+    {
+      "query_id": "conflict-012",
+      "category": "conflict",
+      "expected_id": "conflict-new-012",
+      "predicted_id": "conflict-new-012",
+      "score": 0.88768,
+      "service": "conflict-service-012",
+      "accepted_status": "active",
+      "latency_ms": 14.0007
+    },
+    {
+      "query_id": "conflict-013",
+      "category": "conflict",
+      "expected_id": "conflict-new-013",
+      "predicted_id": "conflict-new-013",
+      "score": 0.887837,
+      "service": "conflict-service-013",
+      "accepted_status": "active",
+      "latency_ms": 16.7874
+    },
+    {
+      "query_id": "conflict-014",
+      "category": "conflict",
+      "expected_id": "conflict-new-014",
+      "predicted_id": "conflict-new-014",
+      "score": 0.884755,
+      "service": "conflict-service-014",
+      "accepted_status": "active",
+      "latency_ms": 8.8679
+    },
+    {
+      "query_id": "conflict-015",
+      "category": "conflict",
+      "expected_id": "conflict-new-015",
+      "predicted_id": "conflict-new-015",
+      "score": 0.883382,
+      "service": "conflict-service-015",
+      "accepted_status": "active",
+      "latency_ms": 15.4368
+    },
+    {
+      "query_id": "conflict-016",
+      "category": "conflict",
+      "expected_id": "conflict-new-016",
+      "predicted_id": "conflict-new-016",
+      "score": 0.883001,
+      "service": "conflict-service-016",
+      "accepted_status": "active",
+      "latency_ms": 18.2144
+    },
+    {
+      "query_id": "conflict-017",
+      "category": "conflict",
+      "expected_id": "conflict-new-017",
+      "predicted_id": "conflict-new-017",
+      "score": 0.885257,
+      "service": "conflict-service-017",
+      "accepted_status": "active",
+      "latency_ms": 10.1959
+    },
+    {
+      "query_id": "conflict-018",
+      "category": "conflict",
+      "expected_id": "conflict-new-018",
+      "predicted_id": "conflict-new-018",
+      "score": 0.883208,
+      "service": "conflict-service-018",
+      "accepted_status": "active",
+      "latency_ms": 16.6218
+    },
+    {
+      "query_id": "conflict-019",
+      "category": "conflict",
+      "expected_id": "conflict-new-019",
+      "predicted_id": "conflict-new-019",
+      "score": 0.883675,
+      "service": "conflict-service-019",
+      "accepted_status": "active",
+      "latency_ms": 15.3946
+    },
+    {
+      "query_id": "conflict-020",
+      "category": "conflict",
+      "expected_id": "conflict-new-020",
+      "predicted_id": "conflict-new-020",
+      "score": 0.893719,
+      "service": "conflict-service-020",
+      "accepted_status": "active",
+      "latency_ms": 16.7636
+    },
+    {
+      "query_id": "conflict-021",
+      "category": "conflict",
+      "expected_id": "conflict-new-021",
+      "predicted_id": "conflict-new-021",
+      "score": 0.883446,
+      "service": "conflict-service-021",
+      "accepted_status": "active",
+      "latency_ms": 15.9251
+    },
+    {
+      "query_id": "conflict-022",
+      "category": "conflict",
+      "expected_id": "conflict-new-022",
+      "predicted_id": "conflict-new-022",
+      "score": 0.892599,
+      "service": "conflict-service-022",
+      "accepted_status": "active",
+      "latency_ms": 16.8521
+    },
+    {
+      "query_id": "conflict-023",
+      "category": "conflict",
+      "expected_id": "conflict-new-023",
+      "predicted_id": "conflict-new-023",
+      "score": 0.890618,
+      "service": "conflict-service-023",
+      "accepted_status": "active",
+      "latency_ms": 17.1413
+    },
+    {
+      "query_id": "conflict-024",
+      "category": "conflict",
+      "expected_id": "conflict-new-024",
+      "predicted_id": "conflict-new-024",
+      "score": 0.888064,
+      "service": "conflict-service-024",
+      "accepted_status": "active",
+      "latency_ms": 15.2272
+    },
+    {
+      "query_id": "conflict-025",
+      "category": "conflict",
+      "expected_id": "conflict-new-025",
+      "predicted_id": "conflict-new-025",
+      "score": 0.885347,
+      "service": "conflict-service-025",
+      "accepted_status": "active",
+      "latency_ms": 10.7351
+    },
+    {
+      "query_id": "conflict-026",
+      "category": "conflict",
+      "expected_id": "conflict-new-026",
+      "predicted_id": "conflict-new-026",
+      "score": 0.884847,
+      "service": "conflict-service-026",
+      "accepted_status": "active",
+      "latency_ms": 11.6794
+    },
+    {
+      "query_id": "conflict-027",
+      "category": "conflict",
+      "expected_id": "conflict-new-027",
+      "predicted_id": "conflict-new-027",
+      "score": 0.886176,
+      "service": "conflict-service-027",
+      "accepted_status": "active",
+      "latency_ms": 11.829
+    },
+    {
+      "query_id": "conflict-028",
+      "category": "conflict",
+      "expected_id": "conflict-new-028",
+      "predicted_id": "conflict-new-028",
+      "score": 0.884453,
+      "service": "conflict-service-028",
+      "accepted_status": "active",
+      "latency_ms": 11.0609
+    },
+    {
+      "query_id": "conflict-029",
+      "category": "conflict",
+      "expected_id": "conflict-new-029",
+      "predicted_id": "conflict-new-029",
+      "score": 0.887266,
+      "service": "conflict-service-029",
+      "accepted_status": "active",
+      "latency_ms": 7.5723
+    },
+    {
+      "query_id": "conflict-030",
+      "category": "conflict",
+      "expected_id": "conflict-new-030",
+      "predicted_id": "conflict-new-030",
+      "score": 0.896239,
+      "service": "conflict-service-030",
+      "accepted_status": "active",
+      "latency_ms": 10.0747
+    },
+    {
+      "query_id": "conflict-031",
+      "category": "conflict",
+      "expected_id": "conflict-new-031",
+      "predicted_id": "conflict-new-031",
+      "score": 0.885342,
+      "service": "conflict-service-031",
+      "accepted_status": "active",
+      "latency_ms": 13.2326
+    },
+    {
+      "query_id": "conflict-032",
+      "category": "conflict",
+      "expected_id": "conflict-new-032",
+      "predicted_id": "conflict-new-032",
+      "score": 0.891476,
+      "service": "conflict-service-032",
+      "accepted_status": "active",
+      "latency_ms": 9.5834
+    },
+    {
+      "query_id": "conflict-033",
+      "category": "conflict",
+      "expected_id": "conflict-new-033",
+      "predicted_id": "conflict-new-033",
+      "score": 0.894522,
+      "service": "conflict-service-033",
+      "accepted_status": "active",
+      "latency_ms": 9.7207
+    },
+    {
+      "query_id": "conflict-034",
+      "category": "conflict",
+      "expected_id": "conflict-new-034",
+      "predicted_id": "conflict-new-034",
+      "score": 0.888866,
+      "service": "conflict-service-034",
+      "accepted_status": "active",
+      "latency_ms": 11.1868
+    },
+    {
+      "query_id": "conflict-035",
+      "category": "conflict",
+      "expected_id": "conflict-new-035",
+      "predicted_id": "conflict-new-035",
+      "score": 0.88612,
+      "service": "conflict-service-035",
+      "accepted_status": "active",
+      "latency_ms": 11.563
+    },
+    {
+      "query_id": "conflict-036",
+      "category": "conflict",
+      "expected_id": "conflict-new-036",
+      "predicted_id": "conflict-new-036",
+      "score": 0.886778,
+      "service": "conflict-service-036",
+      "accepted_status": "active",
+      "latency_ms": 12.0992
+    },
+    {
+      "query_id": "conflict-037",
+      "category": "conflict",
+      "expected_id": "conflict-new-037",
+      "predicted_id": "conflict-new-037",
+      "score": 0.887493,
+      "service": "conflict-service-037",
+      "accepted_status": "active",
+      "latency_ms": 8.3489
+    },
+    {
+      "query_id": "conflict-038",
+      "category": "conflict",
+      "expected_id": "conflict-new-038",
+      "predicted_id": "conflict-new-038",
+      "score": 0.886175,
+      "service": "conflict-service-038",
+      "accepted_status": "active",
+      "latency_ms": 19.505
+    },
+    {
+      "query_id": "conflict-039",
+      "category": "conflict",
+      "expected_id": "conflict-new-039",
+      "predicted_id": "conflict-new-039",
+      "score": 0.887393,
+      "service": "conflict-service-039",
+      "accepted_status": "active",
+      "latency_ms": 10.6005
+    },
+    {
+      "query_id": "conflict-040",
+      "category": "conflict",
+      "expected_id": "conflict-new-040",
+      "predicted_id": "conflict-new-040",
+      "score": 0.896586,
+      "service": "conflict-service-040",
+      "accepted_status": "active",
+      "latency_ms": 11.0935
+    },
+    {
+      "query_id": "conflict-041",
+      "category": "conflict",
+      "expected_id": "conflict-new-041",
+      "predicted_id": "conflict-new-041",
+      "score": 0.888369,
+      "service": "conflict-service-041",
+      "accepted_status": "active",
+      "latency_ms": 14.0208
+    },
+    {
+      "query_id": "conflict-042",
+      "category": "conflict",
+      "expected_id": "conflict-new-042",
+      "predicted_id": "conflict-new-042",
+      "score": 0.893678,
+      "service": "conflict-service-042",
+      "accepted_status": "active",
+      "latency_ms": 10.962
+    },
+    {
+      "query_id": "conflict-043",
+      "category": "conflict",
+      "expected_id": "conflict-new-043",
+      "predicted_id": "conflict-new-043",
+      "score": 0.894683,
+      "service": "conflict-service-043",
+      "accepted_status": "active",
+      "latency_ms": 9.9439
+    },
+    {
+      "query_id": "conflict-044",
+      "category": "conflict",
+      "expected_id": "conflict-new-044",
+      "predicted_id": "conflict-new-044",
+      "score": 0.893937,
+      "service": "conflict-service-044",
+      "accepted_status": "active",
+      "latency_ms": 13.2787
+    },
+    {
+      "query_id": "conflict-045",
+      "category": "conflict",
+      "expected_id": "conflict-new-045",
+      "predicted_id": "conflict-new-045",
+      "score": 0.888162,
+      "service": "conflict-service-045",
+      "accepted_status": "active",
+      "latency_ms": 7.5394
+    },
+    {
+      "query_id": "conflict-046",
+      "category": "conflict",
+      "expected_id": "conflict-new-046",
+      "predicted_id": "conflict-new-046",
+      "score": 0.889782,
+      "service": "conflict-service-046",
+      "accepted_status": "active",
+      "latency_ms": 14.145
+    },
+    {
+      "query_id": "conflict-047",
+      "category": "conflict",
+      "expected_id": "conflict-new-047",
+      "predicted_id": "conflict-new-047",
+      "score": 0.889981,
+      "service": "conflict-service-047",
+      "accepted_status": "active",
+      "latency_ms": 10.8169
+    },
+    {
+      "query_id": "conflict-048",
+      "category": "conflict",
+      "expected_id": "conflict-new-048",
+      "predicted_id": "conflict-new-048",
+      "score": 0.889456,
+      "service": "conflict-service-048",
+      "accepted_status": "active",
+      "latency_ms": 7.2612
+    },
+    {
+      "query_id": "conflict-049",
+      "category": "conflict",
+      "expected_id": "conflict-new-049",
+      "predicted_id": "conflict-new-049",
+      "score": 0.887775,
+      "service": "conflict-service-049",
+      "accepted_status": "active",
+      "latency_ms": 8.6466
+    },
+    {
+      "query_id": "conflict-050",
+      "category": "conflict",
+      "expected_id": "conflict-new-050",
+      "predicted_id": "conflict-new-050",
+      "score": 0.879797,
+      "service": "conflict-service-050",
+      "accepted_status": "active",
+      "latency_ms": 10.2423
+    },
+    {
+      "query_id": "conflict-051",
+      "category": "conflict",
+      "expected_id": "conflict-new-051",
+      "predicted_id": "conflict-new-051",
+      "score": 0.889313,
+      "service": "conflict-service-051",
+      "accepted_status": "active",
+      "latency_ms": 15.9133
+    },
+    {
+      "query_id": "conflict-052",
+      "category": "conflict",
+      "expected_id": "conflict-new-052",
+      "predicted_id": "conflict-new-052",
+      "score": 0.895595,
+      "service": "conflict-service-052",
+      "accepted_status": "active",
+      "latency_ms": 9.9522
+    },
+    {
+      "query_id": "conflict-053",
+      "category": "conflict",
+      "expected_id": "conflict-new-053",
+      "predicted_id": "conflict-new-053",
+      "score": 0.893389,
+      "service": "conflict-service-053",
+      "accepted_status": "active",
+      "latency_ms": 10.5839
+    },
+    {
+      "query_id": "conflict-054",
+      "category": "conflict",
+      "expected_id": "conflict-new-054",
+      "predicted_id": "conflict-new-054",
+      "score": 0.8917,
+      "service": "conflict-service-054",
+      "accepted_status": "active",
+      "latency_ms": 19.3671
+    },
+    {
+      "query_id": "conflict-055",
+      "category": "conflict",
+      "expected_id": "conflict-new-055",
+      "predicted_id": "conflict-new-055",
+      "score": 0.889506,
+      "service": "conflict-service-055",
+      "accepted_status": "active",
+      "latency_ms": 10.6709
+    },
+    {
+      "query_id": "conflict-056",
+      "category": "conflict",
+      "expected_id": "conflict-new-056",
+      "predicted_id": "conflict-new-056",
+      "score": 0.889211,
+      "service": "conflict-service-056",
+      "accepted_status": "active",
+      "latency_ms": 9.5171
+    },
+    {
+      "query_id": "conflict-057",
+      "category": "conflict",
+      "expected_id": "conflict-new-057",
+      "predicted_id": "conflict-new-057",
+      "score": 0.890725,
+      "service": "conflict-service-057",
+      "accepted_status": "active",
+      "latency_ms": 17.9471
+    },
+    {
+      "query_id": "conflict-058",
+      "category": "conflict",
+      "expected_id": "conflict-new-058",
+      "predicted_id": "conflict-new-058",
+      "score": 0.88981,
+      "service": "conflict-service-058",
+      "accepted_status": "active",
+      "latency_ms": 15.5982
+    },
+    {
+      "query_id": "conflict-059",
+      "category": "conflict",
+      "expected_id": "conflict-new-059",
+      "predicted_id": "conflict-new-059",
+      "score": 0.888961,
+      "service": "conflict-service-059",
+      "accepted_status": "active",
+      "latency_ms": 7.5357
+    },
+    {
+      "query_id": "conflict-060",
+      "category": "conflict",
+      "expected_id": "conflict-new-060",
+      "predicted_id": "conflict-new-060",
+      "score": 0.894221,
+      "service": "conflict-service-060",
+      "accepted_status": "active",
+      "latency_ms": 17.8368
+    },
+    {
+      "query_id": "conflict-061",
+      "category": "conflict",
+      "expected_id": "conflict-new-061",
+      "predicted_id": "conflict-new-061",
+      "score": 0.884411,
+      "service": "conflict-service-061",
+      "accepted_status": "active",
+      "latency_ms": 17.0305
+    },
+    {
+      "query_id": "conflict-062",
+      "category": "conflict",
+      "expected_id": "conflict-new-062",
+      "predicted_id": "conflict-new-062",
+      "score": 0.889915,
+      "service": "conflict-service-062",
+      "accepted_status": "active",
+      "latency_ms": 24.7924
+    },
+    {
+      "query_id": "conflict-063",
+      "category": "conflict",
+      "expected_id": "conflict-new-063",
+      "predicted_id": "conflict-new-063",
+      "score": 0.890391,
+      "service": "conflict-service-063",
+      "accepted_status": "active",
+      "latency_ms": 16.0192
+    },
+    {
+      "query_id": "conflict-064",
+      "category": "conflict",
+      "expected_id": "conflict-new-064",
+      "predicted_id": "conflict-new-064",
+      "score": 0.886529,
+      "service": "conflict-service-064",
+      "accepted_status": "active",
+      "latency_ms": 10.3886
+    },
+    {
+      "query_id": "conflict-065",
+      "category": "conflict",
+      "expected_id": "conflict-new-065",
+      "predicted_id": "conflict-new-065",
+      "score": 0.884754,
+      "service": "conflict-service-065",
+      "accepted_status": "active",
+      "latency_ms": 26.2551
+    },
+    {
+      "query_id": "conflict-066",
+      "category": "conflict",
+      "expected_id": "conflict-new-066",
+      "predicted_id": "conflict-new-066",
+      "score": 0.884812,
+      "service": "conflict-service-066",
+      "accepted_status": "active",
+      "latency_ms": 19.5109
+    },
+    {
+      "query_id": "conflict-067",
+      "category": "conflict",
+      "expected_id": "conflict-new-067",
+      "predicted_id": "conflict-new-067",
+      "score": 0.886297,
+      "service": "conflict-service-067",
+      "accepted_status": "active",
+      "latency_ms": 11.3346
+    },
+    {
+      "query_id": "conflict-068",
+      "category": "conflict",
+      "expected_id": "conflict-new-068",
+      "predicted_id": "conflict-new-068",
+      "score": 0.883331,
+      "service": "conflict-service-068",
+      "accepted_status": "active",
+      "latency_ms": 24.9217
+    },
+    {
+      "query_id": "conflict-069",
+      "category": "conflict",
+      "expected_id": "conflict-new-069",
+      "predicted_id": "conflict-new-069",
+      "score": 0.885647,
+      "service": "conflict-service-069",
+      "accepted_status": "active",
+      "latency_ms": 14.1962
+    },
+    {
+      "query_id": "conflict-070",
+      "category": "conflict",
+      "expected_id": "conflict-new-070",
+      "predicted_id": "conflict-new-070",
+      "score": 0.894774,
+      "service": "conflict-service-070",
+      "accepted_status": "active",
+      "latency_ms": 8.297
+    },
+    {
+      "query_id": "conflict-071",
+      "category": "conflict",
+      "expected_id": "conflict-new-071",
+      "predicted_id": "conflict-new-071",
+      "score": 0.884895,
+      "service": "conflict-service-071",
+      "accepted_status": "active",
+      "latency_ms": 26.7369
+    },
+    {
+      "query_id": "conflict-072",
+      "category": "conflict",
+      "expected_id": "conflict-new-072",
+      "predicted_id": "conflict-new-072",
+      "score": 0.890093,
+      "service": "conflict-service-072",
+      "accepted_status": "active",
+      "latency_ms": 10.9721
+    },
+    {
+      "query_id": "conflict-073",
+      "category": "conflict",
+      "expected_id": "conflict-new-073",
+      "predicted_id": "conflict-new-073",
+      "score": 0.891134,
+      "service": "conflict-service-073",
+      "accepted_status": "active",
+      "latency_ms": 7.7358
+    },
+    {
+      "query_id": "conflict-074",
+      "category": "conflict",
+      "expected_id": "conflict-new-074",
+      "predicted_id": "conflict-new-074",
+      "score": 0.886267,
+      "service": "conflict-service-074",
+      "accepted_status": "active",
+      "latency_ms": 18.7989
+    },
+    {
+      "query_id": "conflict-075",
+      "category": "conflict",
+      "expected_id": "conflict-new-075",
+      "predicted_id": "conflict-new-075",
+      "score": 0.883801,
+      "service": "conflict-service-075",
+      "accepted_status": "active",
+      "latency_ms": 10.2376
+    },
+    {
+      "query_id": "conflict-076",
+      "category": "conflict",
+      "expected_id": "conflict-new-076",
+      "predicted_id": "conflict-new-076",
+      "score": 0.884953,
+      "service": "conflict-service-076",
+      "accepted_status": "active",
+      "latency_ms": 18.3059
+    },
+    {
+      "query_id": "conflict-077",
+      "category": "conflict",
+      "expected_id": "conflict-new-077",
+      "predicted_id": "conflict-new-077",
+      "score": 0.887393,
+      "service": "conflict-service-077",
+      "accepted_status": "active",
+      "latency_ms": 22.0195
+    },
+    {
+      "query_id": "conflict-078",
+      "category": "conflict",
+      "expected_id": "conflict-new-078",
+      "predicted_id": "conflict-new-078",
+      "score": 0.883934,
+      "service": "conflict-service-078",
+      "accepted_status": "active",
+      "latency_ms": 18.6617
+    },
+    {
+      "query_id": "conflict-079",
+      "category": "conflict",
+      "expected_id": "conflict-new-079",
+      "predicted_id": "conflict-new-079",
+      "score": 0.883069,
+      "service": "conflict-service-079",
+      "accepted_status": "active",
+      "latency_ms": 25.1831
+    },
+    {
+      "query_id": "conflict-080",
+      "category": "conflict",
+      "expected_id": "conflict-new-080",
+      "predicted_id": "conflict-new-080",
+      "score": 0.896347,
+      "service": "conflict-service-080",
+      "accepted_status": "active",
+      "latency_ms": 16.2182
+    },
+    {
+      "query_id": "conflict-081",
+      "category": "conflict",
+      "expected_id": "conflict-new-081",
+      "predicted_id": "conflict-new-081",
+      "score": 0.887651,
+      "service": "conflict-service-081",
+      "accepted_status": "active",
+      "latency_ms": 13.5209
+    },
+    {
+      "query_id": "conflict-082",
+      "category": "conflict",
+      "expected_id": "conflict-new-082",
+      "predicted_id": "conflict-new-082",
+      "score": 0.893987,
+      "service": "conflict-service-082",
+      "accepted_status": "active",
+      "latency_ms": 7.9652
+    },
+    {
+      "query_id": "conflict-083",
+      "category": "conflict",
+      "expected_id": "conflict-new-083",
+      "predicted_id": "conflict-new-083",
+      "score": 0.894004,
+      "service": "conflict-service-083",
+      "accepted_status": "active",
+      "latency_ms": 15.1413
+    },
+    {
+      "query_id": "conflict-084",
+      "category": "conflict",
+      "expected_id": "conflict-new-084",
+      "predicted_id": "conflict-new-084",
+      "score": 0.890704,
+      "service": "conflict-service-084",
+      "accepted_status": "active",
+      "latency_ms": 32.7753
+    },
+    {
+      "query_id": "conflict-085",
+      "category": "conflict",
+      "expected_id": "conflict-new-085",
+      "predicted_id": "conflict-new-085",
+      "score": 0.88912,
+      "service": "conflict-service-085",
+      "accepted_status": "active",
+      "latency_ms": 17.0208
+    },
+    {
+      "query_id": "conflict-086",
+      "category": "conflict",
+      "expected_id": "conflict-new-086",
+      "predicted_id": "conflict-new-086",
+      "score": 0.887625,
+      "service": "conflict-service-086",
+      "accepted_status": "active",
+      "latency_ms": 12.1849
+    },
+    {
+      "query_id": "conflict-087",
+      "category": "conflict",
+      "expected_id": "conflict-new-087",
+      "predicted_id": "conflict-new-087",
+      "score": 0.888899,
+      "service": "conflict-service-087",
+      "accepted_status": "active",
+      "latency_ms": 14.6852
+    },
+    {
+      "query_id": "conflict-088",
+      "category": "conflict",
+      "expected_id": "conflict-new-088",
+      "predicted_id": "conflict-new-088",
+      "score": 0.8881,
+      "service": "conflict-service-088",
+      "accepted_status": "active",
+      "latency_ms": 29.1029
+    },
+    {
+      "query_id": "conflict-089",
+      "category": "conflict",
+      "expected_id": "conflict-new-089",
+      "predicted_id": "conflict-new-089",
+      "score": 0.888008,
+      "service": "conflict-service-089",
+      "accepted_status": "active",
+      "latency_ms": 26.635
+    },
+    {
+      "query_id": "conflict-090",
+      "category": "conflict",
+      "expected_id": "conflict-new-090",
+      "predicted_id": "conflict-new-090",
+      "score": 0.895429,
+      "service": "conflict-service-090",
+      "accepted_status": "active",
+      "latency_ms": 17.7444
+    },
+    {
+      "query_id": "conflict-091",
+      "category": "conflict",
+      "expected_id": "conflict-new-091",
+      "predicted_id": "conflict-new-091",
+      "score": 0.885845,
+      "service": "conflict-service-091",
+      "accepted_status": "active",
+      "latency_ms": 16.1966
+    },
+    {
+      "query_id": "conflict-092",
+      "category": "conflict",
+      "expected_id": "conflict-new-092",
+      "predicted_id": "conflict-new-092",
+      "score": 0.892422,
+      "service": "conflict-service-092",
+      "accepted_status": "active",
+      "latency_ms": 10.9854
+    },
+    {
+      "query_id": "conflict-093",
+      "category": "conflict",
+      "expected_id": "conflict-new-093",
+      "predicted_id": "conflict-new-093",
+      "score": 0.891036,
+      "service": "conflict-service-093",
+      "accepted_status": "active",
+      "latency_ms": 18.9477
+    },
+    {
+      "query_id": "conflict-094",
+      "category": "conflict",
+      "expected_id": "conflict-new-094",
+      "predicted_id": "conflict-new-094",
+      "score": 0.887055,
+      "service": "conflict-service-094",
+      "accepted_status": "active",
+      "latency_ms": 15.4847
+    },
+    {
+      "query_id": "conflict-095",
+      "category": "conflict",
+      "expected_id": "conflict-new-095",
+      "predicted_id": "conflict-new-095",
+      "score": 0.884015,
+      "service": "conflict-service-095",
+      "accepted_status": "active",
+      "latency_ms": 13.2063
+    },
+    {
+      "query_id": "conflict-096",
+      "category": "conflict",
+      "expected_id": "conflict-new-096",
+      "predicted_id": "conflict-new-096",
+      "score": 0.885016,
+      "service": "conflict-service-096",
+      "accepted_status": "active",
+      "latency_ms": 53.1619
+    },
+    {
+      "query_id": "conflict-097",
+      "category": "conflict",
+      "expected_id": "conflict-new-097",
+      "predicted_id": "conflict-new-097",
+      "score": 0.886285,
+      "service": "conflict-service-097",
+      "accepted_status": "active",
+      "latency_ms": 13.2402
+    },
+    {
+      "query_id": "conflict-098",
+      "category": "conflict",
+      "expected_id": "conflict-new-098",
+      "predicted_id": "conflict-new-098",
+      "score": 0.886037,
+      "service": "conflict-service-098",
+      "accepted_status": "active",
+      "latency_ms": 18.4053
+    },
+    {
+      "query_id": "conflict-099",
+      "category": "conflict",
+      "expected_id": "conflict-new-099",
+      "predicted_id": "conflict-new-099",
+      "score": 0.887556,
+      "service": "conflict-service-099",
+      "accepted_status": "active",
+      "latency_ms": 21.4979
+    },
+    {
+      "query_id": "delete-000",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-000",
+      "accepted_status": null,
+      "latency_ms": 0.2451
+    },
+    {
+      "query_id": "delete-001",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-001",
+      "accepted_status": null,
+      "latency_ms": 0.2012
+    },
+    {
+      "query_id": "delete-002",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-002",
+      "accepted_status": null,
+      "latency_ms": 0.1906
+    },
+    {
+      "query_id": "delete-003",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-003",
+      "accepted_status": null,
+      "latency_ms": 0.1947
+    },
+    {
+      "query_id": "delete-004",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-004",
+      "accepted_status": null,
+      "latency_ms": 0.1905
+    },
+    {
+      "query_id": "delete-005",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-005",
+      "accepted_status": null,
+      "latency_ms": 0.1959
+    },
+    {
+      "query_id": "delete-006",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-006",
+      "accepted_status": null,
+      "latency_ms": 0.1903
+    },
+    {
+      "query_id": "delete-007",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-007",
+      "accepted_status": null,
+      "latency_ms": 0.1922
+    },
+    {
+      "query_id": "delete-008",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-008",
+      "accepted_status": null,
+      "latency_ms": 0.1902
+    },
+    {
+      "query_id": "delete-009",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-009",
+      "accepted_status": null,
+      "latency_ms": 0.1918
+    },
+    {
+      "query_id": "delete-010",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-010",
+      "accepted_status": null,
+      "latency_ms": 0.2322
+    },
+    {
+      "query_id": "delete-011",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-011",
+      "accepted_status": null,
+      "latency_ms": 0.1973
+    },
+    {
+      "query_id": "delete-012",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-012",
+      "accepted_status": null,
+      "latency_ms": 0.1861
+    },
+    {
+      "query_id": "delete-013",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-013",
+      "accepted_status": null,
+      "latency_ms": 0.1887
+    },
+    {
+      "query_id": "delete-014",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-014",
+      "accepted_status": null,
+      "latency_ms": 0.1845
+    },
+    {
+      "query_id": "delete-015",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-015",
+      "accepted_status": null,
+      "latency_ms": 0.2315
+    },
+    {
+      "query_id": "delete-016",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-016",
+      "accepted_status": null,
+      "latency_ms": 0.2061
+    },
+    {
+      "query_id": "delete-017",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-017",
+      "accepted_status": null,
+      "latency_ms": 0.5235
+    },
+    {
+      "query_id": "delete-018",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-018",
+      "accepted_status": null,
+      "latency_ms": 0.1988
+    },
+    {
+      "query_id": "delete-019",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-019",
+      "accepted_status": null,
+      "latency_ms": 0.5854
+    },
+    {
+      "query_id": "delete-020",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-020",
+      "accepted_status": null,
+      "latency_ms": 0.2037
+    },
+    {
+      "query_id": "delete-021",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-021",
+      "accepted_status": null,
+      "latency_ms": 0.2062
+    },
+    {
+      "query_id": "delete-022",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-022",
+      "accepted_status": null,
+      "latency_ms": 0.1893
+    },
+    {
+      "query_id": "delete-023",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-023",
+      "accepted_status": null,
+      "latency_ms": 0.1867
+    },
+    {
+      "query_id": "delete-024",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-024",
+      "accepted_status": null,
+      "latency_ms": 0.185
+    },
+    {
+      "query_id": "delete-025",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-025",
+      "accepted_status": null,
+      "latency_ms": 0.257
+    },
+    {
+      "query_id": "delete-026",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-026",
+      "accepted_status": null,
+      "latency_ms": 2.4789
+    },
+    {
+      "query_id": "delete-027",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-027",
+      "accepted_status": null,
+      "latency_ms": 0.2067
+    },
+    {
+      "query_id": "delete-028",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-028",
+      "accepted_status": null,
+      "latency_ms": 0.186
+    },
+    {
+      "query_id": "delete-029",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-029",
+      "accepted_status": null,
+      "latency_ms": 0.1853
+    },
+    {
+      "query_id": "delete-030",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-030",
+      "accepted_status": null,
+      "latency_ms": 0.1852
+    },
+    {
+      "query_id": "delete-031",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-031",
+      "accepted_status": null,
+      "latency_ms": 0.1853
+    },
+    {
+      "query_id": "delete-032",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-032",
+      "accepted_status": null,
+      "latency_ms": 0.185
+    },
+    {
+      "query_id": "delete-033",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-033",
+      "accepted_status": null,
+      "latency_ms": 0.1849
+    },
+    {
+      "query_id": "delete-034",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-034",
+      "accepted_status": null,
+      "latency_ms": 0.1842
+    },
+    {
+      "query_id": "delete-035",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-035",
+      "accepted_status": null,
+      "latency_ms": 0.1857
+    },
+    {
+      "query_id": "delete-036",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-036",
+      "accepted_status": null,
+      "latency_ms": 0.1868
+    },
+    {
+      "query_id": "delete-037",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-037",
+      "accepted_status": null,
+      "latency_ms": 0.1851
+    },
+    {
+      "query_id": "delete-038",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-038",
+      "accepted_status": null,
+      "latency_ms": 0.1896
+    },
+    {
+      "query_id": "delete-039",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-039",
+      "accepted_status": null,
+      "latency_ms": 0.1852
+    },
+    {
+      "query_id": "delete-040",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-040",
+      "accepted_status": null,
+      "latency_ms": 0.1892
+    },
+    {
+      "query_id": "delete-041",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-041",
+      "accepted_status": null,
+      "latency_ms": 0.2022
+    },
+    {
+      "query_id": "delete-042",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-042",
+      "accepted_status": null,
+      "latency_ms": 0.1899
+    },
+    {
+      "query_id": "delete-043",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-043",
+      "accepted_status": null,
+      "latency_ms": 0.1845
+    },
+    {
+      "query_id": "delete-044",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-044",
+      "accepted_status": null,
+      "latency_ms": 0.1852
+    },
+    {
+      "query_id": "delete-045",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-045",
+      "accepted_status": null,
+      "latency_ms": 0.191
+    },
+    {
+      "query_id": "delete-046",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-046",
+      "accepted_status": null,
+      "latency_ms": 0.2497
+    },
+    {
+      "query_id": "delete-047",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-047",
+      "accepted_status": null,
+      "latency_ms": 0.1892
+    },
+    {
+      "query_id": "delete-048",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-048",
+      "accepted_status": null,
+      "latency_ms": 0.1848
+    },
+    {
+      "query_id": "delete-049",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-049",
+      "accepted_status": null,
+      "latency_ms": 0.1847
+    },
+    {
+      "query_id": "delete-050",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-050",
+      "accepted_status": null,
+      "latency_ms": 0.1849
+    },
+    {
+      "query_id": "delete-051",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-051",
+      "accepted_status": null,
+      "latency_ms": 0.2084
+    },
+    {
+      "query_id": "delete-052",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-052",
+      "accepted_status": null,
+      "latency_ms": 0.2067
+    },
+    {
+      "query_id": "delete-053",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-053",
+      "accepted_status": null,
+      "latency_ms": 0.1908
+    },
+    {
+      "query_id": "delete-054",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-054",
+      "accepted_status": null,
+      "latency_ms": 0.1858
+    },
+    {
+      "query_id": "delete-055",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-055",
+      "accepted_status": null,
+      "latency_ms": 0.1849
+    },
+    {
+      "query_id": "delete-056",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-056",
+      "accepted_status": null,
+      "latency_ms": 0.2154
+    },
+    {
+      "query_id": "delete-057",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-057",
+      "accepted_status": null,
+      "latency_ms": 0.1962
+    },
+    {
+      "query_id": "delete-058",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-058",
+      "accepted_status": null,
+      "latency_ms": 0.2304
+    },
+    {
+      "query_id": "delete-059",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-059",
+      "accepted_status": null,
+      "latency_ms": 0.2013
+    },
+    {
+      "query_id": "delete-060",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-060",
+      "accepted_status": null,
+      "latency_ms": 7.9645
+    },
+    {
+      "query_id": "delete-061",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-061",
+      "accepted_status": null,
+      "latency_ms": 0.2067
+    },
+    {
+      "query_id": "delete-062",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-062",
+      "accepted_status": null,
+      "latency_ms": 0.1903
+    },
+    {
+      "query_id": "delete-063",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-063",
+      "accepted_status": null,
+      "latency_ms": 0.1893
+    },
+    {
+      "query_id": "delete-064",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-064",
+      "accepted_status": null,
+      "latency_ms": 0.2104
+    },
+    {
+      "query_id": "delete-065",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-065",
+      "accepted_status": null,
+      "latency_ms": 0.4296
+    },
+    {
+      "query_id": "delete-066",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-066",
+      "accepted_status": null,
+      "latency_ms": 0.8001
+    },
+    {
+      "query_id": "delete-067",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-067",
+      "accepted_status": null,
+      "latency_ms": 0.208
+    },
+    {
+      "query_id": "delete-068",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-068",
+      "accepted_status": null,
+      "latency_ms": 0.2043
+    },
+    {
+      "query_id": "delete-069",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-069",
+      "accepted_status": null,
+      "latency_ms": 0.1906
+    },
+    {
+      "query_id": "delete-070",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-070",
+      "accepted_status": null,
+      "latency_ms": 0.2158
+    },
+    {
+      "query_id": "delete-071",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-071",
+      "accepted_status": null,
+      "latency_ms": 0.1962
+    },
+    {
+      "query_id": "delete-072",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-072",
+      "accepted_status": null,
+      "latency_ms": 0.2148
+    },
+    {
+      "query_id": "delete-073",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-073",
+      "accepted_status": null,
+      "latency_ms": 0.1961
+    },
+    {
+      "query_id": "delete-074",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-074",
+      "accepted_status": null,
+      "latency_ms": 0.1905
+    },
+    {
+      "query_id": "delete-075",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-075",
+      "accepted_status": null,
+      "latency_ms": 0.1895
+    },
+    {
+      "query_id": "delete-076",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-076",
+      "accepted_status": null,
+      "latency_ms": 0.1908
+    },
+    {
+      "query_id": "delete-077",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-077",
+      "accepted_status": null,
+      "latency_ms": 0.2136
+    },
+    {
+      "query_id": "delete-078",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-078",
+      "accepted_status": null,
+      "latency_ms": 0.1993
+    },
+    {
+      "query_id": "delete-079",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-079",
+      "accepted_status": null,
+      "latency_ms": 0.1903
+    },
+    {
+      "query_id": "delete-080",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-080",
+      "accepted_status": null,
+      "latency_ms": 0.1894
+    },
+    {
+      "query_id": "delete-081",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-081",
+      "accepted_status": null,
+      "latency_ms": 0.193
+    },
+    {
+      "query_id": "delete-082",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-082",
+      "accepted_status": null,
+      "latency_ms": 0.3187
+    },
+    {
+      "query_id": "delete-083",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-083",
+      "accepted_status": null,
+      "latency_ms": 0.1982
+    },
+    {
+      "query_id": "delete-084",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-084",
+      "accepted_status": null,
+      "latency_ms": 0.2103
+    },
+    {
+      "query_id": "delete-085",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-085",
+      "accepted_status": null,
+      "latency_ms": 0.1961
+    },
+    {
+      "query_id": "delete-086",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-086",
+      "accepted_status": null,
+      "latency_ms": 0.1905
+    },
+    {
+      "query_id": "delete-087",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-087",
+      "accepted_status": null,
+      "latency_ms": 0.1894
+    },
+    {
+      "query_id": "delete-088",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-088",
+      "accepted_status": null,
+      "latency_ms": 0.1894
+    },
+    {
+      "query_id": "delete-089",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-089",
+      "accepted_status": null,
+      "latency_ms": 0.1917
+    },
+    {
+      "query_id": "delete-090",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-090",
+      "accepted_status": null,
+      "latency_ms": 0.1897
+    },
+    {
+      "query_id": "delete-091",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-091",
+      "accepted_status": null,
+      "latency_ms": 0.189
+    },
+    {
+      "query_id": "delete-092",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-092",
+      "accepted_status": null,
+      "latency_ms": 0.1894
+    },
+    {
+      "query_id": "delete-093",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-093",
+      "accepted_status": null,
+      "latency_ms": 0.1889
+    },
+    {
+      "query_id": "delete-094",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-094",
+      "accepted_status": null,
+      "latency_ms": 0.1915
+    },
+    {
+      "query_id": "delete-095",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-095",
+      "accepted_status": null,
+      "latency_ms": 0.1897
+    },
+    {
+      "query_id": "delete-096",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-096",
+      "accepted_status": null,
+      "latency_ms": 0.204
+    },
+    {
+      "query_id": "delete-097",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-097",
+      "accepted_status": null,
+      "latency_ms": 0.1941
+    },
+    {
+      "query_id": "delete-098",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-098",
+      "accepted_status": null,
+      "latency_ms": 0.191
+    },
+    {
+      "query_id": "delete-099",
+      "category": "deletion",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "delete-service-099",
+      "accepted_status": null,
+      "latency_ms": 0.1906
+    },
+    {
+      "query_id": "ood-000",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-000",
+      "accepted_status": null,
+      "latency_ms": 0.1909
+    },
+    {
+      "query_id": "ood-001",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-001",
+      "accepted_status": null,
+      "latency_ms": 0.1911
+    },
+    {
+      "query_id": "ood-002",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-002",
+      "accepted_status": null,
+      "latency_ms": 12.7899
+    },
+    {
+      "query_id": "ood-003",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-003",
+      "accepted_status": null,
+      "latency_ms": 0.5869
+    },
+    {
+      "query_id": "ood-004",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-004",
+      "accepted_status": null,
+      "latency_ms": 0.6053
+    },
+    {
+      "query_id": "ood-005",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-005",
+      "accepted_status": null,
+      "latency_ms": 0.4103
+    },
+    {
+      "query_id": "ood-006",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-006",
+      "accepted_status": null,
+      "latency_ms": 1.0069
+    },
+    {
+      "query_id": "ood-007",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-007",
+      "accepted_status": null,
+      "latency_ms": 0.4214
+    },
+    {
+      "query_id": "ood-008",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-008",
+      "accepted_status": null,
+      "latency_ms": 0.2192
+    },
+    {
+      "query_id": "ood-009",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-009",
+      "accepted_status": null,
+      "latency_ms": 0.2487
+    },
+    {
+      "query_id": "ood-010",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-010",
+      "accepted_status": null,
+      "latency_ms": 0.1925
+    },
+    {
+      "query_id": "ood-011",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-011",
+      "accepted_status": null,
+      "latency_ms": 0.189
+    },
+    {
+      "query_id": "ood-012",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-012",
+      "accepted_status": null,
+      "latency_ms": 0.1853
+    },
+    {
+      "query_id": "ood-013",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-013",
+      "accepted_status": null,
+      "latency_ms": 0.9391
+    },
+    {
+      "query_id": "ood-014",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-014",
+      "accepted_status": null,
+      "latency_ms": 0.5439
+    },
+    {
+      "query_id": "ood-015",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-015",
+      "accepted_status": null,
+      "latency_ms": 0.439
+    },
+    {
+      "query_id": "ood-016",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-016",
+      "accepted_status": null,
+      "latency_ms": 0.5504
+    },
+    {
+      "query_id": "ood-017",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-017",
+      "accepted_status": null,
+      "latency_ms": 0.3781
+    },
+    {
+      "query_id": "ood-018",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-018",
+      "accepted_status": null,
+      "latency_ms": 0.2006
+    },
+    {
+      "query_id": "ood-019",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-019",
+      "accepted_status": null,
+      "latency_ms": 0.2132
+    },
+    {
+      "query_id": "ood-020",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-020",
+      "accepted_status": null,
+      "latency_ms": 0.4143
+    },
+    {
+      "query_id": "ood-021",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-021",
+      "accepted_status": null,
+      "latency_ms": 0.4214
+    },
+    {
+      "query_id": "ood-022",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-022",
+      "accepted_status": null,
+      "latency_ms": 1.0677
+    },
+    {
+      "query_id": "ood-023",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-023",
+      "accepted_status": null,
+      "latency_ms": 0.2281
+    },
+    {
+      "query_id": "ood-024",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-024",
+      "accepted_status": null,
+      "latency_ms": 0.5235
+    },
+    {
+      "query_id": "ood-025",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-025",
+      "accepted_status": null,
+      "latency_ms": 0.1963
+    },
+    {
+      "query_id": "ood-026",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-026",
+      "accepted_status": null,
+      "latency_ms": 0.186
+    },
+    {
+      "query_id": "ood-027",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-027",
+      "accepted_status": null,
+      "latency_ms": 0.1852
+    },
+    {
+      "query_id": "ood-028",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-028",
+      "accepted_status": null,
+      "latency_ms": 0.1896
+    },
+    {
+      "query_id": "ood-029",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-029",
+      "accepted_status": null,
+      "latency_ms": 0.1854
+    },
+    {
+      "query_id": "ood-030",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-030",
+      "accepted_status": null,
+      "latency_ms": 0.1851
+    },
+    {
+      "query_id": "ood-031",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-031",
+      "accepted_status": null,
+      "latency_ms": 0.185
+    },
+    {
+      "query_id": "ood-032",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-032",
+      "accepted_status": null,
+      "latency_ms": 0.1845
+    },
+    {
+      "query_id": "ood-033",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-033",
+      "accepted_status": null,
+      "latency_ms": 0.2263
+    },
+    {
+      "query_id": "ood-034",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-034",
+      "accepted_status": null,
+      "latency_ms": 0.2177
+    },
+    {
+      "query_id": "ood-035",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-035",
+      "accepted_status": null,
+      "latency_ms": 0.4009
+    },
+    {
+      "query_id": "ood-036",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-036",
+      "accepted_status": null,
+      "latency_ms": 0.2672
+    },
+    {
+      "query_id": "ood-037",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-037",
+      "accepted_status": null,
+      "latency_ms": 0.3833
+    },
+    {
+      "query_id": "ood-038",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-038",
+      "accepted_status": null,
+      "latency_ms": 0.4195
+    },
+    {
+      "query_id": "ood-039",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-039",
+      "accepted_status": null,
+      "latency_ms": 0.3973
+    },
+    {
+      "query_id": "ood-040",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-040",
+      "accepted_status": null,
+      "latency_ms": 0.5435
+    },
+    {
+      "query_id": "ood-041",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-041",
+      "accepted_status": null,
+      "latency_ms": 0.2155
+    },
+    {
+      "query_id": "ood-042",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-042",
+      "accepted_status": null,
+      "latency_ms": 0.4128
+    },
+    {
+      "query_id": "ood-043",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-043",
+      "accepted_status": null,
+      "latency_ms": 0.2279
+    },
+    {
+      "query_id": "ood-044",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-044",
+      "accepted_status": null,
+      "latency_ms": 0.4031
+    },
+    {
+      "query_id": "ood-045",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-045",
+      "accepted_status": null,
+      "latency_ms": 0.8402
+    },
+    {
+      "query_id": "ood-046",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-046",
+      "accepted_status": null,
+      "latency_ms": 0.1958
+    },
+    {
+      "query_id": "ood-047",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-047",
+      "accepted_status": null,
+      "latency_ms": 0.207
+    },
+    {
+      "query_id": "ood-048",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-048",
+      "accepted_status": null,
+      "latency_ms": 0.4846
+    },
+    {
+      "query_id": "ood-049",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-049",
+      "accepted_status": null,
+      "latency_ms": 0.5483
+    },
+    {
+      "query_id": "ood-050",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-050",
+      "accepted_status": null,
+      "latency_ms": 0.4198
+    },
+    {
+      "query_id": "ood-051",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-051",
+      "accepted_status": null,
+      "latency_ms": 0.5636
+    },
+    {
+      "query_id": "ood-052",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-052",
+      "accepted_status": null,
+      "latency_ms": 0.3827
+    },
+    {
+      "query_id": "ood-053",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-053",
+      "accepted_status": null,
+      "latency_ms": 0.3881
+    },
+    {
+      "query_id": "ood-054",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-054",
+      "accepted_status": null,
+      "latency_ms": 0.439
+    },
+    {
+      "query_id": "ood-055",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-055",
+      "accepted_status": null,
+      "latency_ms": 0.2564
+    },
+    {
+      "query_id": "ood-056",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-056",
+      "accepted_status": null,
+      "latency_ms": 0.2958
+    },
+    {
+      "query_id": "ood-057",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-057",
+      "accepted_status": null,
+      "latency_ms": 0.2864
+    },
+    {
+      "query_id": "ood-058",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-058",
+      "accepted_status": null,
+      "latency_ms": 0.2103
+    },
+    {
+      "query_id": "ood-059",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-059",
+      "accepted_status": null,
+      "latency_ms": 0.2458
+    },
+    {
+      "query_id": "ood-060",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-060",
+      "accepted_status": null,
+      "latency_ms": 0.2943
+    },
+    {
+      "query_id": "ood-061",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-061",
+      "accepted_status": null,
+      "latency_ms": 0.203
+    },
+    {
+      "query_id": "ood-062",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-062",
+      "accepted_status": null,
+      "latency_ms": 0.1958
+    },
+    {
+      "query_id": "ood-063",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-063",
+      "accepted_status": null,
+      "latency_ms": 0.1917
+    },
+    {
+      "query_id": "ood-064",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-064",
+      "accepted_status": null,
+      "latency_ms": 0.1886
+    },
+    {
+      "query_id": "ood-065",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-065",
+      "accepted_status": null,
+      "latency_ms": 0.2102
+    },
+    {
+      "query_id": "ood-066",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-066",
+      "accepted_status": null,
+      "latency_ms": 0.1987
+    },
+    {
+      "query_id": "ood-067",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-067",
+      "accepted_status": null,
+      "latency_ms": 0.2008
+    },
+    {
+      "query_id": "ood-068",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-068",
+      "accepted_status": null,
+      "latency_ms": 0.223
+    },
+    {
+      "query_id": "ood-069",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-069",
+      "accepted_status": null,
+      "latency_ms": 0.2081
+    },
+    {
+      "query_id": "ood-070",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-070",
+      "accepted_status": null,
+      "latency_ms": 0.199
+    },
+    {
+      "query_id": "ood-071",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-071",
+      "accepted_status": null,
+      "latency_ms": 0.1917
+    },
+    {
+      "query_id": "ood-072",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-072",
+      "accepted_status": null,
+      "latency_ms": 0.2041
+    },
+    {
+      "query_id": "ood-073",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-073",
+      "accepted_status": null,
+      "latency_ms": 0.1986
+    },
+    {
+      "query_id": "ood-074",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-074",
+      "accepted_status": null,
+      "latency_ms": 0.1993
+    },
+    {
+      "query_id": "ood-075",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-075",
+      "accepted_status": null,
+      "latency_ms": 0.3155
+    },
+    {
+      "query_id": "ood-076",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-076",
+      "accepted_status": null,
+      "latency_ms": 0.2989
+    },
+    {
+      "query_id": "ood-077",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-077",
+      "accepted_status": null,
+      "latency_ms": 0.1996
+    },
+    {
+      "query_id": "ood-078",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-078",
+      "accepted_status": null,
+      "latency_ms": 0.1873
+    },
+    {
+      "query_id": "ood-079",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-079",
+      "accepted_status": null,
+      "latency_ms": 0.5742
+    },
+    {
+      "query_id": "ood-080",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-080",
+      "accepted_status": null,
+      "latency_ms": 0.204
+    },
+    {
+      "query_id": "ood-081",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-081",
+      "accepted_status": null,
+      "latency_ms": 0.2001
+    },
+    {
+      "query_id": "ood-082",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-082",
+      "accepted_status": null,
+      "latency_ms": 0.1918
+    },
+    {
+      "query_id": "ood-083",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-083",
+      "accepted_status": null,
+      "latency_ms": 0.1976
+    },
+    {
+      "query_id": "ood-084",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-084",
+      "accepted_status": null,
+      "latency_ms": 0.2456
+    },
+    {
+      "query_id": "ood-085",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-085",
+      "accepted_status": null,
+      "latency_ms": 0.1993
+    },
+    {
+      "query_id": "ood-086",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-086",
+      "accepted_status": null,
+      "latency_ms": 0.1945
+    },
+    {
+      "query_id": "ood-087",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-087",
+      "accepted_status": null,
+      "latency_ms": 0.199
+    },
+    {
+      "query_id": "ood-088",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-088",
+      "accepted_status": null,
+      "latency_ms": 0.196
+    },
+    {
+      "query_id": "ood-089",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-089",
+      "accepted_status": null,
+      "latency_ms": 0.1965
+    },
+    {
+      "query_id": "ood-090",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-090",
+      "accepted_status": null,
+      "latency_ms": 0.1946
+    },
+    {
+      "query_id": "ood-091",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-091",
+      "accepted_status": null,
+      "latency_ms": 0.195
+    },
+    {
+      "query_id": "ood-092",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-092",
+      "accepted_status": null,
+      "latency_ms": 0.1929
+    },
+    {
+      "query_id": "ood-093",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-093",
+      "accepted_status": null,
+      "latency_ms": 0.2145
+    },
+    {
+      "query_id": "ood-094",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-094",
+      "accepted_status": null,
+      "latency_ms": 0.1925
+    },
+    {
+      "query_id": "ood-095",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-095",
+      "accepted_status": null,
+      "latency_ms": 0.1877
+    },
+    {
+      "query_id": "ood-096",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-096",
+      "accepted_status": null,
+      "latency_ms": 0.1908
+    },
+    {
+      "query_id": "ood-097",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-097",
+      "accepted_status": null,
+      "latency_ms": 0.2277
+    },
+    {
+      "query_id": "ood-098",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-098",
+      "accepted_status": null,
+      "latency_ms": 0.2106
+    },
+    {
+      "query_id": "ood-099",
+      "category": "ood",
+      "expected_id": null,
+      "predicted_id": null,
+      "score": 0.0,
+      "service": "unknown-service-099",
+      "accepted_status": null,
+      "latency_ms": 0.1976
+    }
+  ]
+}
