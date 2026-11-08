@@ -1,0 +1,5991 @@
+{
+  "fixture": {
+    "documents": 70,
+    "queries": 80,
+    "current_documents": 40
+  },
+  "arms": {
+    "bm25_unfiltered": {
+      "queries": 80,
+      "expected_queries": 60,
+      "recall_at_5": 0.5,
+      "mrr": 0.25,
+      "root_cause_hit_at_1": 1.0,
+      "citation_precision_at_5": 0.1,
+      "stale_false_accept_rate": 0.9875,
+      "ood_false_accept_rate": 1.0,
+      "p50_latency_ms": 1.5797,
+      "p95_latency_ms": 1.7566,
+      "by_category": {
+        "ood": {
+          "queries": 20,
+          "hit_rate": 0.0,
+          "stale_false_accept_rate": 0.95,
+          "ood_false_accept_rate": 1.0
+        },
+        "paraphrase": {
+          "queries": 30,
+          "hit_rate": 0.0,
+          "stale_false_accept_rate": 1.0,
+          "ood_false_accept_rate": 0.0
+        },
+        "stale_trap": {
+          "queries": 30,
+          "hit_rate": 1.0,
+          "stale_false_accept_rate": 1.0,
+          "ood_false_accept_rate": 0.0
+        }
+      },
+      "rows": [
+        {
+          "query_id": "para-000",
+          "category": "paraphrase",
+          "expected": "current-00-00",
+          "returned": [
+            "stale-00-00",
+            "stale-01-00",
+            "stale-02-00",
+            "stale-03-00",
+            "stale-04-00"
+          ],
+          "latency_ms": 1.765000051818788,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "stale-trap-000",
+          "category": "stale_trap",
+          "expected": "current-00-00",
+          "returned": [
+            "stale-00-00",
+            "current-00-00",
+            "stale-01-00",
+            "stale-02-00",
+            "stale-03-00"
+          ],
+          "latency_ms": 1.5451000072062016,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-001",
+          "category": "paraphrase",
+          "expected": "current-00-01",
+          "returned": [
+            "stale-00-01",
+            "stale-01-01",
+            "stale-02-01",
+            "stale-03-01",
+            "stale-04-01"
+          ],
+          "latency_ms": 1.5678000636398792,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "stale-trap-001",
+          "category": "stale_trap",
+          "expected": "current-00-01",
+          "returned": [
+            "stale-00-01",
+            "current-00-01",
+            "stale-00-00",
+            "stale-01-01",
+            "stale-02-01"
+          ],
+          "latency_ms": 1.5354999341070652,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-002",
+          "category": "paraphrase",
+          "expected": "current-00-02",
+          "returned": [
+            "stale-00-02",
+            "stale-01-02",
+            "stale-02-02",
+            "stale-03-02",
+            "stale-04-02"
+          ],
+          "latency_ms": 1.636300003156066,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "stale-trap-002",
+          "category": "stale_trap",
+          "expected": "current-00-02",
+          "returned": [
+            "stale-00-02",
+            "current-00-02",
+            "stale-01-02",
+            "stale-02-02",
+            "stale-03-02"
+          ],
+          "latency_ms": 1.6530000139027834,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-003",
+          "category": "paraphrase",
+          "expected": "current-00-03",
+          "returned": [
+            "stale-00-03",
+            "stale-01-03",
+            "stale-02-03",
+            "stale-03-03",
+            "stale-04-03"
+          ],
+          "latency_ms": 1.6223000129684806,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "stale-trap-003",
+          "category": "stale_trap",
+          "expected": "current-00-03",
+          "returned": [
+            "stale-00-03",
+            "current-00-03",
+            "stale-01-03",
+            "stale-02-03",
+            "stale-03-03"
+          ],
+          "latency_ms": 1.5584999928250909,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-004",
+          "category": "paraphrase",
+          "expected": "current-00-04",
+          "returned": [
+            "stale-00-04",
+            "stale-01-04",
+            "stale-02-04",
+            "stale-03-04",
+            "stale-04-04"
+          ],
+          "latency_ms": 1.6268000472337008,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "stale-trap-004",
+          "category": "stale_trap",
+          "expected": "current-00-04",
+          "returned": [
+            "stale-00-04",
+            "current-00-04",
+            "stale-01-04",
+            "stale-02-04",
+            "stale-03-04"
+          ],
+          "latency_ms": 1.752600073814392,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-005",
+          "category": "paraphrase",
+          "expected": "current-00-05",
+          "returned": [
+            "stale-00-05",
+            "stale-01-05",
+            "stale-02-05",
+            "stale-03-05",
+            "stale-04-05"
+          ],
+          "latency_ms": 1.8225000239908695,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "stale-trap-005",
+          "category": "stale_trap",
+          "expected": "current-00-05",
+          "returned": [
+            "stale-00-05",
+            "current-00-05",
+            "stale-01-05",
+            "stale-02-05",
+            "stale-03-05"
+          ],
+          "latency_ms": 1.8364000134170055,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-006",
+          "category": "paraphrase",
+          "expected": "current-01-00",
+          "returned": [
+            "stale-00-00",
+            "stale-01-00",
+            "stale-02-00",
+            "stale-03-00",
+            "stale-04-00"
+          ],
+          "latency_ms": 1.6961999936029315,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "stale-trap-006",
+          "category": "stale_trap",
+          "expected": "current-01-00",
+          "returned": [
+            "stale-01-00",
+            "current-01-00",
+            "stale-00-00",
+            "stale-02-00",
+            "stale-03-00"
+          ],
+          "latency_ms": 1.5550999669358134,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-007",
+          "category": "paraphrase",
+          "expected": "current-01-01",
+          "returned": [
+            "stale-00-01",
+            "stale-01-01",
+            "stale-02-01",
+            "stale-03-01",
+            "stale-04-01"
+          ],
+          "latency_ms": 1.564699923619628,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "stale-trap-007",
+          "category": "stale_trap",
+          "expected": "current-01-01",
+          "returned": [
+            "stale-01-01",
+            "current-01-01",
+            "stale-01-00",
+            "stale-00-01",
+            "stale-02-01"
+          ],
+          "latency_ms": 1.5505000483244658,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-008",
+          "category": "paraphrase",
+          "expected": "current-01-02",
+          "returned": [
+            "stale-00-02",
+            "stale-01-02",
+            "stale-02-02",
+            "stale-03-02",
+            "stale-04-02"
+          ],
+          "latency_ms": 1.62540003657341,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "stale-trap-008",
+          "category": "stale_trap",
+          "expected": "current-01-02",
+          "returned": [
+            "stale-01-02",
+            "current-01-02",
+            "stale-00-02",
+            "stale-02-02",
+            "stale-03-02"
+          ],
+          "latency_ms": 1.6058000037446618,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-009",
+          "category": "paraphrase",
+          "expected": "current-01-03",
+          "returned": [
+            "stale-00-03",
+            "stale-01-03",
+            "stale-02-03",
+            "stale-03-03",
+            "stale-04-03"
+          ],
+          "latency_ms": 1.6647001029923558,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "stale-trap-009",
+          "category": "stale_trap",
+          "expected": "current-01-03",
+          "returned": [
+            "stale-01-03",
+            "current-01-03",
+            "stale-00-03",
+            "stale-02-03",
+            "stale-03-03"
+          ],
+          "latency_ms": 1.7134000081568956,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-010",
+          "category": "paraphrase",
+          "expected": "current-01-04",
+          "returned": [
+            "stale-00-04",
+            "stale-01-04",
+            "stale-02-04",
+            "stale-03-04",
+            "stale-04-04"
+          ],
+          "latency_ms": 1.6255999216809869,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "stale-trap-010",
+          "category": "stale_trap",
+          "expected": "current-01-04",
+          "returned": [
+            "stale-01-04",
+            "current-01-04",
+            "stale-00-04",
+            "stale-02-04",
+            "stale-03-04"
+          ],
+          "latency_ms": 1.5815000515431166,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-011",
+          "category": "paraphrase",
+          "expected": "current-01-05",
+          "returned": [
+            "stale-00-05",
+            "stale-01-05",
+            "stale-02-05",
+            "stale-03-05",
+            "stale-04-05"
+          ],
+          "latency_ms": 1.741599990054965,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "stale-trap-011",
+          "category": "stale_trap",
+          "expected": "current-01-05",
+          "returned": [
+            "stale-01-05",
+            "current-01-05",
+            "stale-00-05",
+            "stale-02-05",
+            "stale-03-05"
+          ],
+          "latency_ms": 1.688700052909553,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-012",
+          "category": "paraphrase",
+          "expected": "current-02-00",
+          "returned": [
+            "stale-00-00",
+            "stale-01-00",
+            "stale-02-00",
+            "stale-03-00",
+            "stale-04-00"
+          ],
+          "latency_ms": 1.589599996805191,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "stale-trap-012",
+          "category": "stale_trap",
+          "expected": "current-02-00",
+          "returned": [
+            "stale-02-00",
+            "current-02-00",
+            "stale-00-00",
+            "stale-01-00",
+            "stale-03-00"
+          ],
+          "latency_ms": 1.5435999957844615,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-013",
+          "category": "paraphrase",
+          "expected": "current-02-01",
+          "returned": [
+            "stale-00-01",
+            "stale-01-01",
+            "stale-02-01",
+            "stale-03-01",
+            "stale-04-01"
+          ],
+          "latency_ms": 1.5731999883428216,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "stale-trap-013",
+          "category": "stale_trap",
+          "expected": "current-02-01",
+          "returned": [
+            "stale-02-01",
+            "current-02-01",
+            "stale-02-00",
+            "stale-00-01",
+            "stale-01-01"
+          ],
+          "latency_ms": 1.5453000087291002,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-014",
+          "category": "paraphrase",
+          "expected": "current-02-02",
+          "returned": [
+            "stale-00-02",
+            "stale-01-02",
+            "stale-02-02",
+            "stale-03-02",
+            "stale-04-02"
+          ],
+          "latency_ms": 1.7143000150099397,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "stale-trap-014",
+          "category": "stale_trap",
+          "expected": "current-02-02",
+          "returned": [
+            "stale-02-02",
+            "current-02-02",
+            "stale-00-02",
+            "stale-01-02",
+            "stale-03-02"
+          ],
+          "latency_ms": 1.6054000006988645,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-015",
+          "category": "paraphrase",
+          "expected": "current-02-03",
+          "returned": [
+            "stale-00-03",
+            "stale-01-03",
+            "stale-02-03",
+            "stale-03-03",
+            "stale-04-03"
+          ],
+          "latency_ms": 1.5712999738752842,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "stale-trap-015",
+          "category": "stale_trap",
+          "expected": "current-02-03",
+          "returned": [
+            "stale-02-03",
+            "current-02-03",
+            "stale-00-03",
+            "stale-01-03",
+            "stale-03-03"
+          ],
+          "latency_ms": 1.5405999729409814,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-016",
+          "category": "paraphrase",
+          "expected": "current-02-04",
+          "returned": [
+            "stale-00-04",
+            "stale-01-04",
+            "stale-02-04",
+            "stale-03-04",
+            "stale-04-04"
+          ],
+          "latency_ms": 1.5960000455379486,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "stale-trap-016",
+          "category": "stale_trap",
+          "expected": "current-02-04",
+          "returned": [
+            "stale-02-04",
+            "current-02-04",
+            "stale-00-04",
+            "stale-01-04",
+            "stale-03-04"
+          ],
+          "latency_ms": 1.599700073711574,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-017",
+          "category": "paraphrase",
+          "expected": "current-02-05",
+          "returned": [
+            "stale-00-05",
+            "stale-01-05",
+            "stale-02-05",
+            "stale-03-05",
+            "stale-04-05"
+          ],
+          "latency_ms": 1.6491999849677086,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "stale-trap-017",
+          "category": "stale_trap",
+          "expected": "current-02-05",
+          "returned": [
+            "stale-02-05",
+            "current-02-05",
+            "stale-00-05",
+            "stale-01-05",
+            "stale-03-05"
+          ],
+          "latency_ms": 1.685100025497377,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-018",
+          "category": "paraphrase",
+          "expected": "current-03-00",
+          "returned": [
+            "stale-00-00",
+            "stale-01-00",
+            "stale-02-00",
+            "stale-03-00",
+            "stale-04-00"
+          ],
+          "latency_ms": 1.5841999556869268,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "stale-trap-018",
+          "category": "stale_trap",
+          "expected": "current-03-00",
+          "returned": [
+            "stale-03-00",
+            "current-03-00",
+            "stale-00-00",
+            "stale-01-00",
+            "stale-02-00"
+          ],
+          "latency_ms": 1.5415999805554748,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-019",
+          "category": "paraphrase",
+          "expected": "current-03-01",
+          "returned": [
+            "stale-00-01",
+            "stale-01-01",
+            "stale-02-01",
+            "stale-03-01",
+            "stale-04-01"
+          ],
+          "latency_ms": 1.7566001042723656,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "stale-trap-019",
+          "category": "stale_trap",
+          "expected": "current-03-01",
+          "returned": [
+            "stale-03-01",
+            "current-03-01",
+            "stale-03-00",
+            "stale-00-01",
+            "stale-01-01"
+          ],
+          "latency_ms": 1.5553999692201614,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-020",
+          "category": "paraphrase",
+          "expected": "current-03-02",
+          "returned": [
+            "stale-00-02",
+            "stale-01-02",
+            "stale-02-02",
+            "stale-03-02",
+            "stale-04-02"
+          ],
+          "latency_ms": 1.6379000153392553,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "stale-trap-020",
+          "category": "stale_trap",
+          "expected": "current-03-02",
+          "returned": [
+            "stale-03-02",
+            "current-03-02",
+            "stale-00-02",
+            "stale-01-02",
+            "stale-02-02"
+          ],
+          "latency_ms": 1.6197999939322472,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-021",
+          "category": "paraphrase",
+          "expected": "current-03-03",
+          "returned": [
+            "stale-00-03",
+            "stale-01-03",
+            "stale-02-03",
+            "stale-03-03",
+            "stale-04-03"
+          ],
+          "latency_ms": 1.5972000546753407,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "stale-trap-021",
+          "category": "stale_trap",
+          "expected": "current-03-03",
+          "returned": [
+            "stale-03-03",
+            "current-03-03",
+            "stale-00-03",
+            "stale-01-03",
+            "stale-02-03"
+          ],
+          "latency_ms": 1.5597998863086104,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-022",
+          "category": "paraphrase",
+          "expected": "current-03-04",
+          "returned": [
+            "stale-00-04",
+            "stale-01-04",
+            "stale-02-04",
+            "stale-03-04",
+            "stale-04-04"
+          ],
+          "latency_ms": 1.6096000326797366,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "stale-trap-022",
+          "category": "stale_trap",
+          "expected": "current-03-04",
+          "returned": [
+            "stale-03-04",
+            "current-03-04",
+            "stale-00-04",
+            "stale-01-04",
+            "stale-02-04"
+          ],
+          "latency_ms": 1.5950999222695827,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-023",
+          "category": "paraphrase",
+          "expected": "current-03-05",
+          "returned": [
+            "stale-00-05",
+            "stale-01-05",
+            "stale-02-05",
+            "stale-03-05",
+            "stale-04-05"
+          ],
+          "latency_ms": 1.6695000231266022,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "stale-trap-023",
+          "category": "stale_trap",
+          "expected": "current-03-05",
+          "returned": [
+            "stale-03-05",
+            "current-03-05",
+            "stale-00-05",
+            "stale-01-05",
+            "stale-02-05"
+          ],
+          "latency_ms": 1.827700063586235,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-024",
+          "category": "paraphrase",
+          "expected": "current-04-00",
+          "returned": [
+            "stale-00-00",
+            "stale-01-00",
+            "stale-02-00",
+            "stale-03-00",
+            "stale-04-00"
+          ],
+          "latency_ms": 1.6611999599263072,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "stale-trap-024",
+          "category": "stale_trap",
+          "expected": "current-04-00",
+          "returned": [
+            "stale-04-00",
+            "current-04-00",
+            "stale-00-00",
+            "stale-01-00",
+            "stale-02-00"
+          ],
+          "latency_ms": 1.5542999608442187,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-025",
+          "category": "paraphrase",
+          "expected": "current-04-01",
+          "returned": [
+            "stale-00-01",
+            "stale-01-01",
+            "stale-02-01",
+            "stale-03-01",
+            "stale-04-01"
+          ],
+          "latency_ms": 1.5644000377506018,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "stale-trap-025",
+          "category": "stale_trap",
+          "expected": "current-04-01",
+          "returned": [
+            "stale-04-01",
+            "current-04-01",
+            "stale-04-00",
+            "stale-00-01",
+            "stale-01-01"
+          ],
+          "latency_ms": 1.550900051370263,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-026",
+          "category": "paraphrase",
+          "expected": "current-04-02",
+          "returned": [
+            "stale-00-02",
+            "stale-01-02",
+            "stale-02-02",
+            "stale-03-02",
+            "stale-04-02"
+          ],
+          "latency_ms": 1.6296999529004097,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "stale-trap-026",
+          "category": "stale_trap",
+          "expected": "current-04-02",
+          "returned": [
+            "stale-04-02",
+            "current-04-02",
+            "stale-00-02",
+            "stale-01-02",
+            "stale-02-02"
+          ],
+          "latency_ms": 1.5997999580577016,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-027",
+          "category": "paraphrase",
+          "expected": "current-04-03",
+          "returned": [
+            "stale-00-03",
+            "stale-01-03",
+            "stale-02-03",
+            "stale-03-03",
+            "stale-04-03"
+          ],
+          "latency_ms": 1.588399987667799,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "stale-trap-027",
+          "category": "stale_trap",
+          "expected": "current-04-03",
+          "returned": [
+            "stale-04-03",
+            "current-04-03",
+            "stale-00-03",
+            "stale-01-03",
+            "stale-02-03"
+          ],
+          "latency_ms": 1.5559999737888575,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-028",
+          "category": "paraphrase",
+          "expected": "current-04-04",
+          "returned": [
+            "stale-00-04",
+            "stale-01-04",
+            "stale-02-04",
+            "stale-03-04",
+            "stale-04-04"
+          ],
+          "latency_ms": 1.599599956534803,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "stale-trap-028",
+          "category": "stale_trap",
+          "expected": "current-04-04",
+          "returned": [
+            "stale-04-04",
+            "current-04-04",
+            "stale-00-04",
+            "stale-01-04",
+            "stale-02-04"
+          ],
+          "latency_ms": 1.577999908477068,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-029",
+          "category": "paraphrase",
+          "expected": "current-04-05",
+          "returned": [
+            "stale-00-05",
+            "stale-01-05",
+            "stale-02-05",
+            "stale-03-05",
+            "stale-04-05"
+          ],
+          "latency_ms": 1.6561000375077128,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "stale-trap-029",
+          "category": "stale_trap",
+          "expected": "current-04-05",
+          "returned": [
+            "stale-04-05",
+            "current-04-05",
+            "stale-00-05",
+            "stale-01-05",
+            "stale-02-05"
+          ],
+          "latency_ms": 1.6395000275224447,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "ood-000",
+          "category": "ood",
+          "expected": null,
+          "returned": [
+            "current-00-03",
+            "stale-00-03",
+            "current-01-03",
+            "stale-01-03",
+            "current-02-03"
+          ],
+          "latency_ms": 1.3426999794319272,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 1.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-001",
+          "category": "ood",
+          "expected": null,
+          "returned": [
+            "current-00-03",
+            "stale-00-03",
+            "current-01-03",
+            "stale-01-03",
+            "current-02-03"
+          ],
+          "latency_ms": 1.3500000350177288,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 1.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-002",
+          "category": "ood",
+          "expected": null,
+          "returned": [
+            "current-00-03",
+            "stale-00-03",
+            "current-01-03",
+            "stale-01-03",
+            "current-02-03"
+          ],
+          "latency_ms": 1.3351000379770994,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 1.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-003",
+          "category": "ood",
+          "expected": null,
+          "returned": [
+            "current-00-03",
+            "stale-00-03",
+            "current-01-03",
+            "stale-01-03",
+            "current-02-03"
+          ],
+          "latency_ms": 1.3458000030368567,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 1.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-004",
+          "category": "ood",
+          "expected": null,
+          "returned": [
+            "current-00-03",
+            "stale-00-03",
+            "current-01-03",
+            "stale-01-03",
+            "current-02-03"
+          ],
+          "latency_ms": 1.3331999070942402,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 1.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-005",
+          "category": "ood",
+          "expected": null,
+          "returned": [
+            "current-00-03",
+            "stale-00-03",
+            "current-01-03",
+            "stale-01-03",
+            "current-02-03"
+          ],
+          "latency_ms": 1.3513000449165702,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 1.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-006",
+          "category": "ood",
+          "expected": null,
+          "returned": [
+            "current-00-03",
+            "stale-00-03",
+            "current-01-03",
+            "stale-01-03",
+            "current-02-03"
+          ],
+          "latency_ms": 1.344999996945262,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 1.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-007",
+          "category": "ood",
+          "expected": null,
+          "returned": [
+            "current-00-03",
+            "stale-00-03",
+            "current-01-03",
+            "stale-01-03",
+            "current-02-03"
+          ],
+          "latency_ms": 1.3476000167429447,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 1.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-008",
+          "category": "ood",
+          "expected": null,
+          "returned": [
+            "current-00-03",
+            "stale-00-03",
+            "current-01-03",
+            "stale-01-03",
+            "current-02-03"
+          ],
+          "latency_ms": 1.5024000313133001,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 1.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-009",
+          "category": "ood",
+          "expected": null,
+          "returned": [
+            "current-00-03",
+            "stale-00-03",
+            "current-01-03",
+            "stale-01-03",
+            "current-02-03"
+          ],
+          "latency_ms": 1.3731000944972038,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 1.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-010",
+          "category": "ood",
+          "expected": null,
+          "returned": [
+            "current-00-03",
+            "stale-00-03",
+            "current-01-03",
+            "stale-01-03",
+            "current-02-03"
+          ],
+          "latency_ms": 1.3746999902650714,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 1.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-011",
+          "category": "ood",
+          "expected": null,
+          "returned": [
+            "current-00-03",
+            "current-01-03",
+            "current-02-03",
+            "current-03-03",
+            "current-04-03"
+          ],
+          "latency_ms": 1.3975000474601984,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 1.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-012",
+          "category": "ood",
+          "expected": null,
+          "returned": [
+            "current-00-03",
+            "stale-00-03",
+            "current-01-03",
+            "stale-01-03",
+            "current-02-03"
+          ],
+          "latency_ms": 1.3631999026983976,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 1.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-013",
+          "category": "ood",
+          "expected": null,
+          "returned": [
+            "current-00-03",
+            "stale-00-03",
+            "current-01-03",
+            "stale-01-03",
+            "current-02-03"
+          ],
+          "latency_ms": 1.360700000077486,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 1.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-014",
+          "category": "ood",
+          "expected": null,
+          "returned": [
+            "current-00-03",
+            "stale-00-03",
+            "current-01-03",
+            "stale-01-03",
+            "current-02-03"
+          ],
+          "latency_ms": 1.3529000570997596,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 1.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-015",
+          "category": "ood",
+          "expected": null,
+          "returned": [
+            "current-00-03",
+            "stale-00-03",
+            "current-01-03",
+            "stale-01-03",
+            "current-02-03"
+          ],
+          "latency_ms": 1.371400081552565,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 1.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-016",
+          "category": "ood",
+          "expected": null,
+          "returned": [
+            "current-00-03",
+            "stale-00-03",
+            "current-01-03",
+            "stale-01-03",
+            "current-02-03"
+          ],
+          "latency_ms": 1.4206001069396734,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 1.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-017",
+          "category": "ood",
+          "expected": null,
+          "returned": [
+            "current-00-03",
+            "stale-00-03",
+            "current-01-03",
+            "stale-01-03",
+            "current-02-03"
+          ],
+          "latency_ms": 1.3807000359520316,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 1.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-018",
+          "category": "ood",
+          "expected": null,
+          "returned": [
+            "current-00-03",
+            "stale-00-03",
+            "current-01-03",
+            "stale-01-03",
+            "current-02-03"
+          ],
+          "latency_ms": 1.3565999688580632,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 1.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-019",
+          "category": "ood",
+          "expected": null,
+          "returned": [
+            "current-00-03",
+            "stale-00-03",
+            "current-01-03",
+            "stale-01-03",
+            "current-02-03"
+          ],
+          "latency_ms": 1.5106999780982733,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 1.0,
+          "citation_precision": 0.0
+        }
+      ]
+    },
+    "a0_rrf_tfidf_filtered": {
+      "queries": 80,
+      "expected_queries": 60,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "root_cause_hit_at_1": 1.0,
+      "citation_precision_at_5": 0.2,
+      "stale_false_accept_rate": 0.0,
+      "ood_false_accept_rate": 0.0,
+      "p50_latency_ms": 0.1674,
+      "p95_latency_ms": 0.1818,
+      "by_category": {
+        "ood": {
+          "queries": 20,
+          "hit_rate": 0.0,
+          "stale_false_accept_rate": 0.0,
+          "ood_false_accept_rate": 0.0
+        },
+        "paraphrase": {
+          "queries": 30,
+          "hit_rate": 1.0,
+          "stale_false_accept_rate": 0.0,
+          "ood_false_accept_rate": 0.0
+        },
+        "stale_trap": {
+          "queries": 30,
+          "hit_rate": 1.0,
+          "stale_false_accept_rate": 0.0,
+          "ood_false_accept_rate": 0.0
+        }
+      },
+      "rows": [
+        {
+          "query_id": "para-000",
+          "category": "paraphrase",
+          "expected": "current-00-00",
+          "returned": [
+            "current-00-00",
+            "current-00-01",
+            "current-00-04",
+            "current-00-03",
+            "current-00-05"
+          ],
+          "latency_ms": 0.19689998589456081,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-000",
+          "category": "stale_trap",
+          "expected": "current-00-00",
+          "returned": [
+            "current-00-00",
+            "current-00-01",
+            "current-00-04",
+            "current-00-03",
+            "current-00-05"
+          ],
+          "latency_ms": 0.1705000177025795,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-001",
+          "category": "paraphrase",
+          "expected": "current-00-01",
+          "returned": [
+            "current-00-01",
+            "current-00-00",
+            "current-00-04",
+            "current-00-03",
+            "current-00-05"
+          ],
+          "latency_ms": 0.16439997125416994,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-001",
+          "category": "stale_trap",
+          "expected": "current-00-01",
+          "returned": [
+            "current-00-01",
+            "current-00-00",
+            "current-00-04",
+            "current-00-03",
+            "current-00-05"
+          ],
+          "latency_ms": 0.16359996516257524,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-002",
+          "category": "paraphrase",
+          "expected": "current-00-02",
+          "returned": [
+            "current-00-02",
+            "current-00-01",
+            "current-00-00",
+            "current-00-04",
+            "current-00-03"
+          ],
+          "latency_ms": 0.1686000032350421,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-002",
+          "category": "stale_trap",
+          "expected": "current-00-02",
+          "returned": [
+            "current-00-02",
+            "current-00-01",
+            "current-00-00",
+            "current-00-04",
+            "current-00-03"
+          ],
+          "latency_ms": 0.17259991727769375,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-003",
+          "category": "paraphrase",
+          "expected": "current-00-03",
+          "returned": [
+            "current-00-03",
+            "current-00-01",
+            "current-00-00",
+            "current-00-04",
+            "current-00-02"
+          ],
+          "latency_ms": 0.17669994849711657,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-003",
+          "category": "stale_trap",
+          "expected": "current-00-03",
+          "returned": [
+            "current-00-03",
+            "current-00-01",
+            "current-00-00",
+            "current-00-04",
+            "current-00-02"
+          ],
+          "latency_ms": 0.1669999910518527,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-004",
+          "category": "paraphrase",
+          "expected": "current-00-04",
+          "returned": [
+            "current-00-04",
+            "current-00-01",
+            "current-00-00",
+            "current-00-03",
+            "current-00-05"
+          ],
+          "latency_ms": 0.17360004130750895,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-004",
+          "category": "stale_trap",
+          "expected": "current-00-04",
+          "returned": [
+            "current-00-04",
+            "current-00-01",
+            "current-00-00",
+            "current-00-03",
+            "current-00-05"
+          ],
+          "latency_ms": 0.16850000247359276,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-005",
+          "category": "paraphrase",
+          "expected": "current-00-05",
+          "returned": [
+            "current-00-05",
+            "current-00-00",
+            "current-00-01",
+            "current-00-04",
+            "current-00-02"
+          ],
+          "latency_ms": 0.17280003521591425,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-005",
+          "category": "stale_trap",
+          "expected": "current-00-05",
+          "returned": [
+            "current-00-05",
+            "current-00-00",
+            "current-00-01",
+            "current-00-04",
+            "current-00-02"
+          ],
+          "latency_ms": 0.17190002836287022,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-006",
+          "category": "paraphrase",
+          "expected": "current-01-00",
+          "returned": [
+            "current-01-00",
+            "current-01-01",
+            "current-01-04",
+            "current-01-03",
+            "current-01-05"
+          ],
+          "latency_ms": 0.17619994468986988,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-006",
+          "category": "stale_trap",
+          "expected": "current-01-00",
+          "returned": [
+            "current-01-00",
+            "current-01-01",
+            "current-01-04",
+            "current-01-03",
+            "current-01-05"
+          ],
+          "latency_ms": 0.166199984960258,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-007",
+          "category": "paraphrase",
+          "expected": "current-01-01",
+          "returned": [
+            "current-01-01",
+            "current-01-00",
+            "current-01-04",
+            "current-01-03",
+            "current-01-05"
+          ],
+          "latency_ms": 0.16739999409765005,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-007",
+          "category": "stale_trap",
+          "expected": "current-01-01",
+          "returned": [
+            "current-01-01",
+            "current-01-00",
+            "current-01-04",
+            "current-01-03",
+            "current-01-05"
+          ],
+          "latency_ms": 0.1642999704927206,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-008",
+          "category": "paraphrase",
+          "expected": "current-01-02",
+          "returned": [
+            "current-01-02",
+            "current-01-01",
+            "current-01-00",
+            "current-01-04",
+            "current-01-03"
+          ],
+          "latency_ms": 0.17010001465678215,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-008",
+          "category": "stale_trap",
+          "expected": "current-01-02",
+          "returned": [
+            "current-01-02",
+            "current-01-01",
+            "current-01-00",
+            "current-01-04",
+            "current-01-03"
+          ],
+          "latency_ms": 0.16920000780373812,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-009",
+          "category": "paraphrase",
+          "expected": "current-01-03",
+          "returned": [
+            "current-01-03",
+            "current-01-01",
+            "current-01-00",
+            "current-01-04",
+            "current-01-02"
+          ],
+          "latency_ms": 0.17929996829479933,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-009",
+          "category": "stale_trap",
+          "expected": "current-01-03",
+          "returned": [
+            "current-01-03",
+            "current-01-01",
+            "current-01-00",
+            "current-01-04",
+            "current-01-02"
+          ],
+          "latency_ms": 0.16729999333620071,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-010",
+          "category": "paraphrase",
+          "expected": "current-01-04",
+          "returned": [
+            "current-01-04",
+            "current-01-01",
+            "current-01-00",
+            "current-01-03",
+            "current-01-05"
+          ],
+          "latency_ms": 0.17939996905624866,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-010",
+          "category": "stale_trap",
+          "expected": "current-01-04",
+          "returned": [
+            "current-01-04",
+            "current-01-01",
+            "current-01-00",
+            "current-01-03",
+            "current-01-05"
+          ],
+          "latency_ms": 0.17070001922547817,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-011",
+          "category": "paraphrase",
+          "expected": "current-01-05",
+          "returned": [
+            "current-01-05",
+            "current-01-00",
+            "current-01-01",
+            "current-01-04",
+            "current-01-02"
+          ],
+          "latency_ms": 0.1740000443533063,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-011",
+          "category": "stale_trap",
+          "expected": "current-01-05",
+          "returned": [
+            "current-01-05",
+            "current-01-00",
+            "current-01-01",
+            "current-01-04",
+            "current-01-02"
+          ],
+          "latency_ms": 0.17399992793798447,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-012",
+          "category": "paraphrase",
+          "expected": "current-02-00",
+          "returned": [
+            "current-02-00",
+            "current-02-01",
+            "current-02-04",
+            "current-02-03",
+            "current-02-05"
+          ],
+          "latency_ms": 0.16609998419880867,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-012",
+          "category": "stale_trap",
+          "expected": "current-02-00",
+          "returned": [
+            "current-02-00",
+            "current-02-01",
+            "current-02-04",
+            "current-02-03",
+            "current-02-05"
+          ],
+          "latency_ms": 0.1694000093266368,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-013",
+          "category": "paraphrase",
+          "expected": "current-02-01",
+          "returned": [
+            "current-02-01",
+            "current-02-00",
+            "current-02-04",
+            "current-02-03",
+            "current-02-05"
+          ],
+          "latency_ms": 0.18350000027567148,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-013",
+          "category": "stale_trap",
+          "expected": "current-02-01",
+          "returned": [
+            "current-02-01",
+            "current-02-00",
+            "current-02-04",
+            "current-02-03",
+            "current-02-05"
+          ],
+          "latency_ms": 0.16480009071528912,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-014",
+          "category": "paraphrase",
+          "expected": "current-02-02",
+          "returned": [
+            "current-02-02",
+            "current-02-01",
+            "current-02-00",
+            "current-02-04",
+            "current-02-03"
+          ],
+          "latency_ms": 0.17150002531707287,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-014",
+          "category": "stale_trap",
+          "expected": "current-02-02",
+          "returned": [
+            "current-02-02",
+            "current-02-01",
+            "current-02-00",
+            "current-02-04",
+            "current-02-03"
+          ],
+          "latency_ms": 0.17060001846402884,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-015",
+          "category": "paraphrase",
+          "expected": "current-02-03",
+          "returned": [
+            "current-02-03",
+            "current-02-01",
+            "current-02-00",
+            "current-02-04",
+            "current-02-02"
+          ],
+          "latency_ms": 0.1666999887675047,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-015",
+          "category": "stale_trap",
+          "expected": "current-02-03",
+          "returned": [
+            "current-02-03",
+            "current-02-01",
+            "current-02-00",
+            "current-02-04",
+            "current-02-02"
+          ],
+          "latency_ms": 0.16489997506141663,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-016",
+          "category": "paraphrase",
+          "expected": "current-02-04",
+          "returned": [
+            "current-02-04",
+            "current-02-01",
+            "current-02-00",
+            "current-02-03",
+            "current-02-05"
+          ],
+          "latency_ms": 0.18169998656958342,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-016",
+          "category": "stale_trap",
+          "expected": "current-02-04",
+          "returned": [
+            "current-02-04",
+            "current-02-01",
+            "current-02-00",
+            "current-02-03",
+            "current-02-05"
+          ],
+          "latency_ms": 0.16960001084953547,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-017",
+          "category": "paraphrase",
+          "expected": "current-02-05",
+          "returned": [
+            "current-02-05",
+            "current-02-00",
+            "current-02-01",
+            "current-02-04",
+            "current-02-02"
+          ],
+          "latency_ms": 0.17349992413073778,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-017",
+          "category": "stale_trap",
+          "expected": "current-02-05",
+          "returned": [
+            "current-02-05",
+            "current-02-00",
+            "current-02-01",
+            "current-02-04",
+            "current-02-02"
+          ],
+          "latency_ms": 0.18620002083480358,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-018",
+          "category": "paraphrase",
+          "expected": "current-03-00",
+          "returned": [
+            "current-03-00",
+            "current-03-01",
+            "current-03-04",
+            "current-03-03",
+            "current-03-05"
+          ],
+          "latency_ms": 0.16679998952895403,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-018",
+          "category": "stale_trap",
+          "expected": "current-03-00",
+          "returned": [
+            "current-03-00",
+            "current-03-01",
+            "current-03-04",
+            "current-03-03",
+            "current-03-05"
+          ],
+          "latency_ms": 0.16480009071528912,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-019",
+          "category": "paraphrase",
+          "expected": "current-03-01",
+          "returned": [
+            "current-03-01",
+            "current-03-00",
+            "current-03-04",
+            "current-03-03",
+            "current-03-05"
+          ],
+          "latency_ms": 0.16470008995383978,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-019",
+          "category": "stale_trap",
+          "expected": "current-03-01",
+          "returned": [
+            "current-03-01",
+            "current-03-00",
+            "current-03-04",
+            "current-03-03",
+            "current-03-05"
+          ],
+          "latency_ms": 0.16559998039156199,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-020",
+          "category": "paraphrase",
+          "expected": "current-03-02",
+          "returned": [
+            "current-03-02",
+            "current-03-01",
+            "current-03-00",
+            "current-03-04",
+            "current-03-03"
+          ],
+          "latency_ms": 0.17680006567388773,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-020",
+          "category": "stale_trap",
+          "expected": "current-03-02",
+          "returned": [
+            "current-03-02",
+            "current-03-01",
+            "current-03-00",
+            "current-03-04",
+            "current-03-03"
+          ],
+          "latency_ms": 0.17120002303272486,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-021",
+          "category": "paraphrase",
+          "expected": "current-03-03",
+          "returned": [
+            "current-03-03",
+            "current-03-01",
+            "current-03-00",
+            "current-03-04",
+            "current-03-02"
+          ],
+          "latency_ms": 0.16589998267591,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-021",
+          "category": "stale_trap",
+          "expected": "current-03-03",
+          "returned": [
+            "current-03-03",
+            "current-03-01",
+            "current-03-00",
+            "current-03-04",
+            "current-03-02"
+          ],
+          "latency_ms": 0.16459997277706861,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-022",
+          "category": "paraphrase",
+          "expected": "current-03-04",
+          "returned": [
+            "current-03-04",
+            "current-03-01",
+            "current-03-00",
+            "current-03-03",
+            "current-03-05"
+          ],
+          "latency_ms": 0.16980001237243414,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-022",
+          "category": "stale_trap",
+          "expected": "current-03-04",
+          "returned": [
+            "current-03-04",
+            "current-03-01",
+            "current-03-00",
+            "current-03-03",
+            "current-03-05"
+          ],
+          "latency_ms": 0.1674999948590994,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-023",
+          "category": "paraphrase",
+          "expected": "current-03-05",
+          "returned": [
+            "current-03-05",
+            "current-03-00",
+            "current-03-01",
+            "current-03-04",
+            "current-03-02"
+          ],
+          "latency_ms": 0.18179998733103275,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-023",
+          "category": "stale_trap",
+          "expected": "current-03-05",
+          "returned": [
+            "current-03-05",
+            "current-03-00",
+            "current-03-01",
+            "current-03-04",
+            "current-03-02"
+          ],
+          "latency_ms": 0.17639994621276855,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-024",
+          "category": "paraphrase",
+          "expected": "current-04-00",
+          "returned": [
+            "current-04-00",
+            "current-04-01",
+            "current-04-04",
+            "current-04-03",
+            "current-04-05"
+          ],
+          "latency_ms": 0.16489997506141663,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-024",
+          "category": "stale_trap",
+          "expected": "current-04-00",
+          "returned": [
+            "current-04-00",
+            "current-04-01",
+            "current-04-04",
+            "current-04-03",
+            "current-04-05"
+          ],
+          "latency_ms": 0.18099998123943806,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-025",
+          "category": "paraphrase",
+          "expected": "current-04-01",
+          "returned": [
+            "current-04-01",
+            "current-04-00",
+            "current-04-04",
+            "current-04-03",
+            "current-04-05"
+          ],
+          "latency_ms": 0.16759999562054873,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-025",
+          "category": "stale_trap",
+          "expected": "current-04-01",
+          "returned": [
+            "current-04-01",
+            "current-04-00",
+            "current-04-04",
+            "current-04-03",
+            "current-04-05"
+          ],
+          "latency_ms": 0.16439997125416994,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-026",
+          "category": "paraphrase",
+          "expected": "current-04-02",
+          "returned": [
+            "current-04-02",
+            "current-04-01",
+            "current-04-00",
+            "current-04-04",
+            "current-04-03"
+          ],
+          "latency_ms": 0.19799999427050352,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-026",
+          "category": "stale_trap",
+          "expected": "current-04-02",
+          "returned": [
+            "current-04-02",
+            "current-04-01",
+            "current-04-00",
+            "current-04-04",
+            "current-04-03"
+          ],
+          "latency_ms": 0.17049990128725767,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-027",
+          "category": "paraphrase",
+          "expected": "current-04-03",
+          "returned": [
+            "current-04-03",
+            "current-04-01",
+            "current-04-00",
+            "current-04-04",
+            "current-04-02"
+          ],
+          "latency_ms": 0.16719999257475138,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-027",
+          "category": "stale_trap",
+          "expected": "current-04-03",
+          "returned": [
+            "current-04-03",
+            "current-04-01",
+            "current-04-00",
+            "current-04-04",
+            "current-04-02"
+          ],
+          "latency_ms": 0.1775999553501606,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-028",
+          "category": "paraphrase",
+          "expected": "current-04-04",
+          "returned": [
+            "current-04-04",
+            "current-04-01",
+            "current-04-00",
+            "current-04-03",
+            "current-04-05"
+          ],
+          "latency_ms": 0.1697000116109848,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-028",
+          "category": "stale_trap",
+          "expected": "current-04-04",
+          "returned": [
+            "current-04-04",
+            "current-04-01",
+            "current-04-00",
+            "current-04-03",
+            "current-04-05"
+          ],
+          "latency_ms": 0.1689000055193901,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-029",
+          "category": "paraphrase",
+          "expected": "current-04-05",
+          "returned": [
+            "current-04-05",
+            "current-04-00",
+            "current-04-01",
+            "current-04-04",
+            "current-04-02"
+          ],
+          "latency_ms": 0.17790007404983044,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-029",
+          "category": "stale_trap",
+          "expected": "current-04-05",
+          "returned": [
+            "current-04-05",
+            "current-04-00",
+            "current-04-01",
+            "current-04-04",
+            "current-04-02"
+          ],
+          "latency_ms": 0.1743000466376543,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "ood-000",
+          "category": "ood",
+          "expected": null,
+          "returned": [],
+          "latency_ms": 0.004599918611347675,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-001",
+          "category": "ood",
+          "expected": null,
+          "returned": [],
+          "latency_ms": 0.003600027412176132,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-002",
+          "category": "ood",
+          "expected": null,
+          "returned": [],
+          "latency_ms": 0.003400025889277458,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-003",
+          "category": "ood",
+          "expected": null,
+          "returned": [],
+          "latency_ms": 0.0034999102354049683,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-004",
+          "category": "ood",
+          "expected": null,
+          "returned": [],
+          "latency_ms": 0.003400025889277458,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-005",
+          "category": "ood",
+          "expected": null,
+          "returned": [],
+          "latency_ms": 0.003300025127828121,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-006",
+          "category": "ood",
+          "expected": null,
+          "returned": [],
+          "latency_ms": 0.003400025889277458,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-007",
+          "category": "ood",
+          "expected": null,
+          "returned": [],
+          "latency_ms": 0.003400025889277458,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-008",
+          "category": "ood",
+          "expected": null,
+          "returned": [],
+          "latency_ms": 0.003400025889277458,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-009",
+          "category": "ood",
+          "expected": null,
+          "returned": [],
+          "latency_ms": 0.003400025889277458,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-010",
+          "category": "ood",
+          "expected": null,
+          "returned": [],
+          "latency_ms": 0.0033999094739556313,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-011",
+          "category": "ood",
+          "expected": null,
+          "returned": [],
+          "latency_ms": 0.003500026650726795,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-012",
+          "category": "ood",
+          "expected": null,
+          "returned": [],
+          "latency_ms": 0.003400025889277458,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-013",
+          "category": "ood",
+          "expected": null,
+          "returned": [],
+          "latency_ms": 0.0033999094739556313,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-014",
+          "category": "ood",
+          "expected": null,
+          "returned": [],
+          "latency_ms": 0.003400025889277458,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-015",
+          "category": "ood",
+          "expected": null,
+          "returned": [],
+          "latency_ms": 0.003400025889277458,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-016",
+          "category": "ood",
+          "expected": null,
+          "returned": [],
+          "latency_ms": 0.003400025889277458,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-017",
+          "category": "ood",
+          "expected": null,
+          "returned": [],
+          "latency_ms": 0.0034999102354049683,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-018",
+          "category": "ood",
+          "expected": null,
+          "returned": [],
+          "latency_ms": 0.003400025889277458,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-019",
+          "category": "ood",
+          "expected": null,
+          "returned": [],
+          "latency_ms": 0.003400025889277458,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        }
+      ]
+    },
+    "a0_rrf_fastembed_filtered": {
+      "queries": 80,
+      "expected_queries": 60,
+      "recall_at_5": 1.0,
+      "mrr": 0.9417,
+      "root_cause_hit_at_1": 0.8833,
+      "citation_precision_at_5": 0.2,
+      "stale_false_accept_rate": 0.0,
+      "ood_false_accept_rate": 0.0,
+      "p50_latency_ms": 14.9605,
+      "p95_latency_ms": 35.3536,
+      "by_category": {
+        "ood": {
+          "queries": 20,
+          "hit_rate": 0.0,
+          "stale_false_accept_rate": 0.0,
+          "ood_false_accept_rate": 0.0
+        },
+        "paraphrase": {
+          "queries": 30,
+          "hit_rate": 1.0,
+          "stale_false_accept_rate": 0.0,
+          "ood_false_accept_rate": 0.0
+        },
+        "stale_trap": {
+          "queries": 30,
+          "hit_rate": 1.0,
+          "stale_false_accept_rate": 0.0,
+          "ood_false_accept_rate": 0.0
+        }
+      },
+      "rows": [
+        {
+          "query_id": "para-000",
+          "category": "paraphrase",
+          "expected": "current-00-00",
+          "returned": [
+            "current-00-00",
+            "current-00-03",
+            "current-00-04",
+            "current-00-01",
+            "current-00-02"
+          ],
+          "latency_ms": 21.986200008541346,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-000",
+          "category": "stale_trap",
+          "expected": "current-00-00",
+          "returned": [
+            "current-00-00",
+            "current-00-03",
+            "current-00-04",
+            "current-00-01",
+            "current-00-02"
+          ],
+          "latency_ms": 19.54669994302094,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-001",
+          "category": "paraphrase",
+          "expected": "current-00-01",
+          "returned": [
+            "current-00-00",
+            "current-00-01",
+            "current-00-04",
+            "current-00-03",
+            "current-00-02"
+          ],
+          "latency_ms": 8.807100006379187,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-001",
+          "category": "stale_trap",
+          "expected": "current-00-01",
+          "returned": [
+            "current-00-00",
+            "current-00-01",
+            "current-00-04",
+            "current-00-03",
+            "current-00-02"
+          ],
+          "latency_ms": 18.92740000039339,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-002",
+          "category": "paraphrase",
+          "expected": "current-00-02",
+          "returned": [
+            "current-00-02",
+            "current-00-00",
+            "current-00-01",
+            "current-00-03",
+            "current-00-04"
+          ],
+          "latency_ms": 20.728400093503296,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-002",
+          "category": "stale_trap",
+          "expected": "current-00-02",
+          "returned": [
+            "current-00-02",
+            "current-00-00",
+            "current-00-01",
+            "current-00-03",
+            "current-00-04"
+          ],
+          "latency_ms": 13.173599960282445,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-003",
+          "category": "paraphrase",
+          "expected": "current-00-03",
+          "returned": [
+            "current-00-03",
+            "current-00-01",
+            "current-00-04",
+            "current-00-00",
+            "current-00-02"
+          ],
+          "latency_ms": 23.879699991084635,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-003",
+          "category": "stale_trap",
+          "expected": "current-00-03",
+          "returned": [
+            "current-00-03",
+            "current-00-01",
+            "current-00-04",
+            "current-00-00",
+            "current-00-02"
+          ],
+          "latency_ms": 14.107399969361722,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-004",
+          "category": "paraphrase",
+          "expected": "current-00-04",
+          "returned": [
+            "current-00-04",
+            "current-00-01",
+            "current-00-03",
+            "current-00-00",
+            "current-00-05"
+          ],
+          "latency_ms": 14.655299950391054,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-004",
+          "category": "stale_trap",
+          "expected": "current-00-04",
+          "returned": [
+            "current-00-04",
+            "current-00-01",
+            "current-00-03",
+            "current-00-00",
+            "current-00-05"
+          ],
+          "latency_ms": 49.518699990585446,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-005",
+          "category": "paraphrase",
+          "expected": "current-00-05",
+          "returned": [
+            "current-00-05",
+            "current-00-00",
+            "current-00-01",
+            "current-00-02",
+            "current-00-04"
+          ],
+          "latency_ms": 21.226000040769577,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-005",
+          "category": "stale_trap",
+          "expected": "current-00-05",
+          "returned": [
+            "current-00-05",
+            "current-00-00",
+            "current-00-01",
+            "current-00-02",
+            "current-00-04"
+          ],
+          "latency_ms": 29.446000000461936,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-006",
+          "category": "paraphrase",
+          "expected": "current-01-00",
+          "returned": [
+            "current-01-00",
+            "current-01-03",
+            "current-01-04",
+            "current-01-01",
+            "current-01-02"
+          ],
+          "latency_ms": 24.71609995700419,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-006",
+          "category": "stale_trap",
+          "expected": "current-01-00",
+          "returned": [
+            "current-01-00",
+            "current-01-04",
+            "current-01-03",
+            "current-01-01",
+            "current-01-02"
+          ],
+          "latency_ms": 10.263000032864511,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-007",
+          "category": "paraphrase",
+          "expected": "current-01-01",
+          "returned": [
+            "current-01-00",
+            "current-01-01",
+            "current-01-04",
+            "current-01-03",
+            "current-01-02"
+          ],
+          "latency_ms": 19.45960009470582,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-007",
+          "category": "stale_trap",
+          "expected": "current-01-01",
+          "returned": [
+            "current-01-01",
+            "current-01-04",
+            "current-01-00",
+            "current-01-03",
+            "current-01-02"
+          ],
+          "latency_ms": 14.292499981820583,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-008",
+          "category": "paraphrase",
+          "expected": "current-01-02",
+          "returned": [
+            "current-01-02",
+            "current-01-00",
+            "current-01-01",
+            "current-01-03",
+            "current-01-04"
+          ],
+          "latency_ms": 20.506399916484952,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-008",
+          "category": "stale_trap",
+          "expected": "current-01-02",
+          "returned": [
+            "current-01-02",
+            "current-01-00",
+            "current-01-01",
+            "current-01-03",
+            "current-01-04"
+          ],
+          "latency_ms": 20.04719991236925,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-009",
+          "category": "paraphrase",
+          "expected": "current-01-03",
+          "returned": [
+            "current-01-03",
+            "current-01-04",
+            "current-01-01",
+            "current-01-00",
+            "current-01-05"
+          ],
+          "latency_ms": 9.093899978324771,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-009",
+          "category": "stale_trap",
+          "expected": "current-01-03",
+          "returned": [
+            "current-01-03",
+            "current-01-04",
+            "current-01-01",
+            "current-01-00",
+            "current-01-05"
+          ],
+          "latency_ms": 9.582900092937052,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-010",
+          "category": "paraphrase",
+          "expected": "current-01-04",
+          "returned": [
+            "current-01-04",
+            "current-01-03",
+            "current-01-00",
+            "current-01-01",
+            "current-01-05"
+          ],
+          "latency_ms": 16.47839997895062,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-010",
+          "category": "stale_trap",
+          "expected": "current-01-04",
+          "returned": [
+            "current-01-04",
+            "current-01-03",
+            "current-01-01",
+            "current-01-00",
+            "current-01-05"
+          ],
+          "latency_ms": 15.274300007149577,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-011",
+          "category": "paraphrase",
+          "expected": "current-01-05",
+          "returned": [
+            "current-01-05",
+            "current-01-00",
+            "current-01-01",
+            "current-01-02",
+            "current-01-04"
+          ],
+          "latency_ms": 12.538700015284121,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-011",
+          "category": "stale_trap",
+          "expected": "current-01-05",
+          "returned": [
+            "current-01-05",
+            "current-01-00",
+            "current-01-04",
+            "current-01-01",
+            "current-01-02"
+          ],
+          "latency_ms": 26.22010000050068,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-012",
+          "category": "paraphrase",
+          "expected": "current-02-00",
+          "returned": [
+            "current-02-00",
+            "current-02-01",
+            "current-02-03",
+            "current-02-04",
+            "current-02-02"
+          ],
+          "latency_ms": 18.73820007313043,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-012",
+          "category": "stale_trap",
+          "expected": "current-02-00",
+          "returned": [
+            "current-02-00",
+            "current-02-03",
+            "current-02-04",
+            "current-02-01",
+            "current-02-02"
+          ],
+          "latency_ms": 21.36310003697872,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-013",
+          "category": "paraphrase",
+          "expected": "current-02-01",
+          "returned": [
+            "current-02-00",
+            "current-02-01",
+            "current-02-04",
+            "current-02-03",
+            "current-02-02"
+          ],
+          "latency_ms": 7.452100049704313,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-013",
+          "category": "stale_trap",
+          "expected": "current-02-01",
+          "returned": [
+            "current-02-01",
+            "current-02-04",
+            "current-02-00",
+            "current-02-03",
+            "current-02-02"
+          ],
+          "latency_ms": 16.03820000309497,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-014",
+          "category": "paraphrase",
+          "expected": "current-02-02",
+          "returned": [
+            "current-02-02",
+            "current-02-00",
+            "current-02-01",
+            "current-02-03",
+            "current-02-04"
+          ],
+          "latency_ms": 23.613500059582293,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-014",
+          "category": "stale_trap",
+          "expected": "current-02-02",
+          "returned": [
+            "current-02-02",
+            "current-02-00",
+            "current-02-01",
+            "current-02-03",
+            "current-02-04"
+          ],
+          "latency_ms": 18.51850003004074,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-015",
+          "category": "paraphrase",
+          "expected": "current-02-03",
+          "returned": [
+            "current-02-03",
+            "current-02-01",
+            "current-02-04",
+            "current-02-00",
+            "current-02-05"
+          ],
+          "latency_ms": 24.61860002949834,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-015",
+          "category": "stale_trap",
+          "expected": "current-02-03",
+          "returned": [
+            "current-02-03",
+            "current-02-01",
+            "current-02-04",
+            "current-02-00",
+            "current-02-02"
+          ],
+          "latency_ms": 11.158400098793209,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-016",
+          "category": "paraphrase",
+          "expected": "current-02-04",
+          "returned": [
+            "current-02-04",
+            "current-02-01",
+            "current-02-03",
+            "current-02-00",
+            "current-02-05"
+          ],
+          "latency_ms": 28.732200036756694,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-016",
+          "category": "stale_trap",
+          "expected": "current-02-04",
+          "returned": [
+            "current-02-04",
+            "current-02-03",
+            "current-02-01",
+            "current-02-00",
+            "current-02-05"
+          ],
+          "latency_ms": 19.59999999962747,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-017",
+          "category": "paraphrase",
+          "expected": "current-02-05",
+          "returned": [
+            "current-02-05",
+            "current-02-00",
+            "current-02-01",
+            "current-02-02",
+            "current-02-04"
+          ],
+          "latency_ms": 10.955800069496036,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-017",
+          "category": "stale_trap",
+          "expected": "current-02-05",
+          "returned": [
+            "current-02-05",
+            "current-02-00",
+            "current-02-01",
+            "current-02-02",
+            "current-02-04"
+          ],
+          "latency_ms": 18.86230008676648,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-018",
+          "category": "paraphrase",
+          "expected": "current-03-00",
+          "returned": [
+            "current-03-00",
+            "current-03-03",
+            "current-03-04",
+            "current-03-01",
+            "current-03-02"
+          ],
+          "latency_ms": 17.046299995854497,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-018",
+          "category": "stale_trap",
+          "expected": "current-03-00",
+          "returned": [
+            "current-03-00",
+            "current-03-01",
+            "current-03-03",
+            "current-03-04",
+            "current-03-02"
+          ],
+          "latency_ms": 14.727000030688941,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-019",
+          "category": "paraphrase",
+          "expected": "current-03-01",
+          "returned": [
+            "current-03-00",
+            "current-03-01",
+            "current-03-04",
+            "current-03-03",
+            "current-03-02"
+          ],
+          "latency_ms": 14.747099950909615,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-019",
+          "category": "stale_trap",
+          "expected": "current-03-01",
+          "returned": [
+            "current-03-01",
+            "current-03-04",
+            "current-03-00",
+            "current-03-03",
+            "current-03-02"
+          ],
+          "latency_ms": 28.15040003042668,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-020",
+          "category": "paraphrase",
+          "expected": "current-03-02",
+          "returned": [
+            "current-03-02",
+            "current-03-00",
+            "current-03-01",
+            "current-03-03",
+            "current-03-04"
+          ],
+          "latency_ms": 20.564200007356703,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-020",
+          "category": "stale_trap",
+          "expected": "current-03-02",
+          "returned": [
+            "current-03-02",
+            "current-03-00",
+            "current-03-01",
+            "current-03-03",
+            "current-03-04"
+          ],
+          "latency_ms": 23.927600006572902,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-021",
+          "category": "paraphrase",
+          "expected": "current-03-03",
+          "returned": [
+            "current-03-03",
+            "current-03-01",
+            "current-03-04",
+            "current-03-00",
+            "current-03-02"
+          ],
+          "latency_ms": 13.228500029072165,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-021",
+          "category": "stale_trap",
+          "expected": "current-03-03",
+          "returned": [
+            "current-03-03",
+            "current-03-01",
+            "current-03-04",
+            "current-03-00",
+            "current-03-02"
+          ],
+          "latency_ms": 22.125300019979477,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-022",
+          "category": "paraphrase",
+          "expected": "current-03-04",
+          "returned": [
+            "current-03-04",
+            "current-03-01",
+            "current-03-03",
+            "current-03-00",
+            "current-03-05"
+          ],
+          "latency_ms": 11.625599930994213,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-022",
+          "category": "stale_trap",
+          "expected": "current-03-04",
+          "returned": [
+            "current-03-04",
+            "current-03-01",
+            "current-03-03",
+            "current-03-00",
+            "current-03-05"
+          ],
+          "latency_ms": 18.914600019343197,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-023",
+          "category": "paraphrase",
+          "expected": "current-03-05",
+          "returned": [
+            "current-03-05",
+            "current-03-00",
+            "current-03-01",
+            "current-03-02",
+            "current-03-04"
+          ],
+          "latency_ms": 37.03000000678003,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-023",
+          "category": "stale_trap",
+          "expected": "current-03-05",
+          "returned": [
+            "current-03-05",
+            "current-03-00",
+            "current-03-01",
+            "current-03-04",
+            "current-03-02"
+          ],
+          "latency_ms": 16.606700024567544,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-024",
+          "category": "paraphrase",
+          "expected": "current-04-00",
+          "returned": [
+            "current-04-00",
+            "current-04-03",
+            "current-04-04",
+            "current-04-01",
+            "current-04-05"
+          ],
+          "latency_ms": 29.80389993172139,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-024",
+          "category": "stale_trap",
+          "expected": "current-04-00",
+          "returned": [
+            "current-04-00",
+            "current-04-03",
+            "current-04-04",
+            "current-04-01",
+            "current-04-02"
+          ],
+          "latency_ms": 23.633499979041517,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-025",
+          "category": "paraphrase",
+          "expected": "current-04-01",
+          "returned": [
+            "current-04-00",
+            "current-04-01",
+            "current-04-04",
+            "current-04-03",
+            "current-04-02"
+          ],
+          "latency_ms": 36.86940006446093,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-025",
+          "category": "stale_trap",
+          "expected": "current-04-01",
+          "returned": [
+            "current-04-00",
+            "current-04-01",
+            "current-04-04",
+            "current-04-03",
+            "current-04-02"
+          ],
+          "latency_ms": 11.513100005686283,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-026",
+          "category": "paraphrase",
+          "expected": "current-04-02",
+          "returned": [
+            "current-04-02",
+            "current-04-00",
+            "current-04-01",
+            "current-04-03",
+            "current-04-04"
+          ],
+          "latency_ms": 15.173900057561696,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-026",
+          "category": "stale_trap",
+          "expected": "current-04-02",
+          "returned": [
+            "current-04-02",
+            "current-04-00",
+            "current-04-01",
+            "current-04-03",
+            "current-04-04"
+          ],
+          "latency_ms": 35.353600047528744,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-027",
+          "category": "paraphrase",
+          "expected": "current-04-03",
+          "returned": [
+            "current-04-03",
+            "current-04-04",
+            "current-04-01",
+            "current-04-00",
+            "current-04-02"
+          ],
+          "latency_ms": 8.528599981218576,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-027",
+          "category": "stale_trap",
+          "expected": "current-04-03",
+          "returned": [
+            "current-04-03",
+            "current-04-01",
+            "current-04-04",
+            "current-04-00",
+            "current-04-02"
+          ],
+          "latency_ms": 18.94809992518276,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-028",
+          "category": "paraphrase",
+          "expected": "current-04-04",
+          "returned": [
+            "current-04-04",
+            "current-04-01",
+            "current-04-03",
+            "current-04-00",
+            "current-04-05"
+          ],
+          "latency_ms": 52.082099951803684,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-028",
+          "category": "stale_trap",
+          "expected": "current-04-04",
+          "returned": [
+            "current-04-04",
+            "current-04-01",
+            "current-04-03",
+            "current-04-00",
+            "current-04-05"
+          ],
+          "latency_ms": 33.21269992738962,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-029",
+          "category": "paraphrase",
+          "expected": "current-04-05",
+          "returned": [
+            "current-04-05",
+            "current-04-00",
+            "current-04-01",
+            "current-04-02",
+            "current-04-04"
+          ],
+          "latency_ms": 13.310299953445792,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-029",
+          "category": "stale_trap",
+          "expected": "current-04-05",
+          "returned": [
+            "current-04-05",
+            "current-04-00",
+            "current-04-01",
+            "current-04-02",
+            "current-04-04"
+          ],
+          "latency_ms": 12.49750005081296,
+          "hit": 1.0,
+          "rr": 1.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "ood-000",
+          "category": "ood",
+          "expected": null,
+          "returned": [],
+          "latency_ms": 0.007200054824352264,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-001",
+          "category": "ood",
+          "expected": null,
+          "returned": [],
+          "latency_ms": 0.0036999117583036423,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-002",
+          "category": "ood",
+          "expected": null,
+          "returned": [],
+          "latency_ms": 0.003700028173625469,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-003",
+          "category": "ood",
+          "expected": null,
+          "returned": [],
+          "latency_ms": 0.003600027412176132,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-004",
+          "category": "ood",
+          "expected": null,
+          "returned": [],
+          "latency_ms": 0.003600027412176132,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-005",
+          "category": "ood",
+          "expected": null,
+          "returned": [],
+          "latency_ms": 0.003600027412176132,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-006",
+          "category": "ood",
+          "expected": null,
+          "returned": [],
+          "latency_ms": 0.003600027412176132,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-007",
+          "category": "ood",
+          "expected": null,
+          "returned": [],
+          "latency_ms": 0.003600027412176132,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-008",
+          "category": "ood",
+          "expected": null,
+          "returned": [],
+          "latency_ms": 0.003600027412176132,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-009",
+          "category": "ood",
+          "expected": null,
+          "returned": [],
+          "latency_ms": 0.003700028173625469,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-010",
+          "category": "ood",
+          "expected": null,
+          "returned": [],
+          "latency_ms": 0.0039000296965241432,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-011",
+          "category": "ood",
+          "expected": null,
+          "returned": [],
+          "latency_ms": 0.003700028173625469,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-012",
+          "category": "ood",
+          "expected": null,
+          "returned": [],
+          "latency_ms": 0.019000028260052204,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-013",
+          "category": "ood",
+          "expected": null,
+          "returned": [],
+          "latency_ms": 0.003400025889277458,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-014",
+          "category": "ood",
+          "expected": null,
+          "returned": [],
+          "latency_ms": 0.0033999094739556313,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-015",
+          "category": "ood",
+          "expected": null,
+          "returned": [],
+          "latency_ms": 0.003500026650726795,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-016",
+          "category": "ood",
+          "expected": null,
+          "returned": [],
+          "latency_ms": 0.003400025889277458,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-017",
+          "category": "ood",
+          "expected": null,
+          "returned": [],
+          "latency_ms": 0.0034999102354049683,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-018",
+          "category": "ood",
+          "expected": null,
+          "returned": [],
+          "latency_ms": 0.003600027412176132,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-019",
+          "category": "ood",
+          "expected": null,
+          "returned": [],
+          "latency_ms": 0.003700028173625469,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 0.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.0
+        }
+      ]
+    },
+    "a0_rrf_fastembed_unfiltered": {
+      "queries": 80,
+      "expected_queries": 60,
+      "recall_at_5": 0.6333,
+      "mrr": 0.29,
+      "root_cause_hit_at_1": 1.0,
+      "citation_precision_at_5": 0.24,
+      "stale_false_accept_rate": 1.0,
+      "ood_false_accept_rate": 1.0,
+      "p50_latency_ms": 22.5253,
+      "p95_latency_ms": 42.2996,
+      "by_category": {
+        "ood": {
+          "queries": 20,
+          "hit_rate": 0.0,
+          "stale_false_accept_rate": 1.0,
+          "ood_false_accept_rate": 1.0
+        },
+        "paraphrase": {
+          "queries": 30,
+          "hit_rate": 0.2667,
+          "stale_false_accept_rate": 1.0,
+          "ood_false_accept_rate": 0.0
+        },
+        "stale_trap": {
+          "queries": 30,
+          "hit_rate": 1.0,
+          "stale_false_accept_rate": 1.0,
+          "ood_false_accept_rate": 0.0
+        }
+      },
+      "rows": [
+        {
+          "query_id": "para-000",
+          "category": "paraphrase",
+          "expected": "current-00-00",
+          "returned": [
+            "stale-00-00",
+            "stale-03-00",
+            "stale-01-00",
+            "current-00-00",
+            "stale-04-00"
+          ],
+          "latency_ms": 16.8042000150308,
+          "hit": 1.0,
+          "rr": 0.25,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-000",
+          "category": "stale_trap",
+          "expected": "current-00-00",
+          "returned": [
+            "stale-00-00",
+            "current-00-00",
+            "stale-01-00",
+            "stale-04-00",
+            "stale-02-00"
+          ],
+          "latency_ms": 22.676300024613738,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-001",
+          "category": "paraphrase",
+          "expected": "current-00-01",
+          "returned": [
+            "stale-00-01",
+            "current-00-01",
+            "stale-03-01",
+            "stale-00-00",
+            "stale-02-01"
+          ],
+          "latency_ms": 28.57099997345358,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-001",
+          "category": "stale_trap",
+          "expected": "current-00-01",
+          "returned": [
+            "stale-00-01",
+            "current-00-01",
+            "stale-00-00",
+            "stale-00-04",
+            "stale-00-03"
+          ],
+          "latency_ms": 24.37710005324334,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-002",
+          "category": "paraphrase",
+          "expected": "current-00-02",
+          "returned": [
+            "stale-00-02",
+            "stale-02-02",
+            "current-02-02",
+            "stale-01-02",
+            "current-00-02"
+          ],
+          "latency_ms": 23.927400005050004,
+          "hit": 1.0,
+          "rr": 0.2,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.4
+        },
+        {
+          "query_id": "stale-trap-002",
+          "category": "stale_trap",
+          "expected": "current-00-02",
+          "returned": [
+            "stale-00-02",
+            "current-00-02",
+            "stale-00-00",
+            "stale-02-02",
+            "stale-00-01"
+          ],
+          "latency_ms": 25.40250006131828,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-003",
+          "category": "paraphrase",
+          "expected": "current-00-03",
+          "returned": [
+            "stale-00-03",
+            "stale-03-03",
+            "stale-04-03",
+            "stale-01-03",
+            "current-03-03"
+          ],
+          "latency_ms": 30.57290008291602,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-003",
+          "category": "stale_trap",
+          "expected": "current-00-03",
+          "returned": [
+            "stale-00-03",
+            "current-00-03",
+            "stale-04-03",
+            "stale-03-03",
+            "stale-00-04"
+          ],
+          "latency_ms": 20.58829995803535,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-004",
+          "category": "paraphrase",
+          "expected": "current-00-04",
+          "returned": [
+            "stale-01-04",
+            "stale-00-04",
+            "current-01-04",
+            "current-00-04",
+            "stale-03-04"
+          ],
+          "latency_ms": 31.8142999894917,
+          "hit": 1.0,
+          "rr": 0.25,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.4
+        },
+        {
+          "query_id": "stale-trap-004",
+          "category": "stale_trap",
+          "expected": "current-00-04",
+          "returned": [
+            "stale-00-04",
+            "current-00-04",
+            "stale-04-04",
+            "stale-02-04",
+            "stale-01-04"
+          ],
+          "latency_ms": 36.68590006418526,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-005",
+          "category": "paraphrase",
+          "expected": "current-00-05",
+          "returned": [
+            "stale-00-05",
+            "current-00-05",
+            "stale-04-05",
+            "stale-01-05",
+            "stale-02-05"
+          ],
+          "latency_ms": 18.829299951903522,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-005",
+          "category": "stale_trap",
+          "expected": "current-00-05",
+          "returned": [
+            "stale-00-05",
+            "current-00-05",
+            "stale-00-00",
+            "stale-04-05",
+            "stale-03-05"
+          ],
+          "latency_ms": 46.29560001194477,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-006",
+          "category": "paraphrase",
+          "expected": "current-01-00",
+          "returned": [
+            "stale-00-00",
+            "stale-03-00",
+            "stale-01-00",
+            "current-00-00",
+            "stale-04-00"
+          ],
+          "latency_ms": 29.985500033944845,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-006",
+          "category": "stale_trap",
+          "expected": "current-01-00",
+          "returned": [
+            "stale-01-00",
+            "current-01-00",
+            "stale-00-00",
+            "stale-03-00",
+            "stale-02-00"
+          ],
+          "latency_ms": 20.306299906224012,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-007",
+          "category": "paraphrase",
+          "expected": "current-01-01",
+          "returned": [
+            "stale-00-01",
+            "current-00-01",
+            "stale-03-01",
+            "stale-00-00",
+            "stale-02-01"
+          ],
+          "latency_ms": 20.84749995265156,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-007",
+          "category": "stale_trap",
+          "expected": "current-01-01",
+          "returned": [
+            "stale-01-01",
+            "stale-01-04",
+            "current-01-01",
+            "stale-01-00",
+            "stale-01-03"
+          ],
+          "latency_ms": 25.35169990733266,
+          "hit": 1.0,
+          "rr": 0.3333333333333333,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-008",
+          "category": "paraphrase",
+          "expected": "current-01-02",
+          "returned": [
+            "stale-00-02",
+            "stale-02-02",
+            "current-02-02",
+            "stale-01-02",
+            "current-00-02"
+          ],
+          "latency_ms": 20.141299930401146,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.4
+        },
+        {
+          "query_id": "stale-trap-008",
+          "category": "stale_trap",
+          "expected": "current-01-02",
+          "returned": [
+            "stale-01-02",
+            "current-01-02",
+            "stale-02-02",
+            "stale-01-00",
+            "stale-00-02"
+          ],
+          "latency_ms": 41.721399989910424,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-009",
+          "category": "paraphrase",
+          "expected": "current-01-03",
+          "returned": [
+            "stale-00-03",
+            "stale-03-03",
+            "stale-04-03",
+            "stale-01-03",
+            "current-03-03"
+          ],
+          "latency_ms": 26.918300078250468,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-009",
+          "category": "stale_trap",
+          "expected": "current-01-03",
+          "returned": [
+            "stale-01-03",
+            "current-01-03",
+            "stale-03-03",
+            "stale-00-03",
+            "stale-04-03"
+          ],
+          "latency_ms": 25.759699987247586,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-010",
+          "category": "paraphrase",
+          "expected": "current-01-04",
+          "returned": [
+            "stale-01-04",
+            "stale-00-04",
+            "current-01-04",
+            "current-00-04",
+            "stale-03-04"
+          ],
+          "latency_ms": 27.598099899478257,
+          "hit": 1.0,
+          "rr": 0.3333333333333333,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.4
+        },
+        {
+          "query_id": "stale-trap-010",
+          "category": "stale_trap",
+          "expected": "current-01-04",
+          "returned": [
+            "stale-01-04",
+            "current-01-04",
+            "stale-00-04",
+            "stale-03-04",
+            "stale-04-04"
+          ],
+          "latency_ms": 21.69229998253286,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-011",
+          "category": "paraphrase",
+          "expected": "current-01-05",
+          "returned": [
+            "stale-00-05",
+            "current-00-05",
+            "stale-04-05",
+            "stale-01-05",
+            "stale-02-05"
+          ],
+          "latency_ms": 50.119200022891164,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-011",
+          "category": "stale_trap",
+          "expected": "current-01-05",
+          "returned": [
+            "stale-01-05",
+            "current-01-05",
+            "stale-00-05",
+            "stale-04-05",
+            "stale-03-05"
+          ],
+          "latency_ms": 31.72700002323836,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-012",
+          "category": "paraphrase",
+          "expected": "current-02-00",
+          "returned": [
+            "stale-00-00",
+            "stale-03-00",
+            "stale-01-00",
+            "current-00-00",
+            "stale-04-00"
+          ],
+          "latency_ms": 52.49649996403605,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-012",
+          "category": "stale_trap",
+          "expected": "current-02-00",
+          "returned": [
+            "stale-02-00",
+            "current-02-00",
+            "stale-00-00",
+            "stale-01-00",
+            "stale-03-00"
+          ],
+          "latency_ms": 31.33590007200837,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-013",
+          "category": "paraphrase",
+          "expected": "current-02-01",
+          "returned": [
+            "stale-00-01",
+            "current-00-01",
+            "stale-03-01",
+            "stale-00-00",
+            "stale-02-01"
+          ],
+          "latency_ms": 22.011499968357384,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-013",
+          "category": "stale_trap",
+          "expected": "current-02-01",
+          "returned": [
+            "stale-02-01",
+            "current-02-01",
+            "stale-02-00",
+            "stale-02-04",
+            "stale-02-03"
+          ],
+          "latency_ms": 22.442399989813566,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-014",
+          "category": "paraphrase",
+          "expected": "current-02-02",
+          "returned": [
+            "stale-00-02",
+            "stale-02-02",
+            "current-02-02",
+            "stale-01-02",
+            "current-00-02"
+          ],
+          "latency_ms": 26.06030006427318,
+          "hit": 1.0,
+          "rr": 0.3333333333333333,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.4
+        },
+        {
+          "query_id": "stale-trap-014",
+          "category": "stale_trap",
+          "expected": "current-02-02",
+          "returned": [
+            "stale-02-02",
+            "current-02-02",
+            "stale-02-00",
+            "stale-02-01",
+            "stale-00-02"
+          ],
+          "latency_ms": 25.802699965424836,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-015",
+          "category": "paraphrase",
+          "expected": "current-02-03",
+          "returned": [
+            "stale-00-03",
+            "stale-03-03",
+            "stale-04-03",
+            "stale-01-03",
+            "current-03-03"
+          ],
+          "latency_ms": 17.598800011910498,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-015",
+          "category": "stale_trap",
+          "expected": "current-02-03",
+          "returned": [
+            "stale-02-03",
+            "current-02-03",
+            "stale-00-03",
+            "stale-03-03",
+            "stale-01-03"
+          ],
+          "latency_ms": 25.246200035326183,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-016",
+          "category": "paraphrase",
+          "expected": "current-02-04",
+          "returned": [
+            "stale-01-04",
+            "stale-00-04",
+            "current-01-04",
+            "current-00-04",
+            "stale-03-04"
+          ],
+          "latency_ms": 17.928099958226085,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.4
+        },
+        {
+          "query_id": "stale-trap-016",
+          "category": "stale_trap",
+          "expected": "current-02-04",
+          "returned": [
+            "stale-02-04",
+            "current-02-04",
+            "stale-00-04",
+            "stale-01-04",
+            "stale-03-04"
+          ],
+          "latency_ms": 36.48879996035248,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-017",
+          "category": "paraphrase",
+          "expected": "current-02-05",
+          "returned": [
+            "stale-00-05",
+            "current-00-05",
+            "stale-04-05",
+            "stale-01-05",
+            "stale-02-05"
+          ],
+          "latency_ms": 27.629599906504154,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-017",
+          "category": "stale_trap",
+          "expected": "current-02-05",
+          "returned": [
+            "stale-02-05",
+            "current-02-05",
+            "stale-00-05",
+            "stale-02-00",
+            "stale-04-05"
+          ],
+          "latency_ms": 22.79019996058196,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-018",
+          "category": "paraphrase",
+          "expected": "current-03-00",
+          "returned": [
+            "stale-00-00",
+            "stale-03-00",
+            "stale-01-00",
+            "current-00-00",
+            "stale-04-00"
+          ],
+          "latency_ms": 21.305899950675666,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-018",
+          "category": "stale_trap",
+          "expected": "current-03-00",
+          "returned": [
+            "stale-03-00",
+            "current-03-00",
+            "stale-00-00",
+            "stale-03-03",
+            "stale-03-04"
+          ],
+          "latency_ms": 17.75539992377162,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-019",
+          "category": "paraphrase",
+          "expected": "current-03-01",
+          "returned": [
+            "stale-00-01",
+            "current-00-01",
+            "stale-03-01",
+            "stale-00-00",
+            "stale-02-01"
+          ],
+          "latency_ms": 18.779799924232066,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-019",
+          "category": "stale_trap",
+          "expected": "current-03-01",
+          "returned": [
+            "stale-03-01",
+            "current-03-01",
+            "stale-03-04",
+            "stale-03-00",
+            "stale-03-03"
+          ],
+          "latency_ms": 17.45919999666512,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-020",
+          "category": "paraphrase",
+          "expected": "current-03-02",
+          "returned": [
+            "stale-00-02",
+            "stale-02-02",
+            "current-02-02",
+            "stale-01-02",
+            "current-00-02"
+          ],
+          "latency_ms": 15.335400006733835,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.4
+        },
+        {
+          "query_id": "stale-trap-020",
+          "category": "stale_trap",
+          "expected": "current-03-02",
+          "returned": [
+            "stale-03-02",
+            "current-03-02",
+            "stale-03-00",
+            "stale-03-01",
+            "stale-00-02"
+          ],
+          "latency_ms": 29.30329996161163,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-021",
+          "category": "paraphrase",
+          "expected": "current-03-03",
+          "returned": [
+            "stale-00-03",
+            "stale-03-03",
+            "stale-04-03",
+            "stale-01-03",
+            "current-03-03"
+          ],
+          "latency_ms": 18.92030006274581,
+          "hit": 1.0,
+          "rr": 0.2,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-021",
+          "category": "stale_trap",
+          "expected": "current-03-03",
+          "returned": [
+            "stale-03-03",
+            "current-03-03",
+            "stale-03-01",
+            "stale-03-04",
+            "stale-03-00"
+          ],
+          "latency_ms": 24.78430001065135,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-022",
+          "category": "paraphrase",
+          "expected": "current-03-04",
+          "returned": [
+            "stale-01-04",
+            "stale-00-04",
+            "current-01-04",
+            "current-00-04",
+            "stale-03-04"
+          ],
+          "latency_ms": 15.299700084142387,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.4
+        },
+        {
+          "query_id": "stale-trap-022",
+          "category": "stale_trap",
+          "expected": "current-03-04",
+          "returned": [
+            "stale-03-04",
+            "current-03-04",
+            "stale-00-04",
+            "stale-03-01",
+            "stale-01-04"
+          ],
+          "latency_ms": 29.809599975124,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-023",
+          "category": "paraphrase",
+          "expected": "current-03-05",
+          "returned": [
+            "stale-00-05",
+            "current-00-05",
+            "stale-04-05",
+            "stale-01-05",
+            "stale-02-05"
+          ],
+          "latency_ms": 18.703200039453804,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-023",
+          "category": "stale_trap",
+          "expected": "current-03-05",
+          "returned": [
+            "stale-03-05",
+            "current-03-05",
+            "stale-03-00",
+            "stale-00-05",
+            "stale-03-01"
+          ],
+          "latency_ms": 22.899199975654483,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-024",
+          "category": "paraphrase",
+          "expected": "current-04-00",
+          "returned": [
+            "stale-00-00",
+            "stale-03-00",
+            "stale-01-00",
+            "current-00-00",
+            "stale-04-00"
+          ],
+          "latency_ms": 18.434399971738458,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-024",
+          "category": "stale_trap",
+          "expected": "current-04-00",
+          "returned": [
+            "stale-04-00",
+            "current-04-00",
+            "stale-00-00",
+            "stale-01-00",
+            "stale-03-00"
+          ],
+          "latency_ms": 21.593900048173964,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-025",
+          "category": "paraphrase",
+          "expected": "current-04-01",
+          "returned": [
+            "stale-00-01",
+            "current-00-01",
+            "stale-03-01",
+            "stale-00-00",
+            "stale-02-01"
+          ],
+          "latency_ms": 18.95850000437349,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-025",
+          "category": "stale_trap",
+          "expected": "current-04-01",
+          "returned": [
+            "stale-04-01",
+            "current-04-01",
+            "stale-04-04",
+            "stale-04-00",
+            "stale-04-03"
+          ],
+          "latency_ms": 21.09519997611642,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-026",
+          "category": "paraphrase",
+          "expected": "current-04-02",
+          "returned": [
+            "stale-00-02",
+            "stale-02-02",
+            "current-02-02",
+            "stale-01-02",
+            "current-00-02"
+          ],
+          "latency_ms": 19.185200100764632,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.4
+        },
+        {
+          "query_id": "stale-trap-026",
+          "category": "stale_trap",
+          "expected": "current-04-02",
+          "returned": [
+            "stale-04-02",
+            "current-04-02",
+            "stale-00-02",
+            "stale-04-00",
+            "stale-04-01"
+          ],
+          "latency_ms": 14.624499948695302,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-027",
+          "category": "paraphrase",
+          "expected": "current-04-03",
+          "returned": [
+            "stale-00-03",
+            "stale-03-03",
+            "stale-04-03",
+            "stale-01-03",
+            "current-03-03"
+          ],
+          "latency_ms": 24.64790001977235,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-027",
+          "category": "stale_trap",
+          "expected": "current-04-03",
+          "returned": [
+            "stale-04-03",
+            "current-04-03",
+            "stale-00-03",
+            "stale-04-04",
+            "stale-03-03"
+          ],
+          "latency_ms": 16.36120001785457,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "para-028",
+          "category": "paraphrase",
+          "expected": "current-04-04",
+          "returned": [
+            "stale-01-04",
+            "stale-00-04",
+            "current-01-04",
+            "current-00-04",
+            "stale-03-04"
+          ],
+          "latency_ms": 28.432700084522367,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.4
+        },
+        {
+          "query_id": "stale-trap-028",
+          "category": "stale_trap",
+          "expected": "current-04-04",
+          "returned": [
+            "stale-04-04",
+            "current-04-04",
+            "stale-00-04",
+            "stale-01-04",
+            "current-00-04"
+          ],
+          "latency_ms": 13.855600031092763,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.4
+        },
+        {
+          "query_id": "para-029",
+          "category": "paraphrase",
+          "expected": "current-04-05",
+          "returned": [
+            "stale-00-05",
+            "current-00-05",
+            "stale-04-05",
+            "stale-01-05",
+            "stale-02-05"
+          ],
+          "latency_ms": 42.29960008524358,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.2
+        },
+        {
+          "query_id": "stale-trap-029",
+          "category": "stale_trap",
+          "expected": "current-04-05",
+          "returned": [
+            "stale-04-05",
+            "current-04-05",
+            "stale-00-05",
+            "stale-04-00",
+            "current-00-05"
+          ],
+          "latency_ms": 22.608299972489476,
+          "hit": 1.0,
+          "rr": 0.5,
+          "root_hit_at_1": 1.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 0.0,
+          "citation_precision": 0.4
+        },
+        {
+          "query_id": "ood-000",
+          "category": "ood",
+          "expected": null,
+          "returned": [
+            "stale-01-03",
+            "stale-00-03",
+            "current-01-03",
+            "stale-03-03",
+            "current-00-03"
+          ],
+          "latency_ms": 19.431499997153878,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 1.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-001",
+          "category": "ood",
+          "expected": null,
+          "returned": [
+            "stale-01-03",
+            "stale-00-03",
+            "stale-03-03",
+            "current-01-03",
+            "stale-04-03"
+          ],
+          "latency_ms": 18.260400043800473,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 1.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-002",
+          "category": "ood",
+          "expected": null,
+          "returned": [
+            "stale-01-03",
+            "stale-00-03",
+            "stale-03-03",
+            "current-01-03",
+            "current-00-03"
+          ],
+          "latency_ms": 23.22089998051524,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 1.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-003",
+          "category": "ood",
+          "expected": null,
+          "returned": [
+            "stale-01-03",
+            "stale-00-03",
+            "current-01-03",
+            "stale-03-03",
+            "current-00-03"
+          ],
+          "latency_ms": 16.29289996344596,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 1.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-004",
+          "category": "ood",
+          "expected": null,
+          "returned": [
+            "stale-01-03",
+            "stale-00-03",
+            "current-01-03",
+            "stale-03-03",
+            "stale-04-03"
+          ],
+          "latency_ms": 19.107299973256886,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 1.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-005",
+          "category": "ood",
+          "expected": null,
+          "returned": [
+            "stale-01-03",
+            "stale-00-03",
+            "stale-03-03",
+            "current-01-03",
+            "current-00-03"
+          ],
+          "latency_ms": 42.18089999631047,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 1.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-006",
+          "category": "ood",
+          "expected": null,
+          "returned": [
+            "stale-01-03",
+            "stale-00-03",
+            "current-01-03",
+            "stale-03-03",
+            "current-00-03"
+          ],
+          "latency_ms": 46.206000028178096,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 1.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-007",
+          "category": "ood",
+          "expected": null,
+          "returned": [
+            "stale-01-03",
+            "stale-00-03",
+            "stale-03-03",
+            "current-01-03",
+            "current-00-03"
+          ],
+          "latency_ms": 31.77320002578199,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 1.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-008",
+          "category": "ood",
+          "expected": null,
+          "returned": [
+            "stale-01-03",
+            "stale-00-03",
+            "current-01-03",
+            "stale-03-03",
+            "current-00-03"
+          ],
+          "latency_ms": 19.225999945774674,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 1.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-009",
+          "category": "ood",
+          "expected": null,
+          "returned": [
+            "stale-01-03",
+            "stale-00-03",
+            "current-01-03",
+            "stale-03-03",
+            "current-00-03"
+          ],
+          "latency_ms": 20.96439991146326,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 1.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-010",
+          "category": "ood",
+          "expected": null,
+          "returned": [
+            "stale-01-03",
+            "stale-00-03",
+            "current-01-03",
+            "stale-03-03",
+            "current-00-03"
+          ],
+          "latency_ms": 36.691099987365305,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 1.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-011",
+          "category": "ood",
+          "expected": null,
+          "returned": [
+            "current-01-03",
+            "current-00-03",
+            "stale-01-03",
+            "stale-00-03",
+            "current-03-03"
+          ],
+          "latency_ms": 16.21459994930774,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 1.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-012",
+          "category": "ood",
+          "expected": null,
+          "returned": [
+            "stale-00-03",
+            "stale-01-03",
+            "current-01-03",
+            "current-00-03",
+            "stale-03-03"
+          ],
+          "latency_ms": 24.789599934592843,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 1.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-013",
+          "category": "ood",
+          "expected": null,
+          "returned": [
+            "stale-01-03",
+            "stale-00-03",
+            "current-01-03",
+            "stale-03-03",
+            "current-00-03"
+          ],
+          "latency_ms": 18.415199941955507,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 1.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-014",
+          "category": "ood",
+          "expected": null,
+          "returned": [
+            "stale-00-03",
+            "stale-01-03",
+            "stale-03-03",
+            "current-01-03",
+            "current-00-03"
+          ],
+          "latency_ms": 20.610300009138882,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 1.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-015",
+          "category": "ood",
+          "expected": null,
+          "returned": [
+            "stale-00-03",
+            "stale-01-03",
+            "stale-03-03",
+            "current-01-03",
+            "current-00-03"
+          ],
+          "latency_ms": 19.751100102439523,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 1.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-016",
+          "category": "ood",
+          "expected": null,
+          "returned": [
+            "stale-00-03",
+            "stale-01-03",
+            "stale-03-03",
+            "current-01-03",
+            "stale-04-03"
+          ],
+          "latency_ms": 22.316099959425628,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 1.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-017",
+          "category": "ood",
+          "expected": null,
+          "returned": [
+            "stale-00-03",
+            "stale-01-03",
+            "stale-03-03",
+            "current-01-03",
+            "current-00-03"
+          ],
+          "latency_ms": 19.063099985942245,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 1.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-018",
+          "category": "ood",
+          "expected": null,
+          "returned": [
+            "stale-01-03",
+            "stale-00-03",
+            "current-01-03",
+            "current-00-03",
+            "stale-03-03"
+          ],
+          "latency_ms": 23.759700008668005,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 1.0,
+          "citation_precision": 0.0
+        },
+        {
+          "query_id": "ood-019",
+          "category": "ood",
+          "expected": null,
+          "returned": [
+            "stale-01-03",
+            "stale-00-03",
+            "current-01-03",
+            "stale-03-03",
+            "current-03-03"
+          ],
+          "latency_ms": 14.858099981211126,
+          "hit": 0.0,
+          "rr": 0.0,
+          "root_hit_at_1": 0.0,
+          "stale_false_accept": 1.0,
+          "ood_false_accept": 1.0,
+          "citation_precision": 0.0
+        }
+      ]
+    }
+  },
+  "embedding": {
+    "name": "fastembed-bge-small-en-v1.5",
+    "build_ms": 1757.99,
+    "model": "BAAI/bge-small-en-v1.5",
+    "dimension": 384
+  }
+}
