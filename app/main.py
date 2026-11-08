@@ -12,6 +12,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from .config import settings
+from .agentops import ingest_agent_trace
 from .db import Database
 from .demo import seed_demo
 from .investigator import InvestigationEngine
@@ -34,6 +35,24 @@ class IncidentIn(BaseModel):
     summary: str
     source: str = "webhook"
     payload: dict[str, Any] = Field(default_factory=dict)
+
+
+class TraceEventIn(BaseModel):
+    type: str
+    name: str | None = None
+    status: str | None = None
+    text: str | None = None
+    content: str | None = None
+    arguments: dict[str, Any] = Field(default_factory=dict)
+    tokens: int = 0
+    latency_ms: float = 0
+
+
+class AgentTraceIn(BaseModel):
+    session_id: str
+    provider: str = "unknown"
+    model: str = "unknown"
+    events: list[TraceEventIn]
 
 
 @app.get("/", include_in_schema=False)
@@ -70,6 +89,12 @@ def create_incident(body: IncidentIn) -> dict[str, Any]:
     return db.get_incident(incident["id"]) or incident
 
 
+@app.post("/api/traces/ingest", status_code=201)
+def ingest_trace(body: AgentTraceIn) -> dict[str, Any]:
+    """Ingest an OpenAI/Claude/Codex-style trace and open an incident on risk signals."""
+    return ingest_agent_trace(db, body.model_dump())
+
+
 @app.get("/api/incidents/{incident_id}")
 def get_incident(incident_id: str) -> dict[str, Any]:
     incident = db.get_incident(incident_id)
@@ -80,6 +105,13 @@ def get_incident(incident_id: str) -> dict[str, Any]:
     incident["evidence"] = db.list_evidence(incident_id)
     incident["actions"] = db.list_actions(incident_id)
     return incident
+
+
+@app.get("/api/incidents/{incident_id}/evidence/verify")
+def verify_evidence(incident_id: str) -> dict[str, Any]:
+    if not db.get_incident(incident_id):
+        raise HTTPException(404, "incident not found")
+    return db.verify_evidence_chain(incident_id)
 
 
 @app.post("/api/incidents/{incident_id}/investigate")

@@ -24,3 +24,9 @@ Each evidence record stores a claim, the underlying detail, source, confidence, 
 - Add API-key tenant context before exposing the webhook publicly.
 - Run the worker behind a queue and add a lease/idempotency key for duplicate alerts.
 
+## AgentOps extension
+
+Agent traces enter through the same incident store. A deterministic detector currently identifies four high-value failure shapes: prompt injection, repeated failing tool loops, policy-denied operations, and cost/latency budget spikes. Each finding becomes evidence and a pending action, so the approval boundary is shared with service incidents.
+
+The trace schema is intentionally small enough to adapt from JSONL or OpenTelemetry. A future collector can preserve the original provider trace ID, event hashes, tool policy version, and model version without changing the incident UI.
+

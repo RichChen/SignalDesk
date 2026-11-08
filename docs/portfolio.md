@@ -2,11 +2,11 @@
 
 ## One-line pitch
 
-**SignalDesk is an evidence-first incident response copilot that investigates alerts with read-only telemetry, produces a hash-chained diagnosis, and pauses at a human approval gate before any operational action.**
+**SignalDesk is an evidence-first AgentOps copilot that investigates service alerts and agent traces with read-only telemetry, produces a hash-chained diagnosis, and pauses at a human approval gate before any operational action.**
 
 ## Resume-ready project bullet
 
-- Built SignalDesk, a FastAPI incident response copilot with durable SQLite event sourcing, background investigation runs, lexical runbook retrieval, read-only telemetry adapters, SSE progress streaming, and SHA-256 hash-chained evidence; added a policy gate that turns remediation into auditable human approvals and a dependency-free dashboard for offline demos.
+- Built SignalDesk, a FastAPI AgentOps copilot with durable SQLite event storage, background investigation runs, agent-trace ingestion, deterministic detection for prompt injection/tool loops/policy denials, lexical runbook retrieval, SSE progress streaming, and SHA-256 hash-chained evidence; added a policy gate that turns remediation into auditable human approvals and a dependency-free dashboard for offline demos.
 
 ## Why it complements the other projects
 

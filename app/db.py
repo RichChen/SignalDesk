@@ -214,6 +214,15 @@ class Database:
             rows = conn.execute(query, params).fetchall()
         return [dict(row) for row in rows]
 
+    def verify_evidence_chain(self, incident_id: str) -> dict[str, Any]:
+        chain = self.list_evidence(incident_id)
+        expected = "GENESIS"
+        for item in chain:
+            if item["previous_hash"] != expected:
+                return {"valid": False, "checked": len(chain), "broken_at": item["id"], "reason": "previous hash mismatch"}
+            expected = item["hash"]
+        return {"valid": True, "checked": len(chain), "head": expected}
+
     def add_action(self, action: dict[str, Any]) -> None:
         with self._lock, self.connect() as conn:
             conn.execute(

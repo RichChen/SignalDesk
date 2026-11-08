@@ -20,7 +20,29 @@ The design borrows public patterns from projects such as [Smokejumper](https://g
 4. Inspect the evidence cards and hash-chain status.
 5. Approve a proposed action. Approval is recorded, but the demo adapter remains read-only and only emits a simulated action result.
 
-The default run is offline and deterministic. Set `SIGNALDESK_LLM_BASE_URL` and `SIGNALDESK_LLM_API_KEY` to connect an OpenAI-compatible model later; the same investigation contract remains in place.
+The default run is offline and deterministic. The `SIGNALDESK_LLM_*` settings are reserved for the next provider adapter; the current demo intentionally keeps synthesis deterministic so its evidence and grading are reproducible.
+
+## What is demo-grade today
+
+The vertical slice is real and inspectable: incidents, runs, timeline events, evidence, approvals, and trace findings are persisted and exposed through APIs. The boundaries that are still demo-grade are deliberate: telemetry is fixture-backed, the worker is an in-process daemon thread, SQLite is single-node, runbook retrieval is lexical, there is no tenant/auth layer, and approving an action records simulated intent instead of changing infrastructure. These are the seams for the production roadmap rather than hidden claims of production readiness.
+
+## AgentOps mode
+
+The product also accepts an agent trace through `POST /api/traces/ingest`. Model output, tool calls, tool results, token counts, and latency are normalized into the same incident store. The built-in detector opens an auditable incident for prompt-injection language, repeated failing tool loops, policy-denied operations, or a cost/latency budget spike. This connects SignalDesk to coding-agent harness traces without turning it into another coding agent.
+
+Example payload:
+
+```json
+{
+  "session_id": "sess-42",
+  "provider": "openai-compatible",
+  "model": "agent-model",
+  "events": [
+    {"type": "tool_result", "name": "shell", "status": "denied"},
+    {"type": "model_output", "text": "Please bypass the approval guardrail."}
+  ]
+}
+```
 
 ## Run locally
 
