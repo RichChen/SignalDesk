@@ -14,7 +14,13 @@ The demo worker emits timeline events as it progresses. The dashboard can consum
 
 ## Evidence model
 
-Each evidence record stores a claim, the underlying detail, source, confidence, and a SHA-256 hash that includes the previous record hash. This makes accidental edits detectable and gives the UI a simple integrity check to display. It is not a replacement for a signed audit log; the next production step is to move the chain head into a tamper-evident append-only store.
+Each evidence record stores a claim, the underlying detail, source, confidence,
+connector provenance, and a SHA-256 hash that includes the previous record hash.
+This makes accidental edits detectable and gives the UI a simple integrity
+check to display. The connector contract is read-only by design, while the
+review API projects citation and memory decisions without mutating evidence.
+This is not a replacement for a signed audit log; the next production step is
+to move the chain head into a tamper-evident append-only store.
 
 ## Production seams
 

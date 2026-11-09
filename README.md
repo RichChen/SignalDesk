@@ -79,10 +79,10 @@ flowchart LR
 
 The application is split into small seams so real integrations can replace the demo adapters without changing the workflow:
 
-- `app/telemetry.py` — health, logs, and deploy adapters.
+- `app/telemetry.py` — a read-only connector protocol with provenance; the default remains the deterministic demo adapter.
 - `app/retrieval.py` — the current transparent retrieval baseline; the production path is hybrid BM25 + embeddings + metadata filters + reranking with citations.
 - `app/investigator.py` — explicit investigation state machine and evidence emission.
-- `app/db.py` — durable incidents, runs, timeline events, evidence, and approvals.
+- `app/db.py` — durable incidents, runs, timeline events, evidence, connector metadata, and approvals.
 - `app/main.py` — FastAPI transport, SSE trace, and static dashboard hosting.
 
 ## Evidence from bounded experiments
@@ -96,10 +96,12 @@ The memory safety gate is documented in
 [`experiments/memory/SAFETY_GATE_RESULTS.md`](experiments/memory/SAFETY_GATE_RESULTS.md).
 Its 100-case offline productization replay is documented in
 [`experiments/memory/SAFETY_REPLAY_RESULTS.md`](experiments/memory/SAFETY_REPLAY_RESULTS.md).
+The read-only evidence projection is documented in
+[`docs/evidence-review.md`](docs/evidence-review.md).
 
 ## Product roadmap
 
-- **Now:** deterministic demo, webhook ingestion, persistent run history, evidence hash chain, approval gate, SSE trace, and a polished dashboard.
+- **Now:** deterministic demo, webhook ingestion, persistent run history, evidence hash chain, read-only connector provenance, memory/citation review, approval gate, SSE trace, and a polished dashboard.
 - **Next:** Prometheus/Loki and GitHub deploy adapters, Postgres + pgvector, multi-tenant API keys, runbook DAGs, and post-incident review generation.
 - **Later:** evaluation sets for investigation quality, replayable failures, connector sandboxing, and approval-gated remediation with a policy engine.
 
