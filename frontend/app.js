@@ -6,7 +6,7 @@ const fallback = {
   ]
 };
 
-let state = { incidents: [], selected: 0, memories: [], knowledge: [], specialist: null, memoryAssessment: null, api: true };
+let state = { incidents: [], selected: 0, memories: [], knowledge: [], specialist: null, memoryAssessment: null, evidenceReview: null, evidenceReviewLoading: false, evidenceReviewRequest: 0, api: true };
 const $ = (selector) => document.querySelector(selector);
 
 async function apiJson(url, options = {}) {
@@ -51,6 +51,27 @@ async function loadData() {
     state.memories = [];
   }
   render();
+  await loadEvidenceReview(state.incidents[state.selected]);
+}
+
+async function loadEvidenceReview(incident) {
+  const requestId = ++state.evidenceReviewRequest;
+  state.evidenceReview = null;
+  state.evidenceReviewLoading = Boolean(incident && state.api);
+  renderEvidenceReview();
+  if (!incident || !state.api) return;
+  try {
+    const result = await apiJson(`/api/incidents/${encodeURIComponent(incident.id)}/evidence/review`);
+    if (requestId !== state.evidenceReviewRequest) return;
+    state.evidenceReview = result;
+  } catch (_) {
+    if (requestId !== state.evidenceReviewRequest) return;
+    state.evidenceReview = { error: "Evidence review is unavailable. Incident details are still available." };
+  } finally {
+    if (requestId !== state.evidenceReviewRequest) return;
+    state.evidenceReviewLoading = false;
+    renderEvidenceReview();
+  }
 }
 
 async function loadMemories() {
@@ -71,7 +92,7 @@ function renderIncidents() {
       <div><strong class="incident-title">${incident.title}</strong><span class="incident-id">${incident.id} · ${incident.service}</span></div>
       <div class="incident-right"><span class="incident-status ${incident.status}"><span>●</span>${incident.status}</span><span class="incident-time">${incident.age} ago</span></div>
     </article>`).join("");
-  document.querySelectorAll(".incident-row").forEach((row) => row.addEventListener("click", () => { state.selected = Number(row.dataset.index); state.specialist = null; state.memoryAssessment = null; render(); }));
+  document.querySelectorAll(".incident-row").forEach((row) => row.addEventListener("click", () => { state.selected = Number(row.dataset.index); state.specialist = null; state.memoryAssessment = null; render(); loadEvidenceReview(state.incidents[state.selected]); }));
 }
 
 function renderInvestigation(incident) {
@@ -88,10 +109,44 @@ function renderInvestigation(incident) {
   $("#hypothesisTitle").innerHTML = incident.hypothesis.replace(/([\w-]+-api|\w+-worker|\w+-indexer)/g, "<code>$1</code>");
   $("#hypothesisBody").textContent = incident.body;
   $("#timeline").innerHTML = (incident.timeline || []).map((item) => `<div class="timeline-item"><span class="timeline-marker ${item.tone || ""}"></span><span class="timeline-line"></span><div class="timeline-copy"><strong>${item.title}</strong><span>${item.detail}</span></div><span class="timeline-time">${item.time} UTC</span></div>`).join("");
+  renderEvidenceReview();
   const pendingAction = incident.actions?.find((item) => item.status === "PENDING");
   $("#approveButton").innerHTML = pendingAction ? "Approve next step <span>→</span>" : "Start investigation <span>→</span>";
   $("#specialistButton").textContent = state.specialist ? "Specialists complete" : "Run specialists";
   $("#specialistButton").disabled = Boolean(state.specialist);
+}
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>\"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '\"': "&quot;", "'": "&#39;" })[character]);
+}
+
+function renderEvidenceReview() {
+  const container = $("#evidenceReview");
+  if (!container) return;
+  if (state.evidenceReviewLoading) {
+    container.innerHTML = `<div class="evidence-review-empty">Loading evidence review…</div>`;
+    return;
+  }
+  const review = state.evidenceReview;
+  if (!review) {
+    container.innerHTML = `<div class="evidence-review-empty">Evidence review appears when the API is running.</div>`;
+    return;
+  }
+  if (review.error) {
+    container.innerHTML = `<div class="evidence-review-empty">${escapeHtml(review.error)}</div>`;
+    return;
+  }
+  const status = String(review.status || "abstain").toLowerCase();
+  const accepted = Array.isArray(review.accepted) ? review.accepted : [];
+  const rejected = Array.isArray(review.rejected) ? review.rejected : [];
+  const reasons = Array.isArray(review.reasons) ? review.reasons : [];
+  const memory = review.memory_review || {};
+  const citation = review.citation_gate || {};
+  const citationAccepted = Array.isArray(citation.accepted) ? citation.accepted.length : accepted.length;
+  const citationRejected = Array.isArray(citation.rejected) ? citation.rejected.length : rejected.length;
+  const reasonText = reasons.length ? reasons.slice(0, 3).map(escapeHtml).join(" · ") : "No blocking reasons recorded";
+  const memoryText = memory.decision ? `${memory.decision}${memory.reason ? ` · ${memory.reason}` : ""}` : "No memory review recorded";
+  container.innerHTML = `<div class="evidence-review-head"><strong>Evidence review</strong><span class="review-status ${escapeHtml(status)}">${escapeHtml(status)}</span></div><div class="evidence-review-stats"><span>accepted <b>${accepted.length}</b></span><span>rejected <b>${rejected.length}</b></span><span>abstain <b>${review.abstain ? "yes" : "no"}</b></span></div><div class="evidence-review-summary"><div><b>Reasons</b> <span>${reasonText}</span></div><div><b>Memory</b> <span>${escapeHtml(memoryText)}</span></div><div><b>Citations</b> <span>${citationAccepted} accepted · ${citationRejected} rejected</span></div></div>`;
 }
 
 function renderMemories() {
