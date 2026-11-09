@@ -64,3 +64,27 @@ def test_memory_requires_curated_promotion_and_tombstone(tmp_path: Path):
     assert stored["status"] == "tombstone"
     assert stored["tombstoned_at"]
 
+
+
+def test_opt_in_memory_assessment_abstains_on_service_conflict(tmp_path: Path):
+    db = Database(tmp_path / "memory-safety.db")
+    service = MemoryService(db)
+    first = service.create(content="team-a", source_event="incident-a", service="svc.owner", effective_at="2026-01-01T00:00:00Z", confidence=0.80)
+    second = service.create(content="team-b", source_event="incident-b", service="svc.owner", effective_at="2026-01-02T00:00:00Z", confidence=0.82)
+    for record in (first, second):
+        service.transition(record["id"], "verified")
+        service.transition(record["id"], "approved")
+        service.transition(record["id"], "active")
+
+    result = service.assess_key("svc.owner")
+    assert result["decision"] == "abstain"
+    assert result["reason"] == "unresolved_contradiction"
+    assert result["selected"] is None
+
+
+def test_memory_assessment_is_opt_in_and_default_lifecycle_unchanged(tmp_path: Path):
+    db = Database(tmp_path / "memory-default.db")
+    service = MemoryService(db)
+    record = service.create(content="value", source_event="incident", service="svc")
+    assert record["status"] == "candidate"
+    assert service.list_active() == []

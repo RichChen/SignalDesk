@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from .db import Database, utc_now
+from .memory_safety import assess_key
 
 
 MEMORY_STATES = {"candidate", "verified", "approved", "active", "superseded", "tombstone"}
@@ -65,6 +66,21 @@ class MemoryService:
         if new_status not in ALLOWED_TRANSITIONS[current["status"]]:
             raise ValueError(f"invalid transition {current['status']} -> {new_status}")
         return self.db.update_memory_status(memory_id, new_status)
+
+    def assess_key(self, key: str, *, at: str | None = None, source_priority: dict[str, int] | None = None, contradiction_window_days: int = 30, min_confidence: float = 0.5) -> dict[str, Any]:
+        """Opt-in deterministic assessment of service-scoped memory values.
+
+        Existing memory retrieval and lifecycle operations remain unchanged.
+        ``service`` is used as the assessment key and ``content`` as its value.
+        """
+        return assess_key(
+            self.db.list_memories(),
+            key,
+            at=at,
+            source_priority=source_priority,
+            contradiction_window_days=contradiction_window_days,
+            min_confidence=min_confidence,
+        )
 
     def list_active(self, service: str | None = None) -> list[dict[str, Any]]:
         return self.db.list_memories(status="active", service=service)

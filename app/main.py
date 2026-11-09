@@ -77,6 +77,14 @@ class MemoryTransitionIn(BaseModel):
     status: Literal["candidate", "verified", "approved", "active", "superseded", "tombstone"]
 
 
+class MemoryAssessmentIn(BaseModel):
+    key: str
+    at: str | None = None
+    source_priority: dict[str, int] = Field(default_factory=dict)
+    contradiction_window_days: int = Field(default=30, ge=0)
+    min_confidence: float = Field(default=0.5, ge=0, le=1)
+
+
 @app.get("/", include_in_schema=False)
 def index() -> FileResponse:
     return FileResponse(FRONTEND_DIR / "index.html")
@@ -130,6 +138,15 @@ def search_knowledge(q: str, service: str | None = None, limit: int = 3) -> dict
 def create_memory(body: MemoryIn) -> dict[str, Any]:
     try:
         return memories.create(**body.model_dump())
+    except ValueError as exc:
+        raise HTTPException(400, str(exc))
+
+
+@app.post("/api/memories/assess")
+def assess_memories(body: MemoryAssessmentIn) -> dict[str, Any]:
+    """Run the opt-in deterministic contradiction/confidence safety gate."""
+    try:
+        return memories.assess_key(**body.model_dump())
     except ValueError as exc:
         raise HTTPException(400, str(exc))
 
