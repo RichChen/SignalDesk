@@ -98,6 +98,9 @@ Its 100-case offline productization replay is documented in
 [`experiments/memory/SAFETY_REPLAY_RESULTS.md`](experiments/memory/SAFETY_REPLAY_RESULTS.md).
 The read-only evidence projection is documented in
 [`docs/evidence-review.md`](docs/evidence-review.md).
+The opt-in Prometheus JSON adapter is documented in
+[`docs/telemetry-http.md`](docs/telemetry-http.md); it is disabled by default
+and tested with an injected HTTP transport.
 
 ## Product roadmap
 
