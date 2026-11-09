@@ -37,6 +37,25 @@ def test_investigation_builds_hash_chained_evidence(tmp_path: Path):
     assert diagnosis["metadata"]["citation_gate"]["rejected"] == []
 
 
+def test_evidence_verification_detects_content_tampering(tmp_path: Path):
+    db = Database(tmp_path / "tampered-evidence.db")
+    db.insert_incident({
+        "id": "inc-tamper", "title": "Tamper", "service": "demo",
+        "severity": "SEV2", "summary": "test", "status": "OPEN",
+    })
+    db.add_evidence({
+        "incident_id": "inc-tamper", "run_id": None, "source": "logs",
+        "claim": "original", "detail": "detail", "confidence": 0.9,
+        "previous_hash": "GENESIS", "created_at": "2026-01-01T00:00:00Z",
+        "hash": "not-a-valid-digest",
+    })
+
+    result = db.verify_evidence_chain("inc-tamper")
+
+    assert result["valid"] is False
+    assert result["reason"] == "content hash mismatch"
+
+
 def test_runbook_retrieval_prefers_matching_service(tmp_path: Path):
     db = Database(tmp_path / "test.db")
     seed_demo(db)

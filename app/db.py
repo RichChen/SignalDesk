@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import sqlite3
 import threading
 from datetime import datetime, timezone
@@ -346,6 +347,22 @@ class Database:
         for item in chain:
             if item["previous_hash"] != expected:
                 return {"valid": False, "checked": len(chain), "broken_at": item["id"], "reason": "previous hash mismatch"}
+            payload = {
+                "incident_id": item["incident_id"],
+                "source": item["source"],
+                "claim": item["claim"],
+                "detail": item["detail"],
+                "confidence": item["confidence"],
+                "previous_hash": item["previous_hash"],
+                "created_at": item["created_at"],
+            }
+            if item["run_id"] is not None:
+                payload["run_id"] = item["run_id"]
+            if item["metadata"]:
+                payload["metadata"] = item["metadata"]
+            digest = hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
+            if item["hash"] != digest:
+                return {"valid": False, "checked": len(chain), "broken_at": item["id"], "reason": "content hash mismatch"}
             expected = item["hash"]
         return {"valid": True, "checked": len(chain), "head": expected}
 
