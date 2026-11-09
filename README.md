@@ -103,6 +103,8 @@ The opt-in Prometheus JSON adapter is documented in
 and tested with an injected HTTP transport.
 The first productized DeepSeek memory/evidence review run is documented in
 [`experiments/productization/MEMORY_REVIEW_EVAL.md`](experiments/productization/MEMORY_REVIEW_EVAL.md).
+The deterministic connector-to-review replay is documented in
+[`experiments/connectors/CONNECTOR_E2E_REPLAY.md`](experiments/connectors/CONNECTOR_E2E_REPLAY.md).
 
 ## Product roadmap
 

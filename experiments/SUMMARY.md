@@ -52,6 +52,8 @@ cd ..\memory
 python safety_replay.py
 cd ..\productization
 python run_memory_review_eval.py
+cd ..\connectors
+python connector_e2e_replay.py
 ```
 
 The LangGraph command is optional and uses the isolated environment created by the capability gate.
@@ -84,6 +86,7 @@ The LangGraph command is optional and uses the isolated environment created by t
 | B0 contradiction safety gate | 2 offline cases with contemporaneous conflicting values | ambiguous conflict abstains; authoritative source priority resolves lower-confidence rival; 2 tests pass | Keep as an opt-in safety layer; exact-key and caller-supplied priorities are not semantic contradiction detection |
 | B0 safety-gate replay | 100 deterministic cases covering single facts, conflicts, source priority, low confidence, tombstones, and OOD keys | decision accuracy `1.0`; raw B0 selected all 25 ambiguous conflicts; safety gate selected `0`; stale/tombstoned use `0` | Product-facing gate preserves abstention and lifecycle safety; semantic contradiction and calibration remain unproven |
 | Productized DeepSeek memory/evidence review | 4 synthetic incidents × no-memory/approved-memory/abstain-memory, 12 requests | approved-memory root hit `0.75` overall (`3/3` known cases), runbook recall `1.0` all arms; stale/deleted use `0`; evidence review `4/4` accepted for approved memory and `4/4` abstain for other arms; rerun cost about `$0.00483` off-peak | Keep memory/evidence review mandatory and feature-flagged; promising hidden-root signal, but sample and rerun variance are too small for a general quality claim |
+| Connector evidence-review replay | Prometheus MockTransport → ReadOnlyTelemetry → InvestigationEngine → evidence hash/review API | 1 mock request; 3 evidence records; connector/access provenance present; content hash chain valid; review status `abstain` before approval; run remains `AWAITING_APPROVAL` | Connector provenance and review boundaries work end-to-end; provider availability and real diagnosis quality remain untested |
 | Bounded RSI | 28 traces: train/dev/hidden; proposal→replay→promotion with immutable model/tool/permission/evaluator gates | good proposal promoted; unsafe shortcut rolled back; tool-schema mutation rejected; 3 tests pass | Keep as a control-plane experiment only; real model traces and held-out incidents are required before policy promotion |
 | Real embedding | live direct install of `fastembed==0.9.1`, `BAAI/bge-small-en-v1.5` (384d, ~67.2MB cache) on fixed 30-document/60-query corpus | A0-RRF+fastembed Recall@5 `1.0000`; MRR `0.8167`; citation precision `0.2`; root hit@1 `0.6333`; p50 `112.8ms`, p95 `198.6ms` | Real semantic arm works through direct access; keep TF-IDF as offline fallback and accept the latency tradeoff only when quality gates require it |
 | Noisy/versioned embedding gate | 70 docs / 80 queries with current, superseded, irrelevant, paraphrase, stale-trap, and OOD cases | filtered TF-IDF: Recall/MRR/root-hit `1.0/1.0/1.0`, stale/OOD FP `0/0`, p50/p95 `0.17/0.18ms`; filtered FastEmbed: `1.0/0.9417/0.8833`, stale/OOD FP `0/0`, p50/p95 `14.96/35.35ms`; unfiltered FastEmbed stale/OOD FP `1.0/1.0` | Keep metadata/version/status/abstention gates mandatory; TF-IDF remains default and FastEmbed stays opt-in |
