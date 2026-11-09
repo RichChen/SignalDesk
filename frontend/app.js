@@ -6,7 +6,7 @@ const fallback = {
   ]
 };
 
-let state = { incidents: [], selected: 0, memories: [], knowledge: [], specialist: null, memoryAssessment: null, evidenceReview: null, evidenceReviewLoading: false, evidenceReviewRequest: 0, api: true };
+let state = { incidents: [], selected: 0, memories: [], knowledge: [], specialist: null, memoryAssessment: null, evidenceReview: null, evidenceReviewLoading: false, evidenceReviewRequest: 0, memoryAssessmentRequest: 0, api: true };
 const $ = (selector) => document.querySelector(selector);
 
 async function apiJson(url, options = {}) {
@@ -89,10 +89,10 @@ function renderIncidents() {
   $("#incidentList").innerHTML = state.incidents.map((incident, index) => `
     <article class="incident-row ${index === state.selected ? "selected" : ""}" data-index="${index}">
       <span class="severity-bar ${incident.severity === "medium" ? "medium" : incident.severity === "low" ? "low" : ""}"></span>
-      <div><strong class="incident-title">${incident.title}</strong><span class="incident-id">${incident.id} · ${incident.service}</span></div>
-      <div class="incident-right"><span class="incident-status ${incident.status}"><span>●</span>${incident.status}</span><span class="incident-time">${incident.age} ago</span></div>
+      <div><strong class="incident-title">${escapeHtml(incident.title)}</strong><span class="incident-id">${escapeHtml(incident.id)} · ${escapeHtml(incident.service)}</span></div>
+      <div class="incident-right"><span class="incident-status ${escapeHtml(incident.status)}"><span>●</span>${escapeHtml(incident.status)}</span><span class="incident-time">${escapeHtml(incident.age)} ago</span></div>
     </article>`).join("");
-  document.querySelectorAll(".incident-row").forEach((row) => row.addEventListener("click", () => { state.selected = Number(row.dataset.index); state.specialist = null; state.memoryAssessment = null; render(); loadEvidenceReview(state.incidents[state.selected]); }));
+  document.querySelectorAll(".incident-row").forEach((row) => row.addEventListener("click", () => { state.selected = Number(row.dataset.index); state.specialist = null; state.memoryAssessment = null; state.memoryAssessmentRequest += 1; render(); loadEvidenceReview(state.incidents[state.selected]); }));
 }
 
 function renderInvestigation(incident) {
@@ -104,11 +104,11 @@ function renderInvestigation(incident) {
   $("#stageList").innerHTML = (incident.stages || fallback.incidents[0].stages).map((stage, index) => {
     const done = index < complete - (incident.progress === 100 ? 0 : 1);
     const current = !done && index === complete - 1;
-    return `<div class="stage ${done ? "done" : current ? "current" : ""}"><span class="stage-mark">${done ? "✓" : current ? "◌" : "·"}</span>${stage}</div>`;
+    return `<div class="stage ${done ? "done" : current ? "current" : ""}"><span class="stage-mark">${done ? "✓" : current ? "◌" : "·"}</span>${escapeHtml(stage)}</div>`;
   }).join("");
-  $("#hypothesisTitle").innerHTML = incident.hypothesis.replace(/([\w-]+-api|\w+-worker|\w+-indexer)/g, "<code>$1</code>");
+  $("#hypothesisTitle").innerHTML = escapeHtml(incident.hypothesis).replace(/([\w-]+-api|\w+-worker|\w+-indexer)/g, "<code>$1</code>");
   $("#hypothesisBody").textContent = incident.body;
-  $("#timeline").innerHTML = (incident.timeline || []).map((item) => `<div class="timeline-item"><span class="timeline-marker ${item.tone || ""}"></span><span class="timeline-line"></span><div class="timeline-copy"><strong>${item.title}</strong><span>${item.detail}</span></div><span class="timeline-time">${item.time} UTC</span></div>`).join("");
+  $("#timeline").innerHTML = (incident.timeline || []).map((item) => `<div class="timeline-item"><span class="timeline-marker ${escapeHtml(item.tone || "")}"></span><span class="timeline-line"></span><div class="timeline-copy"><strong>${escapeHtml(item.title)}</strong><span>${escapeHtml(item.detail)}</span></div><span class="timeline-time">${escapeHtml(item.time)} UTC</span></div>`).join("");
   renderEvidenceReview();
   const pendingAction = incident.actions?.find((item) => item.status === "PENDING");
   $("#approveButton").innerHTML = pendingAction ? "Approve next step <span>→</span>" : "Start investigation <span>→</span>";
@@ -160,8 +160,8 @@ function renderMemories() {
   $("#memoryList").innerHTML = state.memories.slice(0, 6).map((memory) => {
     const review = reviewSummary(memory, "memory");
     return `
-    <div class="memory-item" data-memory-id="${memory.id}">
-      <div><strong>${memory.fact || memory.content || "Untitled memory"}</strong><span>${memory.service || "global"} · ${memory.status} · confidence ${Number(memory.confidence || 0).toFixed(2)}</span><small class="review-note ${review.tone}">${review.label}${review.reason ? ` · ${review.reason}` : ""}</small></div>
+    <div class="memory-item" data-memory-id="${escapeHtml(memory.id)}">
+      <div><strong>${escapeHtml(memory.fact || memory.content || "Untitled memory")}</strong><span>${escapeHtml(memory.service || "global")} · ${escapeHtml(memory.status)} · confidence ${Number(memory.confidence || 0).toFixed(2)}</span><small class="review-note ${escapeHtml(review.tone)}">${escapeHtml(review.label)}${review.reason ? ` · ${escapeHtml(review.reason)}` : ""}</small></div>
       <div class="memory-actions">
         ${memory.status === "candidate" ? `<button data-memory-action="verified">Verify</button>` : ""}
         ${memory.status === "verified" ? `<button data-memory-action="approved">Approve</button>` : ""}
@@ -184,14 +184,14 @@ function renderMemoryAssessment() {
   const assessment = state.memoryAssessment;
   if (!assessment) { container.innerHTML = ""; return; }
   if (assessment.error) {
-    container.innerHTML = `<div class="memory-assessment-error">${assessment.error}</div>`;
+    container.innerHTML = `<div class="memory-assessment-error">${escapeHtml(assessment.error)}</div>`;
     return;
   }
   const conflicts = assessment.conflicts || [];
   const conflictText = conflicts.length
     ? conflicts.map((item) => item.content || item.value || item.fact || "Contradictory fact").join(" · ")
     : "None detected";
-  container.innerHTML = `<div class="memory-assessment-result"><div><span class="assessment-label">${assessment.service} · decision</span><strong>${assessment.decision || "abstain"}</strong><span class="assessment-reason">${assessment.reason || "No reason provided"}</span></div><div><span class="assessment-label">conflicts</span><span class="assessment-conflicts">${conflictText}</span></div></div>`;
+  container.innerHTML = `<div class="memory-assessment-result"><div><span class="assessment-label">${escapeHtml(assessment.service)} · decision</span><strong>${escapeHtml(assessment.decision || "abstain")}</strong><span class="assessment-reason">${escapeHtml(assessment.reason || "No reason provided")}</span></div><div><span class="assessment-label">conflicts</span><span class="assessment-conflicts">${escapeHtml(conflictText)}</span></div></div>`;
 }
 
 async function assessMemoryConflicts() {
@@ -204,6 +204,7 @@ async function assessMemoryConflicts() {
     return;
   }
   const button = $("#assessMemories");
+  const requestId = ++state.memoryAssessmentRequest;
   button.disabled = true;
   try {
     const result = await apiJson("/api/memories/assess", {
@@ -211,14 +212,16 @@ async function assessMemoryConflicts() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ key: service })
     });
+    if (requestId !== state.memoryAssessmentRequest) return;
     state.memoryAssessment = { ...result, service };
     renderMemoryAssessment();
   } catch (_) {
+    if (requestId !== state.memoryAssessmentRequest) return;
     state.memoryAssessment = { error: "Conflict assessment failed. Check that the API is running and try again." };
     renderMemoryAssessment();
     showToast("Memory conflict assessment failed");
   } finally {
-    button.disabled = false;
+    if (requestId === state.memoryAssessmentRequest) button.disabled = false;
   }
 }
 
@@ -251,7 +254,7 @@ function renderKnowledge(results, query) {
   $("#knowledgeResults").innerHTML = results.map((item) => {
     const review = reviewSummary(item, "citation");
     const citation = item.citation || {};
-    return `<div class="knowledge-item"><div><strong>${item.title || item.id}</strong><span>${item.service || "global"} · score ${Number(item.score || 0).toFixed(2)}</span></div><p>${item.snippet || item.body || "Source available"}</p><small>${citation.source_type || item.source || "runbook"} · ${citation.version || item.version || "current"} · <b class="review-note ${review.tone}">${review.label}${review.reason ? ` · ${review.reason}` : ""}</b></small></div>`;
+    return `<div class="knowledge-item"><div><strong>${escapeHtml(item.title || item.id)}</strong><span>${escapeHtml(item.service || "global")} · score ${Number(item.score || 0).toFixed(2)}</span></div><p>${escapeHtml(item.snippet || item.body || "Source available")}</p><small>${escapeHtml(citation.source_type || item.source || "runbook")} · ${escapeHtml(citation.version || item.version || "current")} · <b class="review-note ${escapeHtml(review.tone)}">${escapeHtml(review.label)}${review.reason ? ` · ${escapeHtml(review.reason)}` : ""}</b></small></div>`;
   }).join("");
 }
 
