@@ -48,6 +48,8 @@ python memory_consumption_ablation.py
 python hidden_memory_consumption.py
 cd ..\rag
 python claim_adversarial_eval.py
+cd ..\memory
+python safety_replay.py
 ```
 
 The LangGraph command is optional and uses the isolated environment created by the capability gate.
@@ -78,6 +80,7 @@ The LangGraph command is optional and uses the isolated environment created by t
 | DeepSeek memory-consumption ablation | 8 held-out synthetic incidents × 3 contexts, 24 requests | root hit `1.0` for no-memory/B0/FastEmbed; memory citation `0 -> 1.0`; unsupported citation `0.6667 -> 0.5000/0.5208`; stale/deleted use `0`; p50 `2358/3512/2559ms`; observed cost about `$0.00674` off-peak | Safety and citation path work, but diagnosis gain is unproven because the fixture leaks root-cause terms; repeat with hidden root detail and contradictory memories |
 | Hidden DeepSeek memory consumption | 8 known + 2 unknown incidents × 3 contexts, 30 requests | no-memory known root hit `0`; B0 hit `1.0` but stale/deleted use `0.10`; FastEmbed filtered hit `0.875`, stale/deleted use `0`; unknown abstention `0.5` for both memory arms; p50 `3235/4262/3188ms`; cost about `$0.00910` off-peak | Keep lifecycle gate mandatory; memory can reveal hidden causes, but B0 leakage and unknown-case behavior block promotion |
 | B0 contradiction safety gate | 2 offline cases with contemporaneous conflicting values | ambiguous conflict abstains; authoritative source priority resolves lower-confidence rival; 2 tests pass | Keep as an opt-in safety layer; exact-key and caller-supplied priorities are not semantic contradiction detection |
+| B0 safety-gate replay | 100 deterministic cases covering single facts, conflicts, source priority, low confidence, tombstones, and OOD keys | decision accuracy `1.0`; raw B0 selected all 25 ambiguous conflicts; safety gate selected `0`; stale/tombstoned use `0` | Product-facing gate preserves abstention and lifecycle safety; semantic contradiction and calibration remain unproven |
 | Bounded RSI | 28 traces: train/dev/hidden; proposal→replay→promotion with immutable model/tool/permission/evaluator gates | good proposal promoted; unsafe shortcut rolled back; tool-schema mutation rejected; 3 tests pass | Keep as a control-plane experiment only; real model traces and held-out incidents are required before policy promotion |
 | Real embedding | live direct install of `fastembed==0.9.1`, `BAAI/bge-small-en-v1.5` (384d, ~67.2MB cache) on fixed 30-document/60-query corpus | A0-RRF+fastembed Recall@5 `1.0000`; MRR `0.8167`; citation precision `0.2`; root hit@1 `0.6333`; p50 `112.8ms`, p95 `198.6ms` | Real semantic arm works through direct access; keep TF-IDF as offline fallback and accept the latency tradeoff only when quality gates require it |
 | Noisy/versioned embedding gate | 70 docs / 80 queries with current, superseded, irrelevant, paraphrase, stale-trap, and OOD cases | filtered TF-IDF: Recall/MRR/root-hit `1.0/1.0/1.0`, stale/OOD FP `0/0`, p50/p95 `0.17/0.18ms`; filtered FastEmbed: `1.0/0.9417/0.8833`, stale/OOD FP `0/0`, p50/p95 `14.96/35.35ms`; unfiltered FastEmbed stale/OOD FP `1.0/1.0` | Keep metadata/version/status/abstention gates mandatory; TF-IDF remains default and FastEmbed stays opt-in |

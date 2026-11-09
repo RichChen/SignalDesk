@@ -94,6 +94,8 @@ They show why RAG remains a first-class path, while a free-form LLM verifier
 alone is not sufficient for citation entailment or stale-version filtering.
 The memory safety gate is documented in
 [`experiments/memory/SAFETY_GATE_RESULTS.md`](experiments/memory/SAFETY_GATE_RESULTS.md).
+Its 100-case offline productization replay is documented in
+[`experiments/memory/SAFETY_REPLAY_RESULTS.md`](experiments/memory/SAFETY_REPLAY_RESULTS.md).
 
 ## Product roadmap
 

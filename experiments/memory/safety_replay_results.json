@@ -1,0 +1,38 @@
+{
+  "cases": 100,
+  "selected": 45,
+  "abstained": 55,
+  "decision_accuracy": 1.0,
+  "baseline_ambiguous_conflict_selections": 25,
+  "safety_gate_stale_or_deleted_use": 0,
+  "by_kind": {
+    "single": {
+      "count": 25,
+      "correct": 25
+    },
+    "ambiguous_conflict": {
+      "count": 25,
+      "correct": 25
+    },
+    "priority_conflict": {
+      "count": 20,
+      "correct": 20
+    },
+    "low_confidence": {
+      "count": 10,
+      "correct": 10
+    },
+    "tombstone": {
+      "count": 10,
+      "correct": 10
+    },
+    "ood": {
+      "count": 10,
+      "correct": 10
+    }
+  },
+  "notes": [
+    "Synthetic exact-key replay; it measures the gate contract, not semantic contradiction detection.",
+    "B0 remains unchanged and is used only to show the unsafe latest-value baseline on conflicts."
+  ]
+}
