@@ -27,6 +27,22 @@ shows that character TF-IDF can recover controlled paraphrases but can resurrect
 deleted or OOD facts without lifecycle and abstention filters; B0 remains the
 authoritative memory layer.
 
+## Product-facing memory review
+
+The opt-in `POST /api/memories/assess` endpoint exposes the deterministic
+contradiction gate without changing the default lifecycle. It maps persisted
+memory rows to a service key, filters lifecycle-ineligible and low-confidence
+records, and returns `selected` or `abstain` with a reason and conflicting
+records. The Dashboard renders these review states alongside knowledge citation
+states so an operator can see why a memory or source was accepted, rejected, or
+held for review.
+
+The 100-case replay in
+`experiments/memory/SAFETY_REPLAY_RESULTS.md` shows the gate selecting zero of
+25 ambiguous conflicts and admitting zero tombstoned facts. This is a product
+contract check for exact keys; it is not semantic contradiction detection or
+confidence calibration.
+
 ## Optional local embeddings
 
 The application exposes a small `EmbeddingProvider` interface. The default `_TfidfFallback` is dependency-free and reports `fallback: true` in every search result. Local neural providers are opt-in:
