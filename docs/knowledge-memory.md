@@ -37,6 +37,12 @@ records. The Dashboard renders these review states alongside knowledge citation
 states so an operator can see why a memory or source was accepted, rejected, or
 held for review.
 
+Every investigation now records a `memory_review` timeline event before
+synthesis. The event carries the decision, reason, selected memory ID, and
+conflict count. The review is intentionally audit-only until semantic memory
+quality is strong enough to justify putting memory directly into the model
+context.
+
 The 100-case replay in
 `experiments/memory/SAFETY_REPLAY_RESULTS.md` shows the gate selecting zero of
 25 ambiguous conflicts and admitting zero tombstoned facts. This is a product
