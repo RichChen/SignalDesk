@@ -101,16 +101,19 @@ function renderMemories() {
     $("#memoryList").innerHTML = `<div class="empty-state">${state.api ? "No pending memory candidates." : "Memory review appears when the API is running."}</div>`;
     return;
   }
-  $("#memoryList").innerHTML = state.memories.slice(0, 6).map((memory) => `
+  $("#memoryList").innerHTML = state.memories.slice(0, 6).map((memory) => {
+    const review = reviewSummary(memory, "memory");
+    return `
     <div class="memory-item" data-memory-id="${memory.id}">
-      <div><strong>${memory.fact}</strong><span>${memory.service || "global"} · ${memory.status} · confidence ${Number(memory.confidence || 0).toFixed(2)}</span></div>
+      <div><strong>${memory.fact || memory.content || "Untitled memory"}</strong><span>${memory.service || "global"} · ${memory.status} · confidence ${Number(memory.confidence || 0).toFixed(2)}</span><small class="review-note ${review.tone}">${review.label}${review.reason ? ` · ${review.reason}` : ""}</small></div>
       <div class="memory-actions">
         ${memory.status === "candidate" ? `<button data-memory-action="verified">Verify</button>` : ""}
         ${memory.status === "verified" ? `<button data-memory-action="approved">Approve</button>` : ""}
         ${memory.status === "approved" ? `<button data-memory-action="active">Activate</button>` : ""}
         ${memory.status === "active" ? `<button data-memory-action="tombstone">Tombstone</button>` : ""}
       </div>
-    </div>`).join("");
+    </div>`;
+  }).join("");
   document.querySelectorAll("[data-memory-action]").forEach((button) => button.addEventListener("click", async () => {
     const row = button.closest("[data-memory-id]");
     try {
@@ -120,13 +123,37 @@ function renderMemories() {
   }));
 }
 
+function reviewSummary(item, kind) {
+  const citation = item.citation || {};
+  const rawDecision = item.decision || item.review_status || item.review_decision || citation.decision;
+  const rawReason = item.reason || item.review_reason || item.abstain_reason || citation.reason;
+  const status = String(item.status || citation.status || "").toLowerCase();
+  let decision = String(rawDecision || "").toLowerCase();
+  let reason = rawReason || "";
+  if (!decision) {
+    if (["active", "approved", "supported", "accepted"].includes(status)) decision = "accepted";
+    else if (["superseded", "tombstone", "rejected", "unknown"].includes(status)) decision = "rejected";
+    else decision = "abstain";
+  }
+  if (!reason) {
+    if (kind === "memory" && decision === "abstain") reason = "awaiting_promotion";
+    else if (status && decision === "rejected") reason = `status_${status}`;
+    else if (decision === "accepted") reason = "eligible_for_use";
+  }
+  const tone = decision === "accepted" ? "accepted" : decision === "rejected" ? "rejected" : "abstain";
+  return { label: decision, reason, tone };
+}
+
 function renderKnowledge(results, query) {
   if (!results?.length) {
     $("#knowledgeResults").innerHTML = `<div class="empty-state">${query ? "No cited knowledge matches." : "Search the operational knowledge base to inspect cited chunks."}</div>`;
     return;
   }
-  $("#knowledgeResults").innerHTML = results.map((item) => `
-    <div class="knowledge-item"><div><strong>${item.title || item.id}</strong><span>${item.service || "global"} · score ${Number(item.score || 0).toFixed(2)}</span></div><p>${item.snippet || item.body || "Source available"}</p><small>${item.source || "runbook"} · ${item.version || "current"}</small></div>`).join("");
+  $("#knowledgeResults").innerHTML = results.map((item) => {
+    const review = reviewSummary(item, "citation");
+    const citation = item.citation || {};
+    return `<div class="knowledge-item"><div><strong>${item.title || item.id}</strong><span>${item.service || "global"} · score ${Number(item.score || 0).toFixed(2)}</span></div><p>${item.snippet || item.body || "Source available"}</p><small>${citation.source_type || item.source || "runbook"} · ${citation.version || item.version || "current"} · <b class="review-note ${review.tone}">${review.label}${review.reason ? ` · ${review.reason}` : ""}</b></small></div>`;
+  }).join("");
 }
 
 async function searchKnowledge() {
