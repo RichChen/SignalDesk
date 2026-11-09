@@ -47,3 +47,12 @@ button { color: inherit; cursor: pointer; }
 .toast { position:fixed; right:26px; bottom:25px; max-width:310px; padding:11px 14px; transform:translateY(18px); opacity:0; pointer-events:none; border:1px solid #405446; border-radius:7px; color:#dff5ce; background:#1a2c20; box-shadow:0 14px 35px #0006; font-size:11px; transition:.25s ease; }.toast.show { transform:none; opacity:1; }
 @media (max-width: 1050px) { .app-shell { grid-template-columns: 205px 1fr; }.main-content { padding-left:25px; padding-right:25px; }.metrics-grid { grid-template-columns: repeat(2,1fr); }.content-grid, .lower-grid, .ops-console { grid-template-columns:1fr; } }
 @media (max-width: 650px) { .app-shell { display:block; }.sidebar { display:none; }.main-content { padding:0 16px 18px; }.topbar { min-height:60px; }.sync-state { display:none; }.page-header { align-items:flex-start; flex-direction:column; padding-top:28px; }.metrics-grid { gap:8px; }.metric-card { min-height:120px; padding:14px; }.metric-value { font-size:23px; }.content-grid { gap:12px; }.panel { padding:16px; }.stage-list { grid-template-columns:repeat(2,1fr); row-gap:10px; }.footer { flex-wrap:wrap; gap:8px; }.footer-right { margin-left:0; width:100%; }.action-row { flex-wrap:wrap; }.action-row button { flex:1; }.timeline-panel, .runbook-panel { min-height:0; } }
+.memory-header-actions { display:flex; align-items:center; gap:7px; }
+.secondary-button.compact { padding:6px 8px; font-size:9px; }
+.secondary-button.compact span { color:var(--muted); margin-left:3px; }
+.memory-assessment { margin-top:12px; }
+.memory-assessment-result { display:grid; gap:8px; padding:10px; border:1px solid #334639; border-radius:7px; background:#14221c; }
+.memory-assessment-result strong { display:block; color:var(--lime); font:12px var(--mono); text-transform:uppercase; }
+.assessment-label { display:block; color:var(--muted-2); font:9px var(--mono); text-transform:uppercase; }
+.assessment-reason, .assessment-conflicts { display:block; color:#a9bbc1; margin-top:3px; font-size:10px; }
+.memory-assessment-error { padding:9px 10px; border:1px solid #55363a; border-radius:7px; color:#ff9e95; background:#281a20; font-size:10px; }

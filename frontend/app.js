@@ -6,7 +6,7 @@ const fallback = {
   ]
 };
 
-let state = { incidents: [], selected: 0, memories: [], knowledge: [], specialist: null, api: true };
+let state = { incidents: [], selected: 0, memories: [], knowledge: [], specialist: null, memoryAssessment: null, api: true };
 const $ = (selector) => document.querySelector(selector);
 
 async function apiJson(url, options = {}) {
@@ -71,7 +71,7 @@ function renderIncidents() {
       <div><strong class="incident-title">${incident.title}</strong><span class="incident-id">${incident.id} · ${incident.service}</span></div>
       <div class="incident-right"><span class="incident-status ${incident.status}"><span>●</span>${incident.status}</span><span class="incident-time">${incident.age} ago</span></div>
     </article>`).join("");
-  document.querySelectorAll(".incident-row").forEach((row) => row.addEventListener("click", () => { state.selected = Number(row.dataset.index); state.specialist = null; render(); }));
+  document.querySelectorAll(".incident-row").forEach((row) => row.addEventListener("click", () => { state.selected = Number(row.dataset.index); state.specialist = null; state.memoryAssessment = null; render(); }));
 }
 
 function renderInvestigation(incident) {
@@ -97,6 +97,7 @@ function renderInvestigation(incident) {
 function renderMemories() {
   const active = state.memories.filter((memory) => memory.status === "active").length;
   $("#memoryCount").textContent = `${active} active`;
+  renderMemoryAssessment();
   if (!state.memories.length) {
     $("#memoryList").innerHTML = `<div class="empty-state">${state.api ? "No pending memory candidates." : "Memory review appears when the API is running."}</div>`;
     return;
@@ -121,6 +122,49 @@ function renderMemories() {
       await loadMemories(); renderMemories(); showToast(`Memory moved to ${button.dataset.memoryAction}`);
     } catch (_) { showToast("Memory transition needs the running API"); }
   }));
+}
+
+function renderMemoryAssessment() {
+  const container = $("#memoryAssessment");
+  const assessment = state.memoryAssessment;
+  if (!assessment) { container.innerHTML = ""; return; }
+  if (assessment.error) {
+    container.innerHTML = `<div class="memory-assessment-error">${assessment.error}</div>`;
+    return;
+  }
+  const conflicts = assessment.conflicts || [];
+  const conflictText = conflicts.length
+    ? conflicts.map((item) => item.content || item.value || item.fact || "Contradictory fact").join(" · ")
+    : "None detected";
+  container.innerHTML = `<div class="memory-assessment-result"><div><span class="assessment-label">${assessment.service} · decision</span><strong>${assessment.decision || "abstain"}</strong><span class="assessment-reason">${assessment.reason || "No reason provided"}</span></div><div><span class="assessment-label">conflicts</span><span class="assessment-conflicts">${conflictText}</span></div></div>`;
+}
+
+async function assessMemoryConflicts() {
+  const incident = state.incidents[state.selected];
+  const service = incident?.service || state.memories.find((memory) => memory.service)?.service;
+  if (!service) {
+    state.memoryAssessment = { error: "Choose an incident or load a service-scoped memory first." };
+    renderMemoryAssessment();
+    showToast("Memory assessment needs a service");
+    return;
+  }
+  const button = $("#assessMemories");
+  button.disabled = true;
+  try {
+    const result = await apiJson("/api/memories/assess", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ key: service })
+    });
+    state.memoryAssessment = { ...result, service };
+    renderMemoryAssessment();
+  } catch (_) {
+    state.memoryAssessment = { error: "Conflict assessment failed. Check that the API is running and try again." };
+    renderMemoryAssessment();
+    showToast("Memory conflict assessment failed");
+  } finally {
+    button.disabled = false;
+  }
 }
 
 function reviewSummary(item, kind) {
@@ -199,6 +243,7 @@ $("#approveButton").addEventListener("click", async () => {
 $("#draftButton").addEventListener("click", () => showToast("Incident update drafted with 3 cited signals"));
 $("#knowledgeSearch").addEventListener("click", searchKnowledge);
 $("#knowledgeQuery").addEventListener("keydown", (event) => { if (event.key === "Enter") searchKnowledge(); });
+$("#assessMemories").addEventListener("click", assessMemoryConflicts);
 $("#specialistButton").addEventListener("click", async () => {
   const incident = state.incidents[state.selected];
   if (!incident || !state.api) { showToast("Specialist investigation needs the running API"); return; }

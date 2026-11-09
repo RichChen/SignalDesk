@@ -84,7 +84,8 @@
             <div class="console-results" id="knowledgeResults"><div class="empty-state">Search the operational knowledge base to inspect cited chunks.</div></div>
           </article>
           <article class="panel memory-panel">
-            <div class="panel-header"><div><h2>Memory review</h2><p>Only approved facts affect future runs</p></div><span class="match-badge" id="memoryCount">0 active</span></div>
+            <div class="panel-header"><div><h2>Memory review</h2><p>Only approved facts affect future runs</p></div><div class="memory-header-actions"><span class="match-badge" id="memoryCount">0 active</span><button class="secondary-button compact" id="assessMemories" type="button">Assess conflicts <span>审查冲突</span></button></div></div>
+            <div class="memory-assessment" id="memoryAssessment" aria-live="polite"></div>
             <div class="memory-list" id="memoryList"><div class="empty-state">No pending memory candidates.</div></div>
           </article>
         </section>
@@ -96,3 +97,6 @@
     <script src="app.js"></script>
   </body>
 </html>
+
+
+
