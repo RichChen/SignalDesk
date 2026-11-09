@@ -15,6 +15,7 @@ from .config import settings
 from .agentops import ingest_agent_trace
 from .db import Database
 from .demo import seed_demo
+from .evidence_review import EvidenceReviewService
 from .investigator import InvestigationEngine
 from .model_provider import provider_from_settings
 from .memory import MemoryService
@@ -32,6 +33,7 @@ workflow_adapter = build_workflow_adapter(settings, engine)
 knowledge = A0RRFKnowledgeRetriever(db)
 memories = MemoryService(db)
 specialists = MultiSpecialistService(db)
+evidence_reviews = EvidenceReviewService(db)
 
 app = FastAPI(title="SignalDesk", version="0.1.0", description="Evidence-first incident response copilot")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
@@ -179,6 +181,17 @@ def get_incident(incident_id: str) -> dict[str, Any]:
     incident["evidence"] = db.list_evidence(incident_id)
     incident["actions"] = db.list_actions(incident_id)
     return incident
+
+
+@app.get("/api/incidents/{incident_id}/evidence/review")
+def review_evidence(incident_id: str, run_id: str | None = None) -> dict[str, Any]:
+    if not db.get_incident(incident_id):
+        raise HTTPException(404, "incident not found")
+    if run_id:
+        run = db.get_run(run_id)
+        if not run or run["incident_id"] != incident_id:
+            raise HTTPException(404, "run not found")
+    return evidence_reviews.review(incident_id, run_id)
 
 
 @app.get("/api/incidents/{incident_id}/evidence/verify")
