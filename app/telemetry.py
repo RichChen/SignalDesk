@@ -1,7 +1,8 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any
+from collections.abc import Iterable, Sequence
+from typing import Any, Protocol
 
 
 @dataclass(frozen=True)
@@ -11,6 +12,45 @@ class TelemetryObservation:
     detail: str
     confidence: float
     metadata: dict[str, Any]
+
+
+class TelemetryConnector(Protocol):
+    """Read-only connector contract for external telemetry providers.
+
+    Implementations may wrap Prometheus, Loki, a deployment API, or a local
+    fixture.  The contract intentionally has one operation and no mutation
+    methods, so callers can inject connectors without granting write access.
+    """
+
+    name: str
+
+    def inspect(self, incident: dict[str, Any]) -> Sequence[TelemetryObservation]:
+        """Return observations for an incident without changing provider state."""
+
+
+class ReadOnlyTelemetry:
+    """Compose injected read-only connectors and attach auditable provenance."""
+
+    def __init__(self, connectors: Iterable[TelemetryConnector]):
+        self.connectors = tuple(connectors)
+
+    def inspect(self, incident: dict[str, Any]) -> list[TelemetryObservation]:
+        observations: list[TelemetryObservation] = []
+        for connector in self.connectors:
+            connector_name = getattr(connector, "name", connector.__class__.__name__)
+            for observation in connector.inspect(incident):
+                metadata = dict(observation.metadata)
+                metadata.update({"connector": connector_name, "access": "read-only"})
+                observations.append(
+                    TelemetryObservation(
+                        source=observation.source,
+                        claim=observation.claim,
+                        detail=observation.detail,
+                        confidence=observation.confidence,
+                        metadata=metadata,
+                    )
+                )
+        return observations
 
 
 class DemoTelemetry:

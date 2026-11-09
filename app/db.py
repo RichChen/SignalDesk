@@ -73,7 +73,8 @@ class Database:
                     confidence REAL NOT NULL,
                     hash TEXT NOT NULL,
                     previous_hash TEXT NOT NULL,
-                    created_at TEXT NOT NULL
+                    created_at TEXT NOT NULL,
+                    metadata_json TEXT NOT NULL DEFAULT '{}'
                 );
                 CREATE TABLE IF NOT EXISTS actions (
                     id TEXT PRIMARY KEY,
@@ -140,6 +141,9 @@ class Database:
             ):
                 if name not in columns:
                     conn.execute(f"ALTER TABLE runbooks ADD COLUMN {name} {definition}")
+            evidence_columns = {row[1] for row in conn.execute("PRAGMA table_info(evidence)").fetchall()}
+            if "metadata_json" not in evidence_columns:
+                conn.execute("ALTER TABLE evidence ADD COLUMN metadata_json TEXT NOT NULL DEFAULT '{}'")
 
     @staticmethod
     def _json(value: Any) -> str:
@@ -315,9 +319,9 @@ class Database:
     def add_evidence(self, evidence: dict[str, Any]) -> dict[str, Any]:
         with self._lock, self.connect() as conn:
             cursor = conn.execute(
-                """INSERT INTO evidence (incident_id,run_id,source,claim,detail,confidence,hash,previous_hash,created_at)
-                VALUES (?,?,?,?,?,?,?,?,?)""",
-                (evidence["incident_id"], evidence.get("run_id"), evidence["source"], evidence["claim"], evidence["detail"], evidence["confidence"], evidence["hash"], evidence["previous_hash"], evidence["created_at"]),
+                """INSERT INTO evidence (incident_id,run_id,source,claim,detail,confidence,hash,previous_hash,created_at,metadata_json)
+                VALUES (?,?,?,?,?,?,?,?,?,?)""",
+                (evidence["incident_id"], evidence.get("run_id"), evidence["source"], evidence["claim"], evidence["detail"], evidence["confidence"], evidence["hash"], evidence["previous_hash"], evidence["created_at"], json.dumps(evidence.get("metadata", {}), ensure_ascii=False, sort_keys=True)),
             )
             evidence = {**evidence, "id": cursor.lastrowid}
         return evidence
@@ -331,7 +335,10 @@ class Database:
         query += " ORDER BY id"
         with self._lock, self.connect() as conn:
             rows = conn.execute(query, params).fetchall()
-        return [dict(row) for row in rows]
+        items = [dict(row) for row in rows]
+        for item in items:
+            item["metadata"] = json.loads(item.pop("metadata_json", "{}"))
+        return items
 
     def verify_evidence_chain(self, incident_id: str) -> dict[str, Any]:
         chain = self.list_evidence(incident_id)

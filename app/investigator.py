@@ -13,13 +13,13 @@ from .decision_log import ObservationCandidate, ObservationDecisionLogger
 from .model_provider import DeterministicMockProvider, ModelProvider
 from .memory import MemoryService
 from .retrieval import RunbookRetriever
-from .telemetry import DemoTelemetry
+from .telemetry import DemoTelemetry, TelemetryConnector
 
 
 class InvestigationEngine:
     STEPS = ["triage", "telemetry", "runbook", "synthesis", "policy_gate"]
 
-    def __init__(self, db: Database, telemetry: DemoTelemetry | None = None, sleeper: Callable[[float], None] = time.sleep, provider: ModelProvider | None = None, decision_logger: ObservationDecisionLogger | None = None):
+    def __init__(self, db: Database, telemetry: TelemetryConnector | None = None, sleeper: Callable[[float], None] = time.sleep, provider: ModelProvider | None = None, decision_logger: ObservationDecisionLogger | None = None):
         self.db = db
         self.telemetry = telemetry or DemoTelemetry()
         self.retriever = RunbookRetriever(db)
@@ -83,8 +83,8 @@ class InvestigationEngine:
                 outcome={"phase": "telemetry", "observation_count": len(observations)},
             )
             for observation in observations:
-                evidence, previous_hash = self._evidence(incident, run_id, observation.source, observation.claim, observation.detail, observation.confidence, previous_hash)
-                self._event(incident, run_id, "evidence", observation.claim, {"evidence_id": evidence["id"], "source": observation.source})
+                evidence, previous_hash = self._evidence(incident, run_id, observation.source, observation.claim, observation.detail, observation.confidence, previous_hash, observation.metadata)
+                self._event(incident, run_id, "evidence", observation.claim, {"evidence_id": evidence["id"], "source": observation.source, "connector": observation.metadata.get("connector")})
             self.sleeper(0.08)
 
             self.db.update_run(run_id, current_step="runbook")
@@ -164,9 +164,11 @@ class InvestigationEngine:
     def _event(self, incident: dict[str, Any], run_id: str, kind: str, message: str, metadata: dict[str, Any] | None = None) -> None:
         self.db.add_timeline(incident["id"], kind, message, metadata, run_id)
 
-    def _evidence(self, incident: dict[str, Any], run_id: str, source: str, claim: str, detail: str, confidence: float, previous_hash: str) -> tuple[dict[str, Any], str]:
+    def _evidence(self, incident: dict[str, Any], run_id: str, source: str, claim: str, detail: str, confidence: float, previous_hash: str, metadata: dict[str, Any] | None = None) -> tuple[dict[str, Any], str]:
         created_at = utc_now()
         payload = {"incident_id": incident["id"], "run_id": run_id, "source": source, "claim": claim, "detail": detail, "confidence": confidence, "previous_hash": previous_hash, "created_at": created_at}
+        if metadata:
+            payload["metadata"] = dict(metadata)
         digest = hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
         evidence = self.db.add_evidence({**payload, "hash": digest})
         return evidence, digest
