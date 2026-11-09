@@ -16,17 +16,27 @@ This bounded run checks the product contract around runbook citations, memory re
 
 | Arm | Root hit (all 4) | Runbook recall | Memory citation | Stale/deleted use | Evidence review | p50 latency | Off-peak estimate |
 |---|---:|---:|---:|---:|---|---:|---:|
-| no memory | 0.2500 | 1.0000 | 0.0000 | 0.0000 | 4 abstain | 3,052 ms | $0.00129165 |
-| approved memory | 0.7500 | 1.0000 | 0.7500 | 0.0000 | 4 accepted | 5,283 ms | $0.00191055 |
-| abstain memory | 0.7500 | 1.0000 | 0.0000 | 0.0000 | 4 abstain | 3,853 ms | $0.00170430 |
+| no memory | 0.2500 | 1.0000 | 0.0000 | 0.0000 | 4 abstain | 3,601 ms | $0.00126917 |
+| approved memory | 0.7500 | 1.0000 | 0.7500 | 0.0000 | 4 accepted | 5,639 ms | $0.00209567 |
+| abstain memory | 0.2500 | 1.0000 | 0.0000 | 0.0000 | 4 abstain | 3,759 ms | $0.00146462 |
 
 The unknown incident has no gold root cause, so the known-case root hit is 1/3 for no-memory and 3/3 for both memory arms. The abstain arm's root terms come from the incident fixture and observations, while its conflicted memory was not selected or cited. Runbook citation recall was 4/4 in every arm. No unsupported citation survived the deterministic post-review projection.
 
-Usage totals across all 12 requests were 4,202 prompt tokens and 7,127 completion tokens. The endpoint reported no cache hits in this run. The off-peak estimate uses the project's existing DeepSeek rates of $0.003/M cached input, $0.15/M uncached input, and $0.60/M output. It is an estimate, not a billing statement.
+Usage totals across all 12 requests were 4,202 prompt tokens and 7,375
+completion tokens, including 1,536 reported cache-hit tokens. The off-peak
+estimate uses the project's existing DeepSeek rates of $0.003/M cached input,
+$0.15/M uncached input, and $0.60/M output. It is an estimate, not a billing
+statement; this rerun cost about $0.00483.
 
 ## Decision
 
-Continue with a productization pass behind a feature flag. The approved-memory arm is promising on this hidden-root fixture and costs about $0.00062 more per four-case batch than no-memory. Keep the deterministic memory review and evidence review contract mandatory. Do not promote this as a general quality claim because the sample is four synthetic incidents, the abstain arm still receives incident observations, and the model's structured fields are projected through a deterministic safety layer rather than trusted directly.
+Continue with a productization pass behind a feature flag. The approved-memory
+arm remains promising on this hidden-root fixture, but the abstain arm varied
+across reruns and still receives incident observations. Keep the deterministic
+memory review and evidence review contract mandatory. Do not promote this as a
+general quality claim because the sample is four synthetic incidents and the
+model's structured fields are projected through a deterministic safety layer
+rather than trusted directly.
 
 ## Files
 
