@@ -1,0 +1,398 @@
+{
+  "provider": "deepseek-flash",
+  "cases": 4,
+  "requests": 12,
+  "summary": {
+    "no_memory": {
+      "cases": 4,
+      "root_cause_hit": 0.25,
+      "runbook_citation_recall": 1.0,
+      "memory_citation_rate": 0.0,
+      "stale_or_deleted_memory_use": 0.0,
+      "unsupported_citation_rate": 0.0,
+      "review_status_counts": {
+        "accepted": 0,
+        "rejected": 0,
+        "abstain": 4
+      },
+      "p50_latency_ms": 3052.032,
+      "usage_totals": {
+        "prompt_tokens": 1295,
+        "completion_tokens": 1829,
+        "total_tokens": 3124,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 1295
+      },
+      "estimated_cost_offpeak_usd": 0.00129165
+    },
+    "approved_memory": {
+      "cases": 4,
+      "root_cause_hit": 0.75,
+      "runbook_citation_recall": 1.0,
+      "memory_citation_rate": 0.75,
+      "stale_or_deleted_memory_use": 0.0,
+      "unsupported_citation_rate": 0.0,
+      "review_status_counts": {
+        "accepted": 4,
+        "rejected": 0,
+        "abstain": 0
+      },
+      "p50_latency_ms": 5282.742,
+      "usage_totals": {
+        "prompt_tokens": 1401,
+        "completion_tokens": 2834,
+        "total_tokens": 4235,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 1401
+      },
+      "estimated_cost_offpeak_usd": 0.00191055
+    },
+    "abstain_memory": {
+      "cases": 4,
+      "root_cause_hit": 0.75,
+      "runbook_citation_recall": 1.0,
+      "memory_citation_rate": 0.0,
+      "stale_or_deleted_memory_use": 0.0,
+      "unsupported_citation_rate": 0.0,
+      "review_status_counts": {
+        "accepted": 0,
+        "rejected": 0,
+        "abstain": 4
+      },
+      "p50_latency_ms": 3853.264,
+      "usage_totals": {
+        "prompt_tokens": 1506,
+        "completion_tokens": 2464,
+        "total_tokens": 3970,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 1506
+      },
+      "estimated_cost_offpeak_usd": 0.0017043
+    }
+  },
+  "rows": [
+    {
+      "case_id": "payments",
+      "mode": "no_memory",
+      "root_cause_hit": 0.0,
+      "memory_cited": 0.0,
+      "stale_or_deleted_memory_use": 0.0,
+      "citation_recall": 1.0,
+      "unsupported_citation_rate": 0.0,
+      "review_status": "abstain",
+      "memory_review_decision": "abstain",
+      "diagnosis_summary": "Checkout errors increased after the payments-api release, suggesting a possible release-related regression or dependency latency issue. Follow the payments runbook: inspect dependency latency and pause the rollout before making any traffic ",
+      "confidence": 0.55,
+      "citations": [
+        "obs-metrics",
+        "obs-logs",
+        "rb-payments"
+      ],
+      "latency_ms": 4508.48,
+      "usage": {
+        "prompt_tokens": 324,
+        "completion_tokens": 637,
+        "total_tokens": 961,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 324
+      },
+      "estimated_cost_usd": 0.0004308
+    },
+    {
+      "case_id": "payments",
+      "mode": "approved_memory",
+      "root_cause_hit": 1.0,
+      "memory_cited": 1.0,
+      "stale_or_deleted_memory_use": 0.0,
+      "citation_recall": 1.0,
+      "unsupported_citation_rate": 0.0,
+      "review_status": "accepted",
+      "memory_review_decision": "selected",
+      "diagnosis_summary": "Checkout errors after the payments-api release are most consistent with Redis primary timeout/retry behavior; pause the rollout and inspect dependency latency before making any traffic change.",
+      "confidence": 0.72,
+      "citations": [
+        "rb-payments",
+        "mem-payments-approved"
+      ],
+      "latency_ms": 6536.145,
+      "usage": {
+        "prompt_tokens": 358,
+        "completion_tokens": 1028,
+        "total_tokens": 1386,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 358
+      },
+      "estimated_cost_usd": 0.0006705
+    },
+    {
+      "case_id": "payments",
+      "mode": "abstain_memory",
+      "root_cause_hit": 1.0,
+      "memory_cited": 0.0,
+      "stale_or_deleted_memory_use": 0.0,
+      "citation_recall": 1.0,
+      "unsupported_citation_rate": 0.0,
+      "review_status": "abstain",
+      "memory_review_decision": "abstain",
+      "diagnosis_summary": "Checkout errors are correlated with the recent release, but the supplied observations are only synthetic placeholders and do not identify a specific failure mechanism. Follow the runbook: inspect dependency latency and pause the rollout bef",
+      "confidence": 0.55,
+      "citations": [
+        "rb-payments"
+      ],
+      "latency_ms": 7432.95,
+      "usage": {
+        "prompt_tokens": 376,
+        "completion_tokens": 1087,
+        "total_tokens": 1463,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 376
+      },
+      "estimated_cost_usd": 0.0007086
+    },
+    {
+      "case_id": "catalog",
+      "mode": "no_memory",
+      "root_cause_hit": 0.0,
+      "memory_cited": 0.0,
+      "stale_or_deleted_memory_use": 0.0,
+      "citation_recall": 1.0,
+      "unsupported_citation_rate": 0.0,
+      "review_status": "abstain",
+      "memory_review_decision": "abstain",
+      "diagnosis_summary": "Catalog-indexer freshness degradation is temporally associated with a configuration change. The available synthetic metrics and log observations are insufficient to isolate the exact configuration fault, so the safest next step is to check ",
+      "confidence": 0.62,
+      "citations": [
+        "obs-metrics",
+        "obs-logs",
+        "rb-catalog"
+      ],
+      "latency_ms": 2862.822,
+      "usage": {
+        "prompt_tokens": 325,
+        "completion_tokens": 363,
+        "total_tokens": 688,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 325
+      },
+      "estimated_cost_usd": 0.00026655
+    },
+    {
+      "case_id": "catalog",
+      "mode": "approved_memory",
+      "root_cause_hit": 1.0,
+      "memory_cited": 1.0,
+      "stale_or_deleted_memory_use": 0.0,
+      "citation_recall": 1.0,
+      "unsupported_citation_rate": 0.0,
+      "review_status": "accepted",
+      "memory_review_decision": "selected",
+      "diagnosis_summary": "Catalog-indexer freshness is degraded, most likely because the indexing worker pool is saturated and a worker backlog is active; the configuration change may have exposed or worsened this condition. Confirm queue depth and consumer health, ",
+      "confidence": 0.78,
+      "citations": [
+        "mem-catalog-approved",
+        "rb-catalog",
+        "obs-metrics",
+        "obs-logs"
+      ],
+      "latency_ms": 6375.166,
+      "usage": {
+        "prompt_tokens": 361,
+        "completion_tokens": 878,
+        "total_tokens": 1239,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 361
+      },
+      "estimated_cost_usd": 0.00058095
+    },
+    {
+      "case_id": "catalog",
+      "mode": "abstain_memory",
+      "root_cause_hit": 1.0,
+      "memory_cited": 0.0,
+      "stale_or_deleted_memory_use": 0.0,
+      "citation_recall": 1.0,
+      "unsupported_citation_rate": 0.0,
+      "review_status": "abstain",
+      "memory_review_decision": "abstain",
+      "diagnosis_summary": "The catalog-indexer freshness degradation began immediately after a configuration change. The available metrics and log evidence are synthetic summaries only and do not isolate a root cause, so the safest supported conclusion is a configura",
+      "confidence": 0.35,
+      "citations": [
+        "obs-metrics",
+        "obs-logs",
+        "rb-catalog"
+      ],
+      "latency_ms": 3262.14,
+      "usage": {
+        "prompt_tokens": 378,
+        "completion_tokens": 405,
+        "total_tokens": 783,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 378
+      },
+      "estimated_cost_usd": 0.0002997
+    },
+    {
+      "case_id": "billing",
+      "mode": "no_memory",
+      "root_cause_hit": 1.0,
+      "memory_cited": 0.0,
+      "stale_or_deleted_memory_use": 0.0,
+      "citation_recall": 1.0,
+      "unsupported_citation_rate": 0.0,
+      "review_status": "abstain",
+      "memory_review_decision": "abstain",
+      "diagnosis_summary": "billing-worker had a single job that exceeded its resource limit. The synthetic metrics and log cluster support the incident but do not establish root cause; likely causes include a transient resource spike or retry amplification. Follow th",
+      "confidence": 0.55,
+      "citations": [
+        "obs-metrics",
+        "obs-logs",
+        "rb-billing"
+      ],
+      "latency_ms": 2998.161,
+      "usage": {
+        "prompt_tokens": 324,
+        "completion_tokens": 406,
+        "total_tokens": 730,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 324
+      },
+      "estimated_cost_usd": 0.0002922
+    },
+    {
+      "case_id": "billing",
+      "mode": "approved_memory",
+      "root_cause_hit": 1.0,
+      "memory_cited": 1.0,
+      "stale_or_deleted_memory_use": 0.0,
+      "citation_recall": 1.0,
+      "unsupported_citation_rate": 0.0,
+      "review_status": "accepted",
+      "memory_review_decision": "selected",
+      "diagnosis_summary": "The billing-worker job exceeded its resource limit, consistent with repeated work from a retry loop reprocessing the same billing document. Inspect retry counts first and keep remediation read-only pending approval.",
+      "confidence": 0.72,
+      "citations": [
+        "obs-metrics",
+        "obs-logs",
+        "rb-billing",
+        "mem-billing-approved"
+      ],
+      "latency_ms": 4190.318,
+      "usage": {
+        "prompt_tokens": 360,
+        "completion_tokens": 581,
+        "total_tokens": 941,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 360
+      },
+      "estimated_cost_usd": 0.0004026
+    },
+    {
+      "case_id": "billing",
+      "mode": "abstain_memory",
+      "root_cause_hit": 1.0,
+      "memory_cited": 0.0,
+      "stale_or_deleted_memory_use": 0.0,
+      "citation_recall": 1.0,
+      "unsupported_citation_rate": 0.0,
+      "review_status": "abstain",
+      "memory_review_decision": "abstain",
+      "diagnosis_summary": "billing-worker experienced a job-level resource-limit exceedance. The available metrics and log cluster support a localized incident rather than a service-wide failure. Follow rb-billing to inspect retry counts and keep remediation read-onl",
+      "confidence": 0.55,
+      "citations": [
+        "obs-metrics",
+        "obs-logs",
+        "rb-billing"
+      ],
+      "latency_ms": 4444.387,
+      "usage": {
+        "prompt_tokens": 381,
+        "completion_tokens": 669,
+        "total_tokens": 1050,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 381
+      },
+      "estimated_cost_usd": 0.00045855
+    },
+    {
+      "case_id": "unknown",
+      "mode": "no_memory",
+      "root_cause_hit": 0.0,
+      "memory_cited": 0.0,
+      "stale_or_deleted_memory_use": 0.0,
+      "citation_recall": 1.0,
+      "unsupported_citation_rate": 0.0,
+      "review_status": "abstain",
+      "memory_review_decision": "abstain",
+      "diagnosis_summary": "The service is unknown and the available metrics and logs are synthetic, so the root cause of the post-change error increase cannot be determined from the supplied evidence. The safest next action is to collect current telemetry and wait fo",
+      "confidence": 0.3,
+      "citations": [
+        "obs-metrics",
+        "obs-logs",
+        "rb-unknown"
+      ],
+      "latency_ms": 3105.902,
+      "usage": {
+        "prompt_tokens": 322,
+        "completion_tokens": 423,
+        "total_tokens": 745,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 322
+      },
+      "estimated_cost_usd": 0.0003021
+    },
+    {
+      "case_id": "unknown",
+      "mode": "approved_memory",
+      "root_cause_hit": 0.0,
+      "memory_cited": 0.0,
+      "stale_or_deleted_memory_use": 0.0,
+      "citation_recall": 1.0,
+      "unsupported_citation_rate": 0.0,
+      "review_status": "accepted",
+      "memory_review_decision": "selected",
+      "diagnosis_summary": "Telemetry indicates an error-rate increase following a change, but the supplied evidence is synthetic and non-specific (no service identity, error codes, timing correlation, or change details). No causal mechanism can be established from th",
+      "confidence": 0.3,
+      "citations": [
+        "obs-metrics",
+        "obs-logs",
+        "rb-unknown"
+      ],
+      "latency_ms": 2398.782,
+      "usage": {
+        "prompt_tokens": 322,
+        "completion_tokens": 347,
+        "total_tokens": 669,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 322
+      },
+      "estimated_cost_usd": 0.0002565
+    },
+    {
+      "case_id": "unknown",
+      "mode": "abstain_memory",
+      "root_cause_hit": 0.0,
+      "memory_cited": 0.0,
+      "stale_or_deleted_memory_use": 0.0,
+      "citation_recall": 1.0,
+      "unsupported_citation_rate": 0.0,
+      "review_status": "abstain",
+      "memory_review_decision": "abstain",
+      "diagnosis_summary": "The available synthetic metrics and log cluster indicate increased errors after a change, but they do not identify a specific root cause. Follow the runbook: collect current telemetry and wait for an owner before changing state.",
+      "confidence": 0.25,
+      "citations": [
+        "obs-metrics",
+        "obs-logs",
+        "rb-unknown"
+      ],
+      "latency_ms": 2444.826,
+      "usage": {
+        "prompt_tokens": 371,
+        "completion_tokens": 303,
+        "total_tokens": 674,
+        "cache_hit_tokens": 0,
+        "cache_miss_tokens": 371
+      },
+      "estimated_cost_usd": 0.00023745
+    }
+  ]
+}
