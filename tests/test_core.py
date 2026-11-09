@@ -3,6 +3,7 @@ from pathlib import Path
 from app.db import Database
 from app.demo import seed_demo
 from app.investigator import InvestigationEngine
+from app.memory import MemoryService
 
 
 def test_investigation_builds_hash_chained_evidence(tmp_path: Path):
@@ -42,4 +43,27 @@ def test_runbook_retrieval_prefers_matching_service(tmp_path: Path):
     from app.retrieval import RunbookRetriever
     results = RunbookRetriever(db).search("dependency timeout after rollout", "notification-api")
     assert results[0]["id"] == "rb-001"
+
+
+def test_investigation_records_opt_in_memory_review(tmp_path: Path):
+    db = Database(tmp_path / "memory-review.db")
+    seed_demo(db)
+    service = MemoryService(db)
+    record = service.create(
+        content="template-renderer p95 is the leading signal",
+        source_event="postmortem-001",
+        service="notification-api",
+        effective_at="2026-01-01T00:00:00Z",
+        confidence=0.9,
+    )
+    for status in ("verified", "approved", "active"):
+        service.transition(record["id"], status)
+    engine = InvestigationEngine(db, sleeper=lambda _: None)
+    run = {"id": "run-memory-review", "incident_id": "inc-001", "status": "QUEUED", "current_step": "queued", "started_at": "now"}
+    db.create_run(run)
+    engine.run(run["id"])
+    reviews = [item for item in db.list_timeline("inc-001", run["id"]) if item["kind"] == "memory_review"]
+    assert len(reviews) == 1
+    assert reviews[0]["metadata"]["decision"] == "selected"
+    assert reviews[0]["metadata"]["selected_memory_id"] == record["id"]
 

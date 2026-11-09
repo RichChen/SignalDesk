@@ -11,6 +11,7 @@ from .db import Database, utc_now
 from .citation_gate import sources_from_evidence, validate_citations
 from .decision_log import ObservationCandidate, ObservationDecisionLogger
 from .model_provider import DeterministicMockProvider, ModelProvider
+from .memory import MemoryService
 from .retrieval import RunbookRetriever
 from .telemetry import DemoTelemetry
 
@@ -25,6 +26,7 @@ class InvestigationEngine:
         self.sleeper = sleeper
         self.provider = provider or DeterministicMockProvider()
         self.decision_logger = decision_logger or ObservationDecisionLogger(db)
+        self.memory_service = MemoryService(db)
 
     def start(self, incident_id: str) -> dict[str, Any]:
         incident = self.db.get_incident(incident_id)
@@ -93,6 +95,19 @@ class InvestigationEngine:
                 book = runbooks[0]
                 evidence, previous_hash = self._evidence(incident, run_id, "runbook", "A matching runbook exists for this failure shape", book["title"], 0.86, previous_hash)
                 self._event(incident, run_id, "evidence", "Runbook matched", {"evidence_id": evidence["id"], "runbook_id": book["id"]})
+            memory_review = self.memory_service.assess_key(incident["service"])
+            self._event(
+                incident,
+                run_id,
+                "memory_review",
+                f"Memory review: {memory_review['decision']} ({memory_review['reason']}).",
+                {
+                    "decision": memory_review["decision"],
+                    "reason": memory_review["reason"],
+                    "selected_memory_id": (memory_review["selected"] or {}).get("id"),
+                    "conflict_count": len(memory_review["conflicts"]),
+                },
+            )
             self.sleeper(0.08)
 
             self.db.update_run(run_id, current_step="synthesis")
