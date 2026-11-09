@@ -16,6 +16,10 @@ class Settings:
     temporal_target: str = os.getenv("SIGNALDESK_TEMPORAL_TARGET", "127.0.0.1:7233")
     temporal_namespace: str = os.getenv("SIGNALDESK_TEMPORAL_NAMESPACE", "default")
     temporal_task_queue: str = os.getenv("SIGNALDESK_TEMPORAL_TASK_QUEUE", "signaldsk")
+    prometheus_url: str = os.getenv("SIGNALDESK_PROMETHEUS_URL", "")
+    prometheus_enabled: bool = os.getenv("SIGNALDESK_PROMETHEUS_ENABLED", "false").strip().lower() in {"1", "true", "yes", "on"}
+    prometheus_query: str = os.getenv("SIGNALDESK_PROMETHEUS_QUERY", "")
+    prometheus_timeout_seconds: float = float(os.getenv("SIGNALDESK_PROMETHEUS_TIMEOUT_SECONDS", "5"))
 
 
 settings = Settings()

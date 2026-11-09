@@ -1,6 +1,7 @@
 import httpx
 
-from app.telemetry_http import PrometheusJSONConnector
+from app.telemetry import DemoTelemetry, ReadOnlyTelemetry
+from app.telemetry_http import PrometheusJSONConnector, telemetry_from_settings
 
 
 def test_prometheus_connector_uses_deterministic_transport_and_provenance():
@@ -55,3 +56,28 @@ def test_prometheus_connector_is_offline_by_default():
     )
 
     assert connector.inspect({"service": "api"}) == []
+
+
+def test_settings_without_url_or_enable_keep_demo_telemetry_offline():
+    class Settings:
+        prometheus_url = ""
+        prometheus_enabled = True
+
+    telemetry = telemetry_from_settings(Settings())
+
+    assert isinstance(telemetry, DemoTelemetry)
+    assert telemetry.inspect({"service": "api"})
+
+
+def test_settings_require_explicit_enable_and_url_for_composition():
+    class Settings:
+        prometheus_url = "http://prometheus.test"
+        prometheus_enabled = True
+        prometheus_query = "up"
+        prometheus_timeout_seconds = 2
+
+    telemetry = telemetry_from_settings(Settings())
+
+    assert isinstance(telemetry, ReadOnlyTelemetry)
+    assert len(telemetry.connectors) == 2
+    assert telemetry.connectors[1].enabled is True

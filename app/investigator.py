@@ -13,15 +13,17 @@ from .decision_log import ObservationCandidate, ObservationDecisionLogger
 from .model_provider import DeterministicMockProvider, ModelProvider
 from .memory import MemoryService
 from .retrieval import RunbookRetriever
+from .config import settings as default_settings
 from .telemetry import DemoTelemetry, TelemetryConnector
+from .telemetry_http import telemetry_from_settings
 
 
 class InvestigationEngine:
     STEPS = ["triage", "telemetry", "runbook", "synthesis", "policy_gate"]
 
-    def __init__(self, db: Database, telemetry: TelemetryConnector | None = None, sleeper: Callable[[float], None] = time.sleep, provider: ModelProvider | None = None, decision_logger: ObservationDecisionLogger | None = None):
+    def __init__(self, db: Database, telemetry: TelemetryConnector | None = None, sleeper: Callable[[float], None] = time.sleep, provider: ModelProvider | None = None, decision_logger: ObservationDecisionLogger | None = None, settings: Any | None = None):
         self.db = db
-        self.telemetry = telemetry or DemoTelemetry()
+        self.telemetry = telemetry or telemetry_from_settings(settings or default_settings)
         self.retriever = RunbookRetriever(db)
         self.sleeper = sleeper
         self.provider = provider or DeterministicMockProvider()

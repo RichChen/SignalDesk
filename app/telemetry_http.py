@@ -14,7 +14,7 @@ from typing import Any
 
 import httpx
 
-from app.telemetry import TelemetryObservation
+from app.telemetry import DemoTelemetry, ReadOnlyTelemetry, TelemetryObservation, TelemetryConnector
 
 
 class PrometheusJSONConnector:
@@ -104,3 +104,24 @@ class PrometheusJSONConnector:
                 )
             )
         return observations
+
+
+def telemetry_from_settings(settings: Any) -> TelemetryConnector:
+    """Build the application telemetry boundary from runtime settings.
+
+    The deterministic demo remains the default. Prometheus is added only when
+    both a URL and an explicit enable flag are present.
+    """
+
+    base = DemoTelemetry()
+    url = (getattr(settings, "prometheus_url", "") or "").strip()
+    enabled = bool(getattr(settings, "prometheus_enabled", False))
+    if not (url and enabled):
+        return base
+    prometheus = PrometheusJSONConnector(
+        url,
+        query=getattr(settings, "prometheus_query", "") or None,
+        enabled=True,
+        timeout=float(getattr(settings, "prometheus_timeout_seconds", 5.0)),
+    )
+    return ReadOnlyTelemetry([base, prometheus])
