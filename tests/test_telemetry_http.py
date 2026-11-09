@@ -1,0 +1,57 @@
+import httpx
+
+from app.telemetry_http import PrometheusJSONConnector
+
+
+def test_prometheus_connector_uses_deterministic_transport_and_provenance():
+    requests = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        requests.append(request)
+        return httpx.Response(
+            200,
+            json={
+                "status": "success",
+                "data": {
+                    "resultType": "vector",
+                    "result": [
+                        {
+                            "metric": {"__name__": "http_5xx_rate", "job": "api"},
+                            "value": [1700000000, "0.12"],
+                        }
+                    ],
+                },
+            },
+        )
+
+    connector = PrometheusJSONConnector(
+        "http://prometheus.test",
+        query='rate(http_requests_total{job="api"}[5m])',
+        transport=httpx.MockTransport(handler),
+        enabled=True,
+    )
+
+    observations = connector.inspect({"service": "api"})
+
+    assert len(requests) == 1
+    assert str(requests[0].url) == (
+        "http://prometheus.test/api/v1/query?query="
+        "rate%28http_requests_total%7Bjob%3D%22api%22%7D%5B5m%5D%29"
+    )
+    assert observations[0].source == "metrics"
+    assert observations[0].metadata["connector"] == "prometheus-http"
+    assert observations[0].metadata["access"] == "read-only"
+    assert '"value":[1700000000,"0.12"]' in observations[0].detail
+
+
+def test_prometheus_connector_is_offline_by_default():
+    def fail_if_called(request: httpx.Request) -> httpx.Response:
+        raise AssertionError("disabled connector attempted an HTTP request")
+
+    connector = PrometheusJSONConnector(
+        "http://would-not-be-called.test",
+        query="up",
+        transport=httpx.MockTransport(fail_if_called),
+    )
+
+    assert connector.inspect({"service": "api"}) == []
