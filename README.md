@@ -101,6 +101,8 @@ The read-only evidence projection is documented in
 The opt-in Prometheus JSON adapter is documented in
 [`docs/telemetry-http.md`](docs/telemetry-http.md); it is disabled by default
 and tested with an injected HTTP transport.
+The first productized DeepSeek memory/evidence review run is documented in
+[`experiments/productization/MEMORY_REVIEW_EVAL.md`](experiments/productization/MEMORY_REVIEW_EVAL.md).
 
 ## Product roadmap
 
