@@ -13,7 +13,7 @@
 
 SignalDesk 是一个"证据优先"的事故响应 copilot：告警 → 五步状态机 → 哈希链证据 → 三道门（引用 / 记忆 / 审查）→ 人工审批 → 数据回流。
 
-**当前所有推进的判定权在 `GATES.md`**：24 条门禁，14 passed / 9 blocked / 1 open。测试 232 passed。默认路径只允许引用 `passed` 门禁。
+**当前所有推进的判定权在 `GATES.md`**：24 条门禁，14 passed / 9 blocked / 1 open。测试 279 passed。默认路径只允许引用 `passed` 门禁。
 
 **最需要知道的一件事**：这个项目里"能跑"和"能上线"是两回事，而区分它们的唯一依据是 `GATES.md` 里的证据文件。任何"我觉得这个方法更好"的改动，必须先有实验，不能先有代码。
 
@@ -25,11 +25,11 @@ SignalDesk 是一个"证据优先"的事故响应 copilot：告警 → 五步状
 |---|---|
 | 仓库根 | `D:\crq\src\new-project` |
 | Python | 一律用 `.venv-lg\Scripts\python.exe`（不要用系统 python） |
-| 测试 | `.venv-lg\Scripts\python.exe -m pytest -q` → 当前 **232 passed** |
+| 测试 | `.venv-lg\Scripts\python.exe -m pytest -q` → 当前 **279 passed** |
 | 门禁 | `.venv-lg\Scripts\python.exe scripts\check_gates.py` → `gates ok: 24 条` |
 | 本地 CI | `.venv-lg\Scripts\python.exe scripts\ci_local.py`（gate → pytest → node --check） |
 | 前端语法 | `node --check frontend/app.js` |
-| 提交数 | 93 |
+| 提交数 | 99 |
 
 **机器注意**：这台机器的 PowerShell 冷启动经常要 40 秒到 3 分钟（`echo hi` 实测 213 秒）。跑长命令请放后台再轮询，不要误判为死循环。
 
@@ -188,8 +188,8 @@ gates ok: 24 条 (passed=14, blocked=9, open=1), 默认路径模块 14 个
 | 门禁 | 缺口 | 谁能补 |
 |---|---|---|
 | G-22 | 200 条人工核对 | 人 |
-| G-12 | 指示器需能识别"是否给出结论"（指标已改，还差接入实时拒绝） | 任何会话 |
-| G-23 | 跨家族留出集 | 任何会话（换模型出题） |
+| G-12 | 指标需能识别"是否给出结论"（指标已改，还差接入实时拒绝） | 任何会话 |
+| G-23 | ① 跨族延迟/成本未测（粘贴的判定没有时间戳与账单）② 语义等价模式不可复现（lx-13 与 lt-19 判定不一致） | 需要另一个家族的 API 凭据 |
 | G-15 | 多 worker / 负载 / 迁移演练 | 需要基建 |
 
 ---
@@ -233,6 +233,8 @@ gates ok: 24 条 (passed=14, blocked=9, open=1), 默认路径模块 14 个
 | 人工判定记录 | `experiments/memory/HUMAN_REVIEW_G13.md` |
 | 抽检单（已填） | `experiments/memory/REVIEW_SHEET_G13_COMPACT.md` |
 | 抽检单 → 记录 | `experiments/memory/import_human_review.py` |
+| claim 标签裁定 | `experiments/rag/CLAIM_LABEL_ADJUDICATION.md` + `experiments/rag/claim_label_overrides.py` |
+| claim 对抗集（规则 A 之后） | `experiments/rag/CLAIM_LEXICAL_ADVERSARIAL_RESULTS.md` |
 | 两个 judge 对照 | `experiments/memory/JUDGE_AGREEMENT_G13.md` |
 | CI 做什么 | `docs/ci.md` |
 
@@ -241,4 +243,5 @@ gates ok: 24 条 (passed=14, blocked=9, open=1), 默认路径模块 14 个
 ## 11. 一句话给接手方
 
 **这个项目的价值不在功能列表，在于它记录了哪些想法被实验否掉了，以及为什么。** 你接手后最重要的工作不是加功能，是别让已经否掉的东西悄悄回到默认路径——`check_gates.py` 只能挡住代码，挡不住人。
+
 
