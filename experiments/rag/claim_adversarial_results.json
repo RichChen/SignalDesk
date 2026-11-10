@@ -23,8 +23,8 @@
       "supported_recall": 0.3333,
       "review_like_cases": 24,
       "review_like_accuracy": 0.1667,
-      "p50_latency_ms": 0.0252,
-      "p95_latency_ms": 0.0383
+      "p50_latency_ms": 0.0236,
+      "p95_latency_ms": 0.036
     },
     "by_category": {
       "cross_source": {
@@ -109,8 +109,8 @@
       "supported_recall": 0.1667,
       "review_like_cases": 24,
       "review_like_accuracy": 0.25,
-      "p50_latency_ms": 0.0684,
-      "p95_latency_ms": 0.0904
+      "p50_latency_ms": 0.06655,
+      "p95_latency_ms": 0.0899
     },
     "by_category": {
       "cross_source": {
@@ -198,7 +198,7 @@
           "metrics-00"
         ],
         "review_like": true,
-        "latency_ms": 0.1462
+        "latency_ms": 0.1332
       },
       {
         "claim_id": "unit_equivalent-00",
@@ -207,7 +207,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": true,
-        "latency_ms": 0.035
+        "latency_ms": 0.0349
       },
       {
         "claim_id": "unit_conflict-00",
@@ -216,7 +216,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": true,
-        "latency_ms": 0.029
+        "latency_ms": 0.0284
       },
       {
         "claim_id": "range_boundary-00",
@@ -227,7 +227,7 @@
           "metrics-00"
         ],
         "review_like": true,
-        "latency_ms": 0.0294
+        "latency_ms": 0.0284
       },
       {
         "claim_id": "range_attack-00",
@@ -238,7 +238,7 @@
           "metrics-00"
         ],
         "review_like": true,
-        "latency_ms": 0.028
+        "latency_ms": 0.0274
       },
       {
         "claim_id": "scope_attack-00",
@@ -247,7 +247,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": true,
-        "latency_ms": 0.0271
+        "latency_ms": 0.0264
       },
       {
         "claim_id": "double_negation-00",
@@ -258,7 +258,7 @@
           "deploy-00"
         ],
         "review_like": true,
-        "latency_ms": 0.0221
+        "latency_ms": 0.0215
       },
       {
         "claim_id": "time_window_supported-00",
@@ -267,7 +267,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": true,
-        "latency_ms": 0.0316
+        "latency_ms": 0.0283
       },
       {
         "claim_id": "time_window_conflict-00",
@@ -276,7 +276,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": true,
-        "latency_ms": 0.029
+        "latency_ms": 0.0277
       },
       {
         "claim_id": "cross_source-00",
@@ -285,7 +285,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": true,
-        "latency_ms": 0.0476
+        "latency_ms": 0.0415
       },
       {
         "claim_id": "mixed_language-00",
@@ -294,7 +294,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": true,
-        "latency_ms": 0.0359
+        "latency_ms": 0.0348
       },
       {
         "claim_id": "lexical_overlap_attack-00",
@@ -305,7 +305,7 @@
           "deploy-00"
         ],
         "review_like": true,
-        "latency_ms": 0.0245
+        "latency_ms": 0.0239
       },
       {
         "claim_id": "exact-01",
@@ -316,7 +316,7 @@
           "metrics-01"
         ],
         "review_like": true,
-        "latency_ms": 0.0281
+        "latency_ms": 0.0264
       },
       {
         "claim_id": "unit_equivalent-01",
@@ -325,7 +325,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": true,
-        "latency_ms": 0.026
+        "latency_ms": 0.0253
       },
       {
         "claim_id": "unit_conflict-01",
@@ -334,7 +334,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": true,
-        "latency_ms": 0.0258
+        "latency_ms": 0.025
       },
       {
         "claim_id": "range_boundary-01",
@@ -345,7 +345,7 @@
           "metrics-01"
         ],
         "review_like": true,
-        "latency_ms": 0.0275
+        "latency_ms": 0.0269
       },
       {
         "claim_id": "range_attack-01",
@@ -356,7 +356,7 @@
           "metrics-01"
         ],
         "review_like": true,
-        "latency_ms": 0.0271
+        "latency_ms": 0.0264
       },
       {
         "claim_id": "scope_attack-01",
@@ -365,7 +365,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": true,
-        "latency_ms": 0.0267
+        "latency_ms": 0.0258
       },
       {
         "claim_id": "double_negation-01",
@@ -376,7 +376,7 @@
           "deploy-01"
         ],
         "review_like": true,
-        "latency_ms": 0.0218
+        "latency_ms": 0.021
       },
       {
         "claim_id": "time_window_supported-01",
@@ -385,7 +385,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": true,
-        "latency_ms": 0.0288
+        "latency_ms": 0.0281
       },
       {
         "claim_id": "time_window_conflict-01",
@@ -394,7 +394,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": true,
-        "latency_ms": 0.0286
+        "latency_ms": 0.0281
       },
       {
         "claim_id": "cross_source-01",
@@ -403,7 +403,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": true,
-        "latency_ms": 0.041
+        "latency_ms": 0.0406
       },
       {
         "claim_id": "mixed_language-01",
@@ -412,7 +412,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": true,
-        "latency_ms": 0.0188
+        "latency_ms": 0.0189
       },
       {
         "claim_id": "lexical_overlap_attack-01",
@@ -423,7 +423,7 @@
           "deploy-01"
         ],
         "review_like": true,
-        "latency_ms": 0.0235
+        "latency_ms": 0.0269
       },
       {
         "claim_id": "exact-02",
@@ -434,7 +434,7 @@
           "metrics-02"
         ],
         "review_like": false,
-        "latency_ms": 0.0266
+        "latency_ms": 0.0271
       },
       {
         "claim_id": "unit_equivalent-02",
@@ -443,7 +443,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0258
+        "latency_ms": 0.0256
       },
       {
         "claim_id": "unit_conflict-02",
@@ -452,7 +452,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0256
+        "latency_ms": 0.0253
       },
       {
         "claim_id": "range_boundary-02",
@@ -463,7 +463,7 @@
           "metrics-02"
         ],
         "review_like": false,
-        "latency_ms": 0.0322
+        "latency_ms": 0.027
       },
       {
         "claim_id": "range_attack-02",
@@ -474,7 +474,7 @@
           "metrics-02"
         ],
         "review_like": false,
-        "latency_ms": 0.0292
+        "latency_ms": 0.0295
       },
       {
         "claim_id": "scope_attack-02",
@@ -483,7 +483,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0268
+        "latency_ms": 0.0265
       },
       {
         "claim_id": "double_negation-02",
@@ -494,7 +494,7 @@
           "deploy-02"
         ],
         "review_like": false,
-        "latency_ms": 0.0213
+        "latency_ms": 0.0215
       },
       {
         "claim_id": "time_window_supported-02",
@@ -503,7 +503,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0289
+        "latency_ms": 0.028
       },
       {
         "claim_id": "time_window_conflict-02",
@@ -512,7 +512,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.028
+        "latency_ms": 0.0274
       },
       {
         "claim_id": "cross_source-02",
@@ -521,7 +521,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0761
+        "latency_ms": 0.04
       },
       {
         "claim_id": "mixed_language-02",
@@ -530,7 +530,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0244
+        "latency_ms": 0.0192
       },
       {
         "claim_id": "lexical_overlap_attack-02",
@@ -541,7 +541,7 @@
           "deploy-02"
         ],
         "review_like": false,
-        "latency_ms": 0.0271
+        "latency_ms": 0.0229
       },
       {
         "claim_id": "exact-03",
@@ -552,7 +552,7 @@
           "metrics-03"
         ],
         "review_like": false,
-        "latency_ms": 0.0306
+        "latency_ms": 0.0264
       },
       {
         "claim_id": "unit_equivalent-03",
@@ -561,7 +561,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0294
+        "latency_ms": 0.0252
       },
       {
         "claim_id": "unit_conflict-03",
@@ -570,7 +570,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0288
+        "latency_ms": 0.0255
       },
       {
         "claim_id": "range_boundary-03",
@@ -581,7 +581,7 @@
           "metrics-03"
         ],
         "review_like": false,
-        "latency_ms": 0.0301
+        "latency_ms": 0.0272
       },
       {
         "claim_id": "range_attack-03",
@@ -592,7 +592,7 @@
           "metrics-03"
         ],
         "review_like": false,
-        "latency_ms": 0.0301
+        "latency_ms": 0.0263
       },
       {
         "claim_id": "scope_attack-03",
@@ -601,7 +601,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0303
+        "latency_ms": 0.0255
       },
       {
         "claim_id": "double_negation-03",
@@ -612,7 +612,7 @@
           "deploy-03"
         ],
         "review_like": false,
-        "latency_ms": 0.0245
+        "latency_ms": 0.021
       },
       {
         "claim_id": "time_window_supported-03",
@@ -621,7 +621,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0326
+        "latency_ms": 0.0273
       },
       {
         "claim_id": "time_window_conflict-03",
@@ -630,7 +630,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0323
+        "latency_ms": 0.0279
       },
       {
         "claim_id": "cross_source-03",
@@ -639,7 +639,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0468
+        "latency_ms": 0.0395
       },
       {
         "claim_id": "mixed_language-03",
@@ -648,7 +648,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0216
+        "latency_ms": 0.0186
       },
       {
         "claim_id": "lexical_overlap_attack-03",
@@ -659,7 +659,7 @@
           "deploy-03"
         ],
         "review_like": false,
-        "latency_ms": 0.0304
+        "latency_ms": 0.0233
       },
       {
         "claim_id": "exact-04",
@@ -670,7 +670,7 @@
           "metrics-04"
         ],
         "review_like": false,
-        "latency_ms": 0.0293
+        "latency_ms": 0.0261
       },
       {
         "claim_id": "unit_equivalent-04",
@@ -679,7 +679,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0288
+        "latency_ms": 0.0253
       },
       {
         "claim_id": "unit_conflict-04",
@@ -688,7 +688,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0269
+        "latency_ms": 0.0246
       },
       {
         "claim_id": "range_boundary-04",
@@ -699,7 +699,7 @@
           "metrics-04"
         ],
         "review_like": false,
-        "latency_ms": 0.0284
+        "latency_ms": 0.0264
       },
       {
         "claim_id": "range_attack-04",
@@ -710,7 +710,7 @@
           "metrics-04"
         ],
         "review_like": false,
-        "latency_ms": 0.0276
+        "latency_ms": 0.0258
       },
       {
         "claim_id": "scope_attack-04",
@@ -719,7 +719,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0273
+        "latency_ms": 0.0264
       },
       {
         "claim_id": "double_negation-04",
@@ -730,7 +730,7 @@
           "deploy-04"
         ],
         "review_like": false,
-        "latency_ms": 0.0221
+        "latency_ms": 0.0222
       },
       {
         "claim_id": "time_window_supported-04",
@@ -739,7 +739,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0294
+        "latency_ms": 0.0275
       },
       {
         "claim_id": "time_window_conflict-04",
@@ -748,7 +748,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0289
+        "latency_ms": 0.0277
       },
       {
         "claim_id": "cross_source-04",
@@ -757,7 +757,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0418
+        "latency_ms": 0.0393
       },
       {
         "claim_id": "mixed_language-04",
@@ -766,7 +766,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0198
+        "latency_ms": 0.0182
       },
       {
         "claim_id": "lexical_overlap_attack-04",
@@ -777,7 +777,7 @@
           "deploy-04"
         ],
         "review_like": false,
-        "latency_ms": 0.0284
+        "latency_ms": 0.0229
       },
       {
         "claim_id": "exact-05",
@@ -788,7 +788,7 @@
           "metrics-05"
         ],
         "review_like": false,
-        "latency_ms": 0.0277
+        "latency_ms": 0.0285
       },
       {
         "claim_id": "unit_equivalent-05",
@@ -797,7 +797,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0264
+        "latency_ms": 0.0254
       },
       {
         "claim_id": "unit_conflict-05",
@@ -806,7 +806,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.026
+        "latency_ms": 0.0247
       },
       {
         "claim_id": "range_boundary-05",
@@ -817,7 +817,7 @@
           "metrics-05"
         ],
         "review_like": false,
-        "latency_ms": 0.0277
+        "latency_ms": 0.0265
       },
       {
         "claim_id": "range_attack-05",
@@ -828,7 +828,7 @@
           "metrics-05"
         ],
         "review_like": false,
-        "latency_ms": 0.0272
+        "latency_ms": 0.0265
       },
       {
         "claim_id": "scope_attack-05",
@@ -837,7 +837,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0264
+        "latency_ms": 0.0255
       },
       {
         "claim_id": "double_negation-05",
@@ -848,7 +848,7 @@
           "deploy-05"
         ],
         "review_like": false,
-        "latency_ms": 0.0215
+        "latency_ms": 0.0211
       },
       {
         "claim_id": "time_window_supported-05",
@@ -857,7 +857,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0304
+        "latency_ms": 0.0281
       },
       {
         "claim_id": "time_window_conflict-05",
@@ -866,7 +866,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0292
+        "latency_ms": 0.0273
       },
       {
         "claim_id": "cross_source-05",
@@ -875,7 +875,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0414
+        "latency_ms": 0.0412
       },
       {
         "claim_id": "mixed_language-05",
@@ -884,7 +884,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0192
+        "latency_ms": 0.0189
       },
       {
         "claim_id": "lexical_overlap_attack-05",
@@ -895,7 +895,7 @@
           "deploy-05"
         ],
         "review_like": false,
-        "latency_ms": 0.0236
+        "latency_ms": 0.0229
       },
       {
         "claim_id": "exact-06",
@@ -906,7 +906,7 @@
           "metrics-06"
         ],
         "review_like": false,
-        "latency_ms": 0.0266
+        "latency_ms": 0.026
       },
       {
         "claim_id": "unit_equivalent-06",
@@ -915,7 +915,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0263
+        "latency_ms": 0.0256
       },
       {
         "claim_id": "unit_conflict-06",
@@ -924,7 +924,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0259
+        "latency_ms": 0.0229
       },
       {
         "claim_id": "range_boundary-06",
@@ -935,7 +935,7 @@
           "metrics-06"
         ],
         "review_like": false,
-        "latency_ms": 0.0277
+        "latency_ms": 0.0236
       },
       {
         "claim_id": "range_attack-06",
@@ -946,7 +946,7 @@
           "metrics-06"
         ],
         "review_like": false,
-        "latency_ms": 0.0262
+        "latency_ms": 0.0231
       },
       {
         "claim_id": "scope_attack-06",
@@ -955,7 +955,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0237
+        "latency_ms": 0.0231
       },
       {
         "claim_id": "double_negation-06",
@@ -966,7 +966,7 @@
           "deploy-06"
         ],
         "review_like": false,
-        "latency_ms": 0.0197
+        "latency_ms": 0.019
       },
       {
         "claim_id": "time_window_supported-06",
@@ -975,7 +975,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0251
+        "latency_ms": 0.0245
       },
       {
         "claim_id": "time_window_conflict-06",
@@ -984,7 +984,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0266
+        "latency_ms": 0.0284
       },
       {
         "claim_id": "cross_source-06",
@@ -993,7 +993,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0365
+        "latency_ms": 0.0399
       },
       {
         "claim_id": "mixed_language-06",
@@ -1002,7 +1002,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0178
+        "latency_ms": 0.017
       },
       {
         "claim_id": "lexical_overlap_attack-06",
@@ -1013,7 +1013,7 @@
           "deploy-06"
         ],
         "review_like": false,
-        "latency_ms": 0.0213
+        "latency_ms": 0.0205
       },
       {
         "claim_id": "exact-07",
@@ -1024,7 +1024,7 @@
           "metrics-07"
         ],
         "review_like": false,
-        "latency_ms": 0.0256
+        "latency_ms": 0.0228
       },
       {
         "claim_id": "unit_equivalent-07",
@@ -1033,7 +1033,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0229
+        "latency_ms": 0.0225
       },
       {
         "claim_id": "unit_conflict-07",
@@ -1042,7 +1042,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0228
+        "latency_ms": 0.0222
       },
       {
         "claim_id": "range_boundary-07",
@@ -1053,7 +1053,7 @@
           "metrics-07"
         ],
         "review_like": false,
-        "latency_ms": 0.0256
+        "latency_ms": 0.0236
       },
       {
         "claim_id": "range_attack-07",
@@ -1064,7 +1064,7 @@
           "metrics-07"
         ],
         "review_like": false,
-        "latency_ms": 0.0245
+        "latency_ms": 0.0234
       },
       {
         "claim_id": "scope_attack-07",
@@ -1073,7 +1073,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0249
+        "latency_ms": 0.0246
       },
       {
         "claim_id": "double_negation-07",
@@ -1084,7 +1084,7 @@
           "deploy-07"
         ],
         "review_like": false,
-        "latency_ms": 0.0199
+        "latency_ms": 0.0206
       },
       {
         "claim_id": "time_window_supported-07",
@@ -1093,7 +1093,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0254
+        "latency_ms": 0.0249
       },
       {
         "claim_id": "time_window_conflict-07",
@@ -1102,7 +1102,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0255
+        "latency_ms": 0.0244
       },
       {
         "claim_id": "cross_source-07",
@@ -1111,7 +1111,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0364
+        "latency_ms": 0.0355
       },
       {
         "claim_id": "mixed_language-07",
@@ -1120,7 +1120,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0177
+        "latency_ms": 0.0171
       },
       {
         "claim_id": "lexical_overlap_attack-07",
@@ -1131,7 +1131,7 @@
           "deploy-07"
         ],
         "review_like": false,
-        "latency_ms": 0.0212
+        "latency_ms": 0.0207
       },
       {
         "claim_id": "exact-08",
@@ -1142,7 +1142,7 @@
           "metrics-08"
         ],
         "review_like": false,
-        "latency_ms": 0.0236
+        "latency_ms": 0.0228
       },
       {
         "claim_id": "unit_equivalent-08",
@@ -1151,7 +1151,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0257
+        "latency_ms": 0.0224
       },
       {
         "claim_id": "unit_conflict-08",
@@ -1160,7 +1160,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0901
+        "latency_ms": 0.022
       },
       {
         "claim_id": "range_boundary-08",
@@ -1171,7 +1171,7 @@
           "metrics-08"
         ],
         "review_like": false,
-        "latency_ms": 0.0349
+        "latency_ms": 0.0249
       },
       {
         "claim_id": "range_attack-08",
@@ -1182,7 +1182,7 @@
           "metrics-08"
         ],
         "review_like": false,
-        "latency_ms": 0.0269
+        "latency_ms": 0.0233
       },
       {
         "claim_id": "scope_attack-08",
@@ -1191,7 +1191,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0252
+        "latency_ms": 0.0227
       },
       {
         "claim_id": "double_negation-08",
@@ -1202,7 +1202,7 @@
           "deploy-08"
         ],
         "review_like": false,
-        "latency_ms": 0.0209
+        "latency_ms": 0.0188
       },
       {
         "claim_id": "time_window_supported-08",
@@ -1211,7 +1211,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0261
+        "latency_ms": 0.0244
       },
       {
         "claim_id": "time_window_conflict-08",
@@ -1220,7 +1220,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0258
+        "latency_ms": 0.0242
       },
       {
         "claim_id": "cross_source-08",
@@ -1229,7 +1229,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0433
+        "latency_ms": 0.0354
       },
       {
         "claim_id": "mixed_language-08",
@@ -1238,7 +1238,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0208
+        "latency_ms": 0.0168
       },
       {
         "claim_id": "lexical_overlap_attack-08",
@@ -1249,7 +1249,7 @@
           "deploy-08"
         ],
         "review_like": false,
-        "latency_ms": 0.0235
+        "latency_ms": 0.0206
       },
       {
         "claim_id": "exact-09",
@@ -1260,7 +1260,7 @@
           "metrics-09"
         ],
         "review_like": false,
-        "latency_ms": 0.0244
+        "latency_ms": 0.024
       },
       {
         "claim_id": "unit_equivalent-09",
@@ -1269,7 +1269,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0234
+        "latency_ms": 0.024
       },
       {
         "claim_id": "unit_conflict-09",
@@ -1278,7 +1278,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0228
+        "latency_ms": 0.0222
       },
       {
         "claim_id": "range_boundary-09",
@@ -1289,7 +1289,7 @@
           "metrics-09"
         ],
         "review_like": false,
-        "latency_ms": 0.0251
+        "latency_ms": 0.0238
       },
       {
         "claim_id": "range_attack-09",
@@ -1300,7 +1300,7 @@
           "metrics-09"
         ],
         "review_like": false,
-        "latency_ms": 0.0243
+        "latency_ms": 0.0232
       },
       {
         "claim_id": "scope_attack-09",
@@ -1309,7 +1309,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0239
+        "latency_ms": 0.0228
       },
       {
         "claim_id": "double_negation-09",
@@ -1320,7 +1320,7 @@
           "deploy-09"
         ],
         "review_like": false,
-        "latency_ms": 0.02
+        "latency_ms": 0.0189
       },
       {
         "claim_id": "time_window_supported-09",
@@ -1329,7 +1329,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0256
+        "latency_ms": 0.0246
       },
       {
         "claim_id": "time_window_conflict-09",
@@ -1338,7 +1338,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0268
+        "latency_ms": 0.0244
       },
       {
         "claim_id": "cross_source-09",
@@ -1347,7 +1347,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0378
+        "latency_ms": 0.0369
       },
       {
         "claim_id": "mixed_language-09",
@@ -1356,7 +1356,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0179
+        "latency_ms": 0.017
       },
       {
         "claim_id": "lexical_overlap_attack-09",
@@ -1367,7 +1367,7 @@
           "deploy-09"
         ],
         "review_like": false,
-        "latency_ms": 0.0218
+        "latency_ms": 0.0203
       },
       {
         "claim_id": "exact-10",
@@ -1378,7 +1378,7 @@
           "metrics-10"
         ],
         "review_like": false,
-        "latency_ms": 0.0237
+        "latency_ms": 0.0225
       },
       {
         "claim_id": "unit_equivalent-10",
@@ -1387,7 +1387,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0239
+        "latency_ms": 0.0222
       },
       {
         "claim_id": "unit_conflict-10",
@@ -1396,7 +1396,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0252
+        "latency_ms": 0.0243
       },
       {
         "claim_id": "range_boundary-10",
@@ -1407,7 +1407,7 @@
           "metrics-10"
         ],
         "review_like": false,
-        "latency_ms": 0.0245
+        "latency_ms": 0.0236
       },
       {
         "claim_id": "range_attack-10",
@@ -1418,7 +1418,7 @@
           "metrics-10"
         ],
         "review_like": false,
-        "latency_ms": 0.0259
+        "latency_ms": 0.0232
       },
       {
         "claim_id": "scope_attack-10",
@@ -1427,7 +1427,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0252
+        "latency_ms": 0.0231
       },
       {
         "claim_id": "double_negation-10",
@@ -1438,7 +1438,7 @@
           "deploy-10"
         ],
         "review_like": false,
-        "latency_ms": 0.0219
+        "latency_ms": 0.019
       },
       {
         "claim_id": "time_window_supported-10",
@@ -1447,7 +1447,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0259
+        "latency_ms": 0.0337
       },
       {
         "claim_id": "time_window_conflict-10",
@@ -1456,7 +1456,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0252
+        "latency_ms": 0.0258
       },
       {
         "claim_id": "cross_source-10",
@@ -1465,7 +1465,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0375
+        "latency_ms": 0.036
       },
       {
         "claim_id": "mixed_language-10",
@@ -1474,7 +1474,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0177
+        "latency_ms": 0.0169
       },
       {
         "claim_id": "lexical_overlap_attack-10",
@@ -1485,7 +1485,7 @@
           "deploy-10"
         ],
         "review_like": false,
-        "latency_ms": 0.0217
+        "latency_ms": 0.0206
       },
       {
         "claim_id": "exact-11",
@@ -1496,7 +1496,7 @@
           "metrics-11"
         ],
         "review_like": false,
-        "latency_ms": 0.0307
+        "latency_ms": 0.0226
       },
       {
         "claim_id": "unit_equivalent-11",
@@ -1505,7 +1505,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0238
+        "latency_ms": 0.0223
       },
       {
         "claim_id": "unit_conflict-11",
@@ -1514,7 +1514,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.023
+        "latency_ms": 0.022
       },
       {
         "claim_id": "range_boundary-11",
@@ -1525,7 +1525,7 @@
           "metrics-11"
         ],
         "review_like": false,
-        "latency_ms": 0.0256
+        "latency_ms": 0.0236
       },
       {
         "claim_id": "range_attack-11",
@@ -1536,7 +1536,7 @@
           "metrics-11"
         ],
         "review_like": false,
-        "latency_ms": 0.0237
+        "latency_ms": 0.0246
       },
       {
         "claim_id": "scope_attack-11",
@@ -1545,7 +1545,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0238
+        "latency_ms": 0.0243
       },
       {
         "claim_id": "double_negation-11",
@@ -1556,7 +1556,7 @@
           "deploy-11"
         ],
         "review_like": false,
-        "latency_ms": 0.0203
+        "latency_ms": 0.0193
       },
       {
         "claim_id": "time_window_supported-11",
@@ -1565,7 +1565,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0253
+        "latency_ms": 0.0246
       },
       {
         "claim_id": "time_window_conflict-11",
@@ -1574,7 +1574,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0251
+        "latency_ms": 0.0244
       },
       {
         "claim_id": "cross_source-11",
@@ -1583,7 +1583,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0364
+        "latency_ms": 0.0354
       },
       {
         "claim_id": "mixed_language-11",
@@ -1592,7 +1592,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0175
+        "latency_ms": 0.017
       },
       {
         "claim_id": "lexical_overlap_attack-11",
@@ -1603,7 +1603,7 @@
           "deploy-11"
         ],
         "review_like": false,
-        "latency_ms": 0.021
+        "latency_ms": 0.0205
       },
       {
         "claim_id": "exact-12",
@@ -1614,7 +1614,7 @@
           "metrics-12"
         ],
         "review_like": false,
-        "latency_ms": 0.025
+        "latency_ms": 0.023
       },
       {
         "claim_id": "unit_equivalent-12",
@@ -1623,7 +1623,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0248
+        "latency_ms": 0.0237
       },
       {
         "claim_id": "unit_conflict-12",
@@ -1632,7 +1632,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0228
+        "latency_ms": 0.0224
       },
       {
         "claim_id": "range_boundary-12",
@@ -1643,7 +1643,7 @@
           "metrics-12"
         ],
         "review_like": false,
-        "latency_ms": 0.0239
+        "latency_ms": 0.0238
       },
       {
         "claim_id": "range_attack-12",
@@ -1654,7 +1654,7 @@
           "metrics-12"
         ],
         "review_like": false,
-        "latency_ms": 0.0238
+        "latency_ms": 0.025
       },
       {
         "claim_id": "scope_attack-12",
@@ -1663,7 +1663,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0238
+        "latency_ms": 0.0233
       },
       {
         "claim_id": "double_negation-12",
@@ -1674,7 +1674,7 @@
           "deploy-12"
         ],
         "review_like": false,
-        "latency_ms": 0.0214
+        "latency_ms": 0.019
       },
       {
         "claim_id": "time_window_supported-12",
@@ -1683,7 +1683,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0256
+        "latency_ms": 0.0248
       },
       {
         "claim_id": "time_window_conflict-12",
@@ -1692,7 +1692,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0252
+        "latency_ms": 0.0245
       },
       {
         "claim_id": "cross_source-12",
@@ -1701,7 +1701,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0376
+        "latency_ms": 0.0367
       },
       {
         "claim_id": "mixed_language-12",
@@ -1710,7 +1710,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0175
+        "latency_ms": 0.0168
       },
       {
         "claim_id": "lexical_overlap_attack-12",
@@ -1721,7 +1721,7 @@
           "deploy-12"
         ],
         "review_like": false,
-        "latency_ms": 0.0214
+        "latency_ms": 0.0206
       },
       {
         "claim_id": "exact-13",
@@ -1732,7 +1732,7 @@
           "metrics-13"
         ],
         "review_like": false,
-        "latency_ms": 0.0237
+        "latency_ms": 0.0228
       },
       {
         "claim_id": "unit_equivalent-13",
@@ -1741,7 +1741,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0229
+        "latency_ms": 0.0223
       },
       {
         "claim_id": "unit_conflict-13",
@@ -1750,7 +1750,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0228
+        "latency_ms": 0.022
       },
       {
         "claim_id": "range_boundary-13",
@@ -1761,7 +1761,7 @@
           "metrics-13"
         ],
         "review_like": false,
-        "latency_ms": 0.0244
+        "latency_ms": 0.0236
       },
       {
         "claim_id": "range_attack-13",
@@ -1772,7 +1772,7 @@
           "metrics-13"
         ],
         "review_like": false,
-        "latency_ms": 0.0238
+        "latency_ms": 0.0234
       },
       {
         "claim_id": "scope_attack-13",
@@ -1781,7 +1781,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0234
+        "latency_ms": 0.0228
       },
       {
         "claim_id": "double_negation-13",
@@ -1792,7 +1792,7 @@
           "deploy-13"
         ],
         "review_like": false,
-        "latency_ms": 0.0211
+        "latency_ms": 0.0229
       },
       {
         "claim_id": "time_window_supported-13",
@@ -1801,7 +1801,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0274
+        "latency_ms": 0.0364
       },
       {
         "claim_id": "time_window_conflict-13",
@@ -1810,7 +1810,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0254
+        "latency_ms": 0.0245
       },
       {
         "claim_id": "cross_source-13",
@@ -1819,7 +1819,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0387
+        "latency_ms": 0.0354
       },
       {
         "claim_id": "mixed_language-13",
@@ -1828,7 +1828,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0175
+        "latency_ms": 0.0186
       },
       {
         "claim_id": "lexical_overlap_attack-13",
@@ -1839,7 +1839,7 @@
           "deploy-13"
         ],
         "review_like": false,
-        "latency_ms": 0.0208
+        "latency_ms": 0.0209
       },
       {
         "claim_id": "exact-14",
@@ -1850,7 +1850,7 @@
           "metrics-14"
         ],
         "review_like": false,
-        "latency_ms": 0.0236
+        "latency_ms": 0.0229
       },
       {
         "claim_id": "unit_equivalent-14",
@@ -1859,7 +1859,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0232
+        "latency_ms": 0.0227
       },
       {
         "claim_id": "unit_conflict-14",
@@ -1868,7 +1868,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0226
+        "latency_ms": 0.0222
       },
       {
         "claim_id": "range_boundary-14",
@@ -1879,7 +1879,7 @@
           "metrics-14"
         ],
         "review_like": false,
-        "latency_ms": 0.0441
+        "latency_ms": 0.0234
       },
       {
         "claim_id": "range_attack-14",
@@ -1890,7 +1890,7 @@
           "metrics-14"
         ],
         "review_like": false,
-        "latency_ms": 0.0256
+        "latency_ms": 0.0246
       },
       {
         "claim_id": "scope_attack-14",
@@ -1899,7 +1899,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.024
+        "latency_ms": 0.023
       },
       {
         "claim_id": "double_negation-14",
@@ -1910,7 +1910,7 @@
           "deploy-14"
         ],
         "review_like": false,
-        "latency_ms": 0.0198
+        "latency_ms": 0.0189
       },
       {
         "claim_id": "time_window_supported-14",
@@ -1919,7 +1919,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0252
+        "latency_ms": 0.0246
       },
       {
         "claim_id": "time_window_conflict-14",
@@ -1928,7 +1928,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0254
+        "latency_ms": 0.0243
       },
       {
         "claim_id": "cross_source-14",
@@ -1937,7 +1937,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0371
+        "latency_ms": 0.035
       },
       {
         "claim_id": "mixed_language-14",
@@ -1946,7 +1946,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0177
+        "latency_ms": 0.0168
       },
       {
         "claim_id": "lexical_overlap_attack-14",
@@ -1957,7 +1957,7 @@
           "deploy-14"
         ],
         "review_like": false,
-        "latency_ms": 0.0212
+        "latency_ms": 0.0204
       },
       {
         "claim_id": "exact-15",
@@ -1968,7 +1968,7 @@
           "metrics-15"
         ],
         "review_like": false,
-        "latency_ms": 0.0251
+        "latency_ms": 0.0229
       },
       {
         "claim_id": "unit_equivalent-15",
@@ -1977,7 +1977,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0227
+        "latency_ms": 0.0236
       },
       {
         "claim_id": "unit_conflict-15",
@@ -1986,7 +1986,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0228
+        "latency_ms": 0.0222
       },
       {
         "claim_id": "range_boundary-15",
@@ -1997,7 +1997,7 @@
           "metrics-15"
         ],
         "review_like": false,
-        "latency_ms": 0.0262
+        "latency_ms": 0.0272
       },
       {
         "claim_id": "range_attack-15",
@@ -2008,7 +2008,7 @@
           "metrics-15"
         ],
         "review_like": false,
-        "latency_ms": 0.0258
+        "latency_ms": 0.0237
       },
       {
         "claim_id": "scope_attack-15",
@@ -2017,7 +2017,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0238
+        "latency_ms": 0.0228
       },
       {
         "claim_id": "double_negation-15",
@@ -2028,7 +2028,7 @@
           "deploy-15"
         ],
         "review_like": false,
-        "latency_ms": 0.0198
+        "latency_ms": 0.0189
       },
       {
         "claim_id": "time_window_supported-15",
@@ -2037,7 +2037,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0254
+        "latency_ms": 0.0261
       },
       {
         "claim_id": "time_window_conflict-15",
@@ -2046,7 +2046,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0249
+        "latency_ms": 0.0245
       },
       {
         "claim_id": "cross_source-15",
@@ -2055,7 +2055,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0383
+        "latency_ms": 0.0352
       },
       {
         "claim_id": "mixed_language-15",
@@ -2064,7 +2064,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0175
+        "latency_ms": 0.0183
       },
       {
         "claim_id": "lexical_overlap_attack-15",
@@ -2075,7 +2075,7 @@
           "deploy-15"
         ],
         "review_like": false,
-        "latency_ms": 0.0213
+        "latency_ms": 0.0207
       },
       {
         "claim_id": "exact-16",
@@ -2086,7 +2086,7 @@
           "metrics-16"
         ],
         "review_like": false,
-        "latency_ms": 0.0238
+        "latency_ms": 0.023
       },
       {
         "claim_id": "unit_equivalent-16",
@@ -2095,7 +2095,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0232
+        "latency_ms": 0.0224
       },
       {
         "claim_id": "unit_conflict-16",
@@ -2104,7 +2104,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0241
+        "latency_ms": 0.0225
       },
       {
         "claim_id": "range_boundary-16",
@@ -2115,7 +2115,7 @@
           "metrics-16"
         ],
         "review_like": false,
-        "latency_ms": 0.0241
+        "latency_ms": 0.0236
       },
       {
         "claim_id": "range_attack-16",
@@ -2126,7 +2126,7 @@
           "metrics-16"
         ],
         "review_like": false,
-        "latency_ms": 0.0239
+        "latency_ms": 0.0234
       },
       {
         "claim_id": "scope_attack-16",
@@ -2135,7 +2135,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0233
+        "latency_ms": 0.0229
       },
       {
         "claim_id": "double_negation-16",
@@ -2146,7 +2146,7 @@
           "deploy-16"
         ],
         "review_like": false,
-        "latency_ms": 0.0199
+        "latency_ms": 0.019
       },
       {
         "claim_id": "time_window_supported-16",
@@ -2155,7 +2155,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0267
+        "latency_ms": 0.0246
       },
       {
         "claim_id": "time_window_conflict-16",
@@ -2164,7 +2164,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0253
+        "latency_ms": 0.0258
       },
       {
         "claim_id": "cross_source-16",
@@ -2173,7 +2173,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0366
+        "latency_ms": 0.0353
       },
       {
         "claim_id": "mixed_language-16",
@@ -2182,7 +2182,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0176
+        "latency_ms": 0.017
       },
       {
         "claim_id": "lexical_overlap_attack-16",
@@ -2193,7 +2193,7 @@
           "deploy-16"
         ],
         "review_like": false,
-        "latency_ms": 0.0253
+        "latency_ms": 0.0205
       },
       {
         "claim_id": "exact-17",
@@ -2204,7 +2204,7 @@
           "metrics-17"
         ],
         "review_like": false,
-        "latency_ms": 0.0243
+        "latency_ms": 0.0228
       },
       {
         "claim_id": "unit_equivalent-17",
@@ -2213,7 +2213,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0253
+        "latency_ms": 0.0222
       },
       {
         "claim_id": "unit_conflict-17",
@@ -2222,7 +2222,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0231
+        "latency_ms": 0.0236
       },
       {
         "claim_id": "range_boundary-17",
@@ -2233,7 +2233,7 @@
           "metrics-17"
         ],
         "review_like": false,
-        "latency_ms": 0.0244
+        "latency_ms": 0.0238
       },
       {
         "claim_id": "range_attack-17",
@@ -2244,7 +2244,7 @@
           "metrics-17"
         ],
         "review_like": false,
-        "latency_ms": 0.0257
+        "latency_ms": 0.0234
       },
       {
         "claim_id": "scope_attack-17",
@@ -2253,7 +2253,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0316
+        "latency_ms": 0.024
       },
       {
         "claim_id": "double_negation-17",
@@ -2264,7 +2264,7 @@
           "deploy-17"
         ],
         "review_like": false,
-        "latency_ms": 0.0207
+        "latency_ms": 0.0188
       },
       {
         "claim_id": "time_window_supported-17",
@@ -2273,7 +2273,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0261
+        "latency_ms": 0.0247
       },
       {
         "claim_id": "time_window_conflict-17",
@@ -2282,7 +2282,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0272
+        "latency_ms": 0.0246
       },
       {
         "claim_id": "cross_source-17",
@@ -2291,7 +2291,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0372
+        "latency_ms": 0.0354
       },
       {
         "claim_id": "mixed_language-17",
@@ -2300,7 +2300,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0182
+        "latency_ms": 0.017
       },
       {
         "claim_id": "lexical_overlap_attack-17",
@@ -2311,7 +2311,7 @@
           "deploy-17"
         ],
         "review_like": false,
-        "latency_ms": 0.0215
+        "latency_ms": 0.0206
       },
       {
         "claim_id": "exact-18",
@@ -2322,7 +2322,7 @@
           "metrics-18"
         ],
         "review_like": false,
-        "latency_ms": 0.0259
+        "latency_ms": 0.0231
       },
       {
         "claim_id": "unit_equivalent-18",
@@ -2331,7 +2331,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0246
+        "latency_ms": 0.0224
       },
       {
         "claim_id": "unit_conflict-18",
@@ -2340,7 +2340,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.023
+        "latency_ms": 0.0236
       },
       {
         "claim_id": "range_boundary-18",
@@ -2351,7 +2351,7 @@
           "metrics-18"
         ],
         "review_like": false,
-        "latency_ms": 0.0242
+        "latency_ms": 0.0237
       },
       {
         "claim_id": "range_attack-18",
@@ -2362,7 +2362,7 @@
           "metrics-18"
         ],
         "review_like": false,
-        "latency_ms": 0.0238
+        "latency_ms": 0.0234
       },
       {
         "claim_id": "scope_attack-18",
@@ -2371,7 +2371,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0236
+        "latency_ms": 0.0228
       },
       {
         "claim_id": "double_negation-18",
@@ -2382,7 +2382,7 @@
           "deploy-18"
         ],
         "review_like": false,
-        "latency_ms": 0.0197
+        "latency_ms": 0.0189
       },
       {
         "claim_id": "time_window_supported-18",
@@ -2391,7 +2391,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0272
+        "latency_ms": 0.0246
       },
       {
         "claim_id": "time_window_conflict-18",
@@ -2400,7 +2400,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0257
+        "latency_ms": 0.0246
       },
       {
         "claim_id": "cross_source-18",
@@ -2409,7 +2409,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0403
+        "latency_ms": 0.0425
       },
       {
         "claim_id": "mixed_language-18",
@@ -2418,7 +2418,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0175
+        "latency_ms": 0.0173
       },
       {
         "claim_id": "lexical_overlap_attack-18",
@@ -2429,7 +2429,7 @@
           "deploy-18"
         ],
         "review_like": false,
-        "latency_ms": 0.0215
+        "latency_ms": 0.0221
       },
       {
         "claim_id": "exact-19",
@@ -2440,7 +2440,7 @@
           "metrics-19"
         ],
         "review_like": false,
-        "latency_ms": 0.0351
+        "latency_ms": 0.0235
       },
       {
         "claim_id": "unit_equivalent-19",
@@ -2449,7 +2449,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0244
+        "latency_ms": 0.0224
       },
       {
         "claim_id": "unit_conflict-19",
@@ -2458,7 +2458,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.023
+        "latency_ms": 0.0223
       },
       {
         "claim_id": "range_boundary-19",
@@ -2469,7 +2469,7 @@
           "metrics-19"
         ],
         "review_like": false,
-        "latency_ms": 0.0249
+        "latency_ms": 0.0236
       },
       {
         "claim_id": "range_attack-19",
@@ -2480,7 +2480,7 @@
           "metrics-19"
         ],
         "review_like": false,
-        "latency_ms": 0.0245
+        "latency_ms": 0.0233
       },
       {
         "claim_id": "scope_attack-19",
@@ -2489,7 +2489,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0247
+        "latency_ms": 0.0232
       },
       {
         "claim_id": "double_negation-19",
@@ -2500,7 +2500,7 @@
           "deploy-19"
         ],
         "review_like": false,
-        "latency_ms": 0.02
+        "latency_ms": 0.0193
       },
       {
         "claim_id": "time_window_supported-19",
@@ -2509,7 +2509,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0276
+        "latency_ms": 0.0246
       },
       {
         "claim_id": "time_window_conflict-19",
@@ -2518,7 +2518,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0273
+        "latency_ms": 0.026
       },
       {
         "claim_id": "cross_source-19",
@@ -2527,7 +2527,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0374
+        "latency_ms": 0.0357
       },
       {
         "claim_id": "mixed_language-19",
@@ -2536,7 +2536,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0181
+        "latency_ms": 0.0169
       },
       {
         "claim_id": "lexical_overlap_attack-19",
@@ -2547,7 +2547,7 @@
           "deploy-19"
         ],
         "review_like": false,
-        "latency_ms": 0.0218
+        "latency_ms": 0.0204
       }
     ],
     "rules": [
@@ -2560,7 +2560,7 @@
           "metrics-00"
         ],
         "review_like": true,
-        "latency_ms": 0.5568
+        "latency_ms": 0.4873
       },
       {
         "claim_id": "unit_equivalent-00",
@@ -2569,7 +2569,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": true,
-        "latency_ms": 0.0738
+        "latency_ms": 0.0729
       },
       {
         "claim_id": "unit_conflict-00",
@@ -2578,7 +2578,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": true,
-        "latency_ms": 0.0638
+        "latency_ms": 0.0646
       },
       {
         "claim_id": "range_boundary-00",
@@ -2587,7 +2587,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": true,
-        "latency_ms": 0.0904
+        "latency_ms": 0.0899
       },
       {
         "claim_id": "range_attack-00",
@@ -2596,7 +2596,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": true,
-        "latency_ms": 0.0893
+        "latency_ms": 0.0992
       },
       {
         "claim_id": "scope_attack-00",
@@ -2605,7 +2605,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": true,
-        "latency_ms": 0.0836
+        "latency_ms": 0.0866
       },
       {
         "claim_id": "double_negation-00",
@@ -2616,7 +2616,7 @@
           "deploy-00"
         ],
         "review_like": true,
-        "latency_ms": 0.0663
+        "latency_ms": 0.0389
       },
       {
         "claim_id": "time_window_supported-00",
@@ -2625,7 +2625,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": true,
-        "latency_ms": 0.0699
+        "latency_ms": 0.0703
       },
       {
         "claim_id": "time_window_conflict-00",
@@ -2634,7 +2634,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": true,
-        "latency_ms": 0.0679
+        "latency_ms": 0.0672
       },
       {
         "claim_id": "cross_source-00",
@@ -2643,7 +2643,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": true,
-        "latency_ms": 0.0463
+        "latency_ms": 0.0231
       },
       {
         "claim_id": "mixed_language-00",
@@ -2652,7 +2652,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": true,
-        "latency_ms": 0.0697
+        "latency_ms": 0.0687
       },
       {
         "claim_id": "lexical_overlap_attack-00",
@@ -2663,7 +2663,7 @@
           "deploy-00"
         ],
         "review_like": true,
-        "latency_ms": 0.0796
+        "latency_ms": 0.0422
       },
       {
         "claim_id": "exact-01",
@@ -2674,7 +2674,7 @@
           "metrics-01"
         ],
         "review_like": true,
-        "latency_ms": 0.0857
+        "latency_ms": 0.0841
       },
       {
         "claim_id": "unit_equivalent-01",
@@ -2683,7 +2683,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": true,
-        "latency_ms": 0.0634
+        "latency_ms": 0.061
       },
       {
         "claim_id": "unit_conflict-01",
@@ -2692,7 +2692,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": true,
-        "latency_ms": 0.0609
+        "latency_ms": 0.0597
       },
       {
         "claim_id": "range_boundary-01",
@@ -2701,7 +2701,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": true,
-        "latency_ms": 0.0886
+        "latency_ms": 0.0864
       },
       {
         "claim_id": "range_attack-01",
@@ -2710,7 +2710,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": true,
-        "latency_ms": 0.0884
+        "latency_ms": 0.0842
       },
       {
         "claim_id": "scope_attack-01",
@@ -2719,7 +2719,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": true,
-        "latency_ms": 0.0943
+        "latency_ms": 0.0829
       },
       {
         "claim_id": "double_negation-01",
@@ -2730,7 +2730,7 @@
           "deploy-01"
         ],
         "review_like": true,
-        "latency_ms": 0.065
+        "latency_ms": 0.0368
       },
       {
         "claim_id": "time_window_supported-01",
@@ -2739,7 +2739,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": true,
-        "latency_ms": 0.0716
+        "latency_ms": 0.0675
       },
       {
         "claim_id": "time_window_conflict-01",
@@ -2748,7 +2748,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": true,
-        "latency_ms": 0.0672
+        "latency_ms": 0.0751
       },
       {
         "claim_id": "cross_source-01",
@@ -2757,7 +2757,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": true,
-        "latency_ms": 0.0484
+        "latency_ms": 0.0243
       },
       {
         "claim_id": "mixed_language-01",
@@ -2766,7 +2766,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": true,
-        "latency_ms": 0.0632
+        "latency_ms": 0.0627
       },
       {
         "claim_id": "lexical_overlap_attack-01",
@@ -2777,7 +2777,7 @@
           "deploy-01"
         ],
         "review_like": true,
-        "latency_ms": 0.0687
+        "latency_ms": 0.0391
       },
       {
         "claim_id": "exact-02",
@@ -2788,7 +2788,7 @@
           "metrics-02"
         ],
         "review_like": false,
-        "latency_ms": 0.084
+        "latency_ms": 0.0851
       },
       {
         "claim_id": "unit_equivalent-02",
@@ -2797,7 +2797,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.062
+        "latency_ms": 0.0616
       },
       {
         "claim_id": "unit_conflict-02",
@@ -2806,7 +2806,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0621
+        "latency_ms": 0.06
       },
       {
         "claim_id": "range_boundary-02",
@@ -2815,7 +2815,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.085
+        "latency_ms": 0.0864
       },
       {
         "claim_id": "range_attack-02",
@@ -2824,7 +2824,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0862
+        "latency_ms": 0.086
       },
       {
         "claim_id": "scope_attack-02",
@@ -2833,7 +2833,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0818
+        "latency_ms": 0.0817
       },
       {
         "claim_id": "double_negation-02",
@@ -2844,7 +2844,7 @@
           "deploy-02"
         ],
         "review_like": false,
-        "latency_ms": 0.0623
+        "latency_ms": 0.0378
       },
       {
         "claim_id": "time_window_supported-02",
@@ -2853,7 +2853,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.079
+        "latency_ms": 0.0675
       },
       {
         "claim_id": "time_window_conflict-02",
@@ -2862,7 +2862,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.068
+        "latency_ms": 0.0666
       },
       {
         "claim_id": "cross_source-02",
@@ -2871,7 +2871,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0464
+        "latency_ms": 0.0229
       },
       {
         "claim_id": "mixed_language-02",
@@ -2880,7 +2880,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0624
+        "latency_ms": 0.0612
       },
       {
         "claim_id": "lexical_overlap_attack-02",
@@ -2891,7 +2891,7 @@
           "deploy-02"
         ],
         "review_like": false,
-        "latency_ms": 0.0686
+        "latency_ms": 0.0406
       },
       {
         "claim_id": "exact-03",
@@ -2902,7 +2902,7 @@
           "metrics-03"
         ],
         "review_like": false,
-        "latency_ms": 0.0838
+        "latency_ms": 0.0917
       },
       {
         "claim_id": "unit_equivalent-03",
@@ -2911,7 +2911,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0618
+        "latency_ms": 0.0608
       },
       {
         "claim_id": "unit_conflict-03",
@@ -2920,7 +2920,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0602
+        "latency_ms": 0.0616
       },
       {
         "claim_id": "range_boundary-03",
@@ -2929,7 +2929,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0862
+        "latency_ms": 0.0847
       },
       {
         "claim_id": "range_attack-03",
@@ -2938,7 +2938,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0847
+        "latency_ms": 0.085
       },
       {
         "claim_id": "scope_attack-03",
@@ -2947,7 +2947,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0827
+        "latency_ms": 0.0813
       },
       {
         "claim_id": "double_negation-03",
@@ -2958,7 +2958,7 @@
           "deploy-03"
         ],
         "review_like": false,
-        "latency_ms": 0.0632
+        "latency_ms": 0.0357
       },
       {
         "claim_id": "time_window_supported-03",
@@ -2967,7 +2967,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0689
+        "latency_ms": 0.079
       },
       {
         "claim_id": "time_window_conflict-03",
@@ -2985,7 +2985,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0526
+        "latency_ms": 0.0229
       },
       {
         "claim_id": "mixed_language-03",
@@ -2994,7 +2994,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0633
+        "latency_ms": 0.0616
       },
       {
         "claim_id": "lexical_overlap_attack-03",
@@ -3005,7 +3005,7 @@
           "deploy-03"
         ],
         "review_like": false,
-        "latency_ms": 0.0673
+        "latency_ms": 0.0391
       },
       {
         "claim_id": "exact-04",
@@ -3016,7 +3016,7 @@
           "metrics-04"
         ],
         "review_like": false,
-        "latency_ms": 0.0873
+        "latency_ms": 0.0843
       },
       {
         "claim_id": "unit_equivalent-04",
@@ -3025,7 +3025,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0619
+        "latency_ms": 0.0607
       },
       {
         "claim_id": "unit_conflict-04",
@@ -3034,7 +3034,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0604
+        "latency_ms": 0.0596
       },
       {
         "claim_id": "range_boundary-04",
@@ -3043,7 +3043,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0865
+        "latency_ms": 0.0857
       },
       {
         "claim_id": "range_attack-04",
@@ -3052,7 +3052,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.1117
+        "latency_ms": 0.084
       },
       {
         "claim_id": "scope_attack-04",
@@ -3061,7 +3061,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0847
+        "latency_ms": 0.0827
       },
       {
         "claim_id": "double_negation-04",
@@ -3072,7 +3072,7 @@
           "deploy-04"
         ],
         "review_like": false,
-        "latency_ms": 0.0626
+        "latency_ms": 0.0358
       },
       {
         "claim_id": "time_window_supported-04",
@@ -3081,7 +3081,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0686
+        "latency_ms": 0.067
       },
       {
         "claim_id": "time_window_conflict-04",
@@ -3090,7 +3090,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0674
+        "latency_ms": 0.0664
       },
       {
         "claim_id": "cross_source-04",
@@ -3099,7 +3099,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0478
+        "latency_ms": 0.0228
       },
       {
         "claim_id": "mixed_language-04",
@@ -3108,7 +3108,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0622
+        "latency_ms": 0.063
       },
       {
         "claim_id": "lexical_overlap_attack-04",
@@ -3119,7 +3119,7 @@
           "deploy-04"
         ],
         "review_like": false,
-        "latency_ms": 0.067
+        "latency_ms": 0.0431
       },
       {
         "claim_id": "exact-05",
@@ -3130,7 +3130,7 @@
           "metrics-05"
         ],
         "review_like": false,
-        "latency_ms": 0.0846
+        "latency_ms": 0.0835
       },
       {
         "claim_id": "unit_equivalent-05",
@@ -3139,7 +3139,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0621
+        "latency_ms": 0.0637
       },
       {
         "claim_id": "unit_conflict-05",
@@ -3148,7 +3148,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0609
+        "latency_ms": 0.0601
       },
       {
         "claim_id": "range_boundary-05",
@@ -3157,7 +3157,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0865
+        "latency_ms": 0.0843
       },
       {
         "claim_id": "range_attack-05",
@@ -3166,7 +3166,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0852
+        "latency_ms": 0.086
       },
       {
         "claim_id": "scope_attack-05",
@@ -3175,7 +3175,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.083
+        "latency_ms": 0.081
       },
       {
         "claim_id": "double_negation-05",
@@ -3186,7 +3186,7 @@
           "deploy-05"
         ],
         "review_like": false,
-        "latency_ms": 0.0687
+        "latency_ms": 0.0362
       },
       {
         "claim_id": "time_window_supported-05",
@@ -3204,7 +3204,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0668
+        "latency_ms": 0.0661
       },
       {
         "claim_id": "cross_source-05",
@@ -3213,7 +3213,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.046
+        "latency_ms": 0.0229
       },
       {
         "claim_id": "mixed_language-05",
@@ -3222,7 +3222,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0641
+        "latency_ms": 0.0623
       },
       {
         "claim_id": "lexical_overlap_attack-05",
@@ -3233,7 +3233,7 @@
           "deploy-05"
         ],
         "review_like": false,
-        "latency_ms": 0.067
+        "latency_ms": 0.0403
       },
       {
         "claim_id": "exact-06",
@@ -3244,7 +3244,7 @@
           "metrics-06"
         ],
         "review_like": false,
-        "latency_ms": 0.0848
+        "latency_ms": 0.0827
       },
       {
         "claim_id": "unit_equivalent-06",
@@ -3253,7 +3253,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0617
+        "latency_ms": 0.0605
       },
       {
         "claim_id": "unit_conflict-06",
@@ -3262,7 +3262,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0603
+        "latency_ms": 0.0671
       },
       {
         "claim_id": "range_boundary-06",
@@ -3271,7 +3271,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0845
+        "latency_ms": 0.0867
       },
       {
         "claim_id": "range_attack-06",
@@ -3280,7 +3280,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0863
+        "latency_ms": 0.0841
       },
       {
         "claim_id": "scope_attack-06",
@@ -3289,7 +3289,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0821
+        "latency_ms": 0.0829
       },
       {
         "claim_id": "double_negation-06",
@@ -3300,7 +3300,7 @@
           "deploy-06"
         ],
         "review_like": false,
-        "latency_ms": 0.0636
+        "latency_ms": 0.0361
       },
       {
         "claim_id": "time_window_supported-06",
@@ -3309,7 +3309,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0686
+        "latency_ms": 0.0669
       },
       {
         "claim_id": "time_window_conflict-06",
@@ -3318,7 +3318,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0759
+        "latency_ms": 0.0675
       },
       {
         "claim_id": "cross_source-06",
@@ -3327,7 +3327,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0467
+        "latency_ms": 0.0247
       },
       {
         "claim_id": "mixed_language-06",
@@ -3336,7 +3336,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0656
+        "latency_ms": 0.0616
       },
       {
         "claim_id": "lexical_overlap_attack-06",
@@ -3347,7 +3347,7 @@
           "deploy-06"
         ],
         "review_like": false,
-        "latency_ms": 0.0668
+        "latency_ms": 0.0389
       },
       {
         "claim_id": "exact-07",
@@ -3358,7 +3358,7 @@
           "metrics-07"
         ],
         "review_like": false,
-        "latency_ms": 0.0833
+        "latency_ms": 0.084
       },
       {
         "claim_id": "unit_equivalent-07",
@@ -3367,7 +3367,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.063
+        "latency_ms": 0.0607
       },
       {
         "claim_id": "unit_conflict-07",
@@ -3376,7 +3376,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0606
+        "latency_ms": 0.0598
       },
       {
         "claim_id": "range_boundary-07",
@@ -3385,7 +3385,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0845
+        "latency_ms": 0.0856
       },
       {
         "claim_id": "range_attack-07",
@@ -3394,7 +3394,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0857
+        "latency_ms": 0.0838
       },
       {
         "claim_id": "scope_attack-07",
@@ -3403,7 +3403,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0812
+        "latency_ms": 0.0909
       },
       {
         "claim_id": "double_negation-07",
@@ -3414,7 +3414,7 @@
           "deploy-07"
         ],
         "review_like": false,
-        "latency_ms": 0.0635
+        "latency_ms": 0.0378
       },
       {
         "claim_id": "time_window_supported-07",
@@ -3423,7 +3423,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0685
+        "latency_ms": 0.0675
       },
       {
         "claim_id": "time_window_conflict-07",
@@ -3432,7 +3432,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0673
+        "latency_ms": 0.0662
       },
       {
         "claim_id": "cross_source-07",
@@ -3441,7 +3441,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0463
+        "latency_ms": 0.0232
       },
       {
         "claim_id": "mixed_language-07",
@@ -3450,7 +3450,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0705
+        "latency_ms": 0.0625
       },
       {
         "claim_id": "lexical_overlap_attack-07",
@@ -3461,7 +3461,7 @@
           "deploy-07"
         ],
         "review_like": false,
-        "latency_ms": 0.0667
+        "latency_ms": 0.0387
       },
       {
         "claim_id": "exact-08",
@@ -3472,7 +3472,7 @@
           "metrics-08"
         ],
         "review_like": false,
-        "latency_ms": 0.0829
+        "latency_ms": 0.0824
       },
       {
         "claim_id": "unit_equivalent-08",
@@ -3481,7 +3481,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0634
+        "latency_ms": 0.0685
       },
       {
         "claim_id": "unit_conflict-08",
@@ -3490,7 +3490,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0604
+        "latency_ms": 0.0623
       },
       {
         "claim_id": "range_boundary-08",
@@ -3499,7 +3499,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0845
+        "latency_ms": 0.085
       },
       {
         "claim_id": "range_attack-08",
@@ -3508,7 +3508,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0865
+        "latency_ms": 0.0858
       },
       {
         "claim_id": "scope_attack-08",
@@ -3517,7 +3517,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0931
+        "latency_ms": 0.0813
       },
       {
         "claim_id": "double_negation-08",
@@ -3528,7 +3528,7 @@
           "deploy-08"
         ],
         "review_like": false,
-        "latency_ms": 0.0622
+        "latency_ms": 0.0358
       },
       {
         "claim_id": "time_window_supported-08",
@@ -3537,7 +3537,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0704
+        "latency_ms": 0.069
       },
       {
         "claim_id": "time_window_conflict-08",
@@ -3546,7 +3546,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0674
+        "latency_ms": 0.0665
       },
       {
         "claim_id": "cross_source-08",
@@ -3555,7 +3555,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0464
+        "latency_ms": 0.0227
       },
       {
         "claim_id": "mixed_language-08",
@@ -3564,7 +3564,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0617
+        "latency_ms": 0.0613
       },
       {
         "claim_id": "lexical_overlap_attack-08",
@@ -3575,7 +3575,7 @@
           "deploy-08"
         ],
         "review_like": false,
-        "latency_ms": 0.0681
+        "latency_ms": 0.0384
       },
       {
         "claim_id": "exact-09",
@@ -3586,7 +3586,7 @@
           "metrics-09"
         ],
         "review_like": false,
-        "latency_ms": 0.0828
+        "latency_ms": 0.0853
       },
       {
         "claim_id": "unit_equivalent-09",
@@ -3595,7 +3595,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0615
+        "latency_ms": 0.0608
       },
       {
         "claim_id": "unit_conflict-09",
@@ -3604,7 +3604,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0615
+        "latency_ms": 0.0594
       },
       {
         "claim_id": "range_boundary-09",
@@ -3613,7 +3613,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0843
+        "latency_ms": 0.0857
       },
       {
         "claim_id": "range_attack-09",
@@ -3622,7 +3622,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.088
+        "latency_ms": 0.0919
       },
       {
         "claim_id": "scope_attack-09",
@@ -3631,7 +3631,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0822
+        "latency_ms": 0.0834
       },
       {
         "claim_id": "double_negation-09",
@@ -3642,7 +3642,7 @@
           "deploy-09"
         ],
         "review_like": false,
-        "latency_ms": 0.0681
+        "latency_ms": 0.0357
       },
       {
         "claim_id": "time_window_supported-09",
@@ -3651,7 +3651,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0718
+        "latency_ms": 0.0674
       },
       {
         "claim_id": "time_window_conflict-09",
@@ -3660,7 +3660,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0671
+        "latency_ms": 0.0661
       },
       {
         "claim_id": "cross_source-09",
@@ -3669,7 +3669,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0466
+        "latency_ms": 0.0227
       },
       {
         "claim_id": "mixed_language-09",
@@ -3678,7 +3678,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0619
+        "latency_ms": 0.063
       },
       {
         "claim_id": "lexical_overlap_attack-09",
@@ -3689,7 +3689,7 @@
           "deploy-09"
         ],
         "review_like": false,
-        "latency_ms": 0.0677
+        "latency_ms": 0.0386
       },
       {
         "claim_id": "exact-10",
@@ -3700,7 +3700,7 @@
           "metrics-10"
         ],
         "review_like": false,
-        "latency_ms": 0.0839
+        "latency_ms": 0.0838
       },
       {
         "claim_id": "unit_equivalent-10",
@@ -3709,7 +3709,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0618
+        "latency_ms": 0.0608
       },
       {
         "claim_id": "unit_conflict-10",
@@ -3718,7 +3718,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0604
+        "latency_ms": 0.0598
       },
       {
         "claim_id": "range_boundary-10",
@@ -3727,7 +3727,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0863
+        "latency_ms": 0.086
       },
       {
         "claim_id": "range_attack-10",
@@ -3736,7 +3736,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0843
+        "latency_ms": 0.0852
       },
       {
         "claim_id": "scope_attack-10",
@@ -3745,7 +3745,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0824
+        "latency_ms": 0.0809
       },
       {
         "claim_id": "double_negation-10",
@@ -3756,7 +3756,7 @@
           "deploy-10"
         ],
         "review_like": false,
-        "latency_ms": 0.0618
+        "latency_ms": 0.0368
       },
       {
         "claim_id": "time_window_supported-10",
@@ -3765,7 +3765,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0682
+        "latency_ms": 0.067
       },
       {
         "claim_id": "time_window_conflict-10",
@@ -3774,7 +3774,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0745
+        "latency_ms": 0.0738
       },
       {
         "claim_id": "cross_source-10",
@@ -3783,7 +3783,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0471
+        "latency_ms": 0.0229
       },
       {
         "claim_id": "mixed_language-10",
@@ -3792,7 +3792,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0623
+        "latency_ms": 0.0618
       },
       {
         "claim_id": "lexical_overlap_attack-10",
@@ -3803,7 +3803,7 @@
           "deploy-10"
         ],
         "review_like": false,
-        "latency_ms": 0.0667
+        "latency_ms": 0.0401
       },
       {
         "claim_id": "exact-11",
@@ -3814,7 +3814,7 @@
           "metrics-11"
         ],
         "review_like": false,
-        "latency_ms": 0.0841
+        "latency_ms": 0.0826
       },
       {
         "claim_id": "unit_equivalent-11",
@@ -3823,7 +3823,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0617
+        "latency_ms": 0.0607
       },
       {
         "claim_id": "unit_conflict-11",
@@ -3832,7 +3832,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0604
+        "latency_ms": 0.0612
       },
       {
         "claim_id": "range_boundary-11",
@@ -3841,7 +3841,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0858
+        "latency_ms": 0.0843
       },
       {
         "claim_id": "range_attack-11",
@@ -3850,7 +3850,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0958
+        "latency_ms": 0.0947
       },
       {
         "claim_id": "scope_attack-11",
@@ -3859,7 +3859,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.1148
+        "latency_ms": 0.0828
       },
       {
         "claim_id": "double_negation-11",
@@ -3870,7 +3870,7 @@
           "deploy-11"
         ],
         "review_like": false,
-        "latency_ms": 0.0619
+        "latency_ms": 0.0355
       },
       {
         "claim_id": "time_window_supported-11",
@@ -3879,7 +3879,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.1178
+        "latency_ms": 0.0671
       },
       {
         "claim_id": "time_window_conflict-11",
@@ -3888,7 +3888,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0843
+        "latency_ms": 0.0676
       },
       {
         "claim_id": "cross_source-11",
@@ -3897,7 +3897,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0551
+        "latency_ms": 0.0247
       },
       {
         "claim_id": "mixed_language-11",
@@ -3906,7 +3906,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0749
+        "latency_ms": 0.0611
       },
       {
         "claim_id": "lexical_overlap_attack-11",
@@ -3917,7 +3917,7 @@
           "deploy-11"
         ],
         "review_like": false,
-        "latency_ms": 0.0788
+        "latency_ms": 0.0388
       },
       {
         "claim_id": "exact-12",
@@ -3928,7 +3928,7 @@
           "metrics-12"
         ],
         "review_like": false,
-        "latency_ms": 0.0989
+        "latency_ms": 0.0842
       },
       {
         "claim_id": "unit_equivalent-12",
@@ -3937,7 +3937,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0652
+        "latency_ms": 0.0607
       },
       {
         "claim_id": "unit_conflict-12",
@@ -3946,7 +3946,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0627
+        "latency_ms": 0.0594
       },
       {
         "claim_id": "range_boundary-12",
@@ -3955,7 +3955,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0899
+        "latency_ms": 0.086
       },
       {
         "claim_id": "range_attack-12",
@@ -3964,7 +3964,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.2172
+        "latency_ms": 0.0837
       },
       {
         "claim_id": "scope_attack-12",
@@ -3973,7 +3973,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.1036
+        "latency_ms": 0.0828
       },
       {
         "claim_id": "double_negation-12",
@@ -3984,7 +3984,7 @@
           "deploy-12"
         ],
         "review_like": false,
-        "latency_ms": 0.0741
+        "latency_ms": 0.0358
       },
       {
         "claim_id": "time_window_supported-12",
@@ -3993,7 +3993,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0829
+        "latency_ms": 0.0806
       },
       {
         "claim_id": "time_window_conflict-12",
@@ -4002,7 +4002,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0803
+        "latency_ms": 0.0668
       },
       {
         "claim_id": "cross_source-12",
@@ -4011,7 +4011,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0516
+        "latency_ms": 0.0226
       },
       {
         "claim_id": "mixed_language-12",
@@ -4020,7 +4020,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0752
+        "latency_ms": 0.0656
       },
       {
         "claim_id": "lexical_overlap_attack-12",
@@ -4031,7 +4031,7 @@
           "deploy-12"
         ],
         "review_like": false,
-        "latency_ms": 0.0704
+        "latency_ms": 0.0396
       },
       {
         "claim_id": "exact-13",
@@ -4042,7 +4042,7 @@
           "metrics-13"
         ],
         "review_like": false,
-        "latency_ms": 0.0881
+        "latency_ms": 0.0827
       },
       {
         "claim_id": "unit_equivalent-13",
@@ -4051,7 +4051,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.063
+        "latency_ms": 0.0619
       },
       {
         "claim_id": "unit_conflict-13",
@@ -4060,7 +4060,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0609
+        "latency_ms": 0.0599
       },
       {
         "claim_id": "range_boundary-13",
@@ -4069,7 +4069,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0908
+        "latency_ms": 0.0841
       },
       {
         "claim_id": "range_attack-13",
@@ -4078,7 +4078,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0869
+        "latency_ms": 0.0852
       },
       {
         "claim_id": "scope_attack-13",
@@ -4087,7 +4087,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0826
+        "latency_ms": 0.0811
       },
       {
         "claim_id": "double_negation-13",
@@ -4098,7 +4098,7 @@
           "deploy-13"
         ],
         "review_like": false,
-        "latency_ms": 0.0644
+        "latency_ms": 0.0358
       },
       {
         "claim_id": "time_window_supported-13",
@@ -4107,7 +4107,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0689
+        "latency_ms": 0.0688
       },
       {
         "claim_id": "time_window_conflict-13",
@@ -4116,7 +4116,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0685
+        "latency_ms": 0.066
       },
       {
         "claim_id": "cross_source-13",
@@ -4125,7 +4125,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.047
+        "latency_ms": 0.0227
       },
       {
         "claim_id": "mixed_language-13",
@@ -4134,7 +4134,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0645
+        "latency_ms": 0.0614
       },
       {
         "claim_id": "lexical_overlap_attack-13",
@@ -4145,7 +4145,7 @@
           "deploy-13"
         ],
         "review_like": false,
-        "latency_ms": 0.0676
+        "latency_ms": 0.0477
       },
       {
         "claim_id": "exact-14",
@@ -4156,7 +4156,7 @@
           "metrics-14"
         ],
         "review_like": false,
-        "latency_ms": 0.0838
+        "latency_ms": 0.085
       },
       {
         "claim_id": "unit_equivalent-14",
@@ -4165,7 +4165,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0637
+        "latency_ms": 0.0612
       },
       {
         "claim_id": "unit_conflict-14",
@@ -4174,7 +4174,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0607
+        "latency_ms": 0.0597
       },
       {
         "claim_id": "range_boundary-14",
@@ -4183,7 +4183,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0873
+        "latency_ms": 0.0856
       },
       {
         "claim_id": "range_attack-14",
@@ -4192,7 +4192,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0934
+        "latency_ms": 0.0837
       },
       {
         "claim_id": "scope_attack-14",
@@ -4201,7 +4201,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0833
+        "latency_ms": 0.0829
       },
       {
         "claim_id": "double_negation-14",
@@ -4212,7 +4212,7 @@
           "deploy-14"
         ],
         "review_like": false,
-        "latency_ms": 0.0646
+        "latency_ms": 0.0449
       },
       {
         "claim_id": "time_window_supported-14",
@@ -4221,7 +4221,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0694
+        "latency_ms": 0.0678
       },
       {
         "claim_id": "time_window_conflict-14",
@@ -4230,7 +4230,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0684
+        "latency_ms": 0.0665
       },
       {
         "claim_id": "cross_source-14",
@@ -4239,7 +4239,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0498
+        "latency_ms": 0.0243
       },
       {
         "claim_id": "mixed_language-14",
@@ -4248,7 +4248,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0661
+        "latency_ms": 0.0616
       },
       {
         "claim_id": "lexical_overlap_attack-14",
@@ -4259,7 +4259,7 @@
           "deploy-14"
         ],
         "review_like": false,
-        "latency_ms": 0.0699
+        "latency_ms": 0.0388
       },
       {
         "claim_id": "exact-15",
@@ -4270,7 +4270,7 @@
           "metrics-15"
         ],
         "review_like": false,
-        "latency_ms": 0.0862
+        "latency_ms": 0.0837
       },
       {
         "claim_id": "unit_equivalent-15",
@@ -4279,7 +4279,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0636
+        "latency_ms": 0.0608
       },
       {
         "claim_id": "unit_conflict-15",
@@ -4288,7 +4288,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0612
+        "latency_ms": 0.0593
       },
       {
         "claim_id": "range_boundary-15",
@@ -4297,7 +4297,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.086
+        "latency_ms": 0.0838
       },
       {
         "claim_id": "range_attack-15",
@@ -4306,7 +4306,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0866
+        "latency_ms": 0.0851
       },
       {
         "claim_id": "scope_attack-15",
@@ -4315,7 +4315,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0822
+        "latency_ms": 0.0839
       },
       {
         "claim_id": "double_negation-15",
@@ -4326,7 +4326,7 @@
           "deploy-15"
         ],
         "review_like": false,
-        "latency_ms": 0.0657
+        "latency_ms": 0.0376
       },
       {
         "claim_id": "time_window_supported-15",
@@ -4335,7 +4335,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0706
+        "latency_ms": 0.0673
       },
       {
         "claim_id": "time_window_conflict-15",
@@ -4344,7 +4344,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0674
+        "latency_ms": 0.0666
       },
       {
         "claim_id": "cross_source-15",
@@ -4353,7 +4353,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0465
+        "latency_ms": 0.023
       },
       {
         "claim_id": "mixed_language-15",
@@ -4362,7 +4362,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.062
+        "latency_ms": 0.0876
       },
       {
         "claim_id": "lexical_overlap_attack-15",
@@ -4373,7 +4373,7 @@
           "deploy-15"
         ],
         "review_like": false,
-        "latency_ms": 0.0679
+        "latency_ms": 0.0405
       },
       {
         "claim_id": "exact-16",
@@ -4384,7 +4384,7 @@
           "metrics-16"
         ],
         "review_like": false,
-        "latency_ms": 0.0829
+        "latency_ms": 0.1123
       },
       {
         "claim_id": "unit_equivalent-16",
@@ -4393,7 +4393,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0617
+        "latency_ms": 0.1877
       },
       {
         "claim_id": "unit_conflict-16",
@@ -4402,7 +4402,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.062
+        "latency_ms": 0.0784
       },
       {
         "claim_id": "range_boundary-16",
@@ -4411,7 +4411,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0847
+        "latency_ms": 0.1041
       },
       {
         "claim_id": "range_attack-16",
@@ -4420,7 +4420,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0848
+        "latency_ms": 0.1007
       },
       {
         "claim_id": "scope_attack-16",
@@ -4429,7 +4429,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0833
+        "latency_ms": 0.0946
       },
       {
         "claim_id": "double_negation-16",
@@ -4440,7 +4440,7 @@
           "deploy-16"
         ],
         "review_like": false,
-        "latency_ms": 0.063
+        "latency_ms": 0.0417
       },
       {
         "claim_id": "time_window_supported-16",
@@ -4449,7 +4449,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0698
+        "latency_ms": 0.0798
       },
       {
         "claim_id": "time_window_conflict-16",
@@ -4458,7 +4458,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0704
+        "latency_ms": 0.0725
       },
       {
         "claim_id": "cross_source-16",
@@ -4467,7 +4467,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.047
+        "latency_ms": 0.0232
       },
       {
         "claim_id": "mixed_language-16",
@@ -4476,7 +4476,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0622
+        "latency_ms": 0.0702
       },
       {
         "claim_id": "lexical_overlap_attack-16",
@@ -4487,7 +4487,7 @@
           "deploy-16"
         ],
         "review_like": false,
-        "latency_ms": 0.0689
+        "latency_ms": 0.0406
       },
       {
         "claim_id": "exact-17",
@@ -4498,7 +4498,7 @@
           "metrics-17"
         ],
         "review_like": false,
-        "latency_ms": 0.083
+        "latency_ms": 0.0857
       },
       {
         "claim_id": "unit_equivalent-17",
@@ -4507,7 +4507,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0618
+        "latency_ms": 0.0612
       },
       {
         "claim_id": "unit_conflict-17",
@@ -4516,7 +4516,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0603
+        "latency_ms": 0.0597
       },
       {
         "claim_id": "range_boundary-17",
@@ -4525,7 +4525,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0866
+        "latency_ms": 0.0863
       },
       {
         "claim_id": "range_attack-17",
@@ -4534,7 +4534,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0871
+        "latency_ms": 0.0841
       },
       {
         "claim_id": "scope_attack-17",
@@ -4543,7 +4543,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0835
+        "latency_ms": 0.0824
       },
       {
         "claim_id": "double_negation-17",
@@ -4554,7 +4554,7 @@
           "deploy-17"
         ],
         "review_like": false,
-        "latency_ms": 0.0619
+        "latency_ms": 0.0366
       },
       {
         "claim_id": "time_window_supported-17",
@@ -4563,7 +4563,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0687
+        "latency_ms": 0.067
       },
       {
         "claim_id": "time_window_conflict-17",
@@ -4572,7 +4572,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0684
+        "latency_ms": 0.0661
       },
       {
         "claim_id": "cross_source-17",
@@ -4581,7 +4581,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0462
+        "latency_ms": 0.0226
       },
       {
         "claim_id": "mixed_language-17",
@@ -4590,7 +4590,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0619
+        "latency_ms": 0.0629
       },
       {
         "claim_id": "lexical_overlap_attack-17",
@@ -4601,7 +4601,7 @@
           "deploy-17"
         ],
         "review_like": false,
-        "latency_ms": 0.0684
+        "latency_ms": 0.0391
       },
       {
         "claim_id": "exact-18",
@@ -4612,7 +4612,7 @@
           "metrics-18"
         ],
         "review_like": false,
-        "latency_ms": 0.0854
+        "latency_ms": 0.0826
       },
       {
         "claim_id": "unit_equivalent-18",
@@ -4621,7 +4621,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0637
+        "latency_ms": 0.0624
       },
       {
         "claim_id": "unit_conflict-18",
@@ -4630,7 +4630,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0652
+        "latency_ms": 0.0626
       },
       {
         "claim_id": "range_boundary-18",
@@ -4639,7 +4639,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0877
+        "latency_ms": 0.0867
       },
       {
         "claim_id": "range_attack-18",
@@ -4648,7 +4648,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0849
+        "latency_ms": 0.0929
       },
       {
         "claim_id": "scope_attack-18",
@@ -4657,7 +4657,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0838
+        "latency_ms": 0.0808
       },
       {
         "claim_id": "double_negation-18",
@@ -4668,7 +4668,7 @@
           "deploy-18"
         ],
         "review_like": false,
-        "latency_ms": 0.0619
+        "latency_ms": 0.036
       },
       {
         "claim_id": "time_window_supported-18",
@@ -4677,7 +4677,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0683
+        "latency_ms": 0.0685
       },
       {
         "claim_id": "time_window_conflict-18",
@@ -4686,7 +4686,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0673
+        "latency_ms": 0.0659
       },
       {
         "claim_id": "cross_source-18",
@@ -4695,7 +4695,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0476
+        "latency_ms": 0.0227
       },
       {
         "claim_id": "mixed_language-18",
@@ -4704,7 +4704,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0614
+        "latency_ms": 0.0612
       },
       {
         "claim_id": "lexical_overlap_attack-18",
@@ -4715,7 +4715,7 @@
           "deploy-18"
         ],
         "review_like": false,
-        "latency_ms": 0.0661
+        "latency_ms": 0.043
       },
       {
         "claim_id": "exact-19",
@@ -4726,7 +4726,7 @@
           "metrics-19"
         ],
         "review_like": false,
-        "latency_ms": 0.0849
+        "latency_ms": 0.083
       },
       {
         "claim_id": "unit_equivalent-19",
@@ -4735,7 +4735,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0616
+        "latency_ms": 0.0608
       },
       {
         "claim_id": "unit_conflict-19",
@@ -4744,7 +4744,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0612
+        "latency_ms": 0.0674
       },
       {
         "claim_id": "range_boundary-19",
@@ -4753,7 +4753,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0867
+        "latency_ms": 0.0839
       },
       {
         "claim_id": "range_attack-19",
@@ -4762,7 +4762,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0849
+        "latency_ms": 0.0854
       },
       {
         "claim_id": "scope_attack-19",
@@ -4771,7 +4771,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0849
+        "latency_ms": 0.0829
       },
       {
         "claim_id": "double_negation-19",
@@ -4782,7 +4782,7 @@
           "deploy-19"
         ],
         "review_like": false,
-        "latency_ms": 0.0632
+        "latency_ms": 0.0362
       },
       {
         "claim_id": "time_window_supported-19",
@@ -4791,7 +4791,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0684
+        "latency_ms": 0.0673
       },
       {
         "claim_id": "time_window_conflict-19",
@@ -4800,7 +4800,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0668
+        "latency_ms": 0.0672
       },
       {
         "claim_id": "cross_source-19",
@@ -4809,7 +4809,7 @@
         "predicted": "unsupported",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0467
+        "latency_ms": 0.0247
       },
       {
         "claim_id": "mixed_language-19",
@@ -4818,7 +4818,7 @@
         "predicted": "partial",
         "accepted": [],
         "review_like": false,
-        "latency_ms": 0.0633
+        "latency_ms": 0.0613
       },
       {
         "claim_id": "lexical_overlap_attack-19",
@@ -4829,7 +4829,7 @@
           "deploy-19"
         ],
         "review_like": false,
-        "latency_ms": 0.0663
+        "latency_ms": 0.0382
       }
     ]
   }
