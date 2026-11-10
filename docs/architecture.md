@@ -78,3 +78,33 @@ minutes, which is itself a finding: `Database.connect()` opens a connection per 
 so every call pays a TCP connect and TLS-less handshake. It is correct but it is not fast,
 and **connection pooling is required before running more than a handful of workers**. That
 is tracked as the next storage step, not a solved problem.
+
+### Connection pooling (added after measuring)
+
+`Database.connect()` opened a connection per statement. Correct, but the Postgres
+concurrency suite spent **121 seconds** on a handful of threads, almost all of it in TCP
+setup. `app/db_pool.py` pools Postgres connections (SQLite stays unpooled: a local file
+handle gains nothing from a pool and loses per-connection pragmas and thread affinity).
+
+Measured on the same suite:
+
+| | Wall time |
+|---|---:|
+| one connection per statement | 121.25s |
+| pooled (max 8) | **16.65s** |
+
+Pool rules that matter:
+
+- an exception while a connection is in use **discards** it, because a connection in an
+  unknown transaction state is a bug factory;
+- a failed `connect()` gives its slot back, so one refused connection cannot wedge the pool;
+- exhaustion raises `PoolExhausted` after a timeout rather than silently opening more.
+
+**One change I reverted, and why it is recorded here.** Removing the process-wide
+`RLock` for Postgres looked obviously right — Postgres takes its correctness from indexes
+and single-statement upserts, so the lock only serialises — and it made the micro-benchmark
+**worse**: 16.65s → 44.61s, because the threads then contended inside the server instead of
+queueing in the process. Eight threads issuing `SELECT 1` measures contention, not
+throughput, and a worker loop spends its time waiting on model calls. So the lock stays,
+`NullLock` is kept in `app/db_pool.py` for whoever benchmarks real work, and the question
+is open rather than decided.

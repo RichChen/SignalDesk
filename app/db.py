@@ -9,10 +9,28 @@ from pathlib import Path
 from typing import Any, Iterable
 
 from .db_dialect import TranslatingConnection, dialect_for
+from .db_pool import ConnectionPool, PooledConnection
 
 
 def utc_now() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+
+# SQLSTATE and sqlite code for a unique-constraint violation. Both engines report the same
+# condition differently, and the caller only needs to know "somebody else won".
+_UNIQUE_SQLSTATES = {"23505"}
+_SQLITE_UNIQUE = 2067
+
+
+def _is_unique_violation(exc: BaseException) -> bool:
+    if str(getattr(exc, "sqlstate", "")) in _UNIQUE_SQLSTATES:
+        return True
+    if str(getattr(exc, "pgcode", "")) in _UNIQUE_SQLSTATES:
+        return True
+    if getattr(exc, "sqlite_errorcode", None) == _SQLITE_UNIQUE:
+        return True
+    # sqlite3.IntegrityError covers it without the extended code (older Pythons).
+    return isinstance(exc, sqlite3.IntegrityError) and "unique" in str(exc).lower()
 
 
 SCHEMA = """
@@ -137,16 +155,32 @@ class Database:
     for Postgres, so the domain layer does not branch on the engine.
     """
 
-    def __init__(self, path: str | Path):
+    def __init__(self, path: str | Path, *, pool_size: int = 8):
         self.dialect = dialect_for(str(path))
         self.path = Path(path) if self.dialect.name == "sqlite" else str(path)
         if self.dialect.name == "sqlite":
             self.path.parent.mkdir(parents=True, exist_ok=True)
-        self._lock = threading.RLock()
+        # Only Postgres is pooled. A SQLite connection is a local file handle, so the
+        # pool would add locking for no gain, and sqlite3 depends on per-connection
+        # pragmas and thread affinity that a shared pool complicates.
+        self.pool = (
+            ConnectionPool(self.dialect.connect, max_size=pool_size)
+            if self.dialect.name == "postgres"
+            else None
+        )
+        # SQLite needs a process lock, and Postgres keeps it too: measured on the
+        # concurrency suite, removing it made wall time worse (16.65s -> 44.61s on eight
+        # threads doing tiny statements), because the threads then contend inside the
+        # server rather than queue in the process. Those queries are not what a worker
+        # loop spends its time on, so the micro-benchmark cannot settle the question.
+        # ``NullLock`` exists for whoever benchmarks real work.
+        self._lock: Any = threading.RLock()
         self.init_schema()
 
     def connect(self) -> Any:
-        return TranslatingConnection(self.dialect.connect(), self.dialect)
+        if self.pool is None:
+            return TranslatingConnection(self.dialect.connect(), self.dialect)
+        return PooledConnection(self.pool.borrow(), self.pool, self.dialect)
 
     def _sql(self, sql: str) -> str:
         return self.dialect.translate(sql)
@@ -229,29 +263,37 @@ class Database:
         """Create a run only when the incident has no active one.
 
         Two concurrent ``investigate`` calls used to start two FSM walks over the same
-        incident, each appending to the same hash chain. A partial unique index makes the
-        database the arbiter, so this is a single statement rather than a check-then-insert
-        that two workers can interleave.
+        incident, each appending to the same hash chain. The partial unique index on
+        ``runs(incident_id)`` is the real arbiter; the ``WHERE NOT EXISTS`` guard only
+        avoids a pointless exception in the common case. Both are needed: without the
+        guard, correct callers would pay for an exception; without the index, two workers
+        can interleave the check and both insert.
         """
 
-        with self._lock, self.connect() as conn:
-            cursor = conn.execute(
-                """INSERT INTO runs (id,incident_id,status,current_step,started_at)
+        statement = """INSERT INTO runs (id,incident_id,status,current_step,started_at)
                 SELECT ?,?,?,?,?
                 WHERE NOT EXISTS (
                     SELECT 1 FROM runs
                     WHERE incident_id = ? AND status IN ('QUEUED','RUNNING')
-                )""",
-                (
-                    run["id"],
-                    run["incident_id"],
-                    run["status"],
-                    run["current_step"],
-                    run["started_at"],
-                    run["incident_id"],
-                ),
-            )
-            return cursor.rowcount == 1
+                )"""
+        params = (
+            run["id"],
+            run["incident_id"],
+            run["status"],
+            run["current_step"],
+            run["started_at"],
+            run["incident_id"],
+        )
+        try:
+            with self._lock, self.connect() as conn:
+                cursor = conn.execute(statement, params)
+                return cursor.rowcount == 1
+        except Exception as exc:
+            # Postgres raises here when the index wins the race the guard did not see.
+            # Any other failure is a real error and must propagate.
+            if _is_unique_violation(exc):
+                return False
+            raise
 
     def update_run(self, run_id: str, **fields: Any) -> None:
         assignments = ", ".join(f"{key} = ?" for key in fields)
