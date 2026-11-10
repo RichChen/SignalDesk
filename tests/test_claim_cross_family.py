@@ -182,6 +182,64 @@ def test_both_families_agreeing_against_the_frozen_label_is_flagged():
     assert "更像标签缺陷" in report
 
 
+def test_errors_are_decomposed_into_shared_and_solo():
+    """A mistake both raters make identically is evidence about the label.
+
+    Counting it against one judge mixes two different questions: is the judge good,
+    or is the label wrong. The report must answer both separately.
+    """
+
+    cases = sample()
+    negatives = [case for case in cases if case.expected != "supported"]
+    positives = [case for case in cases if case.expected == "supported"]
+    assert negatives and positives
+
+    verdicts = {case.case_id: {"status": case.expected, "reason": "ok"} for case in cases}
+    # Both raters call a negative "supported": a shared error against the label.
+    shared = negatives[0].case_id
+    verdicts[shared] = {"status": "supported", "reason": "shared"}
+    # Only the local rater hedges a positive: a solo local error.
+    solo = positives[0].case_id
+    local = {case_id: {"status": entry["status"], "reason": ""} for case_id, entry in verdicts.items()}
+    local[solo] = {"status": "partial", "reason": "hedged"}
+
+    result = score(verdicts, cases, local=local)
+
+    assert result["cross_errors"] == 1
+    assert result["cross_errors_shared_with_local"] == 1
+    assert result["cross_errors_alone"] == []
+    assert result["local_errors"] == 2
+    assert result["local_errors_shared_with_cross"] == 1
+    assert result["local_errors_alone"] == [solo]
+    assert result["agree_and_wrong"] == [shared]
+
+
+def test_report_does_not_claim_a_corrected_score_from_dropping_disputes():
+    cases = sample()
+    negatives = [case for case in cases if case.expected != "supported"]
+    verdicts = {case.case_id: {"status": case.expected, "reason": "ok"} for case in cases}
+    verdicts[negatives[0].case_id] = {"status": "supported", "reason": "shared"}
+
+    report = render_report(score(verdicts, cases, local=dict(verdicts)), "astra/gpt-6", cases)
+
+    # The trap: excluding the cases where you were wrong always raises the score.
+    assert "循环论证" in report
+    assert "错误分解" in report
+
+
+def test_gate_verdict_requires_the_unmeasured_parts_to_be_named():
+    """Latency and cost cannot come from a pasted answer, so they must stay unmet."""
+
+    cases = sample()
+    verdicts = {case.case_id: {"status": case.expected, "reason": "ok"} for case in cases}
+
+    report = render_report(score(verdicts, cases, local=dict(verdicts)), "astra/gpt-6", cases)
+
+    assert "G-23 仍为 blocked" in report
+    assert "没有时间戳也没有账单" in report
+    assert "±5.6pp" in report or "分不开" in report
+
+
 def test_report_refuses_to_invent_latency_and_cost():
     cases = sample()
     verdicts = {case.case_id: {"status": case.expected, "reason": "ok"} for case in cases}
