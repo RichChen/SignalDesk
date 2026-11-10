@@ -52,6 +52,7 @@
 |---|---|
 | app/investigator.py | G-01, G-06, G-07 |
 | app/db.py | G-06, G-07, G-09 |
+| app/db_dialect.py | G-06, G-07, G-09 |
 | app/main.py | G-03, G-07, G-08 |
 | app/config.py | G-08 |
 | app/demo.py | G-06, G-07 |
@@ -119,6 +120,8 @@ G-13 已 passed，记忆可以在 `SIGNALDESK_MEMORY_IN_DIAGNOSIS=1` 下进入�
 - 2026-11-10：裁定后的数字（`CLAIM_LABEL_ADJUDICATION.md`，**不调用任何模型**，只用已落盘的判定重算）：同族 verifier 状态准确率 **0.8750 → 0.9200**、supported recall 0.8352 → 0.9268、**不支持误接收 0.0092 → 0.0085（几乎不动）**、判 partial 比例 0.12 不变；跨族 **0.9100 → 0.9400**、误接收 0.0175 → 0.0167；确定性 hardened 门 0.6000 → 0.5550、误接收 0.2844 → 0.3390（**变差**，因为 9 条从 supported 变 partial 后 hardened 无法给出 partial，只能算错）。安全指标几乎不动、确定性门变差，这两点一起说明这不是「调标签把分数刷上去」。
 - 2026-11-10：**剩下四条规则全部裁定并执行**（裁定人：项目所有者），累计 **19 条**标签改为覆盖层：`semantic_equivalence`（1：lt-19 → supported）、`compound_ungrounded_clause`（5：lt-16/xs-02/xs-04/xs-06/xs-14 → partial）、`cross_source_window_attribution`（1：xs-01 → partial）、`translation_specificity`（3：ml-05/ml-07/ml-13 → partial），加上此前的 `time_window_quantity_subset`（9）。两条边界刻意保留：**与来源矛盾的子句仍判 unsupported**（xs-08/10/12/16/18/20 等不动），**有效期区间不适用收窄规则**（tw-15/16 不动）。
 - 2026-11-10：裁定后数字（`CLAIM_LABEL_ADJUDICATION.md`）：同族 llm **0.8750 → 0.9600**、跨族 **0.9100 → 0.9800**、hardened **0.6000 → 0.5500**（变差）。**并且做了循环性检查**：跨族样本只覆盖 200 条中的 100 条，**从未被外部判定方看过的 100 条在冻结标签下只有 0.8800**——这是没有选择效应的数字；裁定后在同样 100 条上是 0.9600，检验的是「规则能否泛化」。19 条裁定**全部朝判定方说的方向改**，这一点写进报告与测试，不当作脚注。
+- 2026-11-10：**存储层接上 Postgres，并用真库验证**（`app/db_dialect.py` + `tests/test_postgres_parity.py`）。做法是把方言翻译集中到一个**连接代理**，35 处调用点一个字都不用改，也就不会有哪处忘记翻译。翻译覆盖五类构造：`?`→`%s`、`INSERT OR REPLACE`→`ON CONFLICT (id) DO UPDATE`（只匹配 `OR REPLACE`，普通 INSERT 仍会因主键冲突失败）、`AUTOINCREMENT`→`BIGSERIAL`、`PRAGMA table_info`→`information_schema`、`cursor.lastrowid`→`RETURNING id`。验证方式不是 mock：起真 Postgres 16，跑同一个领域流程（seed→investigation→审批前状态），逐项比对两个引擎的 run 状态、证据条数、哈希链衔接、timeline 类型、待批动作、policy 决策、诊断是否落库——**全部一致**；另测了重连后数据仍在、外键约束真的生效。
+- 2026-11-10：**顺带被自己的门禁抓了一次**：新增 `app/db_dialect.py` 后 `check_gates.py` 直接报「既不在默认路径映射里、也不在非能力表里」。补声明为 G-06/G-07/G-09 依赖。这条不是噪音，是设计生效。
 - 2026-11-10：**G-13 接入代码，但默认关闭**。`SIGNALDESK_MEMORY_IN_DIAGNOSIS=1` 时，安全门选中记忆后 `investigator.py` 做两件事：写一条记忆证据行（`connector=memory-store`、`access=read-only`、`source_type=memory`，进哈希链，让引用可归属），并把记忆作为带类型的上下文项传给 provider；关闭时两件事都不做（**不写多余证据行**，provider 输入不变）。安全门拒绝的记忆（冲突未解/墓碑/无可用事实）无论开关都不传。`citation_gate.sources_from_evidence` 现在尊重 dict 观测里显式给出的 `source_type`，否则记忆会被误标成 `observation`。
 - 2026-11-10：**同时记下一条容易误读的事**：被测配置是「记忆 + abstain prompt」两者，只有记忆时是 `gated` 臂（known asserted 0.9000、non-known abstain **0.7273，低于 0.9 门槛**）；两者齐备才是 `gated_calibrated`（0.9750 / 0.9091）。所以只开 `MEMORY_IN_DIAGNOSIS` 达不到 G-13 的数字。abstain prompt 会改写每一条诊断，而「本该自信回答的事故」这一 case mix 仍未测，因此这一对保持 opt-in 而不是默认。已写入 `docs/knowledge-memory.md` 与 `GATES.md` 的「门禁通过 ≠ 默认开启」一节。
 - 2026-11-10：**查清「3 条对照只认 1 条」的原因，结论和我原先的猜测不同**。原假设是 verifier 过度谨慎；实测是**运行间不稳定**：同一 prompt、同样 15 条、连跑 3 次，陷阱识别 **0.9167 / 0.9167 / 0.9167（完全一致）**，但对照识别 **0.3333 / 0.6667 / 0.3333**，且翻转的只有一条 `lx-13`（`partial` / `supported` / `partial`）。平衡准确率运行间跨度 **0.1667**。`lx-13` 正是「caches N 秒 ↔ N 秒后 evicts」这个模式，也就是**规则 A 依据的那个模式**。所以：陷阱侧结论成立（机制层面稳定可分辨）；规则 A 的裁定在语义上站得住，但**模型对该模式的判定约 1/3 才给 supported，不能声称已具备该能力**。

@@ -98,3 +98,36 @@ If CI fails because the ledger and the tree disagree, fix the disagreement by
 restoring the evidence, correcting the reproduction command, or reverting the
 unproven default-path change. Do not edit a status to make CI green: that
 converts a visible inconsistency into an invisible false claim.
+
+## Postgres parity (opt-in)
+
+The event store takes either a SQLite path or a `postgresql://` DSN. Translation lives
+in `app/db_dialect.py` and is exercised by `tests/test_postgres_parity.py`, which runs
+the **same domain flow** against both engines and compares the observable outcome:
+run status, evidence count, hash-chain linkage, timeline kinds, pending actions, policy
+decisions, and whether a diagnosis was written.
+
+The suite skips unless a server is offered:
+
+```powershell
+docker run -d --name signaldsk-pg -e POSTGRES_PASSWORD=signaldsk `
+  -e POSTGRES_USER=signaldsk -e POSTGRES_DB=signaldsk -p 55432:5432 postgres:16-alpine
+
+$env:SIGNALDESK_TEST_POSTGRES = "postgresql://signaldsk:signaldsk@127.0.0.1:55432/signaldsk"
+.venv-lg\Scripts\python.exe -m pytest -q tests\test_postgres_parity.py
+```
+
+What the translation covers, and what it deliberately does not:
+
+| Construct | Postgres form |
+|---|---|
+| `?` placeholders | `%s`, applied by a connection proxy so no call site can forget |
+| `INSERT OR REPLACE` | `INSERT ... ON CONFLICT (id) DO UPDATE SET ...` |
+| `INTEGER PRIMARY KEY AUTOINCREMENT` | `BIGSERIAL PRIMARY KEY` |
+| `PRAGMA table_info` | `information_schema.columns` |
+| `cursor.lastrowid` | `INSERT ... RETURNING id` |
+
+**This is a parity check, not a production claim.** It does not test concurrent
+writers, connection pooling, migrations on a live database, or backup and restore. Those
+belong to the queue/idempotency work, which is the next step and cannot be done on
+SQLite because SQLite has no concurrent write support worth relying on.

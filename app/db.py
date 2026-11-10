@@ -8,144 +8,155 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable
 
+from .db_dialect import TranslatingConnection, dialect_for
+
 
 def utc_now() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
 
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS incidents (
+    id TEXT PRIMARY KEY,
+    title TEXT NOT NULL,
+    service TEXT NOT NULL,
+    severity TEXT NOT NULL,
+    status TEXT NOT NULL,
+    summary TEXT NOT NULL,
+    source TEXT NOT NULL,
+    payload_json TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS runs (
+    id TEXT PRIMARY KEY,
+    incident_id TEXT NOT NULL REFERENCES incidents(id),
+    status TEXT NOT NULL,
+    current_step TEXT NOT NULL,
+    started_at TEXT NOT NULL,
+    finished_at TEXT,
+    diagnosis TEXT,
+    confidence REAL,
+    error TEXT
+);
+CREATE TABLE IF NOT EXISTS timeline (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    incident_id TEXT NOT NULL REFERENCES incidents(id),
+    run_id TEXT REFERENCES runs(id),
+    kind TEXT NOT NULL,
+    message TEXT NOT NULL,
+    metadata_json TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS evidence (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    incident_id TEXT NOT NULL REFERENCES incidents(id),
+    run_id TEXT REFERENCES runs(id),
+    source TEXT NOT NULL,
+    claim TEXT NOT NULL,
+    detail TEXT NOT NULL,
+    confidence REAL NOT NULL,
+    hash TEXT NOT NULL,
+    previous_hash TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    metadata_json TEXT NOT NULL DEFAULT '{}'
+);
+CREATE TABLE IF NOT EXISTS actions (
+    id TEXT PRIMARY KEY,
+    incident_id TEXT NOT NULL REFERENCES incidents(id),
+    run_id TEXT REFERENCES runs(id),
+    label TEXT NOT NULL,
+    description TEXT NOT NULL,
+    risk TEXT NOT NULL,
+    status TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    decided_at TEXT
+);
+CREATE TABLE IF NOT EXISTS runbooks (
+    id TEXT PRIMARY KEY,
+    title TEXT NOT NULL,
+    service TEXT NOT NULL,
+    body TEXT NOT NULL,
+    tags_json TEXT NOT NULL,
+    version TEXT NOT NULL DEFAULT 'current',
+    status TEXT NOT NULL DEFAULT 'active',
+    source_type TEXT NOT NULL DEFAULT 'runbook'
+);
+CREATE TABLE IF NOT EXISTS memories (
+    id TEXT PRIMARY KEY,
+    content TEXT NOT NULL,
+    service TEXT,
+    status TEXT NOT NULL,
+    source_event TEXT NOT NULL,
+    effective_at TEXT NOT NULL,
+    confidence REAL NOT NULL,
+    supersedes_id TEXT,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL,
+    tombstoned_at TEXT
+);
+CREATE TABLE IF NOT EXISTS policy_decisions (
+    id TEXT PRIMARY KEY,
+    incident_id TEXT NOT NULL REFERENCES incidents(id),
+    run_id TEXT REFERENCES runs(id),
+    state_hash TEXT NOT NULL,
+    state_json TEXT NOT NULL,
+    candidate_actions_json TEXT NOT NULL,
+    chosen_action TEXT NOT NULL,
+    observation_ids_json TEXT NOT NULL,
+    policy_name TEXT NOT NULL,
+    policy_version TEXT NOT NULL,
+    latency_ms REAL NOT NULL DEFAULT 0,
+    token_cost REAL NOT NULL DEFAULT 0,
+    reward REAL NOT NULL DEFAULT 0,
+    done INTEGER NOT NULL DEFAULT 0,
+    outcome_json TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
+"""
+
+
 class Database:
-    """Small durable event store; the SQL seam is intentionally easy to replace with Postgres."""
+    """Small durable event store.
+
+    The constructor takes either a file path (SQLite) or a ``postgresql://`` DSN.
+    Statements keep their SQLite spelling everywhere below; ``Dialect`` translates them
+    for Postgres, so the domain layer does not branch on the engine.
+    """
 
     def __init__(self, path: str | Path):
-        self.path = Path(path)
-        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.dialect = dialect_for(str(path))
+        self.path = Path(path) if self.dialect.name == "sqlite" else str(path)
+        if self.dialect.name == "sqlite":
+            self.path.parent.mkdir(parents=True, exist_ok=True)
         self._lock = threading.RLock()
         self.init_schema()
 
-    def connect(self) -> sqlite3.Connection:
-        conn = sqlite3.connect(self.path, check_same_thread=False)
-        conn.row_factory = sqlite3.Row
-        conn.execute("PRAGMA foreign_keys = ON")
-        return conn
+    def connect(self) -> Any:
+        return TranslatingConnection(self.dialect.connect(), self.dialect)
+
+    def _sql(self, sql: str) -> str:
+        return self.dialect.translate(sql)
 
     def init_schema(self) -> None:
         with self._lock, self.connect() as conn:
-            conn.executescript(
-                """
-                CREATE TABLE IF NOT EXISTS incidents (
-                    id TEXT PRIMARY KEY,
-                    title TEXT NOT NULL,
-                    service TEXT NOT NULL,
-                    severity TEXT NOT NULL,
-                    status TEXT NOT NULL,
-                    summary TEXT NOT NULL,
-                    source TEXT NOT NULL,
-                    payload_json TEXT NOT NULL,
-                    created_at TEXT NOT NULL,
-                    updated_at TEXT NOT NULL
-                );
-                CREATE TABLE IF NOT EXISTS runs (
-                    id TEXT PRIMARY KEY,
-                    incident_id TEXT NOT NULL REFERENCES incidents(id),
-                    status TEXT NOT NULL,
-                    current_step TEXT NOT NULL,
-                    started_at TEXT NOT NULL,
-                    finished_at TEXT,
-                    diagnosis TEXT,
-                    confidence REAL,
-                    error TEXT
-                );
-                CREATE TABLE IF NOT EXISTS timeline (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    incident_id TEXT NOT NULL REFERENCES incidents(id),
-                    run_id TEXT REFERENCES runs(id),
-                    kind TEXT NOT NULL,
-                    message TEXT NOT NULL,
-                    metadata_json TEXT NOT NULL,
-                    created_at TEXT NOT NULL
-                );
-                CREATE TABLE IF NOT EXISTS evidence (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    incident_id TEXT NOT NULL REFERENCES incidents(id),
-                    run_id TEXT REFERENCES runs(id),
-                    source TEXT NOT NULL,
-                    claim TEXT NOT NULL,
-                    detail TEXT NOT NULL,
-                    confidence REAL NOT NULL,
-                    hash TEXT NOT NULL,
-                    previous_hash TEXT NOT NULL,
-                    created_at TEXT NOT NULL,
-                    metadata_json TEXT NOT NULL DEFAULT '{}'
-                );
-                CREATE TABLE IF NOT EXISTS actions (
-                    id TEXT PRIMARY KEY,
-                    incident_id TEXT NOT NULL REFERENCES incidents(id),
-                    run_id TEXT REFERENCES runs(id),
-                    label TEXT NOT NULL,
-                    description TEXT NOT NULL,
-                    risk TEXT NOT NULL,
-                    status TEXT NOT NULL,
-                    created_at TEXT NOT NULL,
-                    decided_at TEXT
-                );
-                CREATE TABLE IF NOT EXISTS runbooks (
-                    id TEXT PRIMARY KEY,
-                    title TEXT NOT NULL,
-                    service TEXT NOT NULL,
-                    body TEXT NOT NULL,
-                    tags_json TEXT NOT NULL,
-                    version TEXT NOT NULL DEFAULT 'current',
-                    status TEXT NOT NULL DEFAULT 'active',
-                    source_type TEXT NOT NULL DEFAULT 'runbook'
-                );
-                CREATE TABLE IF NOT EXISTS memories (
-                    id TEXT PRIMARY KEY,
-                    content TEXT NOT NULL,
-                    service TEXT,
-                    status TEXT NOT NULL,
-                    source_event TEXT NOT NULL,
-                    effective_at TEXT NOT NULL,
-                    confidence REAL NOT NULL,
-                    supersedes_id TEXT,
-                    created_at TEXT NOT NULL,
-                    updated_at TEXT NOT NULL,
-                    tombstoned_at TEXT
-                );
-                CREATE TABLE IF NOT EXISTS policy_decisions (
-                    id TEXT PRIMARY KEY,
-                    incident_id TEXT NOT NULL REFERENCES incidents(id),
-                    run_id TEXT REFERENCES runs(id),
-                    state_hash TEXT NOT NULL,
-                    state_json TEXT NOT NULL,
-                    candidate_actions_json TEXT NOT NULL,
-                    chosen_action TEXT NOT NULL,
-                    observation_ids_json TEXT NOT NULL,
-                    policy_name TEXT NOT NULL,
-                    policy_version TEXT NOT NULL,
-                    latency_ms REAL NOT NULL DEFAULT 0,
-                    token_cost REAL NOT NULL DEFAULT 0,
-                    reward REAL NOT NULL DEFAULT 0,
-                    done INTEGER NOT NULL DEFAULT 0,
-                    outcome_json TEXT NOT NULL,
-                    created_at TEXT NOT NULL
-                );
-                """
-            )
-            # Keep existing SQLite demo databases compatible with the richer
-            # citation catalog. ALTER TABLE is safe here because each column
-            # has a non-null default and the migration is idempotent.
-            columns = {row[1] for row in conn.execute("PRAGMA table_info(runbooks)").fetchall()}
+            self.dialect.bootstrap(conn, SCHEMA)
+            # Keep existing demo databases compatible with the richer citation catalog.
+            # ALTER TABLE is safe here because each column has a non-null default and the
+            # migration is idempotent.
+            columns = self.dialect.table_columns(conn, "runbooks")
             for name, definition in (
                 ("version", "TEXT NOT NULL DEFAULT 'current'"),
                 ("status", "TEXT NOT NULL DEFAULT 'active'"),
                 ("source_type", "TEXT NOT NULL DEFAULT 'runbook'"),
             ):
                 if name not in columns:
-                    conn.execute(f"ALTER TABLE runbooks ADD COLUMN {name} {definition}")
-            evidence_columns = {row[1] for row in conn.execute("PRAGMA table_info(evidence)").fetchall()}
+                    conn.execute(self._sql(f"ALTER TABLE runbooks ADD COLUMN {name} {definition}"))
+            evidence_columns = self.dialect.table_columns(conn, "evidence")
             if "metadata_json" not in evidence_columns:
-                conn.execute("ALTER TABLE evidence ADD COLUMN metadata_json TEXT NOT NULL DEFAULT '{}'")
-
+                conn.execute(
+                    self._sql("ALTER TABLE evidence ADD COLUMN metadata_json TEXT NOT NULL DEFAULT '{}'")
+                )
     @staticmethod
     def _json(value: Any) -> str:
         return json.dumps(value, ensure_ascii=False, sort_keys=True)
@@ -219,12 +230,12 @@ class Database:
     def add_timeline(self, incident_id: str, kind: str, message: str, metadata: dict[str, Any] | None = None, run_id: str | None = None) -> dict[str, Any]:
         created_at = utc_now()
         with self._lock, self.connect() as conn:
-            cursor = conn.execute(
+            item_id = self.dialect.insert_id(
+                conn,
                 """INSERT INTO timeline (incident_id,run_id,kind,message,metadata_json,created_at)
                 VALUES (?,?,?,?,?,?)""",
                 (incident_id, run_id, kind, message, self._json(metadata or {}), created_at),
             )
-            item_id = cursor.lastrowid
         return {"id": item_id, "incident_id": incident_id, "run_id": run_id, "kind": kind, "message": message, "metadata": metadata or {}, "created_at": created_at}
 
     def list_timeline(self, incident_id: str, run_id: str | None = None) -> list[dict[str, Any]]:
@@ -319,12 +330,13 @@ class Database:
 
     def add_evidence(self, evidence: dict[str, Any]) -> dict[str, Any]:
         with self._lock, self.connect() as conn:
-            cursor = conn.execute(
+            evidence_id = self.dialect.insert_id(
+                conn,
                 """INSERT INTO evidence (incident_id,run_id,source,claim,detail,confidence,hash,previous_hash,created_at,metadata_json)
                 VALUES (?,?,?,?,?,?,?,?,?,?)""",
                 (evidence["incident_id"], evidence.get("run_id"), evidence["source"], evidence["claim"], evidence["detail"], evidence["confidence"], evidence["hash"], evidence["previous_hash"], evidence["created_at"], json.dumps(evidence.get("metadata", {}), ensure_ascii=False, sort_keys=True)),
             )
-            evidence = {**evidence, "id": cursor.lastrowid}
+            evidence = {**evidence, "id": evidence_id}
         return evidence
 
     def list_evidence(self, incident_id: str, run_id: str | None = None) -> list[dict[str, Any]]:
