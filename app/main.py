@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from typing import Any, Literal
 
-from fastapi import BackgroundTasks, FastAPI, HTTPException
+from fastapi import BackgroundTasks, FastAPI, Header, HTTPException, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
@@ -16,7 +16,13 @@ from .agentops import ingest_agent_trace
 from .db import Database
 from .demo import seed_demo
 from .evidence_review import EvidenceReviewService
-from .investigator import InvestigationEngine
+from .investigator import InvestigationEngine, RunAlreadyActive
+from .idempotency import (
+    IdempotencyConflict,
+    IdempotencyInFlight,
+    new_key,
+    run_once,
+)
 from .model_provider import provider_from_settings
 from .memory import MemoryService
 from .multiagent import MultiSpecialistService
@@ -114,17 +120,78 @@ def list_incidents() -> list[dict[str, Any]]:
 
 
 @app.post("/api/incidents", status_code=201)
-def create_incident(body: IncidentIn) -> dict[str, Any]:
+def create_incident(
+    body: IncidentIn,
+    response: Response,
+    idempotency_key: str | None = Header(default=None, alias="Idempotency-Key"),
+) -> dict[str, Any]:
+    """Open an incident, at most once per ``Idempotency-Key``.
+
+    Without the header the behaviour is unchanged, because two identical alerts at
+    different times are legitimately two incidents. With it, a retried delivery replays
+    the first response instead of opening a second incident and a second evidence chain.
+    """
+
     import uuid
-    incident = {"id": f"inc-{uuid.uuid4().hex[:10]}", **body.model_dump()}
-    db.insert_incident(incident)
-    return db.get_incident(incident["id"]) or incident
+
+    payload = body.model_dump()
+
+    def action() -> dict[str, Any]:
+        incident = {"id": f"inc-{uuid.uuid4().hex[:10]}", **payload}
+        db.insert_incident(incident)
+        return db.get_incident(incident["id"]) or incident
+
+    if not idempotency_key:
+        # No key means no dedupe claim. Writing a throwaway row would grow the table
+        # without ever replaying anything, so the path skips the machinery entirely and
+        # tells the caller how to opt in.
+        response.headers["X-Idempotency-Hint"] = (
+            "send Idempotency-Key to make retries safe; this request was not deduplicated"
+        )
+        return action()
+
+    try:
+        return run_once(
+            db, key=idempotency_key, scope="incident.create", body=payload, action=action
+        )
+    except IdempotencyConflict as exc:
+        raise HTTPException(409, str(exc))
+    except IdempotencyInFlight as exc:
+        raise HTTPException(409, str(exc))
 
 
 @app.post("/api/traces/ingest", status_code=201)
-def ingest_trace(body: AgentTraceIn) -> dict[str, Any]:
-    """Ingest an OpenAI/Claude/Codex-style trace and open an incident on risk signals."""
-    return ingest_agent_trace(db, body.model_dump())
+def ingest_trace(
+    body: AgentTraceIn,
+    response: Response,
+    idempotency_key: str | None = Header(default=None, alias="Idempotency-Key"),
+) -> dict[str, Any]:
+    """Ingest a trace and open an incident on risk signals, at most once per key.
+
+    A replayed trace previously produced a second incident with its own evidence chain
+    and its own approval requests, which is the worst case for an operator: the same
+    anomaly appears as two events.
+    """
+
+    payload = body.model_dump()
+
+    def action() -> dict[str, Any]:
+        return ingest_agent_trace(db, payload)
+
+    if not idempotency_key:
+        response.headers["X-Idempotency-Hint"] = (
+            "send Idempotency-Key to make retries safe; this request was not deduplicated"
+        )
+        return action()
+
+    try:
+        return run_once(
+            db, key=idempotency_key, scope="trace.ingest", body=payload, action=action
+        )
+    except IdempotencyConflict as exc:
+        raise HTTPException(409, str(exc))
+    except IdempotencyInFlight as exc:
+        raise HTTPException(409, str(exc))
 
 
 @app.get("/api/knowledge/search")
@@ -207,6 +274,14 @@ def investigate(incident_id: str, background_tasks: BackgroundTasks) -> dict[str
         run = engine.start(incident_id)
     except KeyError:
         raise HTTPException(404, "incident not found")
+    except RunAlreadyActive as exc:
+        raise HTTPException(
+            409,
+            {
+                "detail": "an investigation is already active for this incident",
+                "run_id": str(exc),
+            },
+        )
     return run
 
 

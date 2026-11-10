@@ -113,6 +113,19 @@ CREATE TABLE IF NOT EXISTS policy_decisions (
     outcome_json TEXT NOT NULL,
     created_at TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS idempotency_keys (
+    key TEXT PRIMARY KEY,
+    scope TEXT NOT NULL,
+    request_hash TEXT NOT NULL,
+    state TEXT NOT NULL,
+    response_json TEXT,
+    claimed_at TEXT NOT NULL,
+    claim_expires_at TEXT NOT NULL,
+    completed_at TEXT
+);
+CREATE UNIQUE INDEX IF NOT EXISTS runs_one_active_per_incident
+    ON runs (incident_id)
+    WHERE status IN ('QUEUED', 'RUNNING');
 """
 
 
@@ -211,6 +224,34 @@ class Database:
                 VALUES (?,?,?,?,?)""",
                 (run["id"], run["incident_id"], run["status"], run["current_step"], run["started_at"]),
             )
+
+    def create_run_if_idle(self, run: dict[str, Any]) -> bool:
+        """Create a run only when the incident has no active one.
+
+        Two concurrent ``investigate`` calls used to start two FSM walks over the same
+        incident, each appending to the same hash chain. A partial unique index makes the
+        database the arbiter, so this is a single statement rather than a check-then-insert
+        that two workers can interleave.
+        """
+
+        with self._lock, self.connect() as conn:
+            cursor = conn.execute(
+                """INSERT INTO runs (id,incident_id,status,current_step,started_at)
+                SELECT ?,?,?,?,?
+                WHERE NOT EXISTS (
+                    SELECT 1 FROM runs
+                    WHERE incident_id = ? AND status IN ('QUEUED','RUNNING')
+                )""",
+                (
+                    run["id"],
+                    run["incident_id"],
+                    run["status"],
+                    run["current_step"],
+                    run["started_at"],
+                    run["incident_id"],
+                ),
+            )
+            return cursor.rowcount == 1
 
     def update_run(self, run_id: str, **fields: Any) -> None:
         assignments = ", ".join(f"{key} = ?" for key in fields)

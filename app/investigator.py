@@ -18,6 +18,10 @@ from .telemetry import DemoTelemetry, TelemetryConnector
 from .telemetry_http import telemetry_from_settings
 
 
+class RunAlreadyActive(Exception):
+    """The incident already has a queued or running investigation."""
+
+
 class InvestigationEngine:
     STEPS = ["triage", "telemetry", "runbook", "synthesis", "policy_gate"]
 
@@ -36,7 +40,12 @@ class InvestigationEngine:
         if not incident:
             raise KeyError(incident_id)
         run = {"id": f"run-{uuid.uuid4().hex[:10]}", "incident_id": incident_id, "status": "QUEUED", "current_step": "queued", "started_at": utc_now()}
-        self.db.create_run(run)
+        if not self.db.create_run_if_idle(run):
+            # A second concurrent investigation of the same incident would walk the FSM
+            # twice and append two chains to one incident. Refusing is the honest answer:
+            # the caller can attach to the run already in flight.
+            active = [item for item in self.db.list_runs(incident_id) if item["status"] in {"QUEUED", "RUNNING"}]
+            raise RunAlreadyActive(active[0]["id"] if active else "")
         self.db.update_incident(incident_id, status="INVESTIGATING")
         thread = threading.Thread(target=self.run, args=(run["id"],), daemon=True)
         thread.start()

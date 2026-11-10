@@ -36,3 +36,45 @@ Agent traces enter through the same incident store. A deterministic detector cur
 
 The trace schema is intentionally small enough to adapt from JSONL or OpenTelemetry. A future collector can preserve the original provider trace ID, event hashes, tool policy version, and model version without changing the incident UI.
 
+
+## Idempotency and the one-active-run rule (G-25)
+
+Duplicate delivery is the normal case: webhooks retry, operators double-click, a proxy
+replays after a timeout. Before this change every repeat opened another incident with its
+own evidence chain and its own approval request, so one alert could be presented as two
+events.
+
+**Creating endpoints** take an `Idempotency-Key` header:
+
+```powershell
+curl -X POST localhost:8000/api/incidents -H "Idempotency-Key: alert-7741" `
+  -H "Content-Type: application/json" -d '{...}'
+```
+
+| Situation | Result |
+|---|---|
+| Same key, same body, first time | work runs, response stored |
+| Same key, same body, again | stored response replayed, nothing written |
+| Same key, **different** body | `409`, because reusing a key for new content is a caller bug |
+| Same key, first attempt still running | `409` with the timestamp of the claim |
+| Same key, claim lease expired | the claim is taken over and the work runs |
+
+The claim is one `INSERT ... ON CONFLICT (key) DO NOTHING`, so the winner is decided by the
+database. **Without the header nothing is deduplicated** — two identical alerts at
+different times are legitimately two incidents — and the response carries
+`X-Idempotency-Hint` saying so.
+
+**Investigating** does not use a key, because re-running an investigation after one
+finishes is a legitimate operator action. What it needs is a mutex: at most one `QUEUED`
+or `RUNNING` run per incident. That is a partial unique index plus a conditional insert,
+so the database arbitrates instead of a check-then-insert that two workers can interleave.
+A second concurrent request gets `409` with the id of the run already in flight.
+
+### Verification, and what it cost
+
+`tests/test_postgres_concurrency.py` races eight connections for one key against real
+Postgres and asserts the guarded action ran exactly once. That test takes about two
+minutes, which is itself a finding: `Database.connect()` opens a connection per statement,
+so every call pays a TCP connect and TLS-less handshake. It is correct but it is not fast,
+and **connection pooling is required before running more than a handful of workers**. That
+is tracked as the next storage step, not a solved problem.
