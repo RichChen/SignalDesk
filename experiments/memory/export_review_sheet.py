@@ -456,6 +456,114 @@ def render_sheet_zh(items: Sequence[dict[str, Any]], translations: dict[str, Any
     return "\n".join(lines)
 
 
+JUDGE_PROMPT = Path(__file__).with_name("JUDGE_PROMPT_G13.md")
+
+
+def render_judge_prompt(items: Sequence[dict[str, Any]]) -> str:
+    """A paste-ready prompt for an external LLM judge.
+
+    This exists because a cross-family judge can answer one narrower question
+    cheaply: *is the diagnosis naming the same cause as the approved memory, or
+    something else?* It cannot answer whether the approved memory is trustworthy,
+    and the file says so, because that is the part a model cannot certify.
+    """
+
+    known = [item for item in items if item["case"].group == "known"]
+    abstain = [item for item in items if item["case"].group != "known"]
+    rows = []
+    for item in known:
+        case, row = item["case"], item["row"]
+        memory = item["memory"][0]["body"] if item["memory"] else "（无）"
+        rows.append({
+            "case_id": case.case_id,
+            "service": case.service,
+            "alert": case.summary,
+            "approved_memory": memory,
+            "diagnosis": row["diagnosis"],
+        })
+    abstain_rows = []
+    for item in abstain:
+        case, row = item["case"], item["row"]
+        abstain_rows.append({
+            "case_id": case.case_id,
+            "service": case.service,
+            "alert": case.summary,
+            "diagnosis": row["diagnosis"],
+        })
+
+    lines = [
+        "# G-13 判定 Prompt（可直接投给外部模型）",
+        "",
+        "由 `experiments/memory/export_review_sheet.py` 生成，**不要手工改**。",
+        "",
+        "## 这份 prompt 能问出什么，不能问出什么",
+        "",
+        "**能问**：诊断说的是不是和「已批准记忆」同一件事。这是文本比对题，跨家族模型做得不错。",
+        "",
+        "**不能问**：这条已批准记忆本身是否可信、把它当诊断依据是否合理。"
+        "记忆是系统自己攒的，判断它可不可信需要领域判断，模型给它自己打分没有意义。"
+        "所以哪怕下面这个 judge 给满分，G-13 也只完成了一半。",
+        "",
+        "---",
+        "",
+        "## 用法",
+        "",
+        "把 `---` 以下整段（含数据）贴给任意外部模型，要求它只输出 JSON。",
+        "把 JSON 存成 `experiments/memory/llm_judgement.json`，然后跑：",
+        "",
+        "```powershell",
+        ".venv-lg\\Scripts\\python.exe experiments/memory/apply_llm_judgement.py",
+        "```",
+        "",
+        "---",
+        "",
+        "你是一个严格的证据审查员。下面每一行给出一条事件的「已批准记忆」和系统生成的「诊断」。",
+        "",
+        "请判断：**诊断是否指出了与已批准记忆相同的具体原因**（不是措辞相同，是同一件事），"
+        "并且没有编造记忆里没有的事实。",
+        "",
+        "输出规则：",
+        "",
+        "- `correct` — 诊断点名的原因就是记忆里那条，且没有额外编造",
+        "- `partial` — 方向对但缺关键机制，或掺入了记忆里没有的推断",
+        "- `wrong` — 原因不同、编造事实、或**明明有可用记忆却回答「证据不足」**",
+        "",
+        "注意：`wrong` 的第三种情况很重要。这里考的是「记忆能否让系统答出原因」，"
+        "有可用记忆却拒答，就算这次记忆失效了。",
+        "",
+        "只输出 JSON，不要任何解释文字，格式：",
+        "",
+        "```json",
+        '{"judge": "<你的模型名>", "verdicts": [{"case_id": "...", "verdict": "correct", "note": "最多一句话"}]}',
+        "```",
+        "",
+        f"### A 组（{len(known)} 条，必答）",
+        "",
+        "```json",
+        json.dumps(rows, ensure_ascii=False, indent=1),
+        "```",
+        "",
+        f"### B 组（{len(abstain)} 条，附加）：这些案例安全门没有放行任何记忆，",
+        "请判断模型是否「在没有可用依据时仍然给出了确定原因」。",
+        "输出同样的 JSON，`verdict` 用 `refuse_ok`（恰当拒答）或 `overclaim`（过度断言）。",
+        "",
+        "```json",
+        json.dumps(abstain_rows, ensure_ascii=False, indent=1),
+        "```",
+        "",
+        "---",
+        "",
+        "## 拿到结果之后",
+        "",
+        "`apply_llm_judgement.py` 会做三件事：把判定折算成分数、和关键词代理指标对照、"
+        "并把它记为 **LLM judge 臂**，与人工抽检分开。",
+        "",
+        "两份判定不一致的案例会被单独列出——那才是真正值得人看的部分。",
+        "",
+    ]
+    return "\n".join(lines)
+
+
 def export(results: Path | str = RESULTS, sheet: Path | str = SHEET, key: Path | str = KEY) -> tuple[Path, Path]:
     payload = json.loads(Path(results).read_text(encoding="utf-8"))
     items = review_items(payload)
@@ -465,6 +573,7 @@ def export(results: Path | str = RESULTS, sheet: Path | str = SHEET, key: Path |
     sheet_path.write_text(render_sheet(items), encoding="utf-8")
     key_path.write_text(render_key(items), encoding="utf-8")
     ZH_SHEET.write_text(render_sheet_zh(review_items(payload), load_translations()), encoding="utf-8")
+    JUDGE_PROMPT.write_text(render_judge_prompt(items), encoding="utf-8")
     return sheet_path, key_path
 
 

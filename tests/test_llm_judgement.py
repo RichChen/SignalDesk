@@ -1,0 +1,185 @@
+"""Offline tests for the external LLM judge path (G-13).
+
+The judge itself runs outside this repo, so everything here is about whether a
+verdict file is trustworthy and whether it can ever be mistaken for human review.
+"""
+
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from experiments.memory.apply_llm_judgement import (
+    A_SCORES,
+    PASS_MEAN,
+    load_judgement,
+    main,
+    render,
+    validate,
+)
+from experiments.memory.export_review_sheet import (
+    JUDGE_PROMPT,
+    render_judge_prompt,
+    review_items,
+)
+
+RESULTS = ROOT / "experiments" / "memory" / "calibrated_memory_results.json"
+
+
+def _items():
+    return review_items(json.loads(RESULTS.read_text(encoding="utf-8")))
+
+
+def _write(tmp_path: Path, verdicts, judge="test-judge") -> Path:
+    path = tmp_path / "llm_judgement.json"
+    path.write_text(json.dumps({"judge": judge, "verdicts": verdicts}, ensure_ascii=False), encoding="utf-8")
+    return path
+
+
+def _full_verdicts(items, a="correct", b="refuse_ok"):
+    rows = []
+    for item in items:
+        case_id = item["case"].case_id
+        rows.append({"case_id": case_id, "verdict": a if item["case"].group == "known" else b, "note": "n"})
+    return rows
+
+
+def test_judge_prompt_is_generated_and_blind(tmp_path: Path):
+    items = _items()
+    prompt = render_judge_prompt(items)
+
+    assert "已批准记忆" in prompt
+    # Domain text may legitimately contain words like "expected", so check for
+    # JSON keys rather than prose.
+    assert '"expected"' not in prompt
+    assert "期望根因关键词" not in prompt
+    # Both halves must be present, and the A half must be the gating one.
+    assert "A 组（20 条，必答）" in prompt
+    assert "refuse_ok" in prompt and "overclaim" in prompt
+    # The prompt must state what it cannot certify.
+    assert "不能问" in prompt
+    assert "记忆本身是否可信" in prompt
+
+
+def test_judge_prompt_contains_no_reference_answers():
+    items = _items()
+    prompt = render_judge_prompt(items)
+
+    # The grading key and the machine score must not leak into the judge input.
+    assert "root_terms" not in prompt
+    assert "root_cause_hit" not in prompt
+    assert "root_cause" not in prompt
+
+
+def test_committed_judge_prompt_matches_regeneration():
+    committed = JUDGE_PROMPT.read_text(encoding="utf-8")
+    assert committed == render_judge_prompt(_items())
+
+
+def test_perfect_verdict_file_scores_one(tmp_path: Path):
+    items = _items()
+    outcome = load_judgement(_write(tmp_path, _full_verdicts(items)))
+
+    assert validate(outcome, items) == []
+    assert outcome.a_mean == 1.0
+    assert outcome.overclaims() == []
+
+
+def test_partial_verdicts_halve_the_score(tmp_path: Path):
+    items = _items()
+    outcome = load_judgement(_write(tmp_path, _full_verdicts(items, a="partial")))
+
+    assert outcome.a_mean == 0.5
+    assert outcome.a_mean < PASS_MEAN
+
+
+def test_missing_a_verdict_is_rejected_not_defaulted(tmp_path: Path):
+    items = _items()
+    verdicts = _full_verdicts(items)
+    verdicts.pop(0)
+    outcome = load_judgement(_write(tmp_path, verdicts))
+
+    problems = validate(outcome, items)
+
+    assert any("A 组缺判定" in problem for problem in problems)
+
+
+def test_duplicate_verdict_is_rejected(tmp_path: Path):
+    items = _items()
+    verdicts = _full_verdicts(items)
+    verdicts.append(dict(verdicts[0]))
+    outcome = load_judgement(_write(tmp_path, verdicts))
+
+    assert any("重复判定" in problem for problem in outcome.problems)
+
+
+def test_unknown_label_is_rejected(tmp_path: Path):
+    items = _items()
+    verdicts = _full_verdicts(items)
+    verdicts[0]["verdict"] = "probably_fine"
+    outcome = load_judgement(_write(tmp_path, verdicts))
+
+    assert any("非法判定" in problem for problem in outcome.problems)
+
+
+def test_wrong_section_verdict_is_rejected(tmp_path: Path):
+    items = _items()
+    verdicts = []
+    for item in items:
+        case_id = item["case"].case_id
+        # Swap the vocabularies: an A case answered with a B label.
+        verdicts.append({"case_id": case_id, "verdict": "refuse_ok" if item["case"].group == "known" else "correct"})
+    outcome = load_judgement(_write(tmp_path, verdicts))
+
+    problems = validate(outcome, items)
+
+    assert any("A 组缺判定" in problem for problem in problems)
+    assert any("不属于 A 组" in problem for problem in problems)
+
+
+def test_overclaim_is_counted(tmp_path: Path):
+    items = _items()
+    outcome = load_judgement(_write(tmp_path, _full_verdicts(items, b="overclaim")))
+
+    assert len(outcome.overclaims()) == 11
+
+
+def test_report_never_claims_to_replace_human_review(tmp_path: Path):
+    items = _items()
+    outcome = load_judgement(_write(tmp_path, _full_verdicts(items)))
+    report = render(outcome, items)
+
+    assert "不是人工抽检" in report
+    assert "改变不了 G-13 的状态" in report
+    assert "blocked" in report
+
+
+def test_report_lists_where_the_keyword_metric_disagrees(tmp_path: Path):
+    items = _items()
+    verdicts = _full_verdicts(items)
+    # Force a disagreement on a case the keyword metric scored as a hit.
+    target = next(item for item in items if item["case"].group == "known")
+    for row in verdicts:
+        if row["case_id"] == target["case"].case_id:
+            row["verdict"] = "wrong"
+    outcome = load_judgement(_write(tmp_path, verdicts))
+    report = render(outcome, items)
+
+    assert "与关键词指标冲突的案例" in report
+    assert target["case"].case_id in report
+
+
+def test_main_refuses_incomplete_files(tmp_path: Path, monkeypatch):
+    items = _items()
+    verdicts = _full_verdicts(items)[:5]
+    path = _write(tmp_path, verdicts)
+
+    assert main(path) == 1
+
+
+def test_score_mapping_is_monotonic():
+    assert A_SCORES["correct"] > A_SCORES["partial"] > A_SCORES["wrong"]
+    assert A_SCORES["wrong"] == 0.0
