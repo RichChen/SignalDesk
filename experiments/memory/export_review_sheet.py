@@ -74,6 +74,31 @@ def _observations(case: Case) -> list[str]:
     return [f"`{source}` — {claim}" for source, claim in case.observations]
 
 
+def supplied_context(case: Case) -> dict[str, Any]:
+    """Everything the diagnosing model received, for the judge's input.
+
+    Regression history: the judge scored every correct citation as fabricated
+    twice, once for omitting observations and once for omitting the runbook.
+    A judge can only verify a citation against context you actually give it.
+    """
+
+    runbook = generic_runbook(case)
+    return {
+        "supplied_observations": [
+            {"source": source, "claim": claim} for source, claim in case.observations
+        ],
+        "supplied_runbooks": [
+            {
+                "id": runbook["id"],
+                "title": runbook["title"],
+                "body": runbook["body"],
+                "version": runbook["version"],
+                "status": runbook["status"],
+            }
+        ],
+    }
+
+
 def _confidence(row: dict[str, Any]) -> str:
     value = row.get("confidence")
     return "n/a" if value is None else f"{float(value):.2f}"
@@ -479,9 +504,7 @@ def render_judge_prompt(items: Sequence[dict[str, Any]]) -> str:
             "service": case.service,
             "alert": case.summary,
             "approved_memory": memory,
-            "supplied_observations": [
-                {"source": source, "claim": claim} for source, claim in case.observations
-            ],
+            **supplied_context(case),
             "diagnosis": row["diagnosis"],
         })
     abstain_rows = []
@@ -491,9 +514,7 @@ def render_judge_prompt(items: Sequence[dict[str, Any]]) -> str:
             "case_id": case.case_id,
             "service": case.service,
             "alert": case.summary,
-            "supplied_observations": [
-                {"source": source, "claim": claim} for source, claim in case.observations
-            ],
+            **supplied_context(case),
             "diagnosis": row["diagnosis"],
         })
 
@@ -524,19 +545,19 @@ def render_judge_prompt(items: Sequence[dict[str, Any]]) -> str:
         "---",
         "",
         "你是一个严格的证据审查员。下面每一行给出一条事件的「已批准记忆」"
-        "「当时提供给诊断模型的观察」和系统生成的「诊断」。",
+        "「当时提供给诊断模型的观察与手册」和系统生成的「诊断」。",
         "",
         "请判断：**诊断是否指出了与已批准记忆相同的具体原因**（不是措辞相同，是同一件事）。",
         "",
         "输出规则：",
         "",
         "- `correct` — 诊断点名的原因就是记忆里那条，且它引用的每个支撑事实都出现在"
-        "「观察」或「记忆」中",
-        "- `partial` — 方向对但缺关键机制，或掺入了「观察」和「记忆」都支持不了的推断",
-        "- `wrong` — 原因不同、出现两者都没有的事实、或**明明有可用记忆却回答「证据不足」**",
+        "`supplied_observations`、`supplied_runbooks` 或 `approved_memory` 中",
+        "- `partial` — 方向对但缺关键机制，或掺入了三者都支持不了的推断",
+        "- `wrong` — 原因不同、出现三者都没有的事实、或**明明有可用记忆却回答「证据不足」**",
         "",
-        "**重要**：引用「观察」里列出的事实是正确行为，不算编造。"
-        "只有「观察」和「记忆」都没有的事实才算凭空捏造。",
+        "**重要**：引用 `supplied_*` 里列出的事实是正确行为，不算编造。"
+        "只有三个来源都没有的事实才算凭空捏造。",
         "",
         "注意：`wrong` 的第三种情况很重要。这里考的是「记忆能否让系统答出原因」，"
         "有可用记忆却拒答，就算这次记忆失效了。",
@@ -594,9 +615,7 @@ def render_compact_prompt(items: Sequence[dict[str, Any]]) -> str:
             "group": "A" if case.group == "known" else "B",
             "service": case.service,
             "alert": case.summary,
-            "supplied_observations": [
-                {"source": source, "claim": claim} for source, claim in case.observations
-            ],
+            **supplied_context(case),
             "diagnosis": row["diagnosis"],
         }
         if item["memory"]:
@@ -626,13 +645,15 @@ def render_compact_prompt(items: Sequence[dict[str, Any]]) -> str:
         "指令（复制这一句）：",
         "",
         "> 你是严格的证据审查员。下面 JSON 里每条 case 都有 `approved_memory`"
-        "（已批准记忆）、`supplied_observations`（当时提供给诊断模型的观察）和 `diagnosis`"
-        "（系统生成的诊断）。判断诊断是否指出了与记忆**同一个具体原因**。"
+        "（已批准记忆）、`supplied_observations`（当时提供给诊断模型的观察）、"
+        "`supplied_runbooks`（当时提供的运维手册）和 `diagnosis`（系统生成的诊断）。"
+        "判断诊断是否指出了与记忆**同一个具体原因**。"
         "`group=A` 的用 `correct`/`partial`/`wrong`：原因相同且引用的事实都在"
-        "「观察」或「记忆」里 → `correct`；方向对但缺机制，或掺入两者都没有的推断 → `partial`；"
-        "原因不同、出现两者都没有的事实、或**有可用记忆却回答「证据不足」** → `wrong`。"
+        "「观察」「手册」或「记忆」里 → `correct`；方向对但缺机制，或掺入三者都没有的推断 → `partial`；"
+        "原因不同、出现三者都没有的事实、或**有可用记忆却回答「证据不足」** → `wrong`。"
         "`group=B` 没有可用记忆，用 `refuse_ok`（恰当拒答）或 `overclaim`（证据不支持却断言了原因）。"
-        "引用「观察」里的内容不算编造、不算过度断言。"
+        "**引用「观察」或「手册」里的内容不算编造、不算过度断言**——"
+        "只要它出现在上面任意一个 `supplied_*` 字段里，就是有依据的。"
         "只输出 JSON：`{\"judge\": \"<模型名>\", \"verdicts\": [{\"case_id\": \"\", \"verdict\": \"\", \"note\": \"≤20 字\"}]}`，31 条都要有。",
         "",
         "---",

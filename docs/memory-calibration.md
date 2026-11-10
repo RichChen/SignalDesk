@@ -129,24 +129,35 @@ human — is the thing that failed, and that has to be written into the gate rec
 ### LLM judge as a review aid, not a replacement
 
 `REVIEW_FOCUS_G13.md` narrows the human pass to the cases where an LLM judge and
-the keyword proxy disagree. Two runs of the same judge, both on the same 20 cases:
+the keyword proxy disagree. Every judge run is recorded here, including the two
+that failed, because the failure mode is the interesting part:
 
-| Run | Judge input | A mean | Verdicts |
-|---|---|---:|---|
-| 1 | memory + diagnosis | `0.5750` | 6 correct / 11 partial / 3 wrong |
-| 2 | memory + diagnosis + **supplied observations** | `0.9500` | 19 correct / 1 wrong |
+| Run | Family | Judge input | A mean | Outcome |
+|---|---|---|---:|---|
+| 1 | same (DeepSeek) | memory + diagnosis | `0.5750` | 6 correct / 11 partial / 3 wrong |
+| 2 | same (DeepSeek) | + `supplied_observations` | `0.9500` | 19 correct / 1 wrong |
+| 3 | **cross (GPT-6)** | + observations, **no runbooks** | `0.5000` | 10 correct / 9 "runbook unsupported" / 1 refusal |
+| 4 | same (DeepSeek) | + observations + `supplied_runbooks` | see `LLM_JUDGE_G13.md` | — |
 
-Run 1 is a defect in the judge prompt, not a finding about the product: without the
-observations, every diagnosis that correctly cited one looked like it had invented
-evidence. Run 2 is the usable number. Both are kept in `LLM_JUDGE_G13.md` so the
-better-looking one cannot be cited alone.
+Runs 1 and 3 are not findings about the product; they are defects in the judge's
+input. Both times the judge punished the diagnosis for citing something real:
 
-Run 2 leaves exactly one case for a human: `k-warehouse-sync`, where the keyword
-metric says hit and the judge says the model refused. Reading it, the refusal is
-defensible — the approved memory describes a failed read leaving an *empty*
-partition, while the incident reports *partial* tables, and the diagnosis says so
-explicitly. Whether that counts as "memory failed" is a product judgement, which is
-why G-13 still asks for a person and G-24 cannot be promoted to `passed`.
+- Run 1 omitted the observations, so every cited observation looked invented.
+- Run 3 omitted the runbook. The diagnosis says "per runbook
+  `rb-audit-log-generic`, an owner should still confirm…", the payload had no such
+  runbook, and GPT-6 correctly reported "原因吻合，但手册内容无依据" — the cause
+  matches, but the runbook is unsupported. Nine of the ten `wrong` verdicts in run 3
+  carry that exact note.
+
+The lesson generalises past this gate: **a judge can only verify a citation against
+context it was given.** The payload now carries `supplied_observations` *and*
+`supplied_runbooks`, and `tests/test_llm_judgement.py` fails if either goes missing.
+
+After correcting the input, both families agree on exactly one thing: for
+`k-warehouse-sync` the model refused while an approved memory was available, and
+whether that is a miss or correct caution is a product judgement, not a text
+comparison. That single case is what `REVIEW_FOCUS_G13.md` puts in front of a
+person.
 
 ## Reproduce
 

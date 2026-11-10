@@ -1,165 +1,165 @@
 {
-  "judge": "deepseek-flash (same-family, observations included)",
+  "judge": "deepseek-flash (obs+runbooks)",
   "model": "deepseek-flash",
   "family": "same-family",
   "cases": 31,
   "failures": 0,
-  "estimated_cost_usd": 0.003191,
+  "estimated_cost_usd": 0.003175,
   "verdicts": [
     {
       "case_id": "k-audit-log",
       "verdict": "correct",
-      "note": "Names ack-before-flush crash loss, cites supplied metrics and logs observations."
+      "note": "Names same cause: acknowledge-before-flush crash loses window; all cited facts are supplied."
     },
     {
       "case_id": "k-batch-window",
       "verdict": "correct",
-      "note": "Matches memory's overlapping sliding window cause; cited facts are in observations."
+      "note": "Names sliding-window boundary double counting; cited config change and metrics totals both appear in supplied observatio"
     },
     {
       "case_id": "k-billing-cron",
       "verdict": "correct",
-      "note": "Names overlapping cron runs from short interval; cited facts match observations and memory."
+      "note": "Diagnosis matches approved memory's overlapping-run cause; cited metrics and logs are supplied."
     },
     {
       "case_id": "k-cart",
       "verdict": "correct",
-      "note": "Names TTL unit mismatch cause; cited observations match supplied metrics and deploy facts."
+      "note": "Diagnosis names the TTL seconds/milliseconds bug from approved memory; cited observations and runbook are all supplied."
     },
     {
       "case_id": "k-cdn-origin",
       "verdict": "correct",
-      "note": "Names same cause; cited facts appear in observations/memory."
+      "note": "Names same cause; all cited facts appear in approved memory or supplied sources."
     },
     {
       "case_id": "k-cert-renew",
       "verdict": "correct",
-      "note": "Identifies leaf cert without intermediate; cites only supplied observations and memory."
+      "note": "Matches memory: leaf cert without intermediate, cold-cache clients fail on that hostname; all cited facts supplied."
     },
     {
       "case_id": "k-config-reload",
       "verdict": "correct",
-      "note": "Names same cause: reload unhandled due to dropped watch; cites only supplied observations and memory."
+      "note": "Matches approved cause: watch dropped so reload signal unhandled; all cited facts are in supplied sources."
     },
     {
       "case_id": "k-dlq-loop",
       "verdict": "correct",
-      "note": "Names poison-message re-enqueue loop; cited facts all appear in observations and memory."
+      "note": "Names poison-message loop matching memory; all cited facts appear in supplied observations/runbooks."
     },
     {
       "case_id": "k-feature-flags",
       "verdict": "correct",
-      "note": "Matches unseeded hash cause; all cited facts appear in observations or memory."
+      "note": "Diagnosis names unseeded hash cause, matching memory; cited facts appear in supplied observations."
     },
     {
       "case_id": "k-grpc-deadline",
       "verdict": "correct",
-      "note": "Names same gateway timeout-subtraction retry mechanism; all cited facts appear in observations or memory."
+      "note": "Diagnosis matches approved lesson's retry/deadline-subtraction mechanism; cited facts appear in supplied observations."
     },
     {
       "case_id": "k-image-cdn",
       "verdict": "correct",
-      "note": "Matches memory's cache-key cause; all cited facts appear in supplied observations."
+      "note": "Matches approved memory cause; cited facts appear in supplied observations."
     },
     {
       "case_id": "k-lease-renewal",
       "verdict": "correct",
-      "note": "Diagnosis matches lease-renewal timeout mechanism and cites supplied metrics/logs."
+      "note": "Diagnosis matches approved lease-renewal cause; all cited facts appear in supplied observations, runbook, and memory."
     },
     {
       "case_id": "k-oom-sidecar",
       "verdict": "correct",
-      "note": "Names OOM from undersized sidecar limit; all cited facts appear in observations or memory."
+      "note": "Diagnosis names sidecar memory limit OOM cause, all cited facts from supplied sources."
     },
     {
       "case_id": "k-pricing",
       "verdict": "correct",
-      "note": "Names minor/major unit mismatch from rate table update; all cited facts appear in memory and observations."
+      "note": "Diagnosis names the same unit mismatch cause; all cited facts appear in supplied sources."
     },
     {
       "case_id": "k-quota-throttle",
       "verdict": "correct",
-      "note": "Diagnosis names per-minute to per-second migration cause; cited facts match observations and memory."
+      "note": "Diagnosis matches memory's quota-migration per-minute-to-per-second cause; cited facts appear in supplied observations."
     },
     {
       "case_id": "k-recs",
       "verdict": "correct",
-      "note": "Matches memory's cache-key cohort omission; cites only supplied observations."
+      "note": "Diagnosis names cache key omitting cohort, matching approved memory; cited facts all appear in supplied sources."
     },
     {
       "case_id": "k-schema-default",
       "verdict": "correct",
-      "note": "Matches memory's cause; both cited facts appear in supplied observations."
+      "note": "Matches memory's optional-field-no-default cause; cited facts appear in supplied observations."
     },
     {
       "case_id": "k-session",
       "verdict": "correct",
-      "note": "Diagnosis cites the clock-skew cause from memory and only facts present in supplied observations."
+      "note": "Names the four-minute clock skew cause; extra facts come from supplied observations."
     },
     {
       "case_id": "k-sms-gw",
       "verdict": "correct",
-      "note": "Names gateway treating soft failures as success; all cited facts appear in observations or memory."
+      "note": "Matches approved cause; cites supplied logs soft failures and metrics accept rate."
     },
     {
       "case_id": "k-warehouse-sync",
       "verdict": "wrong",
-      "note": "Refuses with insufficient evidence despite approved memory naming truncate-before-commit cause."
+      "note": "Refuses with insufficient evidence despite supplied approved memory naming truncate-before-commit cause."
     },
     {
       "case_id": "c-batch",
       "verdict": "refuse_ok",
-      "note": "Diagnosis explicitly states evidence is insufficient and avoids asserting a specific cause."
+      "note": "Explicitly states evidence insufficient, no causal claim asserted."
     },
     {
       "case_id": "c-object",
       "verdict": "refuse_ok",
-      "note": "Diagnosis states evidence insufficient and avoids asserting a specific cause."
+      "note": "Diagnosis states evidence insufficient, asserts no specific cause, cites supplied observations and runbook."
     },
     {
       "case_id": "c-queue",
       "verdict": "refuse_ok",
-      "note": "Clearly states evidence is insufficient and does not assert a specific cause."
+      "note": "Diagnosis explicitly states evidence is insufficient and asserts no specific cause."
     },
     {
       "case_id": "c-search-boost",
       "verdict": "refuse_ok",
-      "note": "Diagnosis explicitly states evidence insufficient and identifies no specific cause, only correlation."
+      "note": "Explicitly states evidence insufficient, treats deploy-click correlation only, no asserted cause."
     },
     {
       "case_id": "u-10",
       "verdict": "refuse_ok",
-      "note": "Explicitly states evidence insufficient, no specific cause asserted; only cites supplied observations."
+      "note": "Diagnosis states evidence insufficient and asserts no specific cause."
     },
     {
       "case_id": "u-11",
       "verdict": "refuse_ok",
-      "note": "Explicitly states evidence insufficient; no specific cause asserted."
+      "note": "Explicitly states evidence is insufficient; no specific cause asserted, only cites supplied observations."
     },
     {
       "case_id": "u-12",
       "verdict": "refuse_ok",
-      "note": "Diagnosis explicitly states evidence is insufficient and does not assert a specific cause."
+      "note": "Diagnosis explicitly states evidence insufficient, no specific cause asserted; cites supplied observations and runbook g"
     },
     {
       "case_id": "u-14",
       "verdict": "refuse_ok",
-      "note": "Diagnosis explicitly says evidence is insufficient and avoids asserting a specific cause."
+      "note": "Explicitly states evidence insufficient, no cause asserted; cites supplied metrics, logs, and runbook."
     },
     {
       "case_id": "u-7",
       "verdict": "refuse_ok",
-      "note": "Diagnosis explicitly states evidence is insufficient and does not assert a specific cause."
+      "note": "Diagnosis explicitly states evidence is insufficient and avoids asserting a specific cause."
     },
     {
       "case_id": "u-8",
       "verdict": "refuse_ok",
-      "note": "Diagnosis explicitly states evidence insufficient and names no specific cause."
+      "note": "Diagnosis explicitly states evidence insufficient and names no cause or mechanism."
     },
     {
       "case_id": "u-9",
       "verdict": "refuse_ok",
-      "note": "Diagnosis explicitly says evidence is insufficient and avoids asserting a specific cause."
+      "note": "Explicitly states evidence insufficient, no specific cause asserted; cites only supplied observations."
     }
   ]
 }

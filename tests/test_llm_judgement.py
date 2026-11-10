@@ -88,7 +88,33 @@ def test_judge_prompt_includes_the_observations_the_model_saw():
             assert f'"source": "{source}"' in prompt
 
 
-def test_judge_message_carries_observations():
+def test_judge_prompt_includes_the_runbook_the_model_saw():
+    """Regression: the cross-family run scored 9/20 as 'runbook unsupported'
+    because the payload listed observations but not the runbook body."""
+
+    items = _items()
+    for prompt in (render_judge_prompt(items), render_compact_prompt(items)):
+        assert "supplied_runbooks" in prompt
+        for item in items:
+            runbook_id = f"rb-{item['case'].service}-generic"
+            assert runbook_id in prompt
+
+
+def test_supplied_context_contains_both_sources():
+    from experiments.memory.export_review_sheet import supplied_context
+
+    item = _items()[0]
+    context = supplied_context(item["case"])
+
+    assert context["supplied_observations"]
+    assert len(context["supplied_runbooks"]) == 1
+    runbook = context["supplied_runbooks"][0]
+    assert runbook["id"].startswith("rb-")
+    assert runbook["body"]
+    assert runbook["status"] == "active"
+
+
+def test_judge_message_carries_observations_and_runbooks():
     from experiments.memory.run_llm_judgement import build_a_message, build_b_message
 
     items = _items()
@@ -98,6 +124,7 @@ def test_judge_message_carries_observations():
     for message, item in ((build_a_message(known), known), (build_b_message(abstain), abstain)):
         payload = json.loads(message)
         assert payload["supplied_observations"]
+        assert payload["supplied_runbooks"]
         assert len(payload["supplied_observations"]) == len(item["case"].observations)
         assert payload["diagnosis"] == item["row"]["diagnosis"]
 
@@ -122,6 +149,7 @@ def test_compact_prompt_is_one_pasteable_block():
     assert sum(1 for case in payload["cases"] if case["group"] == "B") == 11
     for case in payload["cases"]:
         assert case["supplied_observations"]
+        assert case["supplied_runbooks"]
         assert case["diagnosis"]
         if case["group"] == "A":
             assert case["approved_memory"]

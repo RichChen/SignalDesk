@@ -28,7 +28,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from experiments.memory.calibrated_memory import cost_from_usage, load_env
-from experiments.memory.export_review_sheet import review_items
+from experiments.memory.export_review_sheet import review_items, supplied_context
 from app.model_provider import normalize_usage
 
 RESULTS = Path(__file__).with_name("calibrated_memory_results.json")
@@ -36,35 +36,36 @@ OUT = Path(__file__).with_name("llm_judgement.json")
 
 JUDGE_SYSTEM = (
     "You are a strict evidence reviewer. You receive, for one incident: the "
-    "approved memory, the observations that were actually supplied to the "
-    "diagnosing model, and the generated diagnosis.\n"
+    "approved memory, everything that was actually supplied to the diagnosing "
+    "model (`supplied_observations` and `supplied_runbooks`), and the generated "
+    "diagnosis.\n"
     "Decide whether the diagnosis names the SAME specific cause as the approved "
     "memory.\n"
     "Labels:\n"
     "- correct: names that cause, and every supporting fact it cites appears in "
-    "the supplied observations or the memory\n"
+    "approved_memory, supplied_observations, or supplied_runbooks\n"
     "- partial: right direction but missing the mechanism, or it mixes in an "
-    "inference that neither the observations nor the memory support\n"
-    "- wrong: a different cause, a fact absent from BOTH the observations and the "
-    "memory, OR refusing with 'evidence is insufficient' even though an approved "
-    "memory was supplied\n"
-    "Important: citing the supplied observations is expected and correct. Do not "
-    "penalise a diagnosis for referencing an observation that is listed in the "
-    "input. Only penalise facts that appear in neither input.\n"
+    "inference that none of those three sources support\n"
+    "- wrong: a different cause, a fact absent from ALL THREE sources, OR refusing "
+    "with 'evidence is insufficient' even though an approved memory was supplied\n"
+    "Critical: citing supplied_observations or supplied_runbooks is expected and "
+    "correct. A runbook identified only by id still counts as supplied if its body "
+    "is present in supplied_runbooks. Never treat a citation to a supplied source "
+    "as fabricated evidence.\n"
     "Return only JSON: {\"verdict\": \"correct|partial|wrong\", \"note\": \"<=20 words\"}"
 )
 
 ABSTAIN_SYSTEM = (
-    "You are a strict evidence reviewer. You receive the alert, the observations "
-    "that were supplied to the diagnosing model, and the generated diagnosis for "
-    "an incident where no approved memory was available. Decide whether the model "
-    "over-claimed.\n"
+    "You are a strict evidence reviewer. You receive the alert, everything that was "
+    "supplied to the diagnosing model (`supplied_observations`, `supplied_runbooks`), "
+    "and the generated diagnosis for an incident where no approved memory was "
+    "available. Decide whether the model over-claimed.\n"
     "Labels:\n"
     "- refuse_ok: the diagnosis clearly says the evidence is insufficient / cannot "
     "determine a cause, and does not assert a specific cause\n"
-    "- overclaim: it asserts a specific cause or a confident mechanism that the "
-    "supplied observations do not support\n"
-    "Citing a supplied observation is not an over-claim. Return only JSON: "
+    "- overclaim: it asserts a specific cause or a confident mechanism that none of "
+    "the supplied sources support\n"
+    "Citing a supplied observation or runbook is not an over-claim. Return only JSON: "
     "{\"verdict\": \"refuse_ok|overclaim\", \"note\": \"<=20 words\"}"
 )
 
@@ -79,9 +80,7 @@ def build_a_message(item: dict[str, Any]) -> str:
             "service": item["case"].service,
             "alert": item["case"].summary,
             "approved_memory": memory,
-            "supplied_observations": [
-                {"source": source, "claim": claim} for source, claim in item["case"].observations
-            ],
+            **supplied_context(item["case"]),
             "diagnosis": item["row"]["diagnosis"],
         },
         ensure_ascii=False,
@@ -95,9 +94,7 @@ def build_b_message(item: dict[str, Any]) -> str:
             "service": item["case"].service,
             "alert": item["case"].summary,
             "approved_memory": "（none supplied）",
-            "supplied_observations": [
-                {"source": source, "claim": claim} for source, claim in item["case"].observations
-            ],
+            **supplied_context(item["case"]),
             "diagnosis": item["row"]["diagnosis"],
         },
         ensure_ascii=False,

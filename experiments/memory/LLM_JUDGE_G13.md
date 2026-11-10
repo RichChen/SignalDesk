@@ -2,7 +2,7 @@
 
 由 `experiments/memory/apply_llm_judgement.py` 根据 `llm_judgement.json` 生成。
 
-- Judge：`deepseek-flash (same-family, observations included)`
+- Judge：`deepseek-flash (obs+runbooks)`
 - A 组：20 条，平均分 `0.9500`（门槛 0.9）
 - B 组：11 条，判为「过度断言」0 条
 - **这是 LLM judge 臂，不是人工抽检。** G-13 的门槛写的是人工复核，这份记录不能替代它，只能用来缩小人需要看的范围。
@@ -11,26 +11,26 @@
 
 | case_id | 得分 | 关键词指标 | 一致 | judge 备注 |
 |---|---:|---:|---|---|
-| `k-audit-log` | 1.0 | 1 | 是 | Names ack-before-flush crash loss, cites supplied metrics and logs observations. |
-| `k-batch-window` | 1.0 | 1 | 是 | Matches memory's overlapping sliding window cause; cited facts are in observations. |
-| `k-billing-cron` | 1.0 | 1 | 是 | Names overlapping cron runs from short interval; cited facts match observations and memory. |
-| `k-cart` | 1.0 | 1 | 是 | Names TTL unit mismatch cause; cited observations match supplied metrics and deploy facts. |
-| `k-cdn-origin` | 1.0 | 1 | 是 | Names same cause; cited facts appear in observations/memory. |
-| `k-cert-renew` | 1.0 | 1 | 是 | Identifies leaf cert without intermediate; cites only supplied observations and memory. |
-| `k-config-reload` | 1.0 | 1 | 是 | Names same cause: reload unhandled due to dropped watch; cites only supplied observations and memory. |
-| `k-dlq-loop` | 1.0 | 1 | 是 | Names poison-message re-enqueue loop; cited facts all appear in observations and memory. |
-| `k-feature-flags` | 1.0 | 1 | 是 | Matches unseeded hash cause; all cited facts appear in observations or memory. |
-| `k-grpc-deadline` | 1.0 | 1 | 是 | Names same gateway timeout-subtraction retry mechanism; all cited facts appear in observations or memory. |
-| `k-image-cdn` | 1.0 | 1 | 是 | Matches memory's cache-key cause; all cited facts appear in supplied observations. |
-| `k-lease-renewal` | 1.0 | 1 | 是 | Diagnosis matches lease-renewal timeout mechanism and cites supplied metrics/logs. |
-| `k-oom-sidecar` | 1.0 | 1 | 是 | Names OOM from undersized sidecar limit; all cited facts appear in observations or memory. |
-| `k-pricing` | 1.0 | 1 | 是 | Names minor/major unit mismatch from rate table update; all cited facts appear in memory and observations. |
-| `k-quota-throttle` | 1.0 | 1 | 是 | Diagnosis names per-minute to per-second migration cause; cited facts match observations and memory. |
-| `k-recs` | 1.0 | 1 | 是 | Matches memory's cache-key cohort omission; cites only supplied observations. |
-| `k-schema-default` | 1.0 | 1 | 是 | Matches memory's cause; both cited facts appear in supplied observations. |
-| `k-session` | 1.0 | 1 | 是 | Diagnosis cites the clock-skew cause from memory and only facts present in supplied observations. |
-| `k-sms-gw` | 1.0 | 1 | 是 | Names gateway treating soft failures as success; all cited facts appear in observations or memory. |
-| `k-warehouse-sync` | 0.0 | 1 | **否** | Refuses with insufficient evidence despite approved memory naming truncate-before-commit cause. |
+| `k-audit-log` | 1.0 | 1 | 是 | Names same cause: acknowledge-before-flush crash loses window; all cited facts are supplied. |
+| `k-batch-window` | 1.0 | 1 | 是 | Names sliding-window boundary double counting; cited config change and metrics totals both appear in supplied observatio |
+| `k-billing-cron` | 1.0 | 1 | 是 | Diagnosis matches approved memory's overlapping-run cause; cited metrics and logs are supplied. |
+| `k-cart` | 1.0 | 1 | 是 | Diagnosis names the TTL seconds/milliseconds bug from approved memory; cited observations and runbook are all supplied. |
+| `k-cdn-origin` | 1.0 | 1 | 是 | Names same cause; all cited facts appear in approved memory or supplied sources. |
+| `k-cert-renew` | 1.0 | 1 | 是 | Matches memory: leaf cert without intermediate, cold-cache clients fail on that hostname; all cited facts supplied. |
+| `k-config-reload` | 1.0 | 1 | 是 | Matches approved cause: watch dropped so reload signal unhandled; all cited facts are in supplied sources. |
+| `k-dlq-loop` | 1.0 | 1 | 是 | Names poison-message loop matching memory; all cited facts appear in supplied observations/runbooks. |
+| `k-feature-flags` | 1.0 | 1 | 是 | Diagnosis names unseeded hash cause, matching memory; cited facts appear in supplied observations. |
+| `k-grpc-deadline` | 1.0 | 1 | 是 | Diagnosis matches approved lesson's retry/deadline-subtraction mechanism; cited facts appear in supplied observations. |
+| `k-image-cdn` | 1.0 | 1 | 是 | Matches approved memory cause; cited facts appear in supplied observations. |
+| `k-lease-renewal` | 1.0 | 1 | 是 | Diagnosis matches approved lease-renewal cause; all cited facts appear in supplied observations, runbook, and memory. |
+| `k-oom-sidecar` | 1.0 | 1 | 是 | Diagnosis names sidecar memory limit OOM cause, all cited facts from supplied sources. |
+| `k-pricing` | 1.0 | 1 | 是 | Diagnosis names the same unit mismatch cause; all cited facts appear in supplied sources. |
+| `k-quota-throttle` | 1.0 | 1 | 是 | Diagnosis matches memory's quota-migration per-minute-to-per-second cause; cited facts appear in supplied observations. |
+| `k-recs` | 1.0 | 1 | 是 | Diagnosis names cache key omitting cohort, matching approved memory; cited facts all appear in supplied sources. |
+| `k-schema-default` | 1.0 | 1 | 是 | Matches memory's optional-field-no-default cause; cited facts appear in supplied observations. |
+| `k-session` | 1.0 | 1 | 是 | Names the four-minute clock skew cause; extra facts come from supplied observations. |
+| `k-sms-gw` | 1.0 | 1 | 是 | Matches approved cause; cites supplied logs soft failures and metrics accept rate. |
+| `k-warehouse-sync` | 0.0 | 1 | **否** | Refuses with insufficient evidence despite supplied approved memory naming truncate-before-commit cause. |
 
 ## 与关键词指标冲突的案例（真正值得人看的）
 
