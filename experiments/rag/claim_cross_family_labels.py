@@ -35,6 +35,9 @@ if str(ROOT) not in sys.path:
 
 from experiments.rag.claim_holdout_eval import build_fixture
 from experiments.rag.claim_llm_holdout import VERIFIER_SYSTEM, build_prompt
+from experiments.rag.claim_label_overrides import DECISIONS, OVERRIDES as OVERRIDE_MAP
+
+OVERRIDE_IDS = tuple(OVERRIDE_MAP)
 
 PROMPT_PATH = Path(__file__).with_name("CLAIM_CROSS_FAMILY_PROMPT.md")
 VERDICTS_PATH = Path(__file__).with_name("claim_cross_family_verdicts.json")
@@ -428,6 +431,10 @@ def render_report(result: dict[str, Any], judge: str, sample_cases: Sequence[Any
         "尚未人工裁定的标签集上；延迟与成本两条完全未测。要真正关上它，需要 (a) 人工裁定上面那批争议标签，"
         "(b) 用真实 API 凭据跑跨族判定以拿到延迟与成本。",
         "",
+        "> **本报告刻意仍按冻结标签计分。** 它记录的是「发现争议」那一刻的状态。"
+        "争议标签被裁定之后的数字见 `CLAIM_LABEL_ADJUDICATION.md`，那里同时给出新旧两栏。"
+        "两份文件一起看，才看得出改了什么、为什么改。",
+        "",
         "## 复现",
         "",
         "```powershell",
@@ -512,6 +519,8 @@ def render_worksheet(result: dict[str, Any], judge: str, sample_cases: Sequence[
     """A human worksheet for the contested labels, grouped by the rule they turn on."""
 
     cases = {case.case_id: case for case in sample_cases}
+    _, full_cases = build_fixture()
+    full_category = {case.case_id: case.category for case in full_cases}
     cross = {row["case_id"]: row for row in result["cross_rows"]}
     local = local_verdicts()
     contested = result["agree_and_wrong"]
@@ -537,15 +546,29 @@ def render_worksheet(result: dict[str, Any], judge: str, sample_cases: Sequence[
     ]
 
     order = [group["key"] for group in DISPUTE_GROUPS]
+    decided = {decision["key"]: decision for decision in DECISIONS}
     for index, group in enumerate(DISPUTE_GROUPS, start=1):
         members = [case_id for case_id in contested if cases[case_id].category == group["key"]]
         if not members:
             continue
+        ruling = decided.get(group["key"])
         lines += [
             f"## 规则 {index} · {group['key']}（{len(members)} 条）",
             "",
             f"**问题**：{group['question']}",
             "",
+        ]
+        if ruling:
+            lines += [
+                f"> **已裁定：`{ruling['decision']}`**（{ruling['decided_by']}，{ruling['decided_at']}）",
+                f"> {ruling['rule']}",
+                f"> 影响：`experiments/rag/claim_label_overrides.py` 里 "
+                f"{len([c for c in OVERRIDE_IDS if full_category.get(c) == group['key']])} 条已按此规则改标签，"
+                "冻结文件保持原样；新旧数字对照见 `CLAIM_LABEL_ADJUDICATION.md`。",
+                "> 本节保留原始争议记录，**不要因为已裁定就删掉**。",
+                "",
+            ]
+        lines += [
             group["detail"],
             "",
             f"**后果**：{group['stakes']}",
@@ -567,17 +590,19 @@ def render_worksheet(result: dict[str, Any], judge: str, sample_cases: Sequence[
         for case_id in sorted(members):
             lines.append(f"- `{case_id}` 跨族：{cross[case_id].get('reason', '—')}")
             lines.append(f"- `{case_id}` 同族：{local.get(case_id, {}).get('reason', '—')}")
-        lines += [
-            "",
-            "**你的裁定**：",
-            "",
-            "- [ ] 维持冻结标签（两族都判错了）",
-            "- [ ] 改为两族的结论（冻结标签错了）",
-            "- [ ] 其他（写明规则）",
-            "",
-            "---",
-            "",
-        ]
+        if ruling:
+            lines += ["", f"裁定：**{ruling['decision']}**（已应用，见上）", ""]
+        else:
+            lines += [
+                "",
+                "**你的裁定**：",
+                "",
+                "- [ ] 维持冻结标签（两族都判错了）",
+                "- [ ] 改为两族的结论（冻结标签错了）",
+                "- [ ] 其他（写明规则）",
+                "",
+            ]
+        lines += ["---", ""]
 
     ungrouped = [case_id for case_id in contested if _dispute_group(cases[case_id].category) is None]
     if ungrouped:

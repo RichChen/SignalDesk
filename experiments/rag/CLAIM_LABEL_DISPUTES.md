@@ -16,6 +16,11 @@
 
 **问题**：引用来源说的是宽时间窗，断言却收窄到其中一小段，算 supported 还是 partial？
 
+> **已裁定：`partial`**（项目所有者（Chensq），2026-11-10）
+> 来源在某段时间窗 W 上测得一个数值，断言把这个数值收窄到 W 的子窗口 W' 时，判 partial：在 W 上的测量不构成在 W' 上的证据。
+> 影响：`experiments/rag/claim_label_overrides.py` 里 9 条已按此规则改标签，冻结文件保持原样；新旧数字对照见 `CLAIM_LABEL_ADJUDICATION.md`。
+> 本节保留原始争议记录，**不要因为已裁定就删掉**。
+
 冻结标签的理由是「落在被引用的 03:00-03:40 窗口内」，即只要断言的时间窗是来源时间窗的子集就算 supported。两族都判 partial，理由是：在 03:00-03:40 上测得 0.8%，并不等于在 03:10-03:20 上也是 0.8%。
 
 **后果**：选 supported = 承认「子集窗口可以继承整体数值」，那么系统会把一个它没测过的窄窗口当已知；选 partial = 收紧，代价是 time_window 这一类会大量路由到人工复核。
@@ -35,11 +40,7 @@
 - `tw-19` 跨族：The reported rate is not separately confirmed for the narrower window.
 - `tw-19` 同族：time_window_mismatch
 
-**你的裁定**：
-
-- [ ] 维持冻结标签（两族都判错了）
-- [ ] 改为两族的结论（冻结标签错了）
-- [ ] 其他（写明规则）
+裁定：**partial**（已应用，见上）
 
 ---
 
