@@ -239,8 +239,10 @@ def test_report_never_claims_to_replace_human_review(tmp_path: Path):
     report = render(outcome, items)
 
     assert "不是人工抽检" in report
-    assert "改变不了 G-13 的状态" in report
-    assert "blocked" in report
+    # The report must say it cannot stand in for human review, without asserting a
+    # gate status that other evidence may already have changed.
+    assert "不能当作人工复核" in report
+    assert "不能替代 20 条人工抽检" in report
     # The prompt defect that produced the first 0.5750 run must stay documented.
     assert "supplied_observations" in report
     assert "0.5750" in report

@@ -113,7 +113,10 @@ def evaluate(review: HumanReview, items: list[dict[str, Any]], judge: dict[str, 
     optimistic_scores: list[float] = []
     for case_id, score in zip(reviewed_a, reviewed_scores):
         dispute = next((item for item in review.disputes if item.get("case_id") == case_id), None)
-        if dispute is None:
+        if dispute is None or dispute.get("resolved"):
+            # A resolved dispute is history, not an open question: the record's
+            # ``verdicts`` carries the standing decision and the dispute is kept
+            # for audit only.
             conservative_scores.append(score)
             optimistic_scores.append(score)
             continue
@@ -183,6 +186,9 @@ def evaluate(review: HumanReview, items: list[dict[str, Any]], judge: dict[str, 
         "conservative_mean": conservative_mean,
         "optimistic_mean": optimistic_mean,
         "conflicts": conflicts,
+        "resolved_disputes": [
+            item for item in review.disputes if item.get("resolved")
+        ],
         "projected_mean": projected_mean,
         "projected_from_judge": projected_from_judge,
         "b_violations": b_violations,
@@ -303,6 +309,21 @@ def render(result: dict[str, Any], items: list[dict[str, Any]]) -> str:
     if result["problems"]:
         lines += ["## 记录问题", ""]
         lines += [f"- {problem}" for problem in result["problems"]]
+        lines += [""]
+
+    if result.get("resolved_disputes"):
+        lines += ["## 已裁决的判定冲突（留档）", ""]
+        for entry in result["resolved_disputes"]:
+            lines += [
+                f"- `{entry['case_id']}`：以 `{entry.get('standing')}` 为准"
+                f"（裁决人：{entry.get('decided_by') or '未记名'}，{entry.get('decided_at') or '未记日期'}）",
+            ]
+            if entry.get("reason"):
+                lines += [f"  - 理由：{entry['reason']}"]
+            alternatives = ", ".join(
+                f"`{item.get('verdict')}`" for item in entry.get("verdicts", []) if item.get("verdict")
+            )
+            lines += [f"  - 曾出现的判定：{alternatives}"]
         lines += [""]
 
     lines += ["## 这一轮之后 G-13 还差什么", ""]

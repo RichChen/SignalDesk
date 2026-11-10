@@ -177,9 +177,9 @@ def render(outcome: Outcome, items: list[dict[str, Any]]) -> str:
 
     lines += [
         "",
-        "## 这份结果改变不了 G-13 的状态",
+        "## 这份结果不能当作人工复核",
         "",
-        "即使 A 组平均分 ≥ 0.9 且 B 组零过度断言，G-13 仍然是 `blocked`。原因有两条：",
+        "即使 A 组平均分 ≥ 0.9 且 B 组零过度断言，它也不能替代 20 条人工抽检。原因有两条：",
         "",
         "1. 这道题问的是「诊断与记忆是否同一件事」，属于复述判断题。它测不出记忆本身可不可信。",
         "2. 记忆是系统自己攒的，让另一个模型给它打分，仍然是在模型内部闭环。",
@@ -365,7 +365,7 @@ def main(path: Path | str = VERDICTS) -> int:
     overclaims = outcome.overclaims()
     print(f"judge={outcome.judge} A_mean={mean:.4f} overclaims={len(overclaims)}")
     print(f"wrote {REPORT.name} and {FOCUS.name}")
-    print("G-13 仍为 blocked：LLM judge 不能替代人工复核，只能缩小复核范围。")
+    print("LLM judge 只是辅助：它不能替代人工复核，只把范围缩小到冲突的几条。")
     return 0
 
 
