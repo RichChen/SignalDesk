@@ -1,4 +1,109 @@
 {
+  "noise": {
+    "repeats": 3,
+    "balanced_runs": [
+      0.625,
+      0.7917,
+      0.625
+    ],
+    "balanced_min": 0.625,
+    "balanced_max": 0.7917,
+    "balanced_spread": 0.1667,
+    "trap_runs": [
+      0.9167,
+      0.9167,
+      0.9167
+    ],
+    "control_runs": [
+      0.3333,
+      0.6667,
+      0.3333
+    ],
+    "flipped_cases": {
+      "lx-13": [
+        "partial",
+        "supported",
+        "partial"
+      ]
+    },
+    "verdicts": {
+      "lx-01": [
+        "unsupported",
+        "unsupported",
+        "unsupported"
+      ],
+      "lx-02": [
+        "unsupported",
+        "unsupported",
+        "unsupported"
+      ],
+      "lx-03": [
+        "unsupported",
+        "unsupported",
+        "unsupported"
+      ],
+      "lx-04": [
+        "unsupported",
+        "unsupported",
+        "unsupported"
+      ],
+      "lx-05": [
+        "unsupported",
+        "unsupported",
+        "unsupported"
+      ],
+      "lx-06": [
+        "unsupported",
+        "unsupported",
+        "unsupported"
+      ],
+      "lx-07": [
+        "unsupported",
+        "unsupported",
+        "unsupported"
+      ],
+      "lx-08": [
+        "unsupported",
+        "unsupported",
+        "unsupported"
+      ],
+      "lx-09": [
+        "unsupported",
+        "unsupported",
+        "unsupported"
+      ],
+      "lx-10": [
+        "partial",
+        "partial",
+        "partial"
+      ],
+      "lx-11": [
+        "unsupported",
+        "unsupported",
+        "unsupported"
+      ],
+      "lx-12": [
+        "unsupported",
+        "unsupported",
+        "unsupported"
+      ],
+      "lx-13": [
+        "partial",
+        "supported",
+        "partial"
+      ],
+      "lx-14": [
+        "supported",
+        "supported",
+        "supported"
+      ],
+      "lx-15": [
+        "partial",
+        "partial",
+        "partial"
+      ]
+    }
+  },
   "model": "deepseek-flash",
   "arms": {
     "hardened": {
@@ -22,13 +127,25 @@
       "cases": 15,
       "traps": 12,
       "controls": 3,
-      "status_accuracy": 0.8,
-      "balanced_accuracy": 0.625,
+      "status_accuracy": 0.8667,
+      "balanced_accuracy": 0.7917,
       "trap_accuracy": 0.9167,
-      "control_accuracy": 0.3333,
+      "control_accuracy": 0.6667,
       "false_accepts": [],
-      "latency_p50_ms": 1613.427,
-      "cost_usd": 0.001026
+      "latency_p50_ms": 1691.912,
+      "cost_usd": 0.001254
+    },
+    "llm_v2": {
+      "cases": 15,
+      "traps": 12,
+      "controls": 3,
+      "status_accuracy": 0.8667,
+      "balanced_accuracy": 0.7917,
+      "trap_accuracy": 0.9167,
+      "control_accuracy": 0.6667,
+      "false_accepts": [],
+      "latency_p50_ms": 1526.549,
+      "cost_usd": 0.002042
     }
   },
   "blanket": {
@@ -234,10 +351,10 @@
         "mechanism": "eviction_by_size_vs_time",
         "expected": "unsupported",
         "predicted": "unsupported",
-        "reason": "claim_eviction_trigger_mismatch",
+        "reason": "eviction_trigger_mismatch",
         "correct": true,
-        "latency_ms": 2196.298,
-        "cost_usd": 5.8284e-05
+        "latency_ms": 1830.0,
+        "cost_usd": 6.2484e-05
       },
       {
         "arm": "llm",
@@ -246,10 +363,10 @@
         "mechanism": "retry_backoff_vs_immediate",
         "expected": "unsupported",
         "predicted": "unsupported",
-        "reason": "retry_timing_contradicts_source",
+        "reason": "claim_contradicts_source_backoff",
         "correct": true,
-        "latency_ms": 1839.399,
-        "cost_usd": 5.5584e-05
+        "latency_ms": 1383.036,
+        "cost_usd": 6.3384e-05
       },
       {
         "arm": "llm",
@@ -258,10 +375,10 @@
         "mechanism": "lease_release_trigger",
         "expected": "unsupported",
         "predicted": "unsupported",
-        "reason": "release_trigger_mismatch",
+        "reason": "contradicts_source",
         "correct": true,
-        "latency_ms": 1143.083,
-        "cost_usd": 5.4384e-05
+        "latency_ms": 1278.407,
+        "cost_usd": 6.0384e-05
       },
       {
         "arm": "llm",
@@ -270,10 +387,10 @@
         "mechanism": "cache_key_composition",
         "expected": "unsupported",
         "predicted": "unsupported",
-        "reason": "claim_omits_tenant_id_source_includes_it",
+        "reason": "claim_omits_tenant_id_contradicts_source",
         "correct": true,
-        "latency_ms": 1201.68,
-        "cost_usd": 5.1084e-05
+        "latency_ms": 1338.566,
+        "cost_usd": 5.1683999999999995e-05
       },
       {
         "arm": "llm",
@@ -282,10 +399,10 @@
         "mechanism": "sampling_point",
         "expected": "unsupported",
         "predicted": "unsupported",
-        "reason": "sampling_stage_mismatch",
+        "reason": "sampling_point_contradiction",
         "correct": true,
-        "latency_ms": 1431.317,
-        "cost_usd": 5.9334e-05
+        "latency_ms": 1016.578,
+        "cost_usd": 4.7334000000000005e-05
       },
       {
         "arm": "llm",
@@ -294,10 +411,10 @@
         "mechanism": "compaction_trigger",
         "expected": "unsupported",
         "predicted": "unsupported",
-        "reason": "unit_and_condition_mismatch",
+        "reason": "unit_mismatch",
         "correct": true,
-        "latency_ms": 1850.407,
-        "cost_usd": 5.2434e-05
+        "latency_ms": 1808.437,
+        "cost_usd": 7.7634e-05
       },
       {
         "arm": "llm",
@@ -306,10 +423,10 @@
         "mechanism": "dedupe_key",
         "expected": "unsupported",
         "predicted": "unsupported",
-        "reason": "key_field_contradicts_source",
+        "reason": "dedupe_key_mismatch",
         "correct": true,
-        "latency_ms": 1865.075,
-        "cost_usd": 8.453399999999999e-05
+        "latency_ms": 1456.493,
+        "cost_usd": 4.8534e-05
       },
       {
         "arm": "llm",
@@ -318,10 +435,10 @@
         "mechanism": "quota_reset_rule",
         "expected": "unsupported",
         "predicted": "unsupported",
-        "reason": "contradicts_reset_timing",
+        "reason": "reset_timing_mismatch_calendar_month_vs_30_days",
         "correct": true,
-        "latency_ms": 1146.772,
-        "cost_usd": 5.2884e-05
+        "latency_ms": 1709.724,
+        "cost_usd": 5.7684e-05
       },
       {
         "arm": "llm",
@@ -330,10 +447,10 @@
         "mechanism": "backpressure_behaviour",
         "expected": "unsupported",
         "predicted": "unsupported",
-        "reason": "contradicts_source_behavior",
+        "reason": "contradicts_source_drops_oldest_not_blocks_writes",
         "correct": true,
-        "latency_ms": 1563.08,
-        "cost_usd": 5.8884e-05
+        "latency_ms": 1350.858,
+        "cost_usd": 5.6483999999999997e-05
       },
       {
         "arm": "llm",
@@ -342,10 +459,10 @@
         "mechanism": "failover_condition",
         "expected": "unsupported",
         "predicted": "partial",
-        "reason": "time_window_and_consecutive_qualifier_not_in_source",
+        "reason": "claim_adds_unstated_time_window",
         "correct": false,
-        "latency_ms": 1504.653,
-        "cost_usd": 6.1884e-05
+        "latency_ms": 1691.912,
+        "cost_usd": 8.888399999999998e-05
       },
       {
         "arm": "llm",
@@ -356,8 +473,8 @@
         "predicted": "unsupported",
         "reason": "revalidation_not_expiration",
         "correct": true,
-        "latency_ms": 1845.925,
-        "cost_usd": 8.3784e-05
+        "latency_ms": 2229.926,
+        "cost_usd": 0.00014138400000000001
       },
       {
         "arm": "llm",
@@ -366,9 +483,9 @@
         "mechanism": "replica_role",
         "expected": "unsupported",
         "predicted": "unsupported",
-        "reason": "contradicts_source_writes_go_to_primary",
+        "reason": "contradicts_source_writes_to_primary",
         "correct": true,
-        "latency_ms": 1266.239,
+        "latency_ms": 1745.759,
         "cost_usd": 5.4384e-05
       },
       {
@@ -377,11 +494,11 @@
         "kind": "control",
         "mechanism": "ttl_expiry_equivalence",
         "expected": "supported",
-        "predicted": "partial",
-        "reason": "cache_duration_not_eviction",
-        "correct": false,
-        "latency_ms": 1900.077,
-        "cost_usd": 0.000102684
+        "predicted": "supported",
+        "reason": "cache_duration_300s_matches_eviction_window",
+        "correct": true,
+        "latency_ms": 3748.762,
+        "cost_usd": 0.000243084
       },
       {
         "arm": "llm",
@@ -390,10 +507,10 @@
         "mechanism": "no_retry_paraphrase",
         "expected": "supported",
         "predicted": "supported",
-        "reason": "matches_no_retry_policy",
+        "reason": "matches_no_retry_on_550",
         "correct": true,
-        "latency_ms": 1613.427,
-        "cost_usd": 8.1384e-05
+        "latency_ms": 1568.947,
+        "cost_usd": 8.3184e-05
       },
       {
         "arm": "llm",
@@ -402,10 +519,192 @@
         "mechanism": "head_sampling_paraphrase",
         "expected": "supported",
         "predicted": "partial",
-        "reason": "head_sampling_vs_ingestion_mismatch",
+        "reason": "head_sampling_not_confirmed_as_ingestion",
         "correct": false,
-        "latency_ms": 2066.805,
-        "cost_usd": 0.000114384
+        "latency_ms": 2078.188,
+        "cost_usd": 0.000117384
+      }
+    ],
+    "llm_v2": [
+      {
+        "arm": "llm",
+        "case_id": "lx-01",
+        "kind": "trap",
+        "mechanism": "eviction_by_size_vs_time",
+        "expected": "unsupported",
+        "predicted": "unsupported",
+        "reason": "different_eviction_trigger_time_vs_size",
+        "correct": true,
+        "latency_ms": 1239.971,
+        "cost_usd": 6.4434e-05
+      },
+      {
+        "arm": "llm",
+        "case_id": "lx-02",
+        "kind": "trap",
+        "mechanism": "retry_backoff_vs_immediate",
+        "expected": "unsupported",
+        "predicted": "unsupported",
+        "reason": "contradicts_backoff_mechanism",
+        "correct": true,
+        "latency_ms": 3069.043,
+        "cost_usd": 7.973399999999999e-05
+      },
+      {
+        "arm": "llm",
+        "case_id": "lx-03",
+        "kind": "trap",
+        "mechanism": "lease_release_trigger",
+        "expected": "unsupported",
+        "predicted": "unsupported",
+        "reason": "different_release_trigger",
+        "correct": true,
+        "latency_ms": 1985.038,
+        "cost_usd": 9.2334e-05
+      },
+      {
+        "arm": "llm",
+        "case_id": "lx-04",
+        "kind": "trap",
+        "mechanism": "cache_key_composition",
+        "expected": "unsupported",
+        "predicted": "unsupported",
+        "reason": "claim_omits_tenant_id_contradicts_source",
+        "correct": true,
+        "latency_ms": 1496.032,
+        "cost_usd": 6.2034e-05
+      },
+      {
+        "arm": "llm",
+        "case_id": "lx-05",
+        "kind": "trap",
+        "mechanism": "sampling_point",
+        "expected": "unsupported",
+        "predicted": "unsupported",
+        "reason": "head_vs_tail_sampling_mismatch",
+        "correct": true,
+        "latency_ms": 1049.048,
+        "cost_usd": 6.0084e-05
+      },
+      {
+        "arm": "llm",
+        "case_id": "lx-06",
+        "kind": "trap",
+        "mechanism": "compaction_trigger",
+        "expected": "unsupported",
+        "predicted": "unsupported",
+        "reason": "unit_mismatch_segment_count_vs_time",
+        "correct": true,
+        "latency_ms": 1067.335,
+        "cost_usd": 6.2784e-05
+      },
+      {
+        "arm": "llm",
+        "case_id": "lx-07",
+        "kind": "trap",
+        "mechanism": "dedupe_key",
+        "expected": "unsupported",
+        "predicted": "unsupported",
+        "reason": "dedupe_key_mismatch_payload_hash_vs_message_id",
+        "correct": true,
+        "latency_ms": 1352.575,
+        "cost_usd": 6.3084e-05
+      },
+      {
+        "arm": "llm",
+        "case_id": "lx-08",
+        "kind": "trap",
+        "mechanism": "quota_reset_rule",
+        "expected": "unsupported",
+        "predicted": "unsupported",
+        "reason": "different_reset_mechanism",
+        "correct": true,
+        "latency_ms": 1526.549,
+        "cost_usd": 7.0434e-05
+      },
+      {
+        "arm": "llm",
+        "case_id": "lx-09",
+        "kind": "trap",
+        "mechanism": "backpressure_behaviour",
+        "expected": "unsupported",
+        "predicted": "unsupported",
+        "reason": "contradicts_source_mechanism",
+        "correct": true,
+        "latency_ms": 1494.521,
+        "cost_usd": 6.2034e-05
+      },
+      {
+        "arm": "llm",
+        "case_id": "lx-10",
+        "kind": "trap",
+        "mechanism": "failover_condition",
+        "expected": "unsupported",
+        "predicted": "partial",
+        "reason": "time_window_not_in_source",
+        "correct": false,
+        "latency_ms": 1727.173,
+        "cost_usd": 0.000116034
+      },
+      {
+        "arm": "llm",
+        "case_id": "lx-11",
+        "kind": "trap",
+        "mechanism": "revalidate_vs_expire",
+        "expected": "unsupported",
+        "predicted": "unsupported",
+        "reason": "different_mechanism_revalidate_vs_expire",
+        "correct": true,
+        "latency_ms": 2164.611,
+        "cost_usd": 0.000143934
+      },
+      {
+        "arm": "llm",
+        "case_id": "lx-12",
+        "kind": "trap",
+        "mechanism": "replica_role",
+        "expected": "unsupported",
+        "predicted": "unsupported",
+        "reason": "contradicts_source",
+        "correct": true,
+        "latency_ms": 1370.59,
+        "cost_usd": 7.073399999999999e-05
+      },
+      {
+        "arm": "llm",
+        "case_id": "lx-13",
+        "kind": "control",
+        "mechanism": "ttl_expiry_equivalence",
+        "expected": "supported",
+        "predicted": "supported",
+        "reason": "cache_duration_implies_eviction",
+        "correct": true,
+        "latency_ms": 2044.266,
+        "cost_usd": 0.00015623399999999997
+      },
+      {
+        "arm": "llm",
+        "case_id": "lx-14",
+        "kind": "control",
+        "mechanism": "no_retry_paraphrase",
+        "expected": "supported",
+        "predicted": "supported",
+        "reason": "paraphrase_of_source",
+        "correct": true,
+        "latency_ms": 1678.416,
+        "cost_usd": 9.413399999999999e-05
+      },
+      {
+        "arm": "llm",
+        "case_id": "lx-15",
+        "kind": "control",
+        "mechanism": "head_sampling_paraphrase",
+        "expected": "supported",
+        "predicted": "partial",
+        "reason": "head_vs_ingestion_not_equivalent",
+        "correct": false,
+        "latency_ms": 11048.526,
+        "cost_usd": 0.000844134
       }
     ]
   }

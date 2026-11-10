@@ -103,7 +103,14 @@ def call_verifier(
     model: str,
     key: str,
     prompt: str,
+    system: str | None = None,
 ) -> tuple[dict[str, Any], float]:
+    """One verifier call. ``system`` defaults to the shipped prompt.
+
+    The parameter exists so two prompt versions can be compared on identical inputs;
+    it is never used to tell the model the expected answer.
+    """
+
     endpoint = base_url.rstrip("/")
     if not endpoint.endswith("/chat/completions"):
         endpoint = f"{endpoint}/chat/completions"
@@ -111,7 +118,7 @@ def call_verifier(
         "model": model,
         "temperature": 0,
         "messages": [
-            {"role": "system", "content": VERIFIER_SYSTEM},
+            {"role": "system", "content": system or VERIFIER_SYSTEM},
             {"role": "user", "content": prompt},
         ],
         "response_format": {"type": "json_object"},

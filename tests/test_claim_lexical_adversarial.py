@@ -91,7 +91,56 @@ def test_scoring_separates_trap_and_control_accuracy():
     assert 0.0 <= result["control_accuracy"] <= 1.0
 
 
-def test_report_states_what_the_set_cannot_close():
+def test_noise_section_reports_the_stable_side_too():
+    """The honest reading is "traps stable, one control flips", not "all noise"."""
+
+    rows = {"hardened": adv.evaluate_deterministic()}
+    payload = {
+        "arms": {"hardened": adv.score(rows["hardened"])},
+        "blanket": adv.blanket_unsupported_baseline(rows["hardened"]),
+        "rows": rows,
+        "noise": {
+            "repeats": 3,
+            "balanced_runs": [0.625, 0.7917, 0.625],
+            "balanced_min": 0.625,
+            "balanced_max": 0.7917,
+            "balanced_spread": 0.1667,
+            "trap_runs": [0.9167, 0.9167, 0.9167],
+            "control_runs": [0.3333, 0.6667, 0.3333],
+            "flipped_cases": {"lx-13": ["partial", "supported", "partial"]},
+            "verdicts": {},
+        },
+    }
+
+    report = adv.render(payload)
+
+    assert "陷阱识别三次完全一致" in report
+    assert "精准落在**规则 A 上**" in report
+    assert "lx-13" in report
+
+
+def test_v2_rule_names_no_case_or_quantity():
+    """The added rule must define the task, not leak a specific answer."""
+
+    rule = adv.RULE_V2.lower()
+
+    for case in adv.CASES:
+        assert case.case_id.lower() not in rule
+        assert case.mechanism.lower() not in rule
+    for token in ("300", "600", "cache", "evict", "sampling"):
+        assert token not in rule, token
+
+
+def test_v2_prompt_keeps_every_v1_requirement():
+    from experiments.rag.claim_llm_holdout import VERIFIER_SYSTEM
+
+    v1, v2 = VERIFIER_SYSTEM, adv.prompt_v2()
+
+    for clause in ("number, unit, scope, polarity and time window", "Never invent a source"):
+        assert clause in v1
+        assert clause in v2
+    assert adv.RULE_V2 in v2
+
     rows = {"hardened": adv.evaluate_deterministic()}
     payload = {
         "arms": {"hardened": adv.score(rows["hardened"])},

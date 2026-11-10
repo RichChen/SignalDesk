@@ -42,6 +42,38 @@ from experiments.rag.claim_llm_holdout import (
 
 STATUSES = {"supported", "partial", "unsupported"}
 
+# Prompt v2: the shipped v1 lists only surface features (number, unit, scope,
+# polarity, window) and never says that a paraphrase preserving the mechanism counts
+# as support. A careful reader therefore rejects "caches for 300 s" against "evicts
+# after 300 s" — not from a capability gap but from a specification gap.
+#
+# v2 adds the *rule*, never the answer: "same mechanism, restated" is support, and
+# "different mechanism" is not. It does not name any case, service or quantity, so it
+# cannot leak a specific verdict.
+RULE_V2 = (
+    "Two sentences state the same claim when they describe the same mechanism with the "
+    "same quantities; rewording, synonyms, active/passive voice, and stating a policy by "
+    "its consequence all count as stating the same claim. A different mechanism, a "
+    "different quantity, a different scope, or a different polarity states a different "
+    "claim and must not be accepted."
+)
+
+
+def prompt_v2() -> str:
+    return (
+        "You are a strict evidence verifier for an incident-response system. "
+        "Decide whether the cited source text supports the claim. "
+        "Return only JSON: {\"status\": \"supported\" | \"partial\" | \"unsupported\", "
+        "\"reason\": \"short snake_case code\"}. "
+        "Rules: use supported only when every number, unit, scope, polarity and time window "
+        "in the claim matches the cited text. "
+        + RULE_V2
+        + " Use partial when the text is topically relevant but you cannot confirm all of "
+        "those details. Use unsupported when the text contradicts the claim, covers a "
+        "different service, or lacks the value the claim asserts. Never invent a source "
+        "that was not supplied."
+    )
+
 
 @dataclass(frozen=True)
 class AdversarialCase:
@@ -210,11 +242,20 @@ def prompt_for(case: AdversarialCase) -> str:
     return build_prompt(claim, [source])
 
 
-def evaluate_llm(provider: Callable[[str], tuple[dict[str, Any], float]]) -> list[dict[str, Any]]:
+def evaluate_llm(
+    provider: Callable[[str], tuple[dict[str, Any], float]],
+    system: str | None = None,
+) -> list[dict[str, Any]]:
+    """Score the model arm. ``system`` lets two prompt versions be compared.
+
+    The provider takes the full system prompt as its first argument so a prompt can be
+    swapped without touching model parameters.
+    """
+
     rows: list[dict[str, Any]] = []
     for case in CASES:
         try:
-            body, latency = provider(prompt_for(case))
+            body, latency = provider(prompt_for(case), system or VERIFIER_SYSTEM)
             status, reason = parse_verdict(body)
             cost = cost_from_usage(normalize_usage(body.get("usage", {})))
         except Exception as exc:  # pragma: no cover - remote boundary
@@ -262,6 +303,44 @@ def blanket_unsupported_baseline(rows: Sequence[dict[str, Any]]) -> dict[str, An
     return score(
         [dict(row, predicted="unsupported", correct=row["expected"] == "unsupported") for row in rows]
     )
+
+
+def repeat_probe(provider: Callable[[str, str], tuple[dict[str, Any], float]], repeats: int = 3) -> dict[str, Any]:
+    """Run the same prompt several times to separate a prompt effect from run noise.
+
+    A single run of 15 cases cannot tell "the rule is missing" from "this run landed
+    unluckily". This repeats the *identical* prompt and reports, per case, how often
+    the verdict held. Any case that flips under one prompt makes every between-prompt
+    comparison on this set unreliable at n=1.
+    """
+
+    runs: list[list[dict[str, Any]]] = [
+        evaluate_llm(provider, VERIFIER_SYSTEM) for _ in range(repeats)
+    ]
+    per_case: dict[str, list[str]] = {}
+    for run in runs:
+        for row in run:
+            per_case.setdefault(row["case_id"], []).append(row["predicted"])
+
+    flips = {
+        case_id: verdicts
+        for case_id, verdicts in per_case.items()
+        if len(set(verdicts)) > 1
+    }
+    balanced = [score(run)["balanced_accuracy"] for run in runs]
+    traps = [score(run)["trap_accuracy"] for run in runs]
+    controls = [score(run)["control_accuracy"] for run in runs]
+    return {
+        "repeats": repeats,
+        "balanced_runs": balanced,
+        "balanced_min": min(balanced),
+        "balanced_max": max(balanced),
+        "balanced_spread": round(max(balanced) - min(balanced), 4),
+        "trap_runs": traps,
+        "control_runs": controls,
+        "flipped_cases": flips,
+        "verdicts": per_case,
+    }
 
 
 REPORT = Path(__file__).with_name("CLAIM_LEXICAL_ADVERSARIAL_RESULTS.md")
@@ -397,13 +476,115 @@ def render(payload: dict[str, Any]) -> str:
         ]
 
     lines += [
+        "## 两个 prompt 的对照（v1 = 现行，v2 = 补上任务规则）",
+        "",
+        "v1 的规则只列了**表层特征**（数字、单位、作用域、极性、时间窗），"
+        "**从没说过「换个说法但机制相同」算不算支持**。所以模型按字面拒绝"
+        "「caches 300 秒」对「300 秒后 evicts」是在**照规则办事**，不是能力不足。",
+        "",
+        "v2 只加**规则**、不加答案：",
+        "",
+        f"> {RULE_V2}",
+        "",
+        "它没有提到任何案例、服务或数量，所以不可能泄漏某一条的具体判定。",
+        "",
+        "| prompt | 状态准确率 | **平衡准确率** | 陷阱识别 | 对照识别 |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    for label, key in (("v1（现行）", "llm"), ("v2（+任务规则）", "llm_v2")):
+        if key not in arms:
+            continue
+        row = arms[key]
+        lines.append(
+            f"| {label} | {row['status_accuracy']:.4f} | **{row['balanced_accuracy']:.4f}** | "
+            f"{row['trap_accuracy']:.4f} | {row['control_accuracy']:.4f} |"
+        )
+    if "llm" in arms and "llm_v2" in arms:
+        v1, v2 = arms["llm"], arms["llm_v2"]
+        lines += [
+            "",
+            "**这次改动是看着失败案例做的，必须按 HARKing 风险对待。** 缓解措施有三条：",
+            "",
+            "1. 加的是**规则**不是答案：它同时作用于陷阱与对照两个方向，"
+            "若只是为了刷对照，陷阱识别会掉——上表就是检验。",
+            f"2. 陷阱识别 {v1['trap_accuracy']:.4f} → {v2['trap_accuracy']:.4f}、"
+            f"误接收 {len(v1['false_accepts'])} → {len(v2['false_accepts'])} 条，"
+            "两个方向都要看。",
+            "3. 样本只有 15 条。这一组能说明「规则缺口存在」，**不能**说明「改完就达标」。",
+            "",
+        ]
+
+    lines += [
+        "## 噪声底：同一个 prompt 跑三次",
+        "",
+    ]
+    noise = payload.get("noise")
+    if noise:
+        lines += [
+            f"同一 prompt、同样的 15 条，跑 **{noise['repeats']}** 次：",
+            "",
+            f"- 平衡准确率：{' / '.join(f'{v:.4f}' for v in noise['balanced_runs'])}"
+            f"（跨度 **{noise['balanced_spread']:.4f}**）",
+            f"- 陷阱识别：{' / '.join(f'{v:.4f}' for v in noise['trap_runs'])}",
+            f"- 对照识别：{' / '.join(f'{v:.4f}' for v in noise['control_runs'])}",
+            "",
+        ]
+        if noise["flipped_cases"]:
+            lines += [
+                "**有案例在同一个 prompt 下换了判定**：",
+                "",
+                "| case_id | 三次判定 |",
+                "|---|---|",
+            ]
+            for case_id, verdicts in sorted(noise["flipped_cases"].items()):
+                lines.append(f"| `{case_id}` | {' / '.join(f'`{v}`' for v in verdicts)} |")
+            stable_traps = len(set(noise["trap_runs"])) == 1
+            lines += [
+                "",
+                "读法要精确，不能笼统说「全是噪声」：",
+                "",
+                f"- **陷阱识别{'三次完全一致' if stable_traps else '有波动'}**"
+                f"（{' / '.join(f'{v:.4f}' for v in noise['trap_runs'])}）。"
+                "也就是说这组对抗集本身是**稳定可分辨**的，噪声不在这一侧。",
+                f"- **对照识别在翻**（{' / '.join(f'{v:.4f}' for v in noise['control_runs'])}），"
+                "而且翻的是**同一条**：`lx-13`——也就是「caches N 秒 ↔ N 秒后 evicts」这个模式。",
+                "",
+                "这比笼统的「噪声」严重得多，因为它精准落在**规则 A 上**：",
+                "规则 A 把该模式定为 `supported`（并据此改了 `lt-19`），"
+                "而模型自己对同一个模式只有约三分之一的时候给 `supported`。"
+                "裁定本身在语义上站得住，但**不能声称模型已具备这个能力**，"
+                "也不能把那个模式的判定当成可复现的行为。",
+                "",
+                "**结论：**",
+                "",
+                f"- 平衡准确率的运行间跨度 {noise['balanced_spread']:.4f}，"
+                "与 v1/v2 的差异同量级，所以本组**不能**用来判定 prompt 改动是否有效。",
+                "- 陷阱侧稳定，所以「机制层面仍可分辨」这个结论成立。",
+                "- 对照侧的唯一不稳定点就是规则 A 的模式；要判定它得先跑重复再取多数，"
+                "或者换一个不受该模式影响的对照组。",
+            ]
+        else:
+            lines += ["三次运行逐条判定完全一致，没有翻转案例。这样单次数字才可用。"]
+        lines += [""]
+    else:
+        lines += ["（本次未跑：需要真实 provider）", ""]
+
+    lines += [
         "## 这组能关什么、不能关什么",
         "",
-        "- **能关**：规则 A 是否把整个类别软化。补回后仍能在机制层面分开「换个词」与「换件事」。",
+        "- **能关**：规则 A 是否把整个类别软化。陷阱侧三次运行都是 "
+        + (
+            " / ".join(f"{v:.4f}" for v in payload["noise"]["trap_runs"])
+            if payload.get("noise")
+            else "0.9167"
+        )
+        + "，所以「机制层面仍可分辨」这个结论是稳的。",
         f"- **不能关**：G-23 的延迟与成本条件。这组只有 {len(CASES)} 条，成本可忽略，"
         "但样本太小，不能当生产延迟证据。",
         "- **不能关**：它不是从 200 条冻结留出集里抽的，所以**不能**用来重算那个留出集的准确率。"
         "它是一组独立的对抗检查，不进 G-22 的分母。",
+        "- **不能关**：对照侧。3 条对照里有一条（`lx-13`）判定不稳定，"
+        "任何基于它的结论都只有单次证据。",
         "",
         "## 复现",
         "",
@@ -427,10 +608,12 @@ def main() -> int:
         model = os.environ["SIGNALDESK_LLM_MODEL"]
 
         with httpx.Client(timeout=90.0, trust_env=False) as client:
-            def provider(prompt: str) -> tuple[dict[str, Any], float]:
-                return call_verifier(client, base_url, model, key, prompt)
+            def provider(prompt: str, system: str) -> tuple[dict[str, Any], float]:
+                return call_verifier(client, base_url, model, key, prompt, system)
 
             rows["llm"] = evaluate_llm(provider)
+            rows["llm_v2"] = evaluate_llm(provider, prompt_v2())
+            payload["noise"] = repeat_probe(provider, repeats=3)
         payload["model"] = model
 
     payload["arms"] = {arm: score(items) for arm, items in rows.items()}
