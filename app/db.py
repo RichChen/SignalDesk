@@ -144,6 +144,21 @@ CREATE TABLE IF NOT EXISTS idempotency_keys (
 CREATE UNIQUE INDEX IF NOT EXISTS runs_one_active_per_incident
     ON runs (incident_id)
     WHERE status IN ('QUEUED', 'RUNNING');
+CREATE TABLE IF NOT EXISTS run_queue (
+    run_id TEXT PRIMARY KEY REFERENCES runs(id),
+    incident_id TEXT NOT NULL REFERENCES incidents(id),
+    state TEXT NOT NULL,
+    attempts INTEGER NOT NULL DEFAULT 0,
+    worker_id TEXT,
+    available_at TEXT NOT NULL,
+    enqueued_at TEXT NOT NULL,
+    claimed_at TEXT,
+    lease_expires_at TEXT,
+    completed_at TEXT,
+    last_error TEXT
+);
+CREATE INDEX IF NOT EXISTS run_queue_claimable
+    ON run_queue (state, available_at);
 """
 
 

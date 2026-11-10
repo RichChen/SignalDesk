@@ -13,7 +13,7 @@ from pydantic import BaseModel, Field
 
 from .config import settings
 from .agentops import ingest_agent_trace
-from .db import Database
+from .db import Database, utc_now
 from .demo import seed_demo
 from .evidence_review import EvidenceReviewService
 from .investigator import InvestigationEngine, RunAlreadyActive
@@ -283,6 +283,29 @@ def investigate(incident_id: str, background_tasks: BackgroundTasks) -> dict[str
             },
         )
     return run
+
+
+@app.get("/api/queue")
+def queue_health() -> dict[str, Any]:
+    """Queue depth by state, plus a warning when runs are rotting.
+
+    ``processing`` rows with an expired lease mean a worker died; they are recoverable with
+    ``python -m app.worker --recover``. Surfacing the count is the difference between an
+    operator noticing a dead worker and a run silently never finishing.
+    """
+
+    from .queue import stats as queue_stats
+
+    counts = queue_stats(db)
+    with db.connect() as conn:
+        stale = conn.execute(
+            "SELECT COUNT(*) AS n FROM run_queue "
+            "WHERE state = 'processing' AND lease_expires_at < ?",
+            (utc_now(),),
+        ).fetchone()
+    counts["stale_leases"] = int(dict(stale)["n"])
+    counts["dispatch"] = engine.dispatch
+    return counts
 
 
 @app.post("/api/incidents/{incident_id}/investigate/specialists")

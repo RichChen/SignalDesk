@@ -108,3 +108,45 @@ queueing in the process. Eight threads issuing `SELECT 1` measures contention, n
 throughput, and a worker loop spends its time waiting on model calls. So the lock stays,
 `NullLock` is kept in `app/db_pool.py` for whoever benchmarks real work, and the question
 is open rather than decided.
+
+## Durable run queue and crash recovery (G-26)
+
+Investigations used to start as a daemon thread inside the API process. That is fine for a
+single process and loses the work on restart: a run mid-flight stays `RUNNING` with nobody
+to finish it, and the one-active-run guard (G-25) then blocks every later investigation of
+that incident — a single crash could wedge an incident permanently.
+
+A run is now written to `runs` **and** `run_queue` before any execution is attempted, so a
+crash between the request and the first step leaves claimable work rather than a lost
+request.
+
+| Concern | Mechanism |
+|---|---|
+| Two workers, one run | claim is a compare-and-swap on `state='pending'`; the loser moves to the next candidate |
+| Worker dies mid-run | the queue row carries a lease; once it expires, `recover_stale` requeues the row **and** resets the run from `RUNNING` to `QUEUED` |
+| Poison run | every claim increments `attempts`; past the budget the row goes `dead` and the run is marked `FAILED`, which frees the incident |
+| Observability | `GET /api/queue` returns counts by state plus `stale_leases` |
+
+The CAS is used instead of `FOR UPDATE SKIP LOCKED`: the latter is Postgres-only and would
+need a second code path for SQLite. Under heavy contention the CAS retries more, which is
+acceptable for a handful of workers and is noted rather than hidden.
+
+**Verified across processes, not just in unit tests.** A run was queued, a second process
+claimed it with an expired lease and abandoned it (leaving `processing: 1`, run `RUNNING` —
+exactly what `kill -9` leaves behind), then a third process ran `python -m app.worker --once
+--recover`, which logged `requeued 1 stale run(s)` and finished it: `AWAITING_APPROVAL`, 6
+evidence rows, hash chain intact.
+
+Run it with:
+
+```powershell
+# one job then exit — for cron, or a container one-shot
+.venv-lg\Scripts\python.exe -m app.worker --once --recover
+
+# loop until stopped
+.venv-lg\Scripts\python.exe -m app.worker --name worker-1 --lease 120
+```
+
+`dispatch="thread"` remains the default for the demo and the tests, so nothing changes for
+a single-process run. A multi-process deployment sets the API engine to `dispatch="queue"`
+and runs workers separately.

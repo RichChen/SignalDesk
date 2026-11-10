@@ -12,6 +12,7 @@ from .citation_gate import sources_from_evidence, validate_citations
 from .decision_log import ObservationCandidate, ObservationDecisionLogger
 from .model_provider import DeterministicMockProvider, ModelProvider
 from .memory import MemoryService
+from .queue import enqueue
 from .retrieval import RunbookRetriever
 from .config import settings as default_settings
 from .telemetry import DemoTelemetry, TelemetryConnector
@@ -25,9 +26,13 @@ class RunAlreadyActive(Exception):
 class InvestigationEngine:
     STEPS = ["triage", "telemetry", "runbook", "synthesis", "policy_gate"]
 
-    def __init__(self, db: Database, telemetry: TelemetryConnector | None = None, sleeper: Callable[[float], None] = time.sleep, provider: ModelProvider | None = None, decision_logger: ObservationDecisionLogger | None = None, settings: Any | None = None):
+    def __init__(self, db: Database, telemetry: TelemetryConnector | None = None, sleeper: Callable[[float], None] = time.sleep, provider: ModelProvider | None = None, decision_logger: ObservationDecisionLogger | None = None, settings: Any | None = None, dispatch: str = "thread"):
         self.db = db
         self.settings = settings or default_settings
+        # "thread" keeps the single-process demo behaviour; "queue" leaves the run for a
+        # worker, which is what a multi-process deployment needs. The run row and queue
+        # entry are written either way, so switching dispatch never loses a request.
+        self.dispatch = dispatch
         self.telemetry = telemetry or telemetry_from_settings(self.settings)
         self.retriever = RunbookRetriever(db)
         self.sleeper = sleeper
@@ -47,8 +52,11 @@ class InvestigationEngine:
             active = [item for item in self.db.list_runs(incident_id) if item["status"] in {"QUEUED", "RUNNING"}]
             raise RunAlreadyActive(active[0]["id"] if active else "")
         self.db.update_incident(incident_id, status="INVESTIGATING")
-        thread = threading.Thread(target=self.run, args=(run["id"],), daemon=True)
-        thread.start()
+        # The run is queued before any execution is attempted, so a crash between here
+        # and the first step leaves work a worker can pick up rather than a lost request.
+        enqueue(self.db, run_id=run["id"], incident_id=incident_id)
+        if self.dispatch == "thread":
+            threading.Thread(target=self.run, args=(run["id"],), daemon=True).start()
         return run
 
     def run(self, run_id: str) -> None:
