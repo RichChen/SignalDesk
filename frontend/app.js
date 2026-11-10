@@ -146,7 +146,39 @@ function renderEvidenceReview() {
   const citationRejected = Array.isArray(citation.rejected) ? citation.rejected.length : rejected.length;
   const reasonText = reasons.length ? reasons.slice(0, 3).map(escapeHtml).join(" · ") : "No blocking reasons recorded";
   const memoryText = memory.decision ? `${memory.decision}${memory.reason ? ` · ${memory.reason}` : ""}` : "No memory review recorded";
-  container.innerHTML = `<div class="evidence-review-head"><strong>Evidence review</strong><span class="review-status ${escapeHtml(status)}">${escapeHtml(status)}</span></div><div class="evidence-review-stats"><span>accepted <b>${accepted.length}</b></span><span>rejected <b>${rejected.length}</b></span><span>abstain <b>${review.abstain ? "yes" : "no"}</b></span></div><div class="evidence-review-summary"><div><b>Reasons</b> <span>${reasonText}</span></div><div><b>Memory</b> <span>${escapeHtml(memoryText)}</span></div><div><b>Citations</b> <span>${citationAccepted} accepted · ${citationRejected} rejected</span></div></div>`;
+  const provenance = Array.isArray(review.evidence_provenance) ? review.evidence_provenance : [];
+  const provenanceHtml = provenance.length ? renderEvidenceProvenance(provenance) : "";
+  container.innerHTML = `<div class="evidence-review-head"><strong>Evidence review</strong><span class="review-status ${escapeHtml(status)}">${escapeHtml(status)}</span></div><div class="evidence-review-stats"><span>accepted <b>${accepted.length}</b></span><span>rejected <b>${rejected.length}</b></span><span>abstain <b>${review.abstain ? "yes" : "no"}</b></span></div><div class="evidence-review-summary"><div><b>Reasons</b> <span>${reasonText}</span></div><div><b>Memory</b> <span>${escapeHtml(memoryText)}</span></div><div><b>Citations</b> <span>${citationAccepted} accepted · ${citationRejected} rejected</span></div></div>${provenanceHtml}`;
+}
+
+function shortHash(value) {
+  const text = String(value ?? "").slice(0, 8);
+  return text ? escapeHtml(text) : "--------";
+}
+
+function renderEvidenceProvenance(provenance) {
+  const rows = provenance.map((item) => {
+    const source = escapeHtml(item.source || "unknown");
+    const hasConnector = Boolean(item.connector);
+    const connector = escapeHtml(hasConnector ? item.connector : "fixture");
+    const accessText = String(item.access || "").toLowerCase();
+    const accessBadge = accessText === "read-only"
+      ? `<span class="provenance-flag">read-only</span>`
+      : item.access ? `<span class="provenance-badge provenance-access">${escapeHtml(item.access)}</span>` : "";
+    const contentValid = item.content_hash_valid === true;
+    const chainValid = item.chain_link_valid === true;
+    const provider = item.provider ? `<span class="provenance-detail">provider ${escapeHtml(item.provider)}</span>` : "";
+    const query = item.query ? `<span class="provenance-detail">query ${escapeHtml(item.query)}</span>` : "";
+    const runbookId = item.runbook_ref && (item.runbook_ref.runbook_id || item.runbook_ref.runbook_title);
+    const runbook = runbookId ? `<span class="provenance-detail">runbook ${escapeHtml(runbookId)}</span>` : "";
+    const claim = item.claim ? `<div class="provenance-claim">${escapeHtml(item.claim)}</div>` : "";
+    return `<div class="provenance-row">
+      <div class="provenance-line"><span class="provenance-badge provenance-source">${source}</span><span class="provenance-badge provenance-connector ${hasConnector ? "" : "fixture"}" title="${hasConnector ? "recorded connector" : "no connector provenance recorded"}">${connector}</span>${accessBadge}<span class="provenance-hash">${shortHash(item.hash)} ← ${shortHash(item.previous_hash)}</span></div>
+      <div class="provenance-line"><span class="provenance-state ${contentValid ? "valid" : "invalid"}">content hash ${contentValid ? "valid" : "invalid"}</span><span class="provenance-state ${chainValid ? "valid" : "invalid"}">chain link ${chainValid ? "valid" : "invalid"}</span>${provider}${query}${runbook}</div>
+      ${claim}
+    </div>`;
+  }).join("");
+  return `<div class="provenance-list"><div class="provenance-heading">Evidence provenance</div>${rows}</div>`;
 }
 
 function renderMemories() {

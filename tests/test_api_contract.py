@@ -103,9 +103,11 @@ def test_evidence_review_contract_returns_projection_shape(tmp_path: Path, monke
         "citation_gate",
         "memory_review",
         "evidence",
+        "evidence_provenance",
         "timeline",
     }
     assert result["incident_id"] == "inc-contract"
+    assert isinstance(result["evidence_provenance"], list)
     assert result["status"] == "accepted"
     assert result["abstain"] is False
     assert result["accepted"] == ["logs", "mem-1"]
