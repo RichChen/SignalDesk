@@ -1,4 +1,4 @@
-# HANDOFF.md · 交接给后续会话
+﻿# HANDOFF.md · 交接给后续会话
 
 > 这份文件是**事实交接**：项目现在是什么状态、哪些决定已经做了、哪些还没做、下一个人该从哪里接手。
 > 目标读者是接手本项目的另一个 AI 会话。写它的原则和项目里其余文档一致：**只写有证据的东西，没验证的必须标出来。**
@@ -13,7 +13,7 @@
 
 SignalDesk 是一个"证据优先"的事故响应 copilot：告警 → 五步状态机 → 哈希链证据 → 三道门（引用 / 记忆 / 审查）→ 人工审批 → 数据回流。
 
-**当前所有推进的判定权在 `GATES.md`**：24 条门禁，13 passed / 10 blocked / 1 open。测试 218 passed。默认路径只允许引用 `passed` 门禁。
+**当前所有推进的判定权在 `GATES.md`**：24 条门禁，13 passed / 10 blocked / 1 open。测试 232 passed。默认路径只允许引用 `passed` 门禁。
 
 **最需要知道的一件事**：这个项目里"能跑"和"能上线"是两回事，而区分它们的唯一依据是 `GATES.md` 里的证据文件。任何"我觉得这个方法更好"的改动，必须先有实验，不能先有代码。
 
@@ -25,11 +25,11 @@ SignalDesk 是一个"证据优先"的事故响应 copilot：告警 → 五步状
 |---|---|
 | 仓库根 | `D:\crq\src\new-project` |
 | Python | 一律用 `.venv-lg\Scripts\python.exe`（不要用系统 python） |
-| 测试 | `.venv-lg\Scripts\python.exe -m pytest -q` → 当前 **218 passed** |
+| 测试 | `.venv-lg\Scripts\python.exe -m pytest -q` → 当前 **232 passed** |
 | 门禁 | `.venv-lg\Scripts\python.exe scripts\check_gates.py` → `gates ok: 24 条` |
 | 本地 CI | `.venv-lg\Scripts\python.exe scripts\ci_local.py`（gate → pytest → node --check） |
 | 前端语法 | `node --check frontend/app.js` |
-| 提交数 | 91 |
+| 提交数 | 93 |
 
 **机器注意**：这台机器的 PowerShell 冷启动经常要 40 秒到 3 分钟（`echo hi` 实测 213 秒）。跑长命令请放后台再轮询，不要误判为死循环。
 
@@ -195,13 +195,14 @@ gates ok: 24 条 (passed=13, blocked=10, open=1), 默认路径模块 14 个
 
 **需要人参与**
 
-5. **A 组补到 20 条人工复核**：直接用紧凑版 `REVIEW_SHEET_G13_COMPACT.md`（20 条，每条两句：记忆 + 诊断开头），填完跑 `score_review_sheet.py`。需要看全文时去 `REVIEW_SHEET_G13_ZH.md` 找同一个 `case_id`。
+5. **A 组人工复核已经做完**（20/20，A 区 1.0000、B 区 0 条「应当拒答」），只剩一处判定冲突要人裁定：`k-warehouse-sync` 早先记 `partial`、本次填 `correct`。两种读数 0.9750 / 1.0000 都过 0.9，见 `HUMAN_REVIEW_G13.md`。
 6. **G-22 的 200 条人工核对**。
 
 **不要做**
 
 - 不要为了让分数好看放宽阈值、删类别、改 case。这是本项目的禁忌，`GATES.md` 规则第 2 条写死了。
 - 不要把 judge 判定写成人工判定。
+- **不要在测试里调用 `export()` 而不带 `aux=False`**：它曾无条件重写中文版、紧凑版与两份 judge prompt，跑一次测试就清空了已填好的抽检单。现在只有默认路径才写这些产物，并有测试守着。
 - 不要在没有门禁的情况下把任何 blocked 能力接进默认路径——`tests/test_gates.py` 会红。
 
 ---
@@ -218,6 +219,8 @@ gates ok: 24 条 (passed=13, blocked=10, open=1), 默认路径模块 14 个
 | 实验总表 | `experiments/SUMMARY.md` |
 | 记忆实验细节 | `docs/memory-calibration.md` |
 | 人工判定记录 | `experiments/memory/HUMAN_REVIEW_G13.md` |
+| 抽检单（已填） | `experiments/memory/REVIEW_SHEET_G13_COMPACT.md` |
+| 抽检单 → 记录 | `experiments/memory/import_human_review.py` |
 | 两个 judge 对照 | `experiments/memory/JUDGE_AGREEMENT_G13.md` |
 | CI 做什么 | `docs/ci.md` |
 
