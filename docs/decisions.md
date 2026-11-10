@@ -42,3 +42,16 @@ Here RSI means recursive self-improvement. SignalDesk may propose changes to pro
 
 Model-weight updates and GRPO remain in the training project. SignalDesk supplies the failure traces, replay tasks, outcome labels, and promotion gate.
 
+## Decision 7: Promotion is gated by a ledger, not by code volume
+
+`GATES.md` is the only route into the default path. A capability is either `passed`
+(evidence file exists and the reproduction command still runs), `blocked` (an
+experiment exists but did not clear its threshold), or an explicit prohibition.
+`scripts/check_gates.py` and `tests/test_gates.py` enforce that default-path
+modules cite `passed` gates and that every `app/*.py` module is declared.
+
+The point is to make a negative result durable. Parallel specialists, an LLM
+citation verifier, LangGraph, Temporal, and offline bandits all produced usable
+code and unconvincing measurements; without a ledger, the next contributor
+re-litigates them from scratch.
+

@@ -80,10 +80,23 @@ flowchart LR
 The application is split into small seams so real integrations can replace the demo adapters without changing the workflow:
 
 - `app/telemetry.py` — a read-only connector protocol with provenance; the default remains the deterministic demo adapter.
+- `app/telemetry_http.py` / `app/telemetry_loki.py` — opt-in Prometheus and Loki read-only adapters; both require an explicit URL plus enable flag and make zero network requests otherwise.
 - `app/retrieval.py` — the current transparent retrieval baseline; the production path is hybrid BM25 + embeddings + metadata filters + reranking with citations.
 - `app/investigator.py` — explicit investigation state machine and evidence emission.
 - `app/db.py` — durable incidents, runs, timeline events, evidence, connector metadata, and approvals.
+- `app/evidence_review.py` — a read-only projection that reports per-evidence connector provenance, content-hash and chain-link validity without mutating anything.
 - `app/main.py` — FastAPI transport, SSE trace, and static dashboard hosting.
+- `GATES.md` + `scripts/check_gates.py` — the promotion ledger: a module may sit on the default path only when it cites a `passed` gate whose evidence file exists. `pytest` fails when the ledger drifts.
+
+## Gates: what may reach the default path
+
+[`GATES.md`](GATES.md) is the single promotion credential. Every capability is either a `passed` gate with a reproducible evidence file, a `blocked` gate that has experiments but no clearance, or an explicit design prohibition. `scripts/check_gates.py` (also executed by `tests/test_gates.py`) enforces three rules:
+
+- a module on the default path must cite at least one `passed` gate;
+- every `passed` gate's evidence file and reproduction script must exist;
+- every `app/*.py` module must be declared either on the default path or as a non-default capability, so new behaviour cannot be added without naming the gate behind it.
+
+This is deliberate: the measured results are mostly negative (parallel specialists add latency without quality, LangGraph matches the explicit FSM, an LLM verifier does not fix citation precision), so the ledger records why those paths stay off by default instead of letting code volume imply readiness.
 
 ## Evidence from bounded experiments
 

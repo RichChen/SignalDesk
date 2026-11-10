@@ -2,6 +2,8 @@
 
 These experiments are deliberately small and bounded. Most are deterministic/local controls; the explicitly marked DeepSeek runs use synthetic data and the project `.env`. They decide which ideas deserve a second implementation pass; they do not claim production quality or general model-quality gains.
 
+Promotion decisions live in `GATES.md`, and `scripts/check_gates.py` (also run by `tests/test_gates.py`) fails the suite when a default-path module cites a gate that is not `passed` or whose evidence file has disappeared.
+
 ## Reproduce
 
 ```powershell
@@ -54,6 +56,9 @@ cd ..\productization
 python run_memory_review_eval.py
 cd ..\connectors
 python connector_e2e_replay.py
+python loki_e2e_replay.py
+cd ..\rag
+python claim_hardened_eval.py
 ```
 
 The LangGraph command is optional and uses the isolated environment created by the capability gate.
@@ -97,6 +102,8 @@ The LangGraph command is optional and uses the isolated environment created by t
 | Offline contextual bandit gate | 250 train + 250 held-out synthetic trajectories; heuristic vs contextual UCB vs random with IPS | heuristic direct hit/reward `1.0/0.9799`; UCB `0.836/0.815`; random `0.204/0.183`; IPS high variance | Keep the data contract and evaluator; do not claim policy improvement or online exploration from this closed-world fixture |
 | RL outcome closure | 200 deterministic SQLite trajectories from telemetry decision through approval/rejection | terminal rate `1.0`; terminal outcome rate `1.0`; duplicate closure safe; approved rate `0.75` | Keep outcome closure in the app; collect real/human-reviewed outcomes before policy training |
 | Outcome closure replay | 200 SQLite-backed observation decisions closed through approval outcomes, including repeated closure calls | terminal rate `1.0`; terminal outcome rate `1.0`; duplicate-safe `true`; approved rate `0.75` | Keep terminal closure in the approval path; this validates replay integrity, not reward quality |
+| Loki read-only connector | MockTransport → LokiJSONConnector → ReadOnlyTelemetry → InvestigationEngine → hash/review | 1 mock request; 2 streams → 2 log evidence records (8 total); provenance `connector=loki-http`, `access=read-only`; content hash and chain valid; review `abstain`; run `AWAITING_APPROVAL`; external network `0` | Keep as an opt-in adapter behind URL + enable; real Loki auth, tenants, and rate limits remain untested |
+| Hardened claim grounding | Same 240-claim adversarial fixture, three arms, imported not copied | lexical `0.1667` → rules `0.2500` → hardened `1.0000`; supported P/R `1.0/1.0`; unsupported false-accept `0`; p50 `0.27ms` | Fixture coverage, not generalization: `ground_claims_hardened` stays out of the live rejection path and G-12 stays blocked |
 
 ## What is established
 
@@ -122,7 +129,9 @@ The LangGraph command is optional and uses the isolated environment created by t
 
 ## What is not established
 
-- The RAG semantic arm now has a real fastembed result, but the measured latency is much higher than TF-IDF and the corpus is still synthetic.
+- The hardened claim gate scores `1.0` on the adversarial fixture only because the rules were written after reading that fixture's failure modes; paraphrase recall is still `0/20` on the separate generalization set, so the score is fixture coverage, not entailment capability.
+- The Loki connector is exercised only through `httpx.MockTransport`; authentication, tenant isolation, rate limiting, and non-200 recovery are untested, and the database has no `log_query` column, so a real run can only use the configured default query.
+- RAG semantic arm now has a real fastembed result, but the measured latency is much higher than TF-IDF and the corpus is still synthetic.
 - Synthetic retrieval labels do not prove incident diagnosis quality.
 - B0 does not prove that a language model benefits from long-term memory.
 - The LangGraph spike uses an in-memory checkpointer; it does not compare durable Postgres persistence, failure injection, or operational overhead.
