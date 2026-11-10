@@ -12,6 +12,7 @@ class Settings:
     llm_api_key: str = os.getenv("SIGNALDESK_LLM_API_KEY", "")
     llm_model: str = os.getenv("SIGNALDESK_LLM_MODEL", "")
     llm_timeout_seconds: float = float(os.getenv("SIGNALDESK_LLM_TIMEOUT_SECONDS", "30"))
+    abstention_policy: str = os.getenv("SIGNALDESK_ABSTENTION_POLICY", "")
     workflow_backend: str = os.getenv("SIGNALDESK_WORKFLOW_BACKEND", "inprocess")
     temporal_target: str = os.getenv("SIGNALDESK_TEMPORAL_TARGET", "127.0.0.1:7233")
     temporal_namespace: str = os.getenv("SIGNALDESK_TEMPORAL_NAMESPACE", "default")
@@ -25,6 +26,14 @@ class Settings:
     loki_query: str = os.getenv("SIGNALDESK_LOKI_QUERY", "")
     loki_timeout_seconds: float = float(os.getenv("SIGNALDESK_LOKI_TIMEOUT_SECONDS", "5"))
     loki_limit: int = int(os.getenv("SIGNALDESK_LOKI_LIMIT", "100"))
+    github_url: str = os.getenv("SIGNALDESK_GITHUB_URL", "https://api.github.com")
+    github_enabled: bool = os.getenv("SIGNALDESK_GITHUB_ENABLED", "false").strip().lower() in {"1", "true", "yes", "on"}
+    github_repo: str = os.getenv("SIGNALDESK_GITHUB_REPO", "")
+    github_base_ref: str = os.getenv("SIGNALDESK_GITHUB_BASE_REF", "")
+    github_head_ref: str = os.getenv("SIGNALDESK_GITHUB_HEAD_REF", "")
+    github_token: str = os.getenv("SIGNALDESK_GITHUB_TOKEN", "")
+    github_timeout_seconds: float = float(os.getenv("SIGNALDESK_GITHUB_TIMEOUT_SECONDS", "5"))
+    github_max_files: int = int(os.getenv("SIGNALDESK_GITHUB_MAX_FILES", "5"))
 
 
 settings = Settings()

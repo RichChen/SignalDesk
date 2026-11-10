@@ -104,6 +104,9 @@ The LangGraph command is optional and uses the isolated environment created by t
 | Outcome closure replay | 200 SQLite-backed observation decisions closed through approval outcomes, including repeated closure calls | terminal rate `1.0`; terminal outcome rate `1.0`; duplicate-safe `true`; approved rate `0.75` | Keep terminal closure in the approval path; this validates replay integrity, not reward quality |
 | Loki read-only connector | MockTransport → LokiJSONConnector → ReadOnlyTelemetry → InvestigationEngine → hash/review | 1 mock request; 2 streams → 2 log evidence records (8 total); provenance `connector=loki-http`, `access=read-only`; content hash and chain valid; review `abstain`; run `AWAITING_APPROVAL`; external network `0` | Keep as an opt-in adapter behind URL + enable; real Loki auth, tenants, and rate limits remain untested |
 | Hardened claim grounding | Same 240-claim adversarial fixture, three arms, imported not copied | lexical `0.1667` → rules `0.2500` → hardened `1.0000`; supported P/R `1.0/1.0`; unsupported false-accept `0`; p50 `0.27ms` | Fixture coverage, not generalization: `ground_claims_hardened` stays out of the live rejection path and G-12 stays blocked |
+| Independent claim holdout | 200 claims written after the rules were frozen, 10 new domains, labels declared per case | hardened `0.6000` accuracy / `0.2844` unsupported false-accept; paraphrase `0.05`; `cross_source` `0.50`; `lexical_trap` `0.25` | The adversarial `1.0000` was fixture coverage. Keep G-12 and G-22 blocked |
+| LLM verifier on that holdout | 200 real DeepSeek Flash calls, verifier sees only claim + cited text | accuracy `0.6000 → 0.8750`; unsupported false-accept `0.2844 → 0.0092`; supported recall `0.8352`; p50 `1.17s`; cost `$0.0213` | Errors move from false-accept to `partial` (human review), but same-family data, one run, and `0.8750 < 0.9`: G-23 stays blocked |
+| Calibrated memory consumption | 38 cases (20 known / 6 conflict / 12 unknown) × 4 arms, 152 real DeepSeek Flash calls | with no confidence floor: known root hit `0.30` (no memory) → `1.00` (both memory arms); stale/deleted use `0.1579` (raw) → `0` (gated); unknown abstention `0` (gated) → `1.0` (abstain prompt); ECE `0.21 → 0.46` | Memory helps root cause and the gate removes stale use; the abstention gain is prompt-driven, not calibration. G-13 stays blocked |
 
 ## What is established
 
@@ -129,8 +132,11 @@ The LangGraph command is optional and uses the isolated environment created by t
 
 ## What is not established
 
-- The hardened claim gate scores `1.0` on the adversarial fixture only because the rules were written after reading that fixture's failure modes; paraphrase recall is still `0/20` on the separate generalization set, so the score is fixture coverage, not entailment capability.
-- The Loki connector is exercised only through `httpx.MockTransport`; authentication, tenant isolation, rate limiting, and non-200 recovery are untested, and the database has no `log_query` column, so a real run can only use the configured default query.
+- The hardened claim gate scores `1.0` on the adversarial fixture only because the rules were written after reading that fixture's failure modes; on an independent 200-claim holdout it drops to `0.6000` with `0.2844` unsupported false-accept and paraphrase `0.05`. The earlier score was fixture coverage, not entailment capability.
+- The LLM verifier's `0.8750` / `0.0092` was measured with a holdout written by the same model family that judged it, in a single run, and still sits below the 0.9 bar. It also raises review load (supported recall `0.8352`, `0.5165` when conjoined with the deterministic gate) and handles `time_window` only at `0.50`.
+- The memory result establishes that approved memory raises root-cause keyword hit from `0.30` to `1.00` on 20 synthetic cases and that the lifecycle gate removes stale/deleted use (`0.1579 → 0`). It does not establish that the abstention prompt generalises: the tuned confidence floor was inert (0.30 behaves like 0.00), n = 19 held-out cases, and no human reviewed the diagnoses.
+- The abstention policy now exists as an opt-in (`SIGNALDESK_ABSTENTION_POLICY=abstain`) but has not been evaluated on incidents that should be answered confidently, so enabling it could suppress correct diagnoses.
+- The Loki and GitHub connectors are exercised only through `httpx.MockTransport`; authentication, tenant isolation, rate limiting, and non-200 recovery are untested.
 - RAG semantic arm now has a real fastembed result, but the measured latency is much higher than TF-IDF and the corpus is still synthetic.
 - Synthetic retrieval labels do not prove incident diagnosis quality.
 - B0 does not prove that a language model benefits from long-term memory.

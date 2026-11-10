@@ -109,9 +109,9 @@ class PrometheusJSONConnector:
 def telemetry_from_settings(settings: Any) -> TelemetryConnector:
     """Build the application telemetry boundary from runtime settings.
 
-    The deterministic demo remains the default. Prometheus and Loki-style
-    connectors are added only when both a URL and an explicit enable flag are
-    present.
+    The deterministic demo remains the default. Prometheus, Loki, and GitHub
+    connectors are added only when the required configuration and an explicit
+    enable flag are present.
     """
 
     base = DemoTelemetry()
@@ -143,6 +143,29 @@ def telemetry_from_settings(settings: Any) -> TelemetryConnector:
                 limit=int(getattr(settings, "loki_limit", 100)),
                 enabled=True,
                 timeout=float(getattr(settings, "loki_timeout_seconds", 5.0)),
+            )
+        )
+
+    # Deploy diffs need an explicit repo and reference range; the base URL has
+    # a public default, so a missing URL is not treated as missing configuration.
+    from app.telemetry_github import DEFAULT_BASE_URL, GitHubDeployDiffConnector
+
+    github_url = (getattr(settings, "github_url", "") or "").strip() or DEFAULT_BASE_URL
+    github_enabled = bool(getattr(settings, "github_enabled", False))
+    github_repo = (getattr(settings, "github_repo", "") or "").strip()
+    github_base_ref = (getattr(settings, "github_base_ref", "") or "").strip()
+    github_head_ref = (getattr(settings, "github_head_ref", "") or "").strip()
+    if github_enabled and github_repo and github_base_ref and github_head_ref:
+        connectors.append(
+            GitHubDeployDiffConnector(
+                github_url,
+                repo=github_repo,
+                base_ref=github_base_ref,
+                head_ref=github_head_ref,
+                token=(getattr(settings, "github_token", "") or "").strip() or None,
+                enabled=True,
+                timeout=float(getattr(settings, "github_timeout_seconds", 5.0)),
+                max_files=int(getattr(settings, "github_max_files", 5)),
             )
         )
 

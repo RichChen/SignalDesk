@@ -88,12 +88,34 @@ class DeterministicMockProvider:
         return SynthesisResult(diagnosis=diagnosis, confidence=confidence, citations=citations)
 
 
+DEFAULT_SYSTEM_PROMPT = (
+    "Return only valid JSON matching the requested schema. "
+    "Ground every claim in the supplied observations or runbooks."
+)
+
+ABSTENTION_SYSTEM_PROMPT = (
+    "Return only valid JSON with fields diagnosis, confidence (0..1), citations. "
+    "Ground every sentence in the supplied observations, runbook, or approved memory. "
+    "If the supplied evidence does not identify a specific cause, you must abstain: "
+    "set confidence below 0.45 and state that the evidence is insufficient and what is "
+    "missing. Never infer a cause from the service name, and never cite a source that "
+    "is not in the input."
+)
+
+SYSTEM_PROMPTS = {
+    "default": DEFAULT_SYSTEM_PROMPT,
+    "abstain": ABSTENTION_SYSTEM_PROMPT,
+}
+
+
 @dataclass
 class OpenAICompatibleProvider:
     """Provider for local, self-hosted, or hosted OpenAI-compatible endpoints.
 
     No request is made until ``synthesize`` is called explicitly. The provider
     accepts an injected ``httpx.Client`` so tests never need a real API key.
+    ``system_prompt`` defaults to the historical instruction so callers that do
+    not pass one keep byte-identical requests.
     """
 
     base_url: str
@@ -102,6 +124,7 @@ class OpenAICompatibleProvider:
     timeout_seconds: float = 30.0
     client: httpx.Client | None = None
     name: str = "openai-compatible"
+    system_prompt: str | None = None
 
     def _endpoint(self) -> str:
         base = self.base_url.rstrip("/")
@@ -129,7 +152,7 @@ class OpenAICompatibleProvider:
             "model": self.model,
             "temperature": 0,
             "messages": [
-                {"role": "system", "content": "Return only valid JSON matching the requested schema. Ground every claim in the supplied observations or runbooks."},
+                {"role": "system", "content": self.system_prompt or DEFAULT_SYSTEM_PROMPT},
                 {"role": "user", "content": json.dumps(prompt, ensure_ascii=False)},
             ],
             "response_format": {"type": "json_object"},
@@ -157,12 +180,21 @@ class OpenAICompatibleProvider:
 
 
 def provider_from_settings(settings: Any) -> ModelProvider:
-    """Select a provider without making a network request during app startup."""
+    """Select a provider without making a network request during app startup.
+
+    ``abstention_policy`` selects the system prompt. It defaults to the historical
+    instruction so an unconfigured deployment sends byte-identical requests; the
+    ``abstain`` policy is opt-in until its evidence gate clears.
+    """
+
+    policy = str(getattr(settings, "abstention_policy", "") or "").strip().lower()
+    system_prompt = ABSTENTION_SYSTEM_PROMPT if policy == "abstain" else None
     if settings.llm_base_url and settings.llm_api_key and settings.llm_model:
         return OpenAICompatibleProvider(
             base_url=settings.llm_base_url,
             api_key=settings.llm_api_key,
             model=settings.llm_model,
             timeout_seconds=settings.llm_timeout_seconds,
+            system_prompt=system_prompt,
         )
     return DeterministicMockProvider()

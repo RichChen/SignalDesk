@@ -2,7 +2,7 @@ import json
 
 import httpx
 
-from app.model_provider import DeterministicMockProvider, OpenAICompatibleProvider, normalize_usage, provider_from_settings
+from app.model_provider import ABSTENTION_SYSTEM_PROMPT, DEFAULT_SYSTEM_PROMPT, DeterministicMockProvider, OpenAICompatibleProvider, normalize_usage, provider_from_settings
 
 
 def test_mock_provider_is_deterministic():
@@ -42,3 +42,55 @@ def test_provider_factory_is_offline_by_default():
         llm_timeout_seconds = 1
 
     assert isinstance(provider_from_settings(Empty()), DeterministicMockProvider)
+
+
+def _capturing_client(seen: dict):
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen["payload"] = json.loads(request.content.decode("utf-8"))
+        return httpx.Response(200, json={
+            "choices": [{"message": {"content": json.dumps({"diagnosis": "ok", "confidence": 0.5, "citations": []})}}],
+            "usage": {"prompt_tokens": 1, "completion_tokens": 1},
+        })
+
+    return httpx.Client(transport=httpx.MockTransport(handler))
+
+
+def test_default_system_prompt_is_unchanged():
+    seen: dict = {}
+    provider = OpenAICompatibleProvider("https://example.test/v1", "k", "m", client=_capturing_client(seen))
+
+    provider.synthesize({"service": "svc"}, [], [])
+
+    assert seen["payload"]["messages"][0]["content"] == DEFAULT_SYSTEM_PROMPT
+
+
+def test_custom_system_prompt_is_sent_verbatim():
+    seen: dict = {}
+    provider = OpenAICompatibleProvider(
+        "https://example.test/v1", "k", "m",
+        client=_capturing_client(seen),
+        system_prompt="abstain when the evidence is insufficient",
+    )
+
+    provider.synthesize({"service": "svc"}, [], [])
+
+    assert seen["payload"]["messages"][0]["content"] == "abstain when the evidence is insufficient"
+
+
+def test_provider_factory_keeps_the_default_prompt_unless_opted_in():
+    class Configured:
+        llm_base_url = "https://example.test/v1"
+        llm_api_key = "k"
+        llm_model = "m"
+        llm_timeout_seconds = 5
+        abstention_policy = ""
+
+    class Abstaining(Configured):
+        abstention_policy = "abstain"
+
+    class Missing(Configured):
+        abstention_policy = None
+
+    assert provider_from_settings(Configured()).system_prompt is None
+    assert provider_from_settings(Abstaining()).system_prompt == ABSTENTION_SYSTEM_PROMPT
+    assert provider_from_settings(Missing()).system_prompt is None

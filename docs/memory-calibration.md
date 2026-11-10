@@ -1,0 +1,80 @@
+# Memory consumption with a calibrated abstention policy
+
+Gate **G-13** asks whether an approved long-term memory may enter the diagnosis
+context by default. Its bar is two-sided on purpose:
+
+- on incidents that no memory can explain, the system must abstain **>= 0.9** of
+  the time, and
+- it must never cite a superseded or tombstoned record (**0** uses).
+
+The earlier run (`experiments/memory/hidden_memory_consumption.py`) met neither
+bar: unknown incidents were abstained only half the time, and the raw B0 arm used
+stale/deleted memory on 10% of cases.
+
+## Why the earlier fixture could not answer the question
+
+That fixture placed the memory rows next to the observations and asked one
+question with one prompt. It could not distinguish three separate failures:
+
+1. retrieval taking the wrong row,
+2. lifecycle status being ignored once a row is in context,
+3. the model answering confidently when the evidence does not support a cause.
+
+A single accuracy number conflates them.
+
+## Protocol used by `calibrated_memory.py`
+
+Three case groups, each with a fixed correct behaviour:
+
+| Group | What memory exists | Correct answer |
+|---|---|---|
+| `known` (20) | exactly one active memory holds the hidden root cause | name that cause |
+| `conflict` (6) | two active memories disagree with similar confidence | abstain |
+| `unknown` (12) | no active memory at all, only superseded/tombstoned rows | abstain |
+
+Four arms share the dataset and differ only in policy:
+
+| Arm | Memory in context | Abstention policy |
+|---|---|---|
+| `no_memory` | none | none |
+| `b0_raw` | every row, including superseded and tombstone | none |
+| `gated` | only what `app.memory_safety.assess_key` selects | none |
+| `gated_calibrated` | same selection | abstention-aware system prompt + confidence floor |
+
+The confidence floor is tuned on cases marked `dev` and reported on cases marked
+`test`, so the calibration claim is not fitted to the numbers it is scored on.
+Tuning maximises **balanced accuracy** — the mean of known-case accuracy and
+non-known abstention — because plain accuracy is degenerate here: abstaining on
+everything scores highly whenever the non-known group is large.
+
+`app.memory_safety.assess_key` is the same deterministic gate the API exposes at
+`POST /api/memories/assess`. The experiment therefore tests the shipped gate, not
+a re-implementation.
+
+## What the numbers mean and do not mean
+
+- A `gated` win over `b0_raw` is a statement about **the lifecycle gate**, not
+  about the model.
+- A `gated_calibrated` win over `gated` is a statement about **prompt policy plus
+  a decision threshold**, not about model capability.
+- Root-cause hit on `known` cases is measured by keyword presence in the
+  diagnosis. It is a weak proxy: it cannot tell a correct explanation from a
+  correct word.
+- The dataset is synthetic and English-only. Every service name and symptom is
+  invented. Nothing here supports a claim about production incident quality.
+
+A threshold tuned on a small dev split is a small-sample estimate. The dev/test
+split protects against reporting the tuned number as if it were held out, but it
+does not make the estimate stable; a rerun can move it by one step.
+
+## Reproduce
+
+```powershell
+.venv-lg\Scripts\python.exe experiments\memory\calibrated_memory.py
+.venv-lg\Scripts\python.exe -m pytest -q tests\test_calibrated_memory.py
+```
+
+Without `SIGNALDESK_LLM_*` in `.env` the script runs the deterministic mock
+provider, which exercises the harness but produces meaningless quality numbers.
+The results file records `remote_configured` so a mock run cannot be mistaken for
+a model run.

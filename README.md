@@ -96,15 +96,19 @@ The application is split into small seams so real integrations can replace the d
 - every `passed` gate's evidence file and reproduction script must exist;
 - every `app/*.py` module must be declared either on the default path or as a non-default capability, so new behaviour cannot be added without naming the gate behind it.
 
-This is deliberate: the measured results are mostly negative (parallel specialists add latency without quality, LangGraph matches the explicit FSM, an LLM verifier does not fix citation precision), so the ledger records why those paths stay off by default instead of letting code volume imply readiness.
+This is deliberate: the measured results are mostly negative (parallel specialists add latency without quality, LangGraph matches the explicit FSM, deterministic claim rules collapse from `1.0` to `0.60` on an independent holdout), so the ledger records why those paths stay off by default instead of letting code volume imply readiness.
 
 ## Evidence from bounded experiments
 
 The reproducible controls and the explicitly marked synthetic DeepSeek Flash
 runs are summarized in [`experiments/SUMMARY.md`](experiments/SUMMARY.md).
 The most relevant reports are [`experiments/model_ablation/HIDDEN_RESULTS.md`](experiments/model_ablation/HIDDEN_RESULTS.md), [`experiments/model_ablation/LARGER_HIDDEN_RESULTS.md`](experiments/model_ablation/LARGER_HIDDEN_RESULTS.md), [`experiments/rag/REAL_CITATION_RESULTS.md`](experiments/rag/REAL_CITATION_RESULTS.md), [`experiments/rag/CLAIM_SPAN_RESULTS.md`](experiments/rag/CLAIM_SPAN_RESULTS.md), [`experiments/rag/CLAIM_GENERALIZATION_RESULTS.md`](experiments/rag/CLAIM_GENERALIZATION_RESULTS.md), [`experiments/rag/CLAIM_RULES_RESULTS.md`](experiments/rag/CLAIM_RULES_RESULTS.md), [`experiments/rag/CLAIM_ADVERSARIAL_RESULTS.md`](experiments/rag/CLAIM_ADVERSARIAL_RESULTS.md), [`experiments/rag/NOISY_EMBEDDING_RESULTS.md`](experiments/rag/NOISY_EMBEDDING_RESULTS.md), [`experiments/memory/SEMANTIC_RESULTS.md`](experiments/memory/SEMANTIC_RESULTS.md), [`experiments/memory/REAL_EMBEDDING_RESULTS.md`](experiments/memory/REAL_EMBEDDING_RESULTS.md), [`experiments/memory/MEMORY_CONSUMPTION_RESULTS.md`](experiments/memory/MEMORY_CONSUMPTION_RESULTS.md), [`experiments/memory/HIDDEN_MEMORY_CONSUMPTION_RESULTS.md`](experiments/memory/HIDDEN_MEMORY_CONSUMPTION_RESULTS.md), [`experiments/orchestration/DURABLE_COMPARE_RESULTS.md`](experiments/orchestration/DURABLE_COMPARE_RESULTS.md), [`experiments/rl/RESULTS.md`](experiments/rl/RESULTS.md), [`experiments/rl/OUTCOME_CLOSURE_RESULTS.md`](experiments/rl/OUTCOME_CLOSURE_RESULTS.md), and [`experiments/rl/OFFLINE_BANDIT_RESULTS.md`](experiments/rl/OFFLINE_BANDIT_RESULTS.md).
-They show why RAG remains a first-class path, while a free-form LLM verifier
-alone is not sufficient for citation entailment or stale-version filtering.
+They show why RAG remains a first-class path. On the original citation fixture a
+free-form LLM verifier did not improve strict precision; on the independent 200
+claim holdout it cuts unsupported false-accepts from `0.2844` to `0.0092` while
+its own accuracy stays at `0.8750`, below the `0.9` bar, in a single run against
+a same-family fixture. It stays opt-in until a cross-family holdout clears
+[`GATES.md`](GATES.md) G-23.
 The memory safety gate is documented in
 [`experiments/memory/SAFETY_GATE_RESULTS.md`](experiments/memory/SAFETY_GATE_RESULTS.md).
 Its 100-case offline productization replay is documented in
@@ -121,7 +125,7 @@ The deterministic connector-to-review replay is documented in
 
 ## Product roadmap
 
-- **Now:** deterministic demo, webhook ingestion, persistent run history, evidence hash chain, read-only connector provenance, memory/citation review, approval gate, SSE trace, and a polished dashboard.
-- **Next:** Prometheus/Loki and GitHub deploy adapters, Postgres + pgvector, multi-tenant API keys, runbook DAGs, and post-incident review generation.
+- **Now:** deterministic demo, webhook ingestion, persistent run history, evidence hash chain, read-only Prometheus/Loki/GitHub connector provenance, memory/citation review, approval gate, SSE trace, a polished dashboard, and a gate ledger enforced by CI.
+- **Next:** a cross-family claim-verifier holdout, Postgres + pgvector, multi-tenant API keys, runbook DAGs, and post-incident review generation.
 - **Later:** evaluation sets for investigation quality, replayable failures, connector sandboxing, and approval-gated remediation with a policy engine.
 
