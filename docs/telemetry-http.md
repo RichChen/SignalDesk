@@ -19,3 +19,23 @@ GET request to `/api/v1/query`.
 
 Loki-style adapters can follow the same one-operation boundary and observation
 shape without changing the `ReadOnlyTelemetry` composition contract.
+
+## Loki-style connector
+
+`app.telemetry_loki.LokiJSONConnector` follows the same opt-in boundary for
+Loki's log query API. It is disabled by default and is composed only when both
+`SIGNALDESK_LOKI_URL` and an explicit `SIGNALDESK_LOKI_ENABLED=true` are
+present; `SIGNALDESK_LOKI_QUERY`, `SIGNALDESK_LOKI_LIMIT`, and
+`SIGNALDESK_LOKI_TIMEOUT_SECONDS` are optional. With the flag off the connector
+returns no observations and sends no request.
+
+The adapter performs only `GET /loki/api/v1/query_range` (with `query`,
+`limit`, and `direction=backward`). Each returned stream is aggregated into a
+single `logs` observation that carries the line count, first/last timestamps,
+and up to three truncated sample lines, so a broad query cannot flood the
+evidence chain. Its provenance (`connector=loki-http`, `access=read-only`,
+`provider=loki`) matches the Prometheus connector and composes through the same
+`ReadOnlyTelemetry` wrapper. Production integration still requires
+authentication, tenant routing, and rate limiting before it can be enabled
+outside tests.
+

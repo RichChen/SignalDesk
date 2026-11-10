@@ -109,19 +109,43 @@ class PrometheusJSONConnector:
 def telemetry_from_settings(settings: Any) -> TelemetryConnector:
     """Build the application telemetry boundary from runtime settings.
 
-    The deterministic demo remains the default. Prometheus is added only when
-    both a URL and an explicit enable flag are present.
+    The deterministic demo remains the default. Prometheus and Loki-style
+    connectors are added only when both a URL and an explicit enable flag are
+    present.
     """
 
     base = DemoTelemetry()
-    url = (getattr(settings, "prometheus_url", "") or "").strip()
-    enabled = bool(getattr(settings, "prometheus_enabled", False))
-    if not (url and enabled):
+    connectors: list[TelemetryConnector] = [base]
+
+    prometheus_url = (getattr(settings, "prometheus_url", "") or "").strip()
+    prometheus_enabled = bool(getattr(settings, "prometheus_enabled", False))
+    if prometheus_url and prometheus_enabled:
+        connectors.append(
+            PrometheusJSONConnector(
+                prometheus_url,
+                query=getattr(settings, "prometheus_query", "") or None,
+                enabled=True,
+                timeout=float(getattr(settings, "prometheus_timeout_seconds", 5.0)),
+            )
+        )
+
+    # Imported lazily so the Prometheus module stays free of a hard dependency
+    # on the Loki module and future connectors can be added incrementally.
+    from app.telemetry_loki import LokiJSONConnector
+
+    loki_url = (getattr(settings, "loki_url", "") or "").strip()
+    loki_enabled = bool(getattr(settings, "loki_enabled", False))
+    if loki_url and loki_enabled:
+        connectors.append(
+            LokiJSONConnector(
+                loki_url,
+                query=getattr(settings, "loki_query", "") or None,
+                limit=int(getattr(settings, "loki_limit", 100)),
+                enabled=True,
+                timeout=float(getattr(settings, "loki_timeout_seconds", 5.0)),
+            )
+        )
+
+    if len(connectors) == 1:
         return base
-    prometheus = PrometheusJSONConnector(
-        url,
-        query=getattr(settings, "prometheus_query", "") or None,
-        enabled=True,
-        timeout=float(getattr(settings, "prometheus_timeout_seconds", 5.0)),
-    )
-    return ReadOnlyTelemetry([base, prometheus])
+    return ReadOnlyTelemetry(connectors)

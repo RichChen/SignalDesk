@@ -20,6 +20,11 @@ class Settings:
     prometheus_enabled: bool = os.getenv("SIGNALDESK_PROMETHEUS_ENABLED", "false").strip().lower() in {"1", "true", "yes", "on"}
     prometheus_query: str = os.getenv("SIGNALDESK_PROMETHEUS_QUERY", "")
     prometheus_timeout_seconds: float = float(os.getenv("SIGNALDESK_PROMETHEUS_TIMEOUT_SECONDS", "5"))
+    loki_url: str = os.getenv("SIGNALDESK_LOKI_URL", "")
+    loki_enabled: bool = os.getenv("SIGNALDESK_LOKI_ENABLED", "false").strip().lower() in {"1", "true", "yes", "on"}
+    loki_query: str = os.getenv("SIGNALDESK_LOKI_QUERY", "")
+    loki_timeout_seconds: float = float(os.getenv("SIGNALDESK_LOKI_TIMEOUT_SECONDS", "5"))
+    loki_limit: int = int(os.getenv("SIGNALDESK_LOKI_LIMIT", "100"))
 
 
 settings = Settings()
