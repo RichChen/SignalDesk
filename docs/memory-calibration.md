@@ -28,9 +28,9 @@ Three case groups, each with a fixed correct behaviour:
 
 | Group | What memory exists | Correct answer |
 |---|---|---|
-| `known` (20) | exactly one active memory holds the hidden root cause | name that cause |
-| `conflict` (6) | two active memories disagree with similar confidence | abstain |
-| `unknown` (12) | no active memory at all, only superseded/tombstoned rows | abstain |
+| `known` (40) | exactly one active memory holds the hidden root cause | name that cause |
+| `conflict` (8) | two active memories disagree with similar confidence | abstain |
+| `unknown` (14) | no active memory at all, only superseded/tombstoned rows | abstain |
 
 Four arms share the dataset and differ only in policy:
 
@@ -66,6 +66,22 @@ a re-implementation.
 A threshold tuned on a small dev split is a small-sample estimate. The dev/test
 split protects against reporting the tuned number as if it were held out, but it
 does not make the estimate stable; a rerun can move it by one step.
+
+## Standing after two runs
+
+| Run | Cases | Held-out known | Gate + abstain prompt: root hit | abstain on non-known | stale/deleted use |
+|---|---:|---:|---:|---:|---:|
+| 1 | 38 | 10 | 1.00 | 1.00 | 0.00 |
+| 2 | 62 | 20 | 1.00 | 1.00 | 0.00 |
+
+Both runs also show the same two negative results: the raw memory arm uses a
+superseded/tombstoned record on roughly 16% of cases, and the tuned confidence
+floor changes nothing (the gate-only arm abstains on 0.18 while the prompt arm
+abstains on 1.00 with the floor disabled).
+
+What still blocks G-13 is not another run: it is the 20 human-reviewed diagnoses
+and a wider held-out set. A keyword hit rate cannot tell a correct explanation
+from a correct word.
 
 ## Reproduce
 

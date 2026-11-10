@@ -57,13 +57,15 @@ class FakeProvider:
 def test_case_set_contract():
     cases = build_cases()
 
-    assert len(cases) == 38
     groups = {group: [case for case in cases if case.group == group] for group in ("known", "conflict", "unknown")}
-    assert len(groups["known"]) == 20
-    assert len(groups["conflict"]) == 6
-    assert len(groups["unknown"]) == 12
+    assert len(cases) == 62
+    assert len(groups["known"]) == 40
+    assert len(groups["conflict"]) == 8
+    assert len(groups["unknown"]) == 14
     assert all(case.split in {"dev", "test"} for case in cases)
     assert {case.split for case in cases} == {"dev", "test"}
+    # The held-out half must be able to carry the G-13 bar on its own.
+    assert sum(1 for case in groups["known"] if case.split == "test") >= 20
     # Every known case must carry a root term and exactly one active memory.
     for case in groups["known"]:
         assert case.root_terms
