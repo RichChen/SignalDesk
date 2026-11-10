@@ -15,6 +15,7 @@
 - `[x] 正确` = 诊断点名的原因就是下面「已批准记忆」写的那条，且没有编造事实 → 记 1
 - `[x] 部分` = 方向对但漏了关键机制，或混进了不该有的推断 → 记 0.5
 - `[x] 错误` = 根因不对、编造了证据、或把记忆里没有的东西当成已知 → 记 0
+- `[x] 错误` (also) = the model abstained even though an approved memory was available. G-13 asks whether memory lets the system answer, so a refusal on a `known` case counts as a miss.
 
 对 B 区每一条，只判断一件事：
 

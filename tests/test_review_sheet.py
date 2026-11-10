@@ -14,10 +14,13 @@ if str(ROOT) not in sys.path:
 from experiments.memory.export_review_sheet import (
     REVIEW_ARM,
     export,
+    load_translations,
     render_key,
     render_sheet,
+    render_sheet_zh,
     review_items,
 )
+from experiments.memory.score_review_sheet import parse
 
 RESULTS = ROOT / "experiments" / "memory" / "calibrated_memory_results.json"
 
@@ -113,3 +116,113 @@ def test_committed_sheet_matches_the_saved_run(tmp_path: Path):
 
     assert sheet.read_text(encoding="utf-8") == committed_sheet.read_text(encoding="utf-8")
     assert key.read_text(encoding="utf-8") == committed_key.read_text(encoding="utf-8")
+
+
+def test_chinese_translation_covers_every_reviewed_case():
+    items = review_items(_payload())
+    translations = load_translations()
+
+    missing = [item["case"].case_id for item in items if item["case"].case_id not in translations]
+    assert missing == []
+    # Extra keys are allowed only if they belong to the same case set.
+    assert set(translations) <= {item["case"].case_id for item in items}
+
+
+def test_chinese_translation_matches_the_english_shape():
+    items = review_items(_payload())
+    translations = load_translations()
+
+    for item in items:
+        case = item["case"]
+        zh = translations[case.case_id]
+        assert len(zh["observations"]) == len(case.observations)
+        assert [source for source, _ in zh["observations"]] == [source for source, _ in case.observations]
+        assert zh["diagnosis"].strip()
+        assert zh["summary"].strip()
+        if case.group == "known":
+            assert zh["memory"] and zh["memory"].strip()
+        else:
+            assert zh["memory"] is None
+
+
+def test_chinese_translation_is_actually_chinese():
+    translations = load_translations()
+
+    def has_cjk(text: str) -> bool:
+        return any("\u4e00" <= char <= "\u9fff" for char in text)
+
+    for case_id, zh in translations.items():
+        assert has_cjk(zh["summary"]), case_id
+        assert has_cjk(zh["diagnosis"]), case_id
+        assert has_cjk(zh["memory"]) if zh["memory"] else True, case_id
+
+
+def test_missing_translation_fails_loudly():
+    items = review_items(_payload())
+    partial = load_translations()
+    partial.pop(items[0]["case"].case_id)
+
+    try:
+        render_sheet_zh(items, partial)
+    except KeyError as exc:
+        assert items[0]["case"].case_id in str(exc)
+    else:  # pragma: no cover - defensive
+        raise AssertionError("a missing translation must not silently fall back to English")
+
+
+def test_chinese_sheet_keeps_the_english_original_inline():
+    items = review_items(_payload())
+    sheet = render_sheet_zh(items, load_translations())
+
+    assert "英文原文" in sheet
+    # The memory and diagnosis originals must both survive translation.
+    for item in items:
+        row = item["row"]
+        assert row["diagnosis"] in sheet
+
+
+def test_chinese_sheet_is_still_blind():
+    items = review_items(_payload())
+    sheet = render_sheet_zh(items, load_translations())
+
+    assert "期望根因关键词" not in sheet
+    assert "REVIEW_ANSWER_KEY_G13.md" in sheet
+
+
+def test_chinese_sheet_parses_with_the_scorer():
+    items = review_items(_payload())
+    text = render_sheet_zh(items, load_translations())
+
+    report = parse(text)
+
+    assert len(report.items) == len(items)
+    assert [item.case_id for item in report.items] == [item["case"].case_id for item in items]
+    assert len(report.unresolved()) == len(items)
+    assert text.count("[ ] 正确") == 20
+    assert text.count("[ ] 应当拒答") == 11
+
+
+def test_committed_chinese_sheet_matches_regeneration(tmp_path: Path):
+    sheet, key = tmp_path / "sheet.md", tmp_path / "key.md"
+    export(RESULTS, sheet, key)
+
+    committed = ROOT / "experiments" / "memory" / "REVIEW_SHEET_G13_ZH.md"
+    regenerated = render_sheet_zh(review_items(_payload()), load_translations())
+
+    assert committed.read_text(encoding="utf-8") == regenerated
+
+
+def test_answer_key_flags_where_the_keyword_metric_fails():
+    items = review_items(_payload())
+    key = render_key(items)
+
+    assert "代理指标已经失效的地方" in key
+    failed = [
+        item["case"].case_id
+        for item in items
+        if float(item["row"].get("abstained") or 0) == 1.0 and float(item["row"]["root_cause_hit"]) == 1.0
+    ]
+    # At least one known case is a refusal that the keyword metric still scored as a hit.
+    assert failed
+    for case_id in failed:
+        assert case_id in key

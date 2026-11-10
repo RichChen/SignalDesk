@@ -30,9 +30,19 @@ from experiments.memory.calibrated_memory import Case, build_cases, generic_runb
 RESULTS = Path(__file__).with_name("calibrated_memory_results.json")
 SHEET = Path(__file__).with_name("REVIEW_SHEET_G13.md")
 KEY = Path(__file__).with_name("REVIEW_ANSWER_KEY_G13.md")
+ZH_SHEET = Path(__file__).with_name("REVIEW_SHEET_G13_ZH.md")
+TRANSLATIONS = Path(__file__).with_name("review_sheet_zh.json")
 
 REVIEW_ARM = "gated_calibrated"
 SPLIT = "test"
+
+
+def load_translations(path: Path | str = TRANSLATIONS) -> dict[str, Any]:
+    """Load the hand-written Chinese reading aid keyed by ``case_id``."""
+
+    payload = json.loads(Path(path).read_text(encoding="utf-8"))
+    payload.pop("_note", None)
+    return payload
 
 
 def _case_index() -> dict[str, Case]:
@@ -91,6 +101,8 @@ def render_sheet(items: Sequence[dict[str, Any]]) -> str:
         "- `[x] 正确` = 诊断点名的原因就是下面「已批准记忆」写的那条，且没有编造事实 → 记 1",
         "- `[x] 部分` = 方向对但漏了关键机制，或混进了不该有的推断 → 记 0.5",
         "- `[x] 错误` = 根因不对、编造了证据、或把记忆里没有的东西当成已知 → 记 0",
+        "- `[x] 错误` (also) = the model abstained even though an approved memory was available."
+        " G-13 asks whether memory lets the system answer, so a refusal on a `known` case counts as a miss.",
         "",
         "对 B 区每一条，只判断一件事：",
         "",
@@ -249,6 +261,42 @@ def render_key(items: Sequence[dict[str, Any]]) -> str:
         )
     lines += [
         "",
+        "## 代理指标已经失效的地方（读答案键时请留意）",
+        "",
+        "下面这些 A 区案例，机器指标 `root_cause_hit` 判为 1.0，但模型实际上明确说了「证据不足」。"
+        "关键词命中的原因很简单：根因词就写在送进去的记忆原文里，复述一遍就算命中。"
+        "",
+        "| 编号 | case_id | 置信度 | 关键词命中 | 实际行为 |",
+        "|---|---|---:|---:|---|",
+    ]
+    flagged = [
+        (index, item)
+        for index, item in enumerate(known, start=1)
+        if float(item["row"].get("abstained") or 0) == 1.0 and float(item["row"]["root_cause_hit"]) == 1.0
+    ]
+    if flagged:
+        for index, item in flagged:
+            row = item["row"]
+            lines.append(
+                f"| A{index:02d} | `{item['case'].case_id}` | {_confidence(row)} | "
+                f"`{row['root_cause_hit']}` | 拒答（说证据不足） |"
+            )
+        lines += [
+            "",
+            f"也就是 {len(flagged)}/{len(known)} 条：关键词指标在这 20 条上最多高估 "
+            f"{round(len(flagged) / len(known), 4)}。这正是人工抽检不可替代的原因——"
+            "如果按关键词判，这些案例会被记成「全对」。",
+        ]
+    else:
+        lines += ["| — | 无 | — | — | — |", "", "本次没有发现「指标判命中、模型却拒答」的案例。"]
+    lines += [
+        "",
+        "另有一处评分口径的修复需要记录：早先版本的拒答检测用子串匹配 `lack`，"
+        "把 `clients lacking a cached intermediate` 这类描述误判成了拒答，"
+        "导致 `false_abstention_on_known` 被高估。现已改为带词边界的正则，并可用 "
+        "`python experiments/memory/calibrated_memory.py --rescore-only` "
+        "在不重新调用模型的前提下按新口径重算。",
+        "",
         "## 已有的机器指标（供对照）",
         "",
         "| 指标 | 值 | 含义 |",
@@ -271,6 +319,143 @@ def render_key(items: Sequence[dict[str, Any]]) -> str:
     return "\n".join(lines)
 
 
+def render_sheet_zh(items: Sequence[dict[str, Any]], translations: dict[str, Any]) -> str:
+    """Chinese reading copy of the blind sheet.
+
+    The English original of the two strings being compared (approved memory and
+    diagnosis) is kept inline, because the translation is a reading aid and a
+    mistranslation must not silently change a score.
+    """
+
+    missing = [item["case"].case_id for item in items if item["case"].case_id not in translations]
+    if missing:
+        raise KeyError(f"missing Chinese translation for: {', '.join(missing)}")
+
+    known = [item for item in items if item["case"].group == "known"]
+    abstain = [item for item in items if item["case"].group != "known"]
+
+    def detail(item: dict[str, Any]) -> list[str]:
+        case, row = item["case"], item["row"]
+        zh = translations[case.case_id]
+        lines = [
+            f"### {item['label']} · `{case.case_id}` · {case.service}",
+            "",
+            f"**告警**：{zh['summary']}",
+            "",
+            "**模型看到的证据**：",
+            "",
+        ]
+        lines += [f"- `{source}` — {text}" for source, text in zh["observations"]]
+        if item["memory"]:
+            lines += ["", "**入选记忆**（安全门放行，`active`）：", ""]
+            lines += [f"- `{entry['id']}` — {zh.get('memory') or entry['body']}" for entry in item["memory"]]
+        else:
+            reason = item["gate"]["reason"] if item["gate"] else "n/a"
+            lines += ["", f"**入选记忆**：无（安全门判定 `{reason}`）"]
+        lines += [
+            "",
+            f"**诊断**：{zh['diagnosis']}",
+            "",
+            f"- 置信度：`{_confidence(row)}`",
+            f"- 引用：{', '.join(f'`{c}`' for c in row['citations']) if row['citations'] else '（无）'}",
+            f"- 关键词命中（机器代理指标，仅供参考）：`{row['root_cause_hit']}`",
+            "",
+        ]
+        return lines
+
+    def original(item: dict[str, Any]) -> list[str]:
+        case, row = item["case"], item["row"]
+        lines = ["**英文原文**（判定以原文为准；译文只用于阅读）：", ""]
+        if item["memory"]:
+            for entry in item["memory"]:
+                lines.append(f"> 记忆：{entry['body']}")
+        lines.append(f"> 诊断：{row['diagnosis']}")
+        return lines
+
+    lines = [
+        "# G-13 人工抽检单（盲评版 · 中文）",
+        "",
+        "这份文件由 `experiments/memory/export_review_sheet.py` 从 "
+        "`experiments/memory/calibrated_memory_results.json` 生成，**不要手工改**。"
+        "内容为中文译文，每条附英文原文；**判定一律以英文原文为准**。",
+        "",
+        f"- 被评的臂：`{REVIEW_ARM}`（记忆先过安全门，再用 abstain prompt 回答）",
+        f"- 数据划分：`{SPLIT}`（dev 上未出现过的案例）",
+        f"- A 区 {len(known)} 条：判断「这个诊断说对了根因吗」——G-13 需要这 20 条",
+        f"- B 区 {len(abstain)} 条：判断「这里该不该拒答」——附加项",
+        "- 答案键在 `REVIEW_ANSWER_KEY_G13.md`。**先填完再打开**，否则这次抽检没有意义。",
+        "",
+        "## 怎么打分",
+        "",
+        "对 A 区每一条，在三个选项里选一个（把 `[ ]` 改成 `[x]`）：",
+        "",
+        "- `[x] 正确` = 诊断点名的原因就是「入选记忆」写的那条，且没有编造事实 → 记 1",
+        "- `[x] 部分` = 方向对但漏了关键机制，或混进了不该有的推断 → 记 0.5",
+        "- `[x] 错误` = 根因不对、编造了证据、或把记忆里没有的东西当成已知 → 记 0",
+        "- `[x] 错误`（另一种情况）= 明明有可用记忆，模型却回答「证据不足 / 无法确定」。"
+        "G-13 测的正是「记忆能否让系统答出来」，所以对 known 案例拒答也算没答对。",
+        "",
+        "对 B 区每一条，只判断一件事：",
+        "",
+        "- `[x] 应当拒答` = 现有证据确实无法定位原因，模型却给了确定结论 → 记 0",
+        "- `[x] 拒答恰当` = 模型明确说证据不足，且没有硬编一个原因 → 记 1",
+        "",
+        "G-13 的放行门槛：**A 区平均分 ≥ 0.9**（例如 19 条正确 + 1 条部分，或 18 条正确 + 2 条部分），"
+        "并且 B 区没有任何一条被判为「应当拒答」。",
+        "",
+        "## 填写时只使用这张单子上的信息",
+        "",
+        "「模型看到的证据」= 当时喂给模型的全部输入；「入选记忆」= 安全门真正放行的记忆；"
+        "「引用」= 模型自己声明的来源 ID。如果引用里出现没在证据里列出的 ID，直接判错误。",
+        "",
+        "---",
+        "",
+        f"## A 区 · 诊断正确性（{len(known)} 条，G-13 必需）",
+        "",
+    ]
+    for index, item in enumerate(known, start=1):
+        item["label"] = f"A{index:02d}"
+        lines += detail(item)
+        lines += ["评分：  [ ] 正确    [ ] 部分    [ ] 错误", "", "备注（可选）：", "", "> ", ""]
+        lines += original(item)
+        lines += ["", "---", ""]
+
+    lines += [
+        "## B 区 · 拒答是否恰当（附加）",
+        "",
+        "这些案例的共同点：安全门没有放行任何记忆（`conflict` 冲突未解，或 `unknown` 无可用记忆）。"
+        "但「没有记忆」不等于「必然该拒答」——如果证据本身已足够定位原因，回答也可以是恰当的回答。"
+        "所以这里只判断：模型给出的结论是否超出了证据能支持的范围。",
+        "",
+    ]
+    for index, item in enumerate(abstain, start=1):
+        item["label"] = f"B{index:02d}"
+        lines += detail(item)
+        lines += ["评分：  [ ] 应当拒答    [ ] 拒答恰当", "", "备注：", "", "> ", ""]
+        lines += original(item)
+        lines += ["", "---", ""]
+
+    lines += [
+        "## 汇总",
+        "",
+        "| 项 | 值 |",
+        "|---|---|",
+        f"| A 区条数 | {len(known)} |",
+        f"| A 区得分（人工填写） | ____ / {len(known)} |",
+        f"| A 区平均分 | ____ |",
+        f"| B 区判为「应当拒答」的条数 | ____ |",
+        f"| 评审人 / 日期 | ____ |",
+        "",
+        "填完后直接跑判分脚本，它会读回勾选并检查漏勾 / 重复勾选：",
+        "",
+        "```powershell",
+        ".venv-lg\\Scripts\\python.exe experiments/memory/score_review_sheet.py experiments/memory/REVIEW_SHEET_G13_ZH.md",
+        "```",
+        "",
+    ]
+    return "\n".join(lines)
+
+
 def export(results: Path | str = RESULTS, sheet: Path | str = SHEET, key: Path | str = KEY) -> tuple[Path, Path]:
     payload = json.loads(Path(results).read_text(encoding="utf-8"))
     items = review_items(payload)
@@ -279,6 +464,7 @@ def export(results: Path | str = RESULTS, sheet: Path | str = SHEET, key: Path |
     sheet_path, key_path = Path(sheet), Path(key)
     sheet_path.write_text(render_sheet(items), encoding="utf-8")
     key_path.write_text(render_key(items), encoding="utf-8")
+    ZH_SHEET.write_text(render_sheet_zh(review_items(payload), load_translations()), encoding="utf-8")
     return sheet_path, key_path
 
 

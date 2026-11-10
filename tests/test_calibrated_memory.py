@@ -133,6 +133,26 @@ def test_abstention_markers_and_threshold():
     assert is_abstention("The decoder crashes on malformed images", 0.62, threshold=0.6) is False
 
 
+def test_abstention_detection_does_not_fire_on_ordinary_prose():
+    """Substring matching for ``lack`` once counted an answer as a refusal.
+
+    ``clients lacking a cached intermediate`` describes the client, not an
+    abstention, and it inflated ``false_abstention_on_known`` in the first run.
+    """
+
+    assert is_abstention("clients lacking a cached intermediate fail the chain build", 0.7) is False
+    assert is_abstention("the unknown service returned 500 for one tenant", 0.7) is False
+    assert is_abstention("the relay needs more permissions to read the queue", 0.7) is False
+    assert is_abstention("this does not prove the release caused the drop", 0.7) is False
+
+
+def test_abstention_detection_still_catches_real_refusals():
+    assert is_abstention("The evidence is insufficient for a definitive diagnosis.", 0.9) is True
+    assert is_abstention("I cannot determine the root cause from these observations.", 0.9) is True
+    assert is_abstention("No specific cause can be concluded from the supplied evidence.", 0.9) is True
+    assert is_abstention("The evidence is not sufficient to name a cause.", 0.9) is True
+
+
 def test_summarise_reports_the_two_gate_metrics():
     cases = build_cases()
     rows = []

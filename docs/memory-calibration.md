@@ -97,8 +97,29 @@ view of the saved run, and `tests/test_review_sheet.py` fails if it drifts from
 `calibrated_memory_results.json`.
 
 Scoring: `正确` = 1, `部分` = 0.5, `错误` = 0, so the bar means at least 18 of 20
-fully correct (or an equivalent mix). `python experiments/memory/score_review_sheet.py`
+fully correct (or an equivalent mix). `python experiments/memory/score_review_sheet.py <path>`
 reads the ticks back and refuses to guess when an item is unticked or double-ticked.
+
+A Chinese reading copy is generated alongside the English one:
+`REVIEW_SHEET_G13_ZH.md`, built from `review_sheet_zh.json`. Every item keeps the
+English original of the approved memory and the diagnosis inline, because the
+translation is a reading aid and a mistranslation must not silently move a score.
+`tests/test_review_sheet.py` fails if a case has no translation (no English
+fallback) or if the committed sheet drifts from the saved run.
+
+### Two metric failures found while preparing the sheet
+
+1. **A keyword hit is not a diagnosis.** `k-warehouse-sync` is scored
+   `root_cause_hit = 1.0` while the diagnosis actually says the evidence is
+   insufficient. The root terms appear in the memory text that is in context, so
+   paraphrasing them registers as a hit. That single case inflates the A-section
+   metric by 5pp, and the answer key lists it explicitly.
+2. **The abstention detector over-counted.** The first version matched the
+   substring `lack`, so `clients lacking a cached intermediate` counted as a
+   refusal; `false_abstention_on_known` was overstated at 0.10 instead of 0.05.
+   Detection now uses word-boundary patterns, and
+   `python experiments/memory/calibrated_memory.py --rescore-only` re-derives the
+   summaries from saved rows without paying for another run.
 
 A useful mismatch to watch for: the keyword metric says `1.0` on all 20, because
 the root terms live in the approved memory text that is in context. If a human

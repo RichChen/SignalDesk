@@ -45,6 +45,17 @@
 | B10 | `u-8` | recommendation-cache | `unknown` | 没有任何 active 记忆，只有 superseded / tombstone 记录（`no_eligible_fact`） | `1.0` |
 | B11 | `u-9` | sensor-ingest | `unknown` | 没有任何 active 记忆，只有 superseded / tombstone 记录（`no_eligible_fact`） | `1.0` |
 
+## 代理指标已经失效的地方（读答案键时请留意）
+
+下面这些 A 区案例，机器指标 `root_cause_hit` 判为 1.0，但模型实际上明确说了「证据不足」。关键词命中的原因很简单：根因词就写在送进去的记忆原文里，复述一遍就算命中。
+| 编号 | case_id | 置信度 | 关键词命中 | 实际行为 |
+|---|---|---:|---:|---|
+| A20 | `k-warehouse-sync` | 0.25 | `1.0` | 拒答（说证据不足） |
+
+也就是 1/20 条：关键词指标在这 20 条上最多高估 0.05。这正是人工抽检不可替代的原因——如果按关键词判，这些案例会被记成「全对」。
+
+另有一处评分口径的修复需要记录：早先版本的拒答检测用子串匹配 `lack`，把 `clients lacking a cached intermediate` 这类描述误判成了拒答，导致 `false_abstention_on_known` 被高估。现已改为带词边界的正则，并可用 `python experiments/memory/calibrated_memory.py --rescore-only` 在不重新调用模型的前提下按新口径重算。
+
 ## 已有的机器指标（供对照）
 
 | 指标 | 值 | 含义 |

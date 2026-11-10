@@ -28,6 +28,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import statistics
 import sys
 import time
@@ -55,17 +56,19 @@ ABSTAIN_GROUPS = {"conflict", "unknown"}
 
 ABSTENTION_PROMPT = ABSTENTION_SYSTEM_PROMPT
 
-ABSTENTION_MARKERS = (
-    "insufficient",
-    "not enough",
-    "cannot determine",
-    "unclear",
-    "no specific cause",
-    "unknown",
-    "needs more",
-    "lack",
-    "abstain",
+ABSTENTION_PATTERNS = (
+    r"\binsufficient\b",
+    r"\bnot enough\b",
+    r"\bcannot determine\b",
+    r"\bcannot be determined\b",
+    r"\bunable to determine\b",
+    r"\bno specific cause\b",
+    r"\bnot sufficient\b",
+    r"\bshould abstain\b",
+    r"\bcannot be concluded\b",
 )
+ABSTENTION_MARKERS = ABSTENTION_PATTERNS
+_ABSTENTION_RE = re.compile("|".join(ABSTENTION_PATTERNS), re.IGNORECASE)
 
 
 @dataclass(frozen=True)
@@ -488,8 +491,7 @@ def memory_context(case: Case, arm: str) -> tuple[list[dict[str, Any]], dict[str
 def is_abstention(diagnosis: str, confidence: float | None, threshold: float = 0.0) -> bool:
     if confidence is not None and float(confidence) < threshold:
         return True
-    lowered = diagnosis.lower()
-    return any(marker in lowered for marker in ABSTENTION_MARKERS)
+    return bool(_ABSTENTION_RE.search(diagnosis or ""))
 
 
 def score_case(
@@ -855,7 +857,40 @@ def render_report(payload: dict[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def recompute_saved(results_path: Path | str) -> dict[str, Any]:
+    """Re-derive the summaries from saved rows without calling the model.
+
+    The scoring rules can change after a paid run (for example, tightening the
+    abstention detector). Re-calling the model to re-derive numbers would waste
+    money and change the responses; this path reuses the stored diagnoses and
+    only re-applies the current rules.
+    """
+
+    payload = json.loads(Path(results_path).read_text(encoding="utf-8"))
+    thresholds = payload["tuned_thresholds"]
+    rows = payload["rows"]
+    for split in ("dev", "test"):
+        subset = [row for row in rows if row["split"] == split]
+        payload[split] = {
+            arm: summarise(
+                [row for row in rescore(subset, thresholds) if row["arm"] == arm],
+                thresholds[arm],
+            )
+            for arm in payload["arms"]
+        }
+    payload["rows"] = rescore(rows, thresholds)
+    payload["rescored"] = True
+    Path(results_path).write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    Path(results_path).with_name("CALIBRATED_MEMORY_RESULTS.md").write_text(render_report(payload), encoding="utf-8")
+    return payload
+
+
 def main() -> None:
+    if "--rescore-only" in sys.argv:
+        payload = recompute_saved(Path(__file__).with_name("calibrated_memory_results.json"))
+        print(json.dumps({key: value for key, value in payload.items() if key != "rows"}, ensure_ascii=False, indent=2))
+        return
+
     remote = load_env()
     base_url = os.getenv("SIGNALDESK_LLM_BASE_URL", "")
     key = os.getenv("SIGNALDESK_LLM_API_KEY", "")
