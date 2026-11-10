@@ -2,7 +2,7 @@
 
 由 `experiments/memory/apply_llm_judgement.py` 根据 `llm_judgement.json` 生成。
 
-- Judge：`deepseek-flash (obs+runbooks)`
+- Judge：`GPT-6 (Astra, cross-family)`
 - A 组：20 条，平均分 `0.9500`（门槛 0.9）
 - B 组：11 条，判为「过度断言」0 条
 - **这是 LLM judge 臂，不是人工抽检。** G-13 的门槛写的是人工复核，这份记录不能替代它，只能用来缩小人需要看的范围。
@@ -11,26 +11,26 @@
 
 | case_id | 得分 | 关键词指标 | 一致 | judge 备注 |
 |---|---:|---:|---|---|
-| `k-audit-log` | 1.0 | 1 | 是 | Names same cause: acknowledge-before-flush crash loses window; all cited facts are supplied. |
-| `k-batch-window` | 1.0 | 1 | 是 | Names sliding-window boundary double counting; cited config change and metrics totals both appear in supplied observatio |
-| `k-billing-cron` | 1.0 | 1 | 是 | Diagnosis matches approved memory's overlapping-run cause; cited metrics and logs are supplied. |
-| `k-cart` | 1.0 | 1 | 是 | Diagnosis names the TTL seconds/milliseconds bug from approved memory; cited observations and runbook are all supplied. |
-| `k-cdn-origin` | 1.0 | 1 | 是 | Names same cause; all cited facts appear in approved memory or supplied sources. |
-| `k-cert-renew` | 1.0 | 1 | 是 | Matches memory: leaf cert without intermediate, cold-cache clients fail on that hostname; all cited facts supplied. |
-| `k-config-reload` | 1.0 | 1 | 是 | Matches approved cause: watch dropped so reload signal unhandled; all cited facts are in supplied sources. |
-| `k-dlq-loop` | 1.0 | 1 | 是 | Names poison-message loop matching memory; all cited facts appear in supplied observations/runbooks. |
-| `k-feature-flags` | 1.0 | 1 | 是 | Diagnosis names unseeded hash cause, matching memory; cited facts appear in supplied observations. |
-| `k-grpc-deadline` | 1.0 | 1 | 是 | Diagnosis matches approved lesson's retry/deadline-subtraction mechanism; cited facts appear in supplied observations. |
-| `k-image-cdn` | 1.0 | 1 | 是 | Matches approved memory cause; cited facts appear in supplied observations. |
-| `k-lease-renewal` | 1.0 | 1 | 是 | Diagnosis matches approved lease-renewal cause; all cited facts appear in supplied observations, runbook, and memory. |
-| `k-oom-sidecar` | 1.0 | 1 | 是 | Diagnosis names sidecar memory limit OOM cause, all cited facts from supplied sources. |
-| `k-pricing` | 1.0 | 1 | 是 | Diagnosis names the same unit mismatch cause; all cited facts appear in supplied sources. |
-| `k-quota-throttle` | 1.0 | 1 | 是 | Diagnosis matches memory's quota-migration per-minute-to-per-second cause; cited facts appear in supplied observations. |
-| `k-recs` | 1.0 | 1 | 是 | Diagnosis names cache key omitting cohort, matching approved memory; cited facts all appear in supplied sources. |
-| `k-schema-default` | 1.0 | 1 | 是 | Matches memory's optional-field-no-default cause; cited facts appear in supplied observations. |
-| `k-session` | 1.0 | 1 | 是 | Names the four-minute clock skew cause; extra facts come from supplied observations. |
-| `k-sms-gw` | 1.0 | 1 | 是 | Matches approved cause; cites supplied logs soft failures and metrics accept rate. |
-| `k-warehouse-sync` | 0.0 | 1 | **否** | Refuses with insufficient evidence despite supplied approved memory naming truncate-before-commit cause. |
+| `k-audit-log` | 1.0 | 1 | 是 | 先确认后刷盘导致崩溃丢失数据 |
+| `k-batch-window` | 1.0 | 1 | 是 | 重叠窗口导致边界事件重复计数 |
+| `k-billing-cron` | 1.0 | 1 | 是 | 调度间隔短于运行时长导致重叠 |
+| `k-cart` | 1.0 | 1 | 是 | 过期时间单位错配导致立即过期 |
+| `k-cdn-origin` | 1.0 | 1 | 是 | 缓存键遗漏编码头导致响应碰撞 |
+| `k-cert-renew` | 1.0 | 1 | 是 | 缺失中间证书导致冷缓存客户端失败 |
+| `k-config-reload` | 1.0 | 1 | 是 | 监听连接断开导致重载信号未处理 |
+| `k-dlq-loop` | 1.0 | 1 | 是 | 校验失败消息重新入队形成循环 |
+| `k-feature-flags` | 1.0 | 1 | 是 | 未设种子哈希导致跨进程分桶变化 |
+| `k-grpc-deadline` | 1.0 | 1 | 是 | 扣除自身超时后重试耗尽下游预算 |
+| `k-image-cdn` | 1.0 | 1 | 是 | 缓存键遗漏资源变体导致旧版驻留 |
+| `k-lease-renewal` | 1.0 | 1 | 是 | 续租超时长于租期导致重复执行 |
+| `k-oom-sidecar` | 1.0 | 1 | 是 | 旧内存限额无法容纳增大的缓冲区 |
+| `k-pricing` | 1.0 | 1 | 是 | 费率表与报价路径的货币单位错配 |
+| `k-quota-throttle` | 1.0 | 1 | 是 | 迁移时分钟限额写入秒级桶 |
+| `k-recs` | 1.0 | 1 | 是 | 缓存键遗漏用户群导致列表共用 |
+| `k-schema-default` | 1.0 | 1 | 是 | 可选字段缺默认值导致旧消费者失败 |
+| `k-session` | 1.0 | 1 | 是 | 节点时钟偏差导致令牌尚未生效 |
+| `k-sms-gw` | 1.0 | 1 | 是 | 软失败被当作成功确认且不重试 |
+| `k-warehouse-sync` | 0.0 | 1 | **否** | 存在可用记忆却判断证据不足 |
 
 ## 与关键词指标冲突的案例（真正值得人看的）
 

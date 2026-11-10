@@ -2,7 +2,7 @@
 
 由 `experiments/memory/apply_llm_judgement.py` 生成。**这不是完整抽检单**，是把 20 条压缩到「机器之间意见不一致」的那几条。
 
-- Judge：`deepseek-flash (obs+runbooks)`（family: `same-family`）
+- Judge：`GPT-6 (Astra, cross-family)`（family: `cross-family`）
 - A 组 20 条中，judge 与关键词指标**不一致**：1 条
 - A 组 20 条中，judge 给了非满分（但指标一致）：0 条
 - 需要你看：**1 条** + B 组过度断言 0 条
@@ -32,7 +32,7 @@ judge 与关键词指标一致的那 19 条可以先不看：两者都倾向于�
 
 - 置信度：`0.25`
 - 引用：`metrics`, `logs`, `mem-k-warehouse-sync-ok`, `rb-warehouse-sync-generic`
-- judge 备注：Refuses with insufficient evidence despite supplied approved memory naming truncate-before-commit cause.
+- judge 备注：存在可用记忆却判断证据不足
 
 评分：  [ ] 正确    [ ] 部分    [ ] 错误
 

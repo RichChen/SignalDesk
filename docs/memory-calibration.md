@@ -137,7 +137,8 @@ that failed, because the failure mode is the interesting part:
 | 1 | same (DeepSeek) | memory + diagnosis | `0.5750` | 6 correct / 11 partial / 3 wrong |
 | 2 | same (DeepSeek) | + `supplied_observations` | `0.9500` | 19 correct / 1 wrong |
 | 3 | **cross (GPT-6)** | + observations, **no runbooks** | `0.5000` | 10 correct / 9 "runbook unsupported" / 1 refusal |
-| 4 | same (DeepSeek) | + observations + `supplied_runbooks` | see `LLM_JUDGE_G13.md` | — |
+| 4 | **cross (GPT-6)** | + observations + `supplied_runbooks` | **`0.9500`** | 19 correct / 1 wrong |
+| 5 | same (DeepSeek) | + observations + runbooks | `0.9500` | 19 correct / 1 wrong |
 
 Runs 1 and 3 are not findings about the product; they are defects in the judge's
 input. Both times the judge punished the diagnosis for citing something real:
@@ -153,11 +154,21 @@ The lesson generalises past this gate: **a judge can only verify a citation agai
 context it was given.** The payload now carries `supplied_observations` *and*
 `supplied_runbooks`, and `tests/test_llm_judgement.py` fails if either goes missing.
 
-After correcting the input, both families agree on exactly one thing: for
-`k-warehouse-sync` the model refused while an approved memory was available, and
-whether that is a miss or correct caution is a product judgement, not a text
-comparison. That single case is what `REVIEW_FOCUS_G13.md` puts in front of a
-person.
+### Two independent families, one case
+
+With the input corrected, GPT-6 and DeepSeek agree on **31 of 31 cases** — the same
+labels, not merely the same pass/fail split. `JUDGE_AGREEMENT_G13.md` reports that,
+and explicitly refuses to average the two judges:
+
+> 一致只说明「这道题在这个输入下没有歧义」，不说明诊断正确。
+
+Both flag exactly one failure: `k-warehouse-sync`, where an approved memory was
+available and the model refused. Reading that case, the refusal is defensible — the
+memory describes a failed read leaving an *empty* partition, the incident reports
+*partial* tables, and the diagnosis says so explicitly. Whether "refusing because
+the memory does not fit the incident" counts as a miss is a product stance, not a
+text comparison. G-13 therefore stays `blocked` and the decision stays written down
+for a person to sign, rather than being inferred from two models agreeing.
 
 ## Reproduce
 
