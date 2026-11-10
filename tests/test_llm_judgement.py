@@ -22,6 +22,7 @@ from experiments.memory.apply_llm_judgement import (
 )
 from experiments.memory.export_review_sheet import (
     JUDGE_PROMPT,
+    render_compact_prompt,
     render_judge_prompt,
     review_items,
 )
@@ -104,6 +105,34 @@ def test_judge_message_carries_observations():
 def test_committed_judge_prompt_matches_regeneration():
     committed = JUDGE_PROMPT.read_text(encoding="utf-8")
     assert committed == render_judge_prompt(_items())
+
+
+def test_compact_prompt_is_one_pasteable_block():
+    items = _items()
+    compact = render_compact_prompt(items)
+
+    assert compact.count("```json") == 1
+    assert "astra_judgement.json" in compact
+    # One JSON object with every case, so a single paste covers all 31.
+    start = compact.index("```json") + len("```json")
+    end = compact.index("```", start)
+    payload = json.loads(compact[start:end].strip())
+    assert len(payload["cases"]) == len(items)
+    assert sum(1 for case in payload["cases"] if case["group"] == "A") == 20
+    assert sum(1 for case in payload["cases"] if case["group"] == "B") == 11
+    for case in payload["cases"]:
+        assert case["supplied_observations"]
+        assert case["diagnosis"]
+        if case["group"] == "A":
+            assert case["approved_memory"]
+        else:
+            assert case["approved_memory"] is None
+
+
+def test_compact_prompt_committed_matches_regeneration():
+    from experiments.memory.export_review_sheet import COMPACT_PROMPT
+
+    assert COMPACT_PROMPT.read_text(encoding="utf-8") == render_compact_prompt(_items())
 
 
 def test_perfect_verdict_file_scores_one(tmp_path: Path):

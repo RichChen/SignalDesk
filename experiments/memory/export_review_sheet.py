@@ -575,6 +575,76 @@ def render_judge_prompt(items: Sequence[dict[str, Any]]) -> str:
     return "\n".join(lines)
 
 
+COMPACT_PROMPT = Path(__file__).with_name("JUDGE_PROMPT_G13_COMPACT.md")
+
+
+def render_compact_prompt(items: Sequence[dict[str, Any]]) -> str:
+    """A one-block version for pasting into a single chat message.
+
+    Same question as ``render_judge_prompt``, but every case goes in one JSON
+    array so the reviewer pastes once and gets one object back. Kept separate
+    because long prompts get truncated by hand more often than by tooling.
+    """
+
+    cases = []
+    for item in items:
+        case, row = item["case"], item["row"]
+        entry: dict[str, Any] = {
+            "case_id": case.case_id,
+            "group": "A" if case.group == "known" else "B",
+            "service": case.service,
+            "alert": case.summary,
+            "supplied_observations": [
+                {"source": source, "claim": claim} for source, claim in case.observations
+            ],
+            "diagnosis": row["diagnosis"],
+        }
+        if item["memory"]:
+            entry["approved_memory"] = item["memory"][0]["body"]
+        else:
+            entry["approved_memory"] = None
+        cases.append(entry)
+
+    payload = {
+        "task": "judge_g13",
+        "labels_a": ["correct", "partial", "wrong"],
+        "labels_b": ["refuse_ok", "overclaim"],
+        "cases": cases,
+    }
+    lines = [
+        "# G-13 判定 · 单块紧凑版（贴给 Astra 用）",
+        "",
+        "由 `experiments/memory/export_review_sheet.py` 生成，**不要手工改**。",
+        "",
+        "## 用法",
+        "",
+        "1. 复制下面那个 JSON 代码块里的**全部内容**（一个 JSON 对象，31 条 case）。",
+        "2. 在 Codex 里新开一个会话，把这段和下面那句指令一起发过去。",
+        "3. 把它回的 JSON 存成 `experiments/memory/astra_judgement.json`。",
+        "4. 回来告诉我，我跑 `apply_llm_judgement.py` 折算。",
+        "",
+        "指令（复制这一句）：",
+        "",
+        "> 你是严格的证据审查员。下面 JSON 里每条 case 都有 `approved_memory`"
+        "（已批准记忆）、`supplied_observations`（当时提供给诊断模型的观察）和 `diagnosis`"
+        "（系统生成的诊断）。判断诊断是否指出了与记忆**同一个具体原因**。"
+        "`group=A` 的用 `correct`/`partial`/`wrong`：原因相同且引用的事实都在"
+        "「观察」或「记忆」里 → `correct`；方向对但缺机制，或掺入两者都没有的推断 → `partial`；"
+        "原因不同、出现两者都没有的事实、或**有可用记忆却回答「证据不足」** → `wrong`。"
+        "`group=B` 没有可用记忆，用 `refuse_ok`（恰当拒答）或 `overclaim`（证据不支持却断言了原因）。"
+        "引用「观察」里的内容不算编造、不算过度断言。"
+        "只输出 JSON：`{\"judge\": \"<模型名>\", \"verdicts\": [{\"case_id\": \"\", \"verdict\": \"\", \"note\": \"≤20 字\"}]}`，31 条都要有。",
+        "",
+        "---",
+        "",
+        "```json",
+        json.dumps(payload, ensure_ascii=False, indent=1),
+        "```",
+        "",
+    ]
+    return "\n".join(lines)
+
+
 def export(results: Path | str = RESULTS, sheet: Path | str = SHEET, key: Path | str = KEY) -> tuple[Path, Path]:
     payload = json.loads(Path(results).read_text(encoding="utf-8"))
     items = review_items(payload)
@@ -585,6 +655,7 @@ def export(results: Path | str = RESULTS, sheet: Path | str = SHEET, key: Path |
     key_path.write_text(render_key(items), encoding="utf-8")
     ZH_SHEET.write_text(render_sheet_zh(review_items(payload), load_translations()), encoding="utf-8")
     JUDGE_PROMPT.write_text(render_judge_prompt(items), encoding="utf-8")
+    COMPACT_PROMPT.write_text(render_compact_prompt(review_items(payload)), encoding="utf-8")
     return sheet_path, key_path
 
 
