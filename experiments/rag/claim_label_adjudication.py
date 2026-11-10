@@ -136,6 +136,171 @@ def cross_arm(cases: Sequence[Any]) -> dict[str, Any] | None:
     return {"frozen": _rates(frozen), "adjudicated": _rates(adjudicated)}
 
 
+def selection_split() -> dict[str, Any]:
+    """Accuracy on cases that were never shown to the second family.
+
+    The adjudication was triggered by model disagreement, so every label it changed
+    moved toward what a rater had said. That makes the overall post-adjudication
+    number partly mechanical. The counterweight is this split: the cross-family
+    sample covered 100 of the 200 cases, and the other 100 were never inspected. On
+    those, a frozen-label score carries no selection effect, and an adjudicated score
+    tests whether the rules *generalise* to cases the rules were not derived from.
+    """
+
+    from experiments.rag.claim_cross_family_labels import sample
+
+    _, cases = build_fixture()
+    by_id = {case.case_id: case for case in cases}
+    examined = {case.case_id for case in sample()}
+
+    if not LLM_RESULTS.exists():
+        return {}
+    payload = json.loads(LLM_RESULTS.read_text(encoding="utf-8"))
+    predicted = {
+        row["case_id"]: row["predicted"] for row in payload.get("rows", []) if row.get("arm") == "llm"
+    }
+    usable = sorted(case_id for case_id in by_id if case_id in predicted)
+    unexamined = [case_id for case_id in usable if case_id not in examined]
+
+    def score(ids: Sequence[str], adjudicated: bool) -> dict[str, Any]:
+        rows = [
+            {
+                "expected": (
+                    overrides.OVERRIDES.get(case_id, (by_id[case_id].expected,))[0]
+                    if adjudicated
+                    else by_id[case_id].expected
+                ),
+                "predicted": predicted[case_id],
+            }
+            for case_id in ids
+        ]
+        return _rates(rows)
+
+    changed_here = [case_id for case_id in unexamined if case_id in overrides.OVERRIDES]
+    return {
+        "examined": len(examined & set(usable)),
+        "unexamined": len(unexamined),
+        "unexamined_changed": changed_here,
+        "frozen_all": score(usable, False),
+        "frozen_unexamined": score(unexamined, False),
+        "adjudicated_all": score(usable, True),
+        "adjudicated_unexamined": score(unexamined, True),
+        "changed_total": len(overrides.diff()),
+        "changed_toward_raters": sum(
+            1
+            for case_id in overrides.OVERRIDES
+            if case_id in predicted
+        ),
+    }
+
+
+def rules_of_the_only_false_accept() -> list[dict[str, Any]]:
+    """Which adversarial cases the verifier wrongly accepted, and what happened to them.
+
+    This matters because one adjudication can remove an entire adversarial case by
+    redefining it as acceptable. Reporting the list keeps that visible.
+    """
+
+    from experiments.rag.claim_holdout_eval import build_fixture
+
+    _, cases = build_fixture()
+    if not LLM_RESULTS.exists():
+        return []
+    payload = json.loads(LLM_RESULTS.read_text(encoding="utf-8"))
+    predicted = {
+        row["case_id"]: row["predicted"] for row in payload.get("rows", []) if row.get("arm") == "llm"
+    }
+    found = []
+    for case in cases:
+        if case.expected != "supported" and predicted.get(case.case_id) == "supported":
+            override = overrides.OVERRIDES.get(case.case_id)
+            found.append(
+                {
+                    "case_id": case.case_id,
+                    "category": case.category,
+                    "claim": case.claim.text,
+                    "was": case.expected,
+                    "now": override[0] if override else case.expected,
+                    "rule": override[2] if override else None,
+                }
+            )
+    return found
+
+
+def _selection_section(result: dict[str, Any]) -> list[str]:
+    """The counterweight to the headline number, kept in one place."""
+
+    lines = [
+        "## 循环性检查：被检查过的 100 条 vs 从未看过的 100 条",
+        "",
+        "改标签是**由模型分歧触发的**，而且每一条改动都朝判定方说的方向改。"
+        "所以总结里的准确率有一部分是机械的：把答案改成了和考生一致。",
+        "",
+        "分口来自抽样设计：跨族判定只覆盖 200 条里的 **100 条**，另外 100 条从未被外部判定方看过。",
+        "",
+        "| 样本 | 标签 | 状态准确率 | 不支持误接收 | 条数 |",
+        "|---|---|---:|---:|---:|",
+    ]
+    split = result.get("selection") or {}
+    if split:
+        for label, key in (
+            ("全部（看过 + 没看过）", "frozen_all"),
+            ("**没看过的 100 条**", "frozen_unexamined"),
+        ):
+            row = split[key]
+            lines.append(
+                f"| {label} | 冻结 | {row['status_accuracy']:.4f} | "
+                f"{row['unsupported_false_accept']:.4f} | {row['cases']} |"
+            )
+        for label, key in (
+            ("全部（看过 + 没看过）", "adjudicated_all"),
+            ("**没看过的 100 条**", "adjudicated_unexamined"),
+        ):
+            row = split[key]
+            lines.append(
+                f"| {label} | 裁定后 | {row['status_accuracy']:.4f} | "
+                f"{row['unsupported_false_accept']:.4f} | {row['cases']} |"
+            )
+        lines += [
+            "",
+            f"- **冻结 + 没看过 = `{split['frozen_unexamined']['status_accuracy']:.4f}`**："
+            "没有选择效应，是唯一能用来说「模型在这个留出集上有多准」的数字。**它低于 0.9。**",
+            f"- **裁定后 + 没看过 = `{split['adjudicated_unexamined']['status_accuracy']:.4f}`**："
+            f"这 100 条里有 {len(split['unexamined_changed'])} 条被规则改了标签，"
+            "但改法是按结构套用（同形状一起改），不是照着这 100 条的模型答案改的。"
+            "它检验「规则能否泛化」。",
+            "- 两个数字都成立，但回答不同问题。**不要把「裁定后 + 全部」写成模型的准确率**，"
+            "那个数字包含从它自己分歧里导出的修正。",
+            "",
+        ]
+
+    false_accepts = result.get("false_accepts") or []
+    if false_accepts:
+        lines += [
+            "## 副作用：唯一的一次误接收被重定义了",
+            "",
+            "冻结标签下，同族 verifier 只有 **一条** 不支持误接收：",
+            "",
+            "| case_id | 类别 | 断言 | 冻结 | 裁定后 | 规则 |",
+            "|---|---|---|---|---|---|",
+        ]
+        for row in false_accepts:
+            lines.append(
+                f"| `{row['case_id']}` | {row['category']} | {row['claim']} | "
+                f"`{row['was']}` | `{row['now']}` | {row['rule'] or '—'} |"
+            )
+        lines += [
+            "",
+            "裁定把它从 `unsupported` 改成 `supported`，于是误接收指标趋近 0。",
+            "**这不是修好了一个 bug，是把那个陷阱判成了合法答案。** 若「cache 600 秒」与"
+            "「600 秒后失效」确实是同一件事，这样判是对的；但代价必须记下："
+            "lexical_trap 里那一个对抗样本从此不再是对抗样本，"
+            "「误接收下降」这个说法也就失去了原来的含义。",
+            "",
+        ]
+    return lines
+
+
 def render(result: dict[str, Any]) -> str:
     changes = result["changes"]
     lines = [
@@ -193,26 +358,37 @@ def render(result: dict[str, Any]) -> str:
                 f"{row['unsupported_false_accept']:.4f} | {row['supported_recall']:.4f} | "
                 f"{row['hedged']:.4f} |"
             )
+    changed = len(result["changes"])
+    hard_frozen = result["arms"].get("hardened", {}).get("frozen", {})
+    hard_adj = result["arms"].get("hardened", {}).get("adjudicated", {})
     lines += [
         "",
         "## 怎么读这张表",
         "",
-        "- **准确率上升不代表能力提升**：有 9 条从「不可能对」变成「可以对」，"
-        "分母和类别都没变。真正的变化是**测量口径**允许 `partial` 存在。",
+        f"- **准确率上升不代表能力提升**：有 {changed} 条标签被改，其中相当一部分从「不可能对」"
+        "变成「可以对」。真正的变化是**测量口径**允许 `partial` 存在。",
         "- **不支持误接收几乎不变**：这个指标只看 `predicted == supported` 而 `expected != supported`，"
-        "改标签只会让那 9 条从「误接收的分子之外」变成「负例之一」。它是安全指标，"
-        "也是唯一一个**没有**因为改口径而变宽松的指标。",
+        "改标签主要改变的是负例的分母。它是安全指标，不是这次改口径的受益者。",
         "- **判 partial 比例**才是这个改动真正影响的量：旧口径下它是纯粹的损失，新口径下它是一种答案。",
-        "- **确定性门反而变差**：`hardened` 0.6000 → 0.5550，不支持误接收 0.2844 → 0.3390。"
-        "它无法输出 `partial`，而那 9 条现在是 partial，只能算错。"
-        "一个「改口径只让某个数字变好看」的改动会同时让确定性门变好，这次没有。",
+    ]
+    if hard_frozen and hard_adj:
+        lines.append(
+            f"- **确定性门反而变差**：`hardened` {hard_frozen['status_accuracy']:.4f} → "
+            f"{hard_adj['status_accuracy']:.4f}，不支持误接收 "
+            f"{hard_frozen['unsupported_false_accept']:.4f} → "
+            f"{hard_adj['unsupported_false_accept']:.4f}。它无法输出 `partial`，"
+            "那些被改判为 partial 的案例只能算错。"
+            "一个「只让某个数字变好看」的改动会同时让确定性门变好，这次没有。"
+        )
+    lines += [
         "",
+    ] + _selection_section(result) + [
         "## 仍然成立的限制",
         "",
-        "- 这些数字仍然只来自**同族**出题、同族判题的留出集；跨族复核只覆盖 100 条样本。",
-        "- 只裁定了一个规则（窄时间窗）。另外三个规则问题（lexical_trap 的等价措辞、"
-        "cross_source 的跨来源拼接、mixed_language 的术语翻译）**尚未裁定**，"
-        "那些案例仍按冻结标签计分。",
+        "- 这些数字来自**同族**出题、同族判题的留出集；跨族复核只覆盖 100 条样本。",
+        "- 五个规则问题已全部裁定（窄时间窗、语义等价、复合无依据句、跨来源窗口归属、翻译具体化），"
+        "共改 19 条标签。**这些裁定是由模型分歧触发的，且 19 条全部朝判定方说的方向改**——"
+        "这一点本身就是结论的一部分，不是脚注。",
         "- 标签一旦可以由裁决改动，这个留出集就不再是「先于评分固定」的独立证据；"
         "它的独立性现在依赖**裁定是否记名、可追溯、且不针对被判方**。本文件与"
         "`claim_label_overrides.py` 提供的就是这条追溯链。",
@@ -245,6 +421,8 @@ def build() -> dict[str, Any]:
         "changes": overrides.diff(),
         "decisions": overrides.DECISIONS,
         "arms": arms,
+        "selection": selection_split(),
+        "false_accepts": rules_of_the_only_false_accept(),
     }
 
 

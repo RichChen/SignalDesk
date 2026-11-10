@@ -35,9 +35,9 @@ if str(ROOT) not in sys.path:
 
 from experiments.rag.claim_holdout_eval import build_fixture
 from experiments.rag.claim_llm_holdout import VERIFIER_SYSTEM, build_prompt
-from experiments.rag.claim_label_overrides import DECISIONS, OVERRIDES as OVERRIDE_MAP
+from experiments.rag.claim_label_overrides import DECISIONS, OVERRIDES, OVERRIDES as _OVERRIDE_MAP
 
-OVERRIDE_IDS = tuple(OVERRIDE_MAP)
+OVERRIDE_IDS = tuple(_OVERRIDE_MAP)
 
 PROMPT_PATH = Path(__file__).with_name("CLAIM_CROSS_FAMILY_PROMPT.md")
 VERDICTS_PATH = Path(__file__).with_name("claim_cross_family_verdicts.json")
@@ -546,25 +546,36 @@ def render_worksheet(result: dict[str, Any], judge: str, sample_cases: Sequence[
     ]
 
     order = [group["key"] for group in DISPUTE_GROUPS]
-    decided = {decision["key"]: decision for decision in DECISIONS}
+    decided: dict[str, list[dict[str, Any]]] = {}
+    for decision in DECISIONS:
+        decided.setdefault(decision.get("group", ""), []).append(decision)
     for index, group in enumerate(DISPUTE_GROUPS, start=1):
         members = [case_id for case_id in contested if cases[case_id].category == group["key"]]
         if not members:
             continue
-        ruling = decided.get(group["key"])
+        rulings = decided.get(group["key"], [])
         lines += [
             f"## 规则 {index} · {group['key']}（{len(members)} 条）",
             "",
             f"**问题**：{group['question']}",
             "",
         ]
-        if ruling:
+        for ruling in rulings:
+            affected = [
+                case_id
+                for case_id in OVERRIDE_IDS
+                if OVERRIDES[case_id][2] == ruling["key"]
+            ]
             lines += [
-                f"> **已裁定：`{ruling['decision']}`**（{ruling['decided_by']}，{ruling['decided_at']}）",
+                f"> **已裁定：`{ruling['decision']}`**（{ruling['decided_by']}，{ruling['decided_at']}）"
+                f" · 规则 `{ruling['key']}`",
                 f"> {ruling['rule']}",
-                f"> 影响：`experiments/rag/claim_label_overrides.py` 里 "
-                f"{len([c for c in OVERRIDE_IDS if full_category.get(c) == group['key']])} 条已按此规则改标签，"
+                f"> 影响：`experiments/rag/claim_label_overrides.py` 里 {len(affected)} 条已按此规则改标签 "
+                f"（{', '.join(f'`{c}`' for c in sorted(affected))}），"
                 "冻结文件保持原样；新旧数字对照见 `CLAIM_LABEL_ADJUDICATION.md`。",
+            ]
+        if rulings:
+            lines += [
                 "> 本节保留原始争议记录，**不要因为已裁定就删掉**。",
                 "",
             ]
@@ -590,8 +601,14 @@ def render_worksheet(result: dict[str, Any], judge: str, sample_cases: Sequence[
         for case_id in sorted(members):
             lines.append(f"- `{case_id}` 跨族：{cross[case_id].get('reason', '—')}")
             lines.append(f"- `{case_id}` 同族：{local.get(case_id, {}).get('reason', '—')}")
-        if ruling:
-            lines += ["", f"裁定：**{ruling['decision']}**（已应用，见上）", ""]
+        if rulings:
+            lines += [
+                "",
+                "裁定："
+                + "；".join(f"`{ruling['key']}` → `{ruling['decision']}`" for ruling in rulings)
+                + "（已应用，见上）",
+                "",
+            ]
         else:
             lines += [
                 "",

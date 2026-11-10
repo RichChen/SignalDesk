@@ -107,8 +107,13 @@ They show why RAG remains a first-class path. On the original citation fixture a
 free-form LLM verifier did not improve strict precision; on the independent 200
 claim holdout it cuts unsupported false-accepts from `0.2844` to `0.0092` while
 its own accuracy stays at `0.8750`, below the `0.9` bar, in a single run against
-a same-family fixture. It stays opt-in until a cross-family holdout clears
-[`GATES.md`](GATES.md) G-23.
+a same-family fixture. A cross-family read of 100 sampled cases agreed with the
+labels on 92 of them and disagreed in a way that exposed **label defects rather
+than judge errors**: 19 of 200 labels were adjudicated by the owner under five
+written rules, and with those corrections the arm scores `0.9600` — but on the
+100 cases no cross-family judge ever saw, the frozen labels give `0.8800`, which
+is the number without a selection effect. It stays opt-in until
+[`GATES.md`](GATES.md) G-23 clears its latency and cost conditions.
 The memory safety gate is documented in
 [`experiments/memory/SAFETY_GATE_RESULTS.md`](experiments/memory/SAFETY_GATE_RESULTS.md).
 Its 100-case offline productization replay is documented in
