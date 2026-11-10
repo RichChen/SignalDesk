@@ -31,7 +31,7 @@
 | G-10 | 并行 multi-agent 进默认路径 | 隐藏集质量 ≥ 5pp 且成本 ≤ 2×，且无引用注入 | blocked | experiments/model_ablation/LARGER_HIDDEN_RESULTS.md | `python experiments/model_ablation/larger_hidden_ablation.py` |
 | G-11 | 语义检索替换 TF-IDF 默认 | 质量门通过且 p50 不劣于 0.25ms 的 20 倍 | blocked | experiments/rag/LIVE_EMBEDDING_RESULTS.md | `python experiments/rag/run_experiment.py --embedding fastembed` |
 | G-12 | claim-to-span 判定接入实时拒绝 | 在**独立于夹具反推**且人工核对过的集合上状态准确率 ≥ 0.9、不支持误接收为 0，并真正接入实时拒绝路径 | blocked | experiments/rag/CLAIM_ADVERSARIAL_RESULTS.md, experiments/rag/CLAIM_HARDENED_RESULTS.md, experiments/rag/CLAIM_HOLDOUT_RESULTS.md | `python experiments/rag/claim_holdout_eval.py` |
-| G-13 | 长期记忆进入诊断上下文 | 留出集上 unknown/冲突 abstain ≥ 0.9、stale/删除使用 0，且 ≥ 40 个 held-out known 案例、跑两次结论稳定、20 条诊断人工抽检 | blocked | experiments/memory/CALIBRATED_MEMORY_RESULTS.md, experiments/memory/HIDDEN_MEMORY_CONSUMPTION_RESULTS.md | `python experiments/memory/calibrated_memory.py` |
+| G-13 | 长期记忆进入诊断上下文 | 留出集上 unknown/冲突 abstain ≥ 0.9、stale/删除使用 0，且 ≥ 40 个 held-out known 案例、跑两次结论稳定、20 条诊断人工抽检 | blocked | experiments/memory/CALIBRATED_MEMORY_RESULTS.md, experiments/memory/REVIEW_SHEET_G13.md, experiments/memory/HIDDEN_MEMORY_CONSUMPTION_RESULTS.md | `python experiments/memory/calibrated_memory.py` |
 | G-14 | LangGraph 替换显式 FSM 控制平面 | 同条件故障注入下恢复代码或缺陷减少 | blocked | experiments/orchestration/DURABLE_COMPARE_RESULTS.md | `python experiments/orchestration/durable_compare.py` |
 | G-15 | Temporal 成为默认工作流后端 | 多 worker、负载、迁移演练全部通过 | blocked | experiments/durability/TEMPORAL_RESULTS.md | `python experiments/durability/temporal_spike.py` |
 | G-16 | 学习型策略影响观察选择 | 离线评估显著优于手写启发式，且倾向分覆盖完整 | blocked | experiments/rl/OFFLINE_BANDIT_RESULTS.md | `python experiments/rl/offline_bandit.py` |
@@ -90,6 +90,7 @@
 | G-11 | `--embedding fastembed` 需要先装 `.[embeddings]` 可选依赖，并会下载模型 |
 | G-13 | `calibrated_memory.py` / `hidden_memory_consumption.py` 需要真实 provider，会产生付费调用 |
 | G-23 | `claim_llm_holdout.py` 需要真实 provider；200 条实测约 $0.021，缺配置时脚本直接退出而不是伪造数字 |
+| G-13（人工抽检部分） | `REVIEW_SHEET_G13.md` 必须由人填；`score_review_sheet.py` 只读勾选，不打分也不会自己判对错 |
 | G-14 | `durable_compare.py` 需要 `langgraph` 所在的隔离环境，缺依赖会直接报错而不是伪造数字 |
 | G-15 | `temporal_spike.py` 需要固定版本 Temporal server 与 `.[temporal]` 依赖 |
 
@@ -102,4 +103,5 @@
 - 2026-11-10：新增 G-22 并**用它的结果否证了 G-12 的乐观解读**。在规则冻结后新写的 200 条独立留出集上，`ground_claims_hardened` 只有 0.6000 准确率、0.2844 不支持误接收（bar 是 0.9 / 0.05），paraphrase 仅 0.05。对抗集上的 1.0000 因此被确认为夹具覆盖度，不是能力。G-12 与 G-22 都保持不放行。
 - 2026-11-10：新增 G-23（模型 verifier 作为证据门，opt-in，blocked）。在 G-22 的同一份冻结留出集上跑了 200 次真实 DeepSeek Flash 调用：确定性门的误接收 0.2844 → 模型 verifier 0.0092，准确率 0.6000 → 0.8750，p50 1.17s，200 条共 $0.0213。而且错误形态从"错误接受"变成"转人工复核"。但仍保持 blocked：留出集与裁判同属一个模型家族（同族偏差）、只跑了一次、0.8750 仍低于 0.9，且 supported recall 从 0.6264 降到 0.8352（与确定性门取交后 0.5165）。
 - 2026-11-10：G-13 用 38 个案例 × 4 臂、152 次真实 DeepSeek Flash 调用重做，并**收紧而不是放宽**通过条件。原数字 bar（unknown abstain ≥ 0.9、stale 使用 0）在 19 个 held-out 案例上被"gate + abstain prompt"达到（1.0 / 0.0），但 (a) 提升来自 system prompt 而非置信度校准（floor 0.30 与 0.00 结果完全相同），(b) 单次运行、关键词代理指标，(c) 把 prompt 开成默认会改变所有诊断。因此补上 ≥40 held-out known 案例、两次稳定性和 20 条人工抽检，状态保持 blocked。真正的正面结论是：关闭 floor 后 no_memory 根因命中 0.30 → 记忆臂 1.00，这是旧夹具因泄露根因而无法证明的记忆收益；同时 b0_raw 的 stale/删除使用 15.8% 被 gate 压到 0。
+- 2026-11-10：G-13 的人工抽检环节落成可执行流程：`export_review_sheet.py` 从保存的运行结果生成盲评单 `REVIEW_SHEET_G13.md`（20 条诊断 + 11 条拒答案例）和答案键 `REVIEW_ANSWER_KEY_G13.md`，`score_review_sheet.py` 读回勾选并计算分数（未勾选/重复勾选/跨区勾选一律报错而不猜）。抽检有了结果才能改状态，所以 G-13 仍是 blocked。
 - 2026-11-10：G-13 复跑扩到 62 个案例（40 known / 8 conflict / 14 unknown）、248 次调用，两个关键指标复现：门禁 + abstain prompt 臂的 known 根因命中 1.000、unknown/冲突 abstain 1.000、stale/删除使用 0.000（31 个 held-out 案例）。关闭 floor 后 gated 只有 0.182 abstain，gated_calibrated 是 1.000，再次确认提升来自 prompt 而不是置信度校准。仍未改状态：缺 20 条人工抽检（需要人），且 held-out known 只有 20 个而非 40 个。

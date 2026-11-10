@@ -83,6 +83,28 @@ What still blocks G-13 is not another run: it is the 20 human-reviewed diagnoses
 and a wider held-out set. A keyword hit rate cannot tell a correct explanation
 from a correct word.
 
+## Human spot check (the remaining half of G-13)
+
+Two generated files carry the review:
+
+| File | Purpose |
+|---|---|
+| `experiments/memory/REVIEW_SHEET_G13.md` | Blind review sheet: the exact inputs the model saw, its diagnosis, confidence and citations, with `[ ]` checkboxes. 20 required diagnoses plus 11 abstention cases. |
+| `experiments/memory/REVIEW_ANSWER_KEY_G13.md` | Expected cause per case, the approved memory text used as the grading standard, and the keyword verdict. Open only after filling the sheet. |
+
+Regenerate with `python experiments/memory/export_review_sheet.py`; the sheet is a
+view of the saved run, and `tests/test_review_sheet.py` fails if it drifts from
+`calibrated_memory_results.json`.
+
+Scoring: `正确` = 1, `部分` = 0.5, `错误` = 0, so the bar means at least 18 of 20
+fully correct (or an equivalent mix). `python experiments/memory/score_review_sheet.py`
+reads the ticks back and refuses to guess when an item is unticked or double-ticked.
+
+A useful mismatch to watch for: the keyword metric says `1.0` on all 20, because
+the root terms live in the approved memory text that is in context. If a human
+judges several of them wrong while the metric says correct, the metric — not the
+human — is the thing that failed, and that has to be written into the gate record.
+
 ## Reproduce
 
 ```powershell

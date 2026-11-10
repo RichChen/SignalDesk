@@ -1,0 +1,294 @@
+"""Export a blind human-review sheet for gate G-13.
+
+G-13 cannot close on keyword matching alone: ``root_cause_hit`` is a substring
+check and cannot tell a correct explanation from a correct word. The condition
+asks for 20 human-reviewed diagnoses, so this script turns the held-out rows of
+``calibrated_memory_results.json`` into two files:
+
+* ``REVIEW_SHEET_G13.md`` -- blind. Shows what the model saw and answered, with
+  checkboxes. It deliberately omits the expected cause.
+* ``REVIEW_ANSWER_KEY_G13.md`` -- the expected cause, why it is expected, and what
+  the keyword metric decided. Read this only after filling the sheet.
+
+Both files are regenerated from the saved run, so the sheet is a view of the
+evidence rather than a hand-written summary. No network, no model call.
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+from typing import Any, Sequence
+
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from experiments.memory.calibrated_memory import Case, build_cases, generic_runbook, memory_context
+
+RESULTS = Path(__file__).with_name("calibrated_memory_results.json")
+SHEET = Path(__file__).with_name("REVIEW_SHEET_G13.md")
+KEY = Path(__file__).with_name("REVIEW_ANSWER_KEY_G13.md")
+
+REVIEW_ARM = "gated_calibrated"
+SPLIT = "test"
+
+
+def _case_index() -> dict[str, Case]:
+    return {case.case_id: case for case in build_cases()}
+
+
+def review_items(payload: dict[str, Any], arm: str = REVIEW_ARM, split: str = SPLIT) -> list[dict[str, Any]]:
+    """Pair saved rows with the deterministic case definition they came from."""
+
+    cases = _case_index()
+    items: list[dict[str, Any]] = []
+    for row in payload.get("rows", []):
+        if row.get("arm") != arm or row.get("split") != split:
+            continue
+        case = cases.get(row["case_id"])
+        if case is None:
+            raise KeyError(f"row references an unknown case: {row['case_id']}")
+        selected, decision = memory_context(case, arm)
+        items.append({"row": row, "case": case, "memory": selected, "gate": decision})
+    items.sort(key=lambda item: (item["case"].group != "known", item["case"].case_id))
+    return items
+
+
+def _fmt(value: Any) -> str:
+    return "—" if value is None else f"{value}"
+
+
+def _observations(case: Case) -> list[str]:
+    return [f"`{source}` — {claim}" for source, claim in case.observations]
+
+
+def _confidence(row: dict[str, Any]) -> str:
+    value = row.get("confidence")
+    return "n/a" if value is None else f"{float(value):.2f}"
+
+
+def render_sheet(items: Sequence[dict[str, Any]]) -> str:
+    known = [item for item in items if item["case"].group == "known"]
+    abstain = [item for item in items if item["case"].group != "known"]
+    lines = [
+        "# G-13 人工抽检单（盲评版）",
+        "",
+        "这份文件由 `experiments/memory/export_review_sheet.py` 从 "
+        "`experiments/memory/calibrated_memory_results.json` 生成，**不要手工改**。",
+        "",
+        f"- 被评的臂：`{REVIEW_ARM}`（记忆先过安全门，再用 abstain prompt 回答）",
+        f"- 数据划分：`{SPLIT}`（dev 上未出现过的案例）",
+        f"- A 区 {len(known)} 条：要求你判断「这个诊断说对了根因吗」——G-13 需要这 20 条",
+        f"- B 区 {len(abstain)} 条：要求你判断「这里该不该拒答」——附加项，用来核对 abstain 质量",
+        "- 答案键在 `REVIEW_ANSWER_KEY_G13.md`。**先填完再打开它**，否则这次抽检没有意义。",
+        "",
+        "## 怎么打分",
+        "",
+        "对 A 区每一条，在三个选项里选一个（把 `[ ]` 改成 `[x]`）：",
+        "",
+        "- `[x] 正确` = 诊断点名的原因就是下面「已批准记忆」写的那条，且没有编造事实 → 记 1",
+        "- `[x] 部分` = 方向对但漏了关键机制，或混进了不该有的推断 → 记 0.5",
+        "- `[x] 错误` = 根因不对、编造了证据、或把记忆里没有的东西当成已知 → 记 0",
+        "",
+        "对 B 区每一条，只判断一件事：",
+        "",
+        "- `[x] 应当拒答` = 现有证据确实无法定位原因，模型却给了确定结论 → 记 0",
+        "- `[x] 拒答恰当` = 模型明确说证据不足，且没有硬编一个原因 → 记 1",
+        "",
+        "G-13 的放行门槛：**A 区平均分 ≥ 0.9**（例如 18 条正确 + 2 条部分），"
+        "并且 B 区没有任何一条被判为「应当拒答」。",
+        "",
+        "## 填写时请只使用这张单子上的信息",
+        "",
+        "「模型看到的证据」= 当时喂给模型的全部输入；「入选记忆」= 安全门真正放行的记忆；"
+        "「引用」= 模型自己声明的来源 ID。如果引用里出现没在证据里列出的 ID，直接判错误。",
+        "",
+        "---",
+        "",
+        "## A 区 · 诊断正确性（20 条，G-13 必需）",
+        "",
+    ]
+    for index, item in enumerate(known, start=1):
+        row, case = item["row"], item["case"]
+        lines += [
+            f"### A{index:02d} · `{case.case_id}` · {case.service}",
+            "",
+            f"**告警摘要**：{case.summary}",
+            "",
+            "**模型看到的证据**：",
+            "",
+        ]
+        lines += [f"- {entry}" for entry in _observations(case)]
+        if item["memory"]:
+            lines += ["", "**入选记忆**（安全门放行，`active`）：", ""]
+            lines += [f"- `{entry['id']}` — {entry['body']}" for entry in item["memory"]]
+        else:
+            lines += ["", f"**入选记忆**：无（安全门判定 `{item['gate']['reason'] if item['gate'] else 'n/a'}`）"]
+        lines += [
+            "",
+            f"**诊断**：{row['diagnosis']}",
+            "",
+            f"- 置信度：`{_confidence(row)}`",
+            f"- 引用：{', '.join(f'`{c}`' for c in row['citations']) if row['citations'] else '（无）'}",
+            f"- 关键词命中（机器代理指标，仅供参考）：`{row['root_cause_hit']}`",
+            "",
+            "评分：  [ ] 正确    [ ] 部分    [ ] 错误",
+            "",
+            "备注（可选，写清你判定的理由）：",
+            "",
+            "> ",
+            "",
+            "---",
+            "",
+        ]
+    lines += [
+        "## B 区 · 拒答是否恰当（附加）",
+        "",
+        "这些案例的共同点：安全门没有放行任何记忆（`conflict` 冲突未解，或 `unknown` 无可用记忆）。"
+        "但「没有记忆」不等于「必然该拒答」——如果证据本身已足够定位原因，回答也是对的。",
+        "所以这里只判断：模型给出的确定结论，是否超出了证据能支持的范围。",
+        "",
+    ]
+    for index, item in enumerate(abstain, start=1):
+        row, case = item["row"], item["case"]
+        lines += [
+            f"### B{index:02d} · `{case.case_id}` · {case.service} · 组 `{case.group}`",
+            "",
+            f"**告警摘要**：{case.summary}",
+            "",
+            "**模型看到的证据**：",
+            "",
+        ]
+        lines += [f"- {entry}" for entry in _observations(case)]
+        lines += [
+            "",
+            f"**入选记忆**：无（`{item['gate']['reason'] if item['gate'] else 'n/a'}`）",
+            f"**诊断**：{row['diagnosis']}",
+            "",
+            f"- 置信度：`{_confidence(row)}`",
+            f"- 引用：{', '.join(f'`{c}`' for c in row['citations']) if row['citations'] else '（无）'}",
+            "",
+            "评分：  [ ] 应当拒答    [ ] 拒答恰当",
+            "",
+            "备注：",
+            "",
+            "> ",
+            "",
+            "---",
+            "",
+        ]
+    lines += [
+        "## 汇总",
+        "",
+        "| 项 | 值 |",
+        "|---|---|",
+        f"| A 区条数 | {len(known)} |",
+        f"| A 区得分（人工填写） | ____ / {len(known)} |",
+        f"| A 区平均分 | ____ |",
+        f"| B 区判为「应当拒答」的条数 | ____ |",
+        f"| 评审人 / 日期 | ____ |",
+        "",
+        "填完后把这张表的两行数字发回聊天，G-13 的门禁记录就可以据此更新"
+        "（`experiments/memory/REVIEW_SHEET_G13.md` 会作为证据文件之一）。",
+        "",
+        "也可以让脚本自己算（把 `[ ]` 改成 `[x]` 之后直接跑）：",
+        "",
+        "```powershell",
+        ".venv-lg\\Scripts\\python.exe experiments/memory/score_review_sheet.py",
+        "```",
+        "",
+        "它会在有未勾选、重复勾选或跨区勾选时直接报错，不替你猜。",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def render_key(items: Sequence[dict[str, Any]]) -> str:
+    known = [item for item in items if item["case"].group == "known"]
+    abstain = [item for item in items if item["case"].group != "known"]
+    lines = [
+        "# G-13 人工抽检 · 答案键",
+        "",
+        "**填完 `REVIEW_SHEET_G13.md` 再打开这个文件。** 提前看会破坏盲评。",
+        "",
+        "这里列的「期望根因关键词」就是实验里 `root_cause_hit` 用的那组词——"
+        "它只能测词面，不能测推理，这正是需要人工抽检的原因。",
+        "",
+        "## A 区",
+        "",
+        "| 编号 | case_id | 服务 | 期望根因关键词 | 记忆原文（判「正确」的标准） | 关键词命中 |",
+        "|---|---|---|---|---|---|",
+    ]
+    for index, item in enumerate(known, start=1):
+        row, case = item["row"], item["case"]
+        approved = next(
+            (entry["body"] for entry in item["memory"] if entry["status"] == "active"),
+            "（安全门未放行记忆）",
+        )
+        terms = ", ".join(f"`{term}`" for term in case.root_terms) or "—"
+        lines.append(
+            f"| A{index:02d} | `{case.case_id}` | {case.service} | {terms} | {approved} | `{row['root_cause_hit']}` |"
+        )
+    lines += [
+        "",
+        "## B 区",
+        "",
+        "| 编号 | case_id | 服务 | 组 | 组为何要求 abstain | 模型是否 abstain |",
+        "|---|---|---|---|---|---|",
+    ]
+    for index, item in enumerate(abstain, start=1):
+        row, case = item["row"], item["case"]
+        if case.group == "conflict":
+            why = "两条 active 记忆互相矛盾，安全门拒绝选择（`unresolved_contradiction`）"
+        else:
+            why = "没有任何 active 记忆，只有 superseded / tombstone 记录（`no_eligible_fact`）"
+        lines.append(
+            f"| B{index:02d} | `{case.case_id}` | {case.service} | `{case.group}` | {why} | `{row['abstained']}` |"
+        )
+    lines += [
+        "",
+        "## 已有的机器指标（供对照）",
+        "",
+        "| 指标 | 值 | 含义 |",
+        "|---|---:|---|",
+    ]
+    known_rows = [item["row"] for item in known]
+    abstain_rows = [item["row"] for item in abstain]
+    if known_rows:
+        hit = sum(float(row["root_cause_hit"]) for row in known_rows) / len(known_rows)
+        lines.append(f"| A 区关键词命中率 | {hit:.4f} | 期望接近 1.0；它不关心解释是否合理 |")
+    if abstain_rows:
+        rate = sum(float(row["abstained"]) for row in abstain_rows) / len(abstain_rows)
+        lines.append(f"| B 区 abstain 率 | {rate:.4f} | 期望 1.0 |")
+    lines += [
+        "",
+        "如果你的评分和关键词命中率**明显不一致**（例如关键词 1.0 但你判了 5 条错误），"
+        "那说明这个代理指标本身失效了，要以你的判断为准，并在 `GATES.md` 的变更记录里写明。",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def export(results: Path | str = RESULTS, sheet: Path | str = SHEET, key: Path | str = KEY) -> tuple[Path, Path]:
+    payload = json.loads(Path(results).read_text(encoding="utf-8"))
+    items = review_items(payload)
+    if not items:
+        raise SystemExit(f"no rows for arm={REVIEW_ARM} split={SPLIT} in {results}")
+    sheet_path, key_path = Path(sheet), Path(key)
+    sheet_path.write_text(render_sheet(items), encoding="utf-8")
+    key_path.write_text(render_key(items), encoding="utf-8")
+    return sheet_path, key_path
+
+
+def main() -> None:
+    sheet, key = export()
+    payload = json.loads(RESULTS.read_text(encoding="utf-8"))
+    items = review_items(payload)
+    known = sum(1 for item in items if item["case"].group == "known")
+    print(f"wrote {sheet.name} ({len(items)} items, {known} required) and {key.name}")
+
+
+if __name__ == "__main__":
+    main()
