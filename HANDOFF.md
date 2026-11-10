@@ -13,7 +13,7 @@
 
 SignalDesk 是一个"证据优先"的事故响应 copilot：告警 → 五步状态机 → 哈希链证据 → 三道门（引用 / 记忆 / 审查）→ 人工审批 → 数据回流。
 
-**当前所有推进的判定权在 `GATES.md`**：24 条门禁，13 passed / 10 blocked / 1 open。测试 213 passed。默认路径只允许引用 `passed` 门禁。
+**当前所有推进的判定权在 `GATES.md`**：24 条门禁，13 passed / 10 blocked / 1 open。测试 218 passed。默认路径只允许引用 `passed` 门禁。
 
 **最需要知道的一件事**：这个项目里"能跑"和"能上线"是两回事，而区分它们的唯一依据是 `GATES.md` 里的证据文件。任何"我觉得这个方法更好"的改动，必须先有实验，不能先有代码。
 
@@ -25,11 +25,11 @@ SignalDesk 是一个"证据优先"的事故响应 copilot：告警 → 五步状
 |---|---|
 | 仓库根 | `D:\crq\src\new-project` |
 | Python | 一律用 `.venv-lg\Scripts\python.exe`（不要用系统 python） |
-| 测试 | `.venv-lg\Scripts\python.exe -m pytest -q` → 当前 **213 passed** |
+| 测试 | `.venv-lg\Scripts\python.exe -m pytest -q` → 当前 **218 passed** |
 | 门禁 | `.venv-lg\Scripts\python.exe scripts\check_gates.py` → `gates ok: 24 条` |
 | 本地 CI | `.venv-lg\Scripts\python.exe scripts\ci_local.py`（gate → pytest → node --check） |
 | 前端语法 | `node --check frontend/app.js` |
-| 提交数 | 89 |
+| 提交数 | 91 |
 
 **机器注意**：这台机器的 PowerShell 冷启动经常要 40 秒到 3 分钟（`echo hi` 实测 213 秒）。跑长命令请放后台再轮询，不要误判为死循环。
 
@@ -195,7 +195,7 @@ gates ok: 24 条 (passed=13, blocked=10, open=1), 默认路径模块 14 个
 
 **需要人参与**
 
-5. **A 组补到 20 条人工复核**：`REVIEW_SHEET_G13_ZH.md` 已生成，填完跑 `score_review_sheet.py`。
+5. **A 组补到 20 条人工复核**：直接用紧凑版 `REVIEW_SHEET_G13_COMPACT.md`（20 条，每条两句：记忆 + 诊断开头），填完跑 `score_review_sheet.py`。需要看全文时去 `REVIEW_SHEET_G13_ZH.md` 找同一个 `case_id`。
 6. **G-22 的 200 条人工核对**。
 
 **不要做**

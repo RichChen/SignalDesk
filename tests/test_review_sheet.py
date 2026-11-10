@@ -16,6 +16,7 @@ from experiments.memory.export_review_sheet import (
     SHEET_SOURCE,
     export,
     load_translations,
+    render_compact_sheet_zh,
     render_key,
     render_sheet,
     render_sheet_zh,
@@ -213,6 +214,70 @@ def test_committed_chinese_sheet_matches_regeneration(tmp_path: Path):
     regenerated = render_sheet_zh(review_items(_payload()), load_translations())
 
     assert committed.read_text(encoding="utf-8") == regenerated
+
+
+def test_compact_sheet_is_scannable_and_still_scoreable():
+    """The compact sheet must be the same review, only shorter.
+
+    It is easy to make a "compact" sheet that quietly drops a case or changes a
+    label, so this pins the item count, the choices and the size reduction.
+    """
+
+    items = review_items(_payload())
+    compact = render_compact_sheet_zh(items, load_translations())
+
+    report = parse(compact)
+    assert len(report.items) == len(items)
+    assert [item.case_id for item in report.items] == [item["case"].case_id for item in items]
+    assert len(report.a_items()) == 20
+    assert len(report.b_items()) == 11
+    assert compact.count("[ ] 正确") == 20
+    assert compact.count("[ ] 应当拒答") == 11
+    # Every case is present even before it is ticked.
+    assert len(report.unresolved()) == len(items)
+
+    full = render_sheet_zh(items, load_translations())
+    assert len(compact) < len(full) / 2
+
+
+def test_compact_sheet_stays_blind_and_points_at_the_full_sheet():
+    compact = render_compact_sheet_zh(review_items(_payload()), load_translations())
+
+    assert "期望根因关键词" not in compact
+    assert "REVIEW_ANSWER_KEY_G13.md" not in compact
+    # It truncates the diagnosis, so it must say where the full text lives.
+    assert "REVIEW_SHEET_G13_ZH.md" in compact
+    assert "…" in compact
+
+
+def test_compact_sheet_flags_the_case_where_the_machine_metric_is_wrong():
+    compact = render_compact_sheet_zh(review_items(_payload()), load_translations())
+
+    assert "与旧指标冲突" in compact
+    flagged = [line for line in compact.splitlines() if "与旧指标冲突" in line]
+    assert len(flagged) == 1
+    # Only the refusal that the keyword metric still scores as a hit qualifies.
+    assert "[x]" not in flagged[0]
+
+
+def test_compact_sheet_refuses_to_render_without_a_translation():
+    items = review_items(_payload())
+    partial = load_translations()
+    partial.pop(items[0]["case"].case_id)
+
+    try:
+        render_compact_sheet_zh(items, partial)
+    except KeyError as exc:
+        assert items[0]["case"].case_id in str(exc)
+    else:  # pragma: no cover - defensive
+        raise AssertionError("a missing translation must not silently fall back to English")
+
+
+def test_committed_compact_sheet_matches_regeneration():
+    from experiments.memory.export_review_sheet import COMPACT_SHEET
+
+    committed = COMPACT_SHEET.read_text(encoding="utf-8")
+    assert committed == render_compact_sheet_zh(review_items(_payload()), load_translations())
 
 
 def test_answer_key_flags_where_the_keyword_metric_fails():

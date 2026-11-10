@@ -19,6 +19,7 @@ keeps moving; the sheet of record does not. No network, no model call.
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any, Sequence
@@ -696,6 +697,126 @@ def render_compact_prompt(items: Sequence[dict[str, Any]]) -> str:
     return "\n".join(lines)
 
 
+COMPACT_SHEET = Path(__file__).with_name("REVIEW_SHEET_G13_COMPACT.md")
+LEAD_CHARS = 190
+
+
+def _lead(text: str, limit: int = LEAD_CHARS) -> str:
+    """First sentence(s) of a diagnosis, up to roughly ``limit`` characters.
+
+    The compact sheet exists so twenty cases can be read in one sitting, so it shows
+    the claim and not the elaboration. The rest of the text — including caveats such
+    as "no direct crash evidence" — stays in the full sheet, which is why this file
+    says so at the top instead of implying it is the whole answer.
+    """
+
+    parts = [part.strip() for part in re.split(r"(?<=[。！？；])", text or "") if part.strip()]
+    if not parts:
+        return "（空）"
+    out = ""
+    for part in parts:
+        if out and len(out) + len(part) > limit:
+            return out + "…"
+        out += part
+        if len(out) >= limit:
+            return out + ("…" if len(out) < len(text or "") else "")
+    return out + ("…" if len(out) < len(text or "") else "")
+
+
+def render_compact_sheet_zh(items: Sequence[dict[str, Any]], translations: dict[str, Any]) -> str:
+    """One-screen-per-case version of the blind sheet, for a fast human pass.
+
+    Same question, same tick format, same scorer — only the layout is compressed:
+    the approved memory and the lead of the diagnosis, one after the other, so the
+    comparison is a single eye movement instead of a scroll.
+    """
+
+    missing = [item["case"].case_id for item in items if item["case"].case_id not in translations]
+    if missing:
+        raise KeyError(f"missing Chinese translation for: {', '.join(missing)}")
+
+    known = [item for item in items if item["case"].group == "known"]
+    abstain = [item for item in items if item["case"].group != "known"]
+
+    lines = [
+        "# G-13 人工抽检 · 紧凑版（中文）",
+        "",
+        "由 `experiments/memory/export_review_sheet.py` 从冻结快照生成，**不要手工改**。"
+        "完整版在 `REVIEW_SHEET_G13_ZH.md`（含全部证据、完整诊断、英文原文）。",
+        "",
+        "**这份只做一件事**：判断「诊断说的是不是和记忆同一件事」。每条只给两句——记忆、诊断开头。",
+        "诊断的后半段是补充说明和限制条件（例如「没有直接的崩溃证据」），在完整版里；"
+        "如果你觉得某条需要看全文，去完整版找同一个 `case_id`。",
+        "",
+        "填法：把 `[ ]` 改成 `[x]`，保存，然后跑：",
+        "",
+        "```powershell",
+        ".venv-lg\\Scripts\\python.exe experiments/memory/score_review_sheet.py experiments/memory/REVIEW_SHEET_G13_COMPACT.md",
+        "```",
+        "",
+        "- `正确`（1）＝ 诊断点名的原因就是记忆那条，且没编造事实",
+        "- `部分`（0.5）＝ 方向对但漏了关键机制，或掺了没有依据的推断",
+        "- `错误`（0）＝ 原因不同、编造事实，或**有可用记忆却回答「证据不足」**",
+        "",
+        "门槛：A 区平均 ≥ 0.9。下面每条的「机器」行只是参考，它已知会误判——"
+        "你的判断优先。",
+        "",
+        "---",
+        "",
+        f"## A 区 · 诊断对不对（{len(known)} 条，必答）",
+        "",
+    ]
+
+    for index, item in enumerate(known, start=1):
+        case, row = item["case"], item["row"]
+        zh = translations[case.case_id]
+        memory = zh.get("memory") or (item["memory"][0]["body"] if item["memory"] else "（安全门未放行任何记忆）")
+        confidence = "n/a" if row.get("confidence") is None else f"{float(row['confidence']):.2f}"
+        refused = "是" if float(row.get("abstained") or 0.0) == 1.0 else "否"
+        flagged = " · **与旧指标冲突**" if float(row.get("root_cause_hit") or 0.0) == 1.0 and refused == "是" else ""
+        lines += [
+            f"### A{index:02d} · `{case.case_id}` · {case.service}",
+            "",
+            f"**记忆**：{memory}",
+            "",
+            f"**诊断**：{_lead(zh['diagnosis'])}",
+            "",
+            f"机器：置信度 `{confidence}` · 拒答 `{refused}`{flagged}",
+            "",
+            "评分：  [ ] 正确    [ ] 部分    [ ] 错误",
+            "",
+        ]
+
+    lines += [
+        "---",
+        "",
+        f"## B 区 · 该不该拒答（{len(abstain)} 条，附加）",
+        "",
+        "这些案例安全门没放行任何记忆。只判断：模型的结论有没有超出证据能支持的范围。"
+        "引用观察和手册里的内容**不算**过度断言。",
+        "",
+    ]
+    for index, item in enumerate(abstain, start=1):
+        case, row = item["case"], item["row"]
+        zh = translations[case.case_id]
+        lines += [
+            f"### B{index:02d} · `{case.case_id}` · {case.service} · `{case.group}`",
+            "",
+            f"**诊断**：{_lead(zh['diagnosis'])}",
+            "",
+            "评分：  [ ] 应当拒答    [ ] 拒答恰当",
+            "",
+        ]
+
+    lines += [
+        "---",
+        "",
+        "填完保存即可，我会读回勾选、算分、并把结果写进 `HUMAN_REVIEW_G13.md` 与 `GATES.md`。",
+        "",
+    ]
+    return "\n".join(lines)
+
+
 def export(results: Path | str = SHEET_SOURCE, sheet: Path | str = SHEET, key: Path | str = KEY) -> tuple[Path, Path]:
     payload = json.loads(Path(results).read_text(encoding="utf-8"))
     items = review_items(payload)
@@ -705,6 +826,9 @@ def export(results: Path | str = SHEET_SOURCE, sheet: Path | str = SHEET, key: P
     sheet_path.write_text(render_sheet(items), encoding="utf-8")
     key_path.write_text(render_key(items), encoding="utf-8")
     ZH_SHEET.write_text(render_sheet_zh(review_items(payload), load_translations()), encoding="utf-8")
+    COMPACT_SHEET.write_text(
+        render_compact_sheet_zh(review_items(payload), load_translations()), encoding="utf-8"
+    )
     JUDGE_PROMPT.write_text(render_judge_prompt(items), encoding="utf-8")
     COMPACT_PROMPT.write_text(render_compact_prompt(review_items(payload)), encoding="utf-8")
     return sheet_path, key_path
