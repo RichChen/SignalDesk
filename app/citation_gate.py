@@ -30,10 +30,15 @@ def sources_from_evidence(observations: Iterable[Any], runbooks: Iterable[dict[s
     seen: set[str] = set()
     for observation in observations:
         source_id = getattr(observation, "source", None)
+        source_type = "observation"
         if isinstance(observation, dict):
             source_id = observation.get("source", source_id)
-        if source_id and source_id not in seen:
-            sources.append(CitationSource(source_id=str(source_id), source_type="observation"))
+            # Memory rows carry their own type so a diagnosis citing approved memory is
+            # distinguishable from one citing a connector observation. Without this the
+            # review UI could not tell a memory from telemetry.
+            source_type = str(observation.get("source_type") or "observation")
+        if source_id and str(source_id) not in seen:
+            sources.append(CitationSource(source_id=str(source_id), source_type=source_type))
             seen.add(str(source_id))
     for book in runbooks:
         source_id = str(book.get("id", ""))

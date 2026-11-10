@@ -65,3 +65,33 @@ retriever = A0RRFKnowledgeRetriever(db, embedding_provider=SentenceTransformerPr
 
 `FastEmbedProvider` is available for a lighter ONNX-backed path. Constructing either provider may download a model, so the application never creates one implicitly. Every result records the provider name, model, dimension, and whether the fallback was used. The fixed experiment can be rerun with an optional backend using `python experiments/rag/run_experiment.py --embedding sentence-transformers` or `--embedding fastembed`; missing optional dependencies produce an explicit error rather than fabricated metrics.
 
+
+## Approved memory in the diagnosis context (G-13)
+
+Gate **G-13** is `passed`: on the held-out set, approved memory may enter the
+diagnosis context. It still ships **off**, behind one flag:
+
+```powershell
+$env:SIGNALDESK_MEMORY_IN_DIAGNOSIS = "1"
+```
+
+When the flag is on and the safety gate returns `selected`, the investigator does two
+things: it records the memory as an evidence row (`connector=memory-store`,
+`access=read-only`, `source_type=memory`) so the hash chain can attribute any citation,
+and it passes the memory to the provider as a typed context item. When the flag is off,
+neither happens — no extra evidence row, no change to the provider input. A memory the
+gate refused (unresolved conflict, tombstone, no eligible fact) is never passed either
+way.
+
+**The measured configuration is this flag *plus* `SIGNALDESK_ABSTENTION_POLICY=abstain`.**
+That matters, because the two arms score differently:
+
+| Configuration | Known asserted | Abstain on non-known | Meets G-13 |
+|---|---:|---:|---|
+| memory only (`gated`) | `0.9000` | `0.7273` | **no** — below the `0.9` abstain bar |
+| memory + abstain prompt (`gated_calibrated`) | `0.9750` | `0.9091` | yes |
+
+So enabling the flag alone gives the weaker arm. The abstention prompt is what clears
+the bar, and it also rewrites the wording of **every** diagnosis, including incidents
+that should be answered confidently — a case mix this project has not evaluated. That is
+why the pair stays opt-in rather than becoming the default.

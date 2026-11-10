@@ -13,6 +13,12 @@ class Settings:
     llm_model: str = os.getenv("SIGNALDESK_LLM_MODEL", "")
     llm_timeout_seconds: float = float(os.getenv("SIGNALDESK_LLM_TIMEOUT_SECONDS", "30"))
     abstention_policy: str = os.getenv("SIGNALDESK_ABSTENTION_POLICY", "")
+    # G-13 is passed, so approved memory may enter the diagnosis context. It stays an
+    # explicit opt-in because the measured configuration pairs it with the abstention
+    # prompt, and that prompt changes the wording of every diagnosis — a case mix this
+    # project has not evaluated. Wiring it on by default would change behaviour for
+    # incidents nobody has measured.
+    memory_in_diagnosis: bool = os.getenv("SIGNALDESK_MEMORY_IN_DIAGNOSIS", "false").strip().lower() in {"1", "true", "yes", "on"}
     workflow_backend: str = os.getenv("SIGNALDESK_WORKFLOW_BACKEND", "inprocess")
     temporal_target: str = os.getenv("SIGNALDESK_TEMPORAL_TARGET", "127.0.0.1:7233")
     temporal_namespace: str = os.getenv("SIGNALDESK_TEMPORAL_NAMESPACE", "default")

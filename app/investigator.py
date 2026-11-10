@@ -23,7 +23,8 @@ class InvestigationEngine:
 
     def __init__(self, db: Database, telemetry: TelemetryConnector | None = None, sleeper: Callable[[float], None] = time.sleep, provider: ModelProvider | None = None, decision_logger: ObservationDecisionLogger | None = None, settings: Any | None = None):
         self.db = db
-        self.telemetry = telemetry or telemetry_from_settings(settings or default_settings)
+        self.settings = settings or default_settings
+        self.telemetry = telemetry or telemetry_from_settings(self.settings)
         self.retriever = RunbookRetriever(db)
         self.sleeper = sleeper
         self.provider = provider or DeterministicMockProvider()
@@ -110,10 +111,26 @@ class InvestigationEngine:
                     "conflict_count": len(memory_review["conflicts"]),
                 },
             )
+            if self._memory_enabled() and memory_review["selected"]:
+                evidence, previous_hash = self._memory_evidence(
+                    incident, run_id, memory_review["selected"], previous_hash
+                )
+                self._event(
+                    incident,
+                    run_id,
+                    "evidence",
+                    "Approved memory selected",
+                    {
+                        "evidence_id": evidence["id"],
+                        "memory_id": memory_review["selected"]["id"],
+                    },
+                )
             self.sleeper(0.08)
 
             self.db.update_run(run_id, current_step="synthesis")
-            synthesis = self.provider.synthesize(incident, observations, runbooks)
+            synthesis = self.provider.synthesize(
+                incident, self._synthesis_inputs(observations, memory_review), runbooks
+            )
             diagnosis, confidence = synthesis.diagnosis, synthesis.confidence
             citation_report = validate_citations(
                 synthesis.citations,
@@ -162,6 +179,62 @@ class InvestigationEngine:
         except Exception as exc:  # pragma: no cover - defensive worker boundary
             self.db.update_run(run_id, status="FAILED", current_step="failed", error=str(exc), finished_at=utc_now())
             self._event(incident, run_id, "error", "Investigation failed before completion.", {"error": str(exc)})
+
+    def _memory_evidence(
+        self,
+        incident: dict[str, Any],
+        run_id: str,
+        memory: dict[str, Any],
+        previous_hash: str,
+    ) -> tuple[dict[str, Any], str]:
+        """Record the approved memory as evidence so a citation can be checked.
+
+        Without this the model could name a memory that never entered the hash chain,
+        and the review projection would have no row to attribute the claim to.
+        """
+
+        return self._evidence(
+            incident,
+            run_id,
+            str(memory["id"]),
+            str(memory.get("content", "")),
+            f"approved memory ({memory.get('status', 'active')}) selected by the safety gate",
+            float(memory.get("confidence", 0.0) or 0.0),
+            previous_hash,
+            {"connector": "memory-store", "access": "read-only", "source_type": "memory"},
+        )
+
+    def _memory_enabled(self) -> bool:
+        return bool(getattr(self.settings, "memory_in_diagnosis", False))
+
+    def _synthesis_inputs(
+        self,
+        observations: list[Any],
+        memory_review: dict[str, Any],
+    ) -> list[Any]:
+        """Observations plus, when enabled, the memory the safety gate approved.
+
+        G-13 is passed, but this stays behind ``SIGNALDESK_MEMORY_IN_DIAGNOSIS``: the
+        measured configuration pairs memory with the abstention prompt, and that prompt
+        changes the wording of every diagnosis on a case mix this project has not
+        evaluated. Off by default means no behaviour change for anyone who has not
+        opted in — including no extra evidence row, because a memory that never reached
+        the model must not appear in the evidence chain as if it had.
+        """
+
+        if not self._memory_enabled():
+            return list(observations)
+        selected = memory_review.get("selected")
+        if not selected:
+            return list(observations)
+        context = {
+            "source": str(selected["id"]),
+            "source_type": "memory",
+            "claim": str(selected.get("content", "")),
+            "detail": "approved memory selected by the safety gate",
+            "confidence": float(selected.get("confidence", 0.0) or 0.0),
+        }
+        return [*observations, context]
 
     def _event(self, incident: dict[str, Any], run_id: str, kind: str, message: str, metadata: dict[str, Any] | None = None) -> None:
         self.db.add_timeline(incident["id"], kind, message, metadata, run_id)
