@@ -27,10 +27,12 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from experiments.memory.export_review_sheet import review_items
+from experiments.memory.export_review_sheet import SHEET_SOURCE, review_items
 
 VERDICTS = Path(__file__).with_name("llm_judgement.json")
-RESULTS = Path(__file__).with_name("calibrated_memory_results.json")
+# Reads the frozen review snapshot, so recorded verdicts keep pointing at the
+# diagnoses they were made against.
+RESULTS = SHEET_SOURCE
 REPORT = Path(__file__).with_name("LLM_JUDGE_G13.md")
 FOCUS = Path(__file__).with_name("REVIEW_FOCUS_G13.md")
 

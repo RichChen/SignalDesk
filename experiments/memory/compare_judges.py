@@ -18,9 +18,11 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from experiments.memory.apply_llm_judgement import load_judgement
-from experiments.memory.export_review_sheet import review_items
+from experiments.memory.export_review_sheet import SHEET_SOURCE, review_items
 
-RESULTS = Path(__file__).with_name("calibrated_memory_results.json")
+# Reads the frozen review snapshot, so recorded verdicts keep pointing at the
+# diagnoses they were made against.
+RESULTS = SHEET_SOURCE
 A_PATH = Path(__file__).with_name("llm_judgement.json")
 B_PATH = Path(__file__).with_name("astra_judgement.json")
 REPORT = Path(__file__).with_name("JUDGE_AGREEMENT_G13.md")

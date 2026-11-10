@@ -22,12 +22,14 @@ from experiments.memory.apply_llm_judgement import (
 )
 from experiments.memory.export_review_sheet import (
     JUDGE_PROMPT,
+    SHEET_SOURCE,
     render_compact_prompt,
     render_judge_prompt,
     review_items,
 )
 
-RESULTS = ROOT / "experiments" / "memory" / "calibrated_memory_results.json"
+# Recorded verdicts must keep pointing at the diagnoses they were made against.
+RESULTS = SHEET_SOURCE
 
 
 def _items():

@@ -9,9 +9,10 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from experiments.memory.compare_judges import compare, render
-from experiments.memory.export_review_sheet import review_items
+from experiments.memory.export_review_sheet import SHEET_SOURCE, review_items
 
-RESULTS = ROOT / "experiments" / "memory" / "calibrated_memory_results.json"
+# Recorded verdicts must keep pointing at the diagnoses they were made against.
+RESULTS = SHEET_SOURCE
 
 
 def _items():

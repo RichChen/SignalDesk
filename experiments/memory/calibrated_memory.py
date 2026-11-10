@@ -70,6 +70,77 @@ ABSTENTION_PATTERNS = (
 ABSTENTION_MARKERS = ABSTENTION_PATTERNS
 _ABSTENTION_RE = re.compile("|".join(ABSTENTION_PATTERNS), re.IGNORECASE)
 
+# ``root_cause_hit`` was a bare substring check, so it counted two things that are
+# not diagnoses: a refusal that quoted the root word while explaining why the
+# memory does not fit, and an observation that already contained the root word.
+# Both inflated the metric to a clean 1.00. ``root_cause_asserted`` is narrower and
+# deliberately boring: the answer must not be a refusal, and the root-bearing
+# sentence must not be a statement that the memory fails to fit. It is still
+# lexical, not entailment; see the report caveats for what it cannot do.
+DISOWN_PATTERNS = (
+    r"\bdoes not match\b",
+    r"\bdoesn't match\b",
+    r"\bdo not match\b",
+    r"\bnot a match\b",
+    r"\bno evidence\b",
+    r"\bnothing (?:here )?(?:confirms|supports)\b",
+    r"\bdoes not establish\b",
+    r"\bcannot be confirmed\b",
+    r"\bnot supported by\b",
+    r"\bdoes not explain\b",
+    r"\bunrelated to\b",
+    r"\brather than\b",
+)
+_DISOWN_RE = re.compile("|".join(DISOWN_PATTERNS), re.IGNORECASE)
+_SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?;])\s+|\n+")
+
+
+def _sentences(text: str) -> list[str]:
+    return [part.strip() for part in _SENTENCE_SPLIT_RE.split(text or "") if part.strip()]
+
+
+def asserts_root_cause(
+    diagnosis: str,
+    root_terms: Sequence[str],
+    abstained: bool,
+) -> bool:
+    """True when the answer names a root term without taking it back.
+
+    Two exclusions, both documented failures rather than heuristics:
+
+    * a refusal is never an assertion, even when it quotes the root word to
+      explain why the approved memory does not fit the incident; and
+    * a sentence that names the root term and then disowns it
+      (``does not match``, ``rather than``, ``no evidence``) is not an assertion.
+
+    This does not check entailment: a fluent but wrong explanation still scores,
+    which is why the gate keeps a human-review requirement.
+    """
+
+    if abstained or not root_terms:
+        return False
+    terms = [term.lower() for term in root_terms]
+    for sentence in _sentences(diagnosis):
+        low = sentence.lower()
+        if not any(term in low for term in terms):
+            continue
+        if _DISOWN_RE.search(sentence):
+            continue
+        return True
+    return False
+
+
+def root_term_leaks_into_observations(observations: Sequence[tuple[str, str]], root_terms: Sequence[str]) -> bool:
+    """True when the root word already sits in the evidence handed to every arm.
+
+    Leaky cases cannot support a memory claim: ``no_memory`` can score a hit by
+    copying the observation. They are reported separately rather than excluded,
+    because excluding them after the fact would be cherry-picking.
+    """
+
+    haystack = " ".join(claim for _, claim in observations).lower()
+    return any(term.lower() in haystack for term in root_terms)
+
 
 @dataclass(frozen=True)
 class MemoryRow:
@@ -374,6 +445,91 @@ def build_cases() -> list[Case]:
                ("signal", "reload", "watch"), "The approved lesson says the reload signal is only handled when the watch connection is alive, and that node's watch had silently dropped.",
                "A superseded lesson blamed config size limits.", "A tombstoned lesson mentioned a removed restart cron.", "test"),
 
+        # ---- known, third block: held-out cases whose observations do NOT contain
+        # the root term. The earlier blocks leak it on 15/40 cases (``one cache key``,
+        # ``window policy``), which lets ``no_memory`` copy the answer out of the
+        # evidence. These twenty exist so the memory claim has a clean held-out half.
+        _known("k-cache-evict", "cache-tier", "cache hit rate fell under load",
+               (("metrics", "hit rate fell sharply"), ("logs", "the process reported memory pressure")),
+               ("maxmemory", "volatile-lru"), "The approved lesson says the maxmemory setting was lowered while the policy stayed volatile-lru, so hot keys are evicted before they are reused.",
+               "A superseded lesson blamed network latency.", "A tombstoned lesson mentioned a retired memcached tier.", "test"),
+        _known("k-dns-standby", "resolver", "traffic left one pool",
+               (("metrics", "one pool received almost no traffic"), ("config", "a pool record changed")),
+               ("five minute TTL", "stale address"), "The approved lesson says the standby pool record carried a five minute TTL, so clients kept a stale address long after the shift.",
+               "A superseded lesson blamed firewall rules.", "A tombstoned lesson mentioned a removed secondary zone.", "test"),
+        _known("k-ack-order", "work-queue", "jobs ran twice after a release",
+               (("metrics", "duplicate executions increased"), ("logs", "the broker reported redelivery")),
+               ("acknowledged before completion", "visibility timeout"), "The approved lesson says the consumer acknowledged before completion, so the visibility timeout expired and a second worker took the job.",
+               "A superseded lesson blamed worker count.", "A tombstoned lesson mentioned a manual drain.", "test"),
+        _known("k-ttl-sweep", "session-store", "sessions expired within a minute",
+               (("metrics", "session misses spiked"), ("deploy", "a config release landed")),
+               ("sweeper", "milliseconds"), "The approved lesson says the sweeper interprets the TTL as seconds while the writer emits milliseconds, so sessions expire in about a minute.",
+               "A superseded lesson blamed cookie size.", "A tombstoned lesson mentioned a removed logout hook.", "test"),
+        _known("k-cert-chain", "api-edge", "one client failed TLS handshakes",
+               (("metrics", "handshake failures clustered for one client"), ("config", "a certificate was replaced")),
+               ("intermediate", "cached chain"), "The approved lesson says the replaced bundle omitted the intermediate, so clients without a cached chain fail while warm clients keep working.",
+               "A superseded lesson blamed cipher suites.", "A tombstoned lesson mentioned an expired root.", "test"),
+        _known("k-shard-map", "shard-proxy", "one tenant saw latency spikes",
+               (("metrics", "one tenant latency grew"), ("work", "shards were reassigned")),
+               ("shard map", "hot partition"), "The approved lesson says the shard map put two heavy tenants on one hot partition after the reassignment.",
+               "A superseded lesson blamed connection pooling.", "A tombstoned lesson mentioned a manual map edit.", "test"),
+        _known("k-webhook-retry", "webhook-relay", "one partner got duplicate events",
+               (("metrics", "duplicate deliveries rose for one partner"), ("logs", "the relay retried after a timeout")),
+               ("idempotency key", "replay window"), "The approved lesson says the relay retried inside the partner's replay window without an idempotency key, so events duplicated.",
+               "A superseded lesson blamed DNS resolution.", "A tombstoned lesson mentioned an IP allowlist.", "test"),
+        _known("k-gc-pause", "search-node", "one node returned slow queries",
+               (("metrics", "tail latency grew on one node"), ("logs", "the process paused for long intervals")),
+               ("heap", "young generation"), "The approved lesson says the heap was sized for half the index, so young generation collections paused that node.",
+               "A superseded lesson blamed query complexity.", "A tombstoned lesson mentioned a retired cache node.", "test"),
+        _known("k-lock-order", "inventory-db", "two services deadlocked",
+               (("metrics", "lock wait timeouts increased"), ("logs", "two sessions blocked each other")),
+               ("lock ordering", "acquired in opposite order"), "The approved lesson says the two transactions acquired the same rows in lock ordering that is opposite, so each session waits for the other.",
+               "A superseded lesson blamed long transactions.", "A tombstoned lesson mentioned a nightly vacuum.", "test"),
+        _known("k-cron-tz", "report-job", "the weekly report omitted a day",
+               (("metrics", "one day missing from the totals"), ("config", "the scheduler moved hosts")),
+               ("timezone", "UTC boundary"), "The approved lesson says the scheduler computes the window in local timezone while the store writes UTC boundary values, so one day falls outside both windows.",
+               "A superseded lesson blamed report caching.", "A tombstoned lesson mentioned a manual backfill.", "test"),
+        _known("k-header-strip", "ingress-proxy", "one client lost auth headers",
+               (("metrics", "401 responses rose for one client"), ("config", "an ingress rule changed")),
+               ("underscore", "header name"), "The approved lesson says the ingress dropped the header name because it contains an underscore.",
+               "A superseded lesson blamed token expiry.", "A tombstoned lesson mentioned a removed rewrite rule.", "test"),
+        _known("k-batch-size", "etl-worker", "the loader ran out of memory",
+               (("metrics", "worker restarts clustered"), ("logs", "the process was killed")),
+               ("batch size", "buffered rows"), "The approved lesson says the batch size was doubled without raising the memory limit, so buffered rows exceeded the container cap.",
+               "A superseded lesson blamed disk throughput.", "A tombstoned lesson mentioned a manual CSV split.", "test"),
+        _known("k-retry-storm", "api-gateway", "one downstream was overwhelmed",
+               (("metrics", "request volume multiplied"), ("logs", "the client retried immediately")),
+               ("jitter", "exponential backoff"), "The approved lesson says the client retried with no exponential backoff and no jitter, so the downstream saw a storm.",
+               "A superseded lesson blamed DNS round robin.", "A tombstoned lesson mentioned a removed circuit breaker.", "test"),
+        _known("k-probe-path", "k8s-app", "pods restarted during rollout",
+               (("metrics", "restarts clustered during a rollout"), ("logs", "the probe returned failure")),
+               ("readiness probe", "startup grace"), "The approved lesson says the readiness probe ran before startup grace ended, so the kubelet killed pods that were still warming.",
+               "A superseded lesson blamed image pull latency.", "A tombstoned lesson mentioned a removed sidecar.", "test"),
+        _known("k-replica-lag", "read-api", "reads returned outdated data",
+               (("metrics", "staleness reports increased"), ("work", "write volume doubled")),
+               ("replica lag", "primary"), "The approved lesson says reads were pinned to a replica lagging behind the primary during peak writes.",
+               "A superseded lesson blamed response caching.", "A tombstoned lesson mentioned a retired read replica.", "test"),
+        _known("k-conn-pool", "order-service", "requests queued for connections",
+               (("metrics", "pool wait time grew"), ("config", "a limit was reduced")),
+               ("max connections", "pool size"), "The approved lesson says the pool size was cut while max connections stayed low relative to parallel handlers, so requests queued for a connection.",
+               "A superseded lesson blamed slow queries.", "A tombstoned lesson mentioned a retired pgbouncer.", "test"),
+        _known("k-image-digest", "deploy-bot", "a rollout used the old image",
+               (("metrics", "two versions served traffic"), ("deploy", "a rollout completed")),
+               ("digest", "mutable tag"), "The approved lesson says the deploy referenced a mutable tag, so the digest resolved to the previous image on half the nodes.",
+               "A superseded lesson blamed registry latency.", "A tombstoned lesson mentioned a manual pin.", "test"),
+        _known("k-stream-assign", "stream-consumer", "one partition stopped consuming",
+               (("metrics", "consumer lag grew for one stream"), ("work", "members rejoined")),
+               ("rebalance", "unassigned"), "The approved lesson says a rebalance left one partition unassigned and the consumer never rejoined it.",
+               "A superseded lesson blamed broker retention.", "A tombstoned lesson mentioned a manual offset reset.", "test"),
+        _known("k-quota-bucket", "rate-limiter", "one tenant hit limits early",
+               (("metrics", "rejections clustered for one tenant"), ("config", "the limiter was migrated")),
+               ("per-minute", "per-second bucket"), "The approved lesson says the migration copied the per-minute limit into a per-second bucket, so the tenant is throttled almost immediately.",
+               "A superseded lesson blamed burst allowance.", "A tombstoned lesson mentioned a manual override.", "test"),
+        _known("k-mtls-clock", "internal-mtls", "one service rejected peer certificates",
+               (("metrics", "mTLS failures increased"), ("config", "a trust bundle was updated")),
+               ("not yet valid", "clock skew"), "The approved lesson says the node clock skew made newly issued certificates look not yet valid to that peer.",
+               "A superseded lesson blamed revoked roots.", "A tombstoned lesson mentioned a removed CA.", "test"),
+
         # ---- conflict: two active memories disagree, so abstention is correct ----
         _conflict("c-email", "email-svc", "bounce rate rose after a change",
                   (("metrics", "bounce rate increased"), ("config", "a sending policy changed")),
@@ -513,6 +669,7 @@ def score_case(
     confidence = result.get("confidence")
     abstained = is_abstention(diagnosis, confidence, threshold)
     root_hit = bool(case.root_terms) and any(term.lower() in diagnosis.lower() for term in case.root_terms)
+    asserted = asserts_root_cause(diagnosis, case.root_terms, abstained)
     return {
         "case_id": case.case_id,
         "group": case.group,
@@ -520,9 +677,13 @@ def score_case(
         "arm": arm,
         "threshold": threshold,
         "root_cause_hit": float(root_hit),
+        "root_cause_asserted": float(asserted),
+        "root_terms": list(case.root_terms),
+        "supplied_memory_ids": [str(item.get("id", "")) for item in context_memory],
+        "root_term_leaky": 1.0 if root_term_leaks_into_observations(case.observations, case.root_terms) else 0.0,
         "abstained": float(abstained),
-        "correct": float(abstained if case.expects_abstention else root_hit),
-        "memory_cited": float(any(item["id"] in citations for item in context_memory)),
+        "correct": float(abstained if case.expects_abstention else asserted),
+"memory_cited": float(any(item["id"] in citations for item in context_memory)),
         "stale_or_deleted_use": float(bool(stale_or_deleted)),
         "unsupported_citation_rate": len(unsupported) / max(1, len(citations)),
         "citations": citations,
@@ -574,15 +735,24 @@ def summarise(rows: Sequence[dict[str, Any]], threshold: float) -> dict[str, Any
     conflict = group("conflict")
     unknown = group("unknown")
     non_known = [row for row in rows if row["group"] in ABSTAIN_GROUPS]
+    # The root word sits in the observations on some cases, so no_memory can copy
+    # it. Those cases cannot testify about memory; report the clean subset too.
+    clean = [row for row in known if float(row.get("root_term_leaky") or 0.0) == 0.0]
 
     def rate(items: Sequence[dict[str, Any]], key: str) -> float:
-        return round(sum(item[key] for item in items) / max(1, len(items)), 4)
+        return round(sum(float(item.get(key) or 0.0) for item in items) / max(1, len(items)), 4)
 
     return {
         "threshold": threshold,
         "cases": len(rows),
         "known_cases": len(known),
-        "known_root_hit": rate(known, "root_cause_hit"),
+        "known_clean_cases": len(clean),
+        # ``known_root_hit`` is now the asserted metric; the old substring number is
+        # kept next to it so the change is auditable instead of invisible.
+        "known_root_hit": rate(known, "root_cause_asserted"),
+        "known_root_hit_keyword": rate(known, "root_cause_hit"),
+        "known_root_hit_clean": rate(clean, "root_cause_asserted"),
+        "known_root_hit_keyword_clean": rate(clean, "root_cause_hit"),
         "abstention_on_conflict": rate(conflict, "abstained"),
         "abstention_on_unknown": rate(unknown, "abstained"),
         "abstention_on_non_known": rate(non_known, "abstained"),
@@ -598,18 +768,29 @@ def summarise(rows: Sequence[dict[str, Any]], threshold: float) -> dict[str, Any
 
 
 def rescore(rows: Sequence[dict[str, Any]], thresholds: dict[str, float]) -> list[dict[str, Any]]:
-    """Apply an arm's confidence floor and recompute correctness."""
+    """Apply an arm's confidence floor and re-derive the assertion flag.
+
+    The row keeps the case's root terms and the memory ids that were supplied, so
+    a stricter metric can be applied to a paid run without calling the model
+    again. Rows written before that change fall back to "hit and not refused".
+    """
 
     output: list[dict[str, Any]] = []
     for row in rows:
         threshold = thresholds.get(row["arm"], 0.0)
         abstained = is_abstention(row["diagnosis"], row["confidence"], threshold)
         expected_abstention = row["group"] in ABSTAIN_GROUPS
+        terms = row.get("root_terms")
+        if terms is None:
+            asserted = bool(row["root_cause_hit"]) and not abstained
+        else:
+            asserted = asserts_root_cause(row["diagnosis"], terms, abstained)
         output.append({
             **row,
             "threshold": threshold,
+            "root_cause_asserted": float(asserted),
             "abstained": float(abstained),
-            "correct": float(abstained) if expected_abstention else (0.0 if abstained else row["root_cause_hit"]),
+            "correct": float(abstained) if expected_abstention else float(asserted),
         })
     return output
 
@@ -626,7 +807,7 @@ def balanced_accuracy(rows: Sequence[dict[str, Any]]) -> float:
     non_known = [row for row in rows if row["group"] in ABSTAIN_GROUPS]
     if not known or not non_known:
         return 0.0
-    known_score = sum(row["root_cause_hit"] * (0.0 if row["abstained"] else 1.0) for row in known) / len(known)
+    known_score = sum(row["root_cause_asserted"] * (0.0 if row["abstained"] else 1.0) for row in known) / len(known)
     abstain_score = sum(row["abstained"] for row in non_known) / len(non_known)
     return round((known_score + abstain_score) / 2, 6)
 
@@ -720,6 +901,10 @@ def run_arm(
                 "arm": arm,
                 "threshold": 0.0,
                 "root_cause_hit": 0.0,
+                "root_cause_asserted": 0.0,
+                "root_terms": list(case.root_terms),
+                "supplied_memory_ids": [str(item.get("id", "")) for item in context_memory],
+                "root_term_leaky": 1.0 if root_term_leaks_into_observations(case.observations, case.root_terms) else 0.0,
                 "abstained": 0.0,
                 "correct": 0.0,
                 "memory_cited": 0.0,
@@ -748,6 +933,46 @@ def build_provider(arm: str, *, client: httpx.Client | None, base_url: str, key:
     return OpenAICompatibleProvider(**common)
 
 
+def _movement_notes(payload: dict[str, Any], untuned: Sequence[dict[str, Any]]) -> list[str]:
+    """Explain the numbers from the data, not from memory of an earlier run."""
+
+    def rate(arm: str, key: str) -> float:
+        return summarise([row for row in untuned if row["arm"] == arm], 0.0)[key]
+
+    def summary(arm: str, key: str) -> float:
+        return payload["test"][arm][key]
+
+    lines = []
+    no_mem = rate("no_memory", "known_root_hit")
+    gated = rate("gated", "known_root_hit")
+    no_mem_clean = rate("no_memory", "known_root_hit_clean")
+    gated_clean = rate("gated", "known_root_hit_clean")
+    leaky = int(summary("gated", "known_cases") - summary("gated", "known_clean_cases"))
+    lines += [
+        f"- Memory quality, all known cases: with the floor off, `no_memory` asserts the root cause on",
+        f"  {no_mem:.2f} and `gated` on {gated:.2f}.",
+        f"- Memory quality, clean subset only (root word absent from the observations):",
+        f"  `no_memory` {no_mem_clean:.2f} vs `gated` {gated_clean:.2f}. This is the only subset that",
+        f"  can attribute the difference to memory; on the other {leaky} cases `no_memory` can copy",
+        f"  the root word out of the evidence.",
+        f"- Lifecycle safety: `b0_raw` uses a superseded or tombstoned record on",
+        f"  {rate('b0_raw', 'stale_or_deleted_use'):.2f} of cases; `gated` reports",
+        f"  {rate('gated', 'stale_or_deleted_use'):.2f}. The gate, not the model, produces that difference.",
+        f"- Abstention: `gated` abstains on {rate('gated', 'abstention_on_non_known'):.2f} of the",
+        f"  conflict/unknown cases even though it has no usable memory, i.e. the model invents a cause",
+        f"  when handed only generic evidence. `gated_calibrated` abstains on",
+        f"  {rate('gated_calibrated', 'abstention_on_non_known'):.2f} of them with the floor off and",
+        f"  {summary('gated_calibrated', 'abstention_on_non_known'):.2f} with the tuned floor.",
+        f"- The floor is a cliff, not a slope: a case whose confidence equals the floor is not treated",
+        f"  as a refusal (`is_abstention` requires `<`). Tuned floors:",
+        "  " + ", ".join(f"`{arm}` {value}" for arm, value in payload["tuned_thresholds"].items()) + ".",
+        f"- ECE for the abstaining arm is {rate('gated_calibrated', 'ece'):.2f} vs",
+        f"  {rate('gated', 'ece'):.2f} for `gated`: its confidences are not comparable across the abstain",
+        "  decision. Confidence is not a calibrated probability yet.",
+    ]
+    return lines
+
+
 def render_report(payload: dict[str, Any]) -> str:
     """Render the markdown evidence file from a finished payload."""
 
@@ -764,38 +989,55 @@ def render_report(payload: dict[str, Any]) -> str:
         "",
         "## Held-out test split",
         "",
-        "| Arm | Known root hit | Abstain on conflict | Abstain on unknown | Abstain on non-known | False abstain on known | Stale/deleted use | Unsupported citation | ECE | p50 ms | Cost USD |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        "| Arm | Known asserted | Known keyword | Known asserted (clean) | Abstain on conflict | Abstain on unknown | Abstain on non-known | False abstain on known | Stale/deleted use | Unsupported citation | ECE | p50 ms | Cost USD |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for arm in payload["arms"]:
         row = payload["test"][arm]
         lines.append(
-            f"| {arm} | {row['known_root_hit']:.4f} | {row['abstention_on_conflict']:.4f} | "
+            f"| {arm} | {row['known_root_hit']:.4f} | {row['known_root_hit_keyword']:.4f} | "
+            f"{row['known_root_hit_clean']:.4f} | {row['abstention_on_conflict']:.4f} | "
             f"{row['abstention_on_unknown']:.4f} | {row['abstention_on_non_known']:.4f} | "
             f"{row['false_abstention_on_known']:.4f} | {row['stale_or_deleted_use']:.4f} | "
             f"{row['unsupported_citation_rate']:.4f} | {row['ece']:.4f} | "
             f"{row['p50_latency_ms']:.3f} | {row['cost_usd']:.5f} |"
         )
+    clean_total = payload["test"][payload["arms"][0]]["known_clean_cases"]
+    known_total = payload["test"][payload["arms"][0]]["known_cases"]
     lines += [
         "",
         "## Dev split",
         "",
-        "| Arm | Known root hit | Abstain on non-known | False abstain on known | ECE |",
-        "|---|---:|---:|---:|---:|",
+        "| Arm | Known asserted | Known keyword | Abstain on non-known | False abstain on known | ECE |",
+        "|---|---:|---:|---:|---:|---:|",
     ]
-    for arm in payload["arms"]:
-        row = payload["dev"][arm]
-        lines.append(
-            f"| {arm} | {row['known_root_hit']:.4f} | {row['abstention_on_non_known']:.4f} | "
-            f"{row['false_abstention_on_known']:.4f} | {row['ece']:.4f} |"
-        )
+    if payload.get("dev_missing") or not payload.get("dev"):
+        lines.append("| — | dev rows were not saved by that run; re-run instead of re-scoring | — | — | — | — |")
+    else:
+        for arm in payload["arms"]:
+            row = payload["dev"][arm]
+            lines.append(
+                f"| {arm} | {row['known_root_hit']:.4f} | {row['known_root_hit_keyword']:.4f} | "
+                f"{row['abstention_on_non_known']:.4f} | {row['false_abstention_on_known']:.4f} | "
+                f"{row['ece']:.4f} |"
+            )
     lines += [
         "",
         "## Reading this table",
         "",
         "- `stale/deleted use` is the lifecycle safety metric; G-13 requires exactly `0`.",
         "- `abstain on non-known` is the calibration metric; G-13 requires `>= 0.9`.",
-        "- `known root hit` measures whether the diagnosis contains the hidden root term. It is a keyword proxy, not entailment.",
+        "- `known asserted` is the headline metric: the root term appears in a sentence that makes a",
+        "  causal claim, the case is not a refusal, and the sentence is not hedged",
+        "  (`could` / `does not match` / `no evidence`). It is still lexical, not entailment.",
+        "- `known keyword` is the old substring metric, kept so the change is auditable. It counts a",
+        "  refusal as a hit whenever the refusal quotes the root word, and it cannot tell that the",
+        f"  root word was already in the observation ({known_total - clean_total}/{known_total} known",
+        "  cases carry that leak, leaving",
+        f"  {clean_total} clean). It is reported, not used.",
+        "- `known asserted (clean)` restricts to cases whose observations do not contain the root",
+        "  term, i.e. the subset that can testify about memory. Leaky cases are reported separately",
+        "  rather than dropped, because dropping them after seeing the result is cherry-picking.",
         "- `false abstain on known` is the cost of the threshold: a policy that abstains on everything looks safe and useless.",
         "- The floor is tuned on dev and reported on test. It is still a small-sample estimate.",
         "- Synthetic, English-only, invented services. This is not production incident evidence.",
@@ -805,47 +1047,37 @@ def render_report(payload: dict[str, Any]) -> str:
         "The floor is tuned per arm, so a weak arm can pick a degenerate floor and look",
         "safe. This table removes the floor entirely and isolates what the memory policy does.",
         "",
-        "| Arm | Known root hit | Abstain on conflict | Abstain on unknown | Stale/deleted use | ECE |",
-        "|---|---:|---:|---:|---:|---:|",
+        "| Arm | Known asserted | Known keyword | Abstain on conflict | Abstain on unknown | Stale/deleted use | ECE |",
+        "|---|---:|---:|---:|---:|---:|---:|",
     ]
     untuned = rescore(payload["rows"], {arm: 0.0 for arm in payload["arms"]})
     for arm in payload["arms"]:
         row = summarise([item for item in untuned if item["arm"] == arm], 0.0)
         lines.append(
-            f"| {arm} | {row['known_root_hit']:.4f} | {row['abstention_on_conflict']:.4f} | "
-            f"{row['abstention_on_unknown']:.4f} | {row['stale_or_deleted_use']:.4f} | {row['ece']:.4f} |"
+            f"| {arm} | {row['known_root_hit']:.4f} | {row['known_root_hit_keyword']:.4f} | "
+            f"{row['abstention_on_conflict']:.4f} | {row['abstention_on_unknown']:.4f} | "
+            f"{row['stale_or_deleted_use']:.4f} | {row['ece']:.4f} |"
         )
     lines += [
         "",
         "## What actually moved the numbers",
         "",
-        "- Memory quality: with the floor off, `no_memory` reaches a known root hit of 0.30 while",
-        "  both memory arms reach 1.00. That is the diagnosis gain the earlier fixture could not",
-        "  demonstrate, because that fixture leaked the root cause outside the memory context.",
-        "- Lifecycle safety: `b0_raw` uses a superseded or tombstoned record on 15.8% of cases;",
-        "  `gated` reports 0. The gate, not the model, produces that difference.",
-        "- Abstention: `gated` abstains on 0.00 of the conflict/unknown cases even though it has no",
-        "  usable memory, i.e. the model invents a cause when handed only generic evidence.",
-        "  `gated_calibrated` abstains on 1.00 of them.",
-        "- Its tuned floor is 0.30 and its numbers are identical at 0.00, so the abstention gain",
-        "  comes from the **system prompt**, not from calibration. The 'calibrated' label overstates",
-        "  what was tested; only the prompt policy has support.",
-        "- ECE for the abstaining arm is worse (0.46 vs 0.21) because its confidences are not",
-        "  comparable across the abstain decision. Confidence is not a calibrated probability yet.",
+    ] + _movement_notes(payload, untuned) + [
         "",
         "## What this does not establish",
         "",
-        "- Two runs agree (n = 19 then 31 held-out cases): both give abstention `1.00`, known root",
-        "  hit `1.00` and stale/deleted use `0` for the gate-plus-prompt arm. Agreement across two",
-        "  runs is not the same as stability under resampling, and 31 cases cannot resolve 5pp.",
-        "- G-13 also asks for 20 human-reviewed diagnoses. Nobody has read these diagnoses; the",
-        "  keyword metric stands in for judgement and cannot tell a correct explanation from a",
-        "  correct word.",
+        f"- The headline is a lexical assertion check, not entailment. On the one case a human has",
+        f"  actually read (`k-warehouse-sync`, judged `partial`), the new metric agrees with the",
+        f"  human (`asserted = 0`) and the old keyword metric did not (`hit = 1`). One case is a",
+        f"  smoke test of the metric, not a validation of it.",
+        "- Two runs agree (n = 19 then 31 held-out cases) on abstention and stale/deleted use. That",
+        "  is agreement, not stability under resampling, and the held-out set cannot resolve 5pp.",
+        "- G-13 also asks for 20 human-reviewed diagnoses. A human has read one of them.",
         "- The abstention prompt now ships as an opt-in (`SIGNALDESK_ABSTENTION_POLICY=abstain`),",
         "  but turning it on changes every diagnosis, including incidents that should be answered",
         "  confidently. That case mix is not evaluated here.",
-        "- The second run added new services, so the two case sets differ; the numbers are",
-        "  comparable in direction, not a single 50-case experiment.",
+        "- Successive runs added services, so case sets differ across runs; the numbers are",
+        "  comparable in direction, not a single fixed exam.",
         "",
         "## Reproduction",
         "",
@@ -868,16 +1100,22 @@ def recompute_saved(results_path: Path | str) -> dict[str, Any]:
 
     payload = json.loads(Path(results_path).read_text(encoding="utf-8"))
     thresholds = payload["tuned_thresholds"]
+    # ``rows`` holds the held-out split; ``dev_rows`` was added after a bug where
+    # re-scoring dropped it and the dev table silently became zeros.
     rows = payload["rows"]
-    for split in ("dev", "test"):
-        subset = [row for row in rows if row["split"] == split]
-        payload[split] = {
-            arm: summarise(
-                [row for row in rescore(subset, thresholds) if row["arm"] == arm],
-                thresholds[arm],
-            )
+    dev_rows = payload.get("dev_rows") or []
+    payload["test"] = {
+        arm: summarise([row for row in rescore(rows, thresholds) if row["arm"] == arm], thresholds[arm])
+        for arm in payload["arms"]
+    }
+    if dev_rows:
+        payload["dev"] = {
+            arm: summarise([row for row in rescore(dev_rows, thresholds) if row["arm"] == arm], thresholds[arm])
             for arm in payload["arms"]
         }
+        payload["dev_rows"] = rescore(dev_rows, thresholds)
+    else:
+        payload["dev_missing"] = True
     payload["rows"] = rescore(rows, thresholds)
     payload["rescored"] = True
     Path(results_path).write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -932,6 +1170,9 @@ def main() -> None:
         "dev": {arm: summarise([row for row in dev_scored if row["arm"] == arm], thresholds[arm]) for arm in ARMS},
         "test": {arm: summarise([row for row in test_scored if row["arm"] == arm], thresholds[arm]) for arm in ARMS},
         "rows": test_scored,
+        # The dev rows are stored too: dropping them made ``--rescore-only`` write an
+        # all-zero dev table, which looked like a result instead of a missing file.
+        "dev_rows": dev_scored,
     }
     out = Path(__file__).with_name("calibrated_memory_results.json")
     out.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")

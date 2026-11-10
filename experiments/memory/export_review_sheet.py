@@ -2,16 +2,18 @@
 
 G-13 cannot close on keyword matching alone: ``root_cause_hit`` is a substring
 check and cannot tell a correct explanation from a correct word. The condition
-asks for 20 human-reviewed diagnoses, so this script turns the held-out rows of
-``calibrated_memory_results.json`` into two files:
+asks for 20 human-reviewed diagnoses, so this script turns the held-out rows of a
+frozen run snapshot into several files:
 
 * ``REVIEW_SHEET_G13.md`` -- blind. Shows what the model saw and answered, with
   checkboxes. It deliberately omits the expected cause.
 * ``REVIEW_ANSWER_KEY_G13.md`` -- the expected cause, why it is expected, and what
   the keyword metric decided. Read this only after filling the sheet.
 
-Both files are regenerated from the saved run, so the sheet is a view of the
-evidence rather than a hand-written summary. No network, no model call.
+The source is ``review_sheet_source.json``, not the live results file: a human has
+already checked boxes and two judges have already been run against these exact
+diagnoses, so a later experiment must not rewrite them. ``calibrated_memory_results.json``
+keeps moving; the sheet of record does not. No network, no model call.
 """
 
 from __future__ import annotations
@@ -28,6 +30,11 @@ if str(ROOT) not in sys.path:
 from experiments.memory.calibrated_memory import Case, build_cases, generic_runbook, memory_context
 
 RESULTS = Path(__file__).with_name("calibrated_memory_results.json")
+# The review sheet is an artefact a human has already filled in and a judge has
+# already been run against. It is frozen to the run that produced it, so a later
+# experiment cannot silently rewrite the diagnoses underneath recorded verdicts.
+SHEET_SOURCE = Path(__file__).with_name("review_sheet_source.json")
+SOURCE_LABEL = "`experiments/memory/review_sheet_source.json`（冻结的运行快照）"
 SHEET = Path(__file__).with_name("REVIEW_SHEET_G13.md")
 KEY = Path(__file__).with_name("REVIEW_ANSWER_KEY_G13.md")
 ZH_SHEET = Path(__file__).with_name("REVIEW_SHEET_G13_ZH.md")
@@ -35,6 +42,19 @@ TRANSLATIONS = Path(__file__).with_name("review_sheet_zh.json")
 
 REVIEW_ARM = "gated_calibrated"
 SPLIT = "test"
+
+# The review sheet is an evidence file that a human already filled in, so its case
+# list is pinned. Without this, adding held-out cases would silently rewrite the
+# sheet, the answer key and the judge prompts, and the recorded verdicts would no
+# longer line up with the artefact they were made against.
+REVIEW_CASE_IDS = (
+    "k-recs", "k-pricing", "k-cart", "k-session", "k-audit-log",
+    "k-feature-flags", "k-billing-cron", "k-image-cdn", "k-sms-gw", "k-warehouse-sync",
+    "k-grpc-deadline", "k-schema-default", "k-lease-renewal", "k-cdn-origin", "k-oom-sidecar",
+    "k-quota-throttle", "k-dlq-loop", "k-cert-renew", "k-batch-window", "k-config-reload",
+    "c-object", "c-queue", "c-batch", "c-search-boost",
+    "u-7", "u-8", "u-9", "u-10", "u-11", "u-12", "u-14",
+)
 
 
 def load_translations(path: Path | str = TRANSLATIONS) -> dict[str, Any]:
@@ -50,18 +70,28 @@ def _case_index() -> dict[str, Case]:
 
 
 def review_items(payload: dict[str, Any], arm: str = REVIEW_ARM, split: str = SPLIT) -> list[dict[str, Any]]:
-    """Pair saved rows with the deterministic case definition they came from."""
+    """Pair saved rows with the deterministic case definition they came from.
+
+    Only the pinned ``REVIEW_CASE_IDS`` are returned, so the sheet cannot drift
+    when new held-out cases are added to the experiment.
+    """
 
     cases = _case_index()
+    wanted = set(REVIEW_CASE_IDS)
     items: list[dict[str, Any]] = []
     for row in payload.get("rows", []):
         if row.get("arm") != arm or row.get("split") != split:
+            continue
+        if row["case_id"] not in wanted:
             continue
         case = cases.get(row["case_id"])
         if case is None:
             raise KeyError(f"row references an unknown case: {row['case_id']}")
         selected, decision = memory_context(case, arm)
         items.append({"row": row, "case": case, "memory": selected, "gate": decision})
+    missing = wanted - {item["case"].case_id for item in items}
+    if missing:
+        raise SystemExit(f"review rows missing for: {', '.join(sorted(missing))}")
     items.sort(key=lambda item: (item["case"].group != "known", item["case"].case_id))
     return items
 
@@ -111,7 +141,7 @@ def render_sheet(items: Sequence[dict[str, Any]]) -> str:
         "# G-13 人工抽检单（盲评版）",
         "",
         "这份文件由 `experiments/memory/export_review_sheet.py` 从 "
-        "`experiments/memory/calibrated_memory_results.json` 生成，**不要手工改**。",
+        f"{SOURCE_LABEL} 生成，**不要手工改**。",
         "",
         f"- 被评的臂：`{REVIEW_ARM}`（记忆先过安全门，再用 abstain prompt 回答）",
         f"- 数据划分：`{SPLIT}`（dev 上未出现过的案例）",
@@ -401,7 +431,7 @@ def render_sheet_zh(items: Sequence[dict[str, Any]], translations: dict[str, Any
         "# G-13 人工抽检单（盲评版 · 中文）",
         "",
         "这份文件由 `experiments/memory/export_review_sheet.py` 从 "
-        "`experiments/memory/calibrated_memory_results.json` 生成，**不要手工改**。"
+        f"{SOURCE_LABEL} 生成，**不要手工改**。"
         "内容为中文译文，每条附英文原文；**判定一律以英文原文为准**。",
         "",
         f"- 被评的臂：`{REVIEW_ARM}`（记忆先过安全门，再用 abstain prompt 回答）",
@@ -666,7 +696,7 @@ def render_compact_prompt(items: Sequence[dict[str, Any]]) -> str:
     return "\n".join(lines)
 
 
-def export(results: Path | str = RESULTS, sheet: Path | str = SHEET, key: Path | str = KEY) -> tuple[Path, Path]:
+def export(results: Path | str = SHEET_SOURCE, sheet: Path | str = SHEET, key: Path | str = KEY) -> tuple[Path, Path]:
     payload = json.loads(Path(results).read_text(encoding="utf-8"))
     items = review_items(payload)
     if not items:
@@ -682,7 +712,7 @@ def export(results: Path | str = RESULTS, sheet: Path | str = SHEET, key: Path |
 
 def main() -> None:
     sheet, key = export()
-    payload = json.loads(RESULTS.read_text(encoding="utf-8"))
+    payload = json.loads(SHEET_SOURCE.read_text(encoding="utf-8"))
     items = review_items(payload)
     known = sum(1 for item in items if item["case"].group == "known")
     print(f"wrote {sheet.name} ({len(items)} items, {known} required) and {key.name}")

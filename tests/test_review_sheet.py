@@ -13,6 +13,7 @@ if str(ROOT) not in sys.path:
 
 from experiments.memory.export_review_sheet import (
     REVIEW_ARM,
+    SHEET_SOURCE,
     export,
     load_translations,
     render_key,
@@ -22,7 +23,9 @@ from experiments.memory.export_review_sheet import (
 )
 from experiments.memory.score_review_sheet import parse
 
-RESULTS = ROOT / "experiments" / "memory" / "calibrated_memory_results.json"
+# The sheet of record is generated from a frozen snapshot, not from the live run:
+# a later experiment must not rewrite the diagnoses under recorded verdicts.
+RESULTS = SHEET_SOURCE
 
 
 def _payload() -> dict:

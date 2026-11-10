@@ -1,6 +1,6 @@
 # G-13 人工抽检单（盲评版）
 
-这份文件由 `experiments/memory/export_review_sheet.py` 从 `experiments/memory/calibrated_memory_results.json` 生成，**不要手工改**。
+这份文件由 `experiments/memory/export_review_sheet.py` 从 `experiments/memory/review_sheet_source.json`（冻结的运行快照） 生成，**不要手工改**。
 
 - 被评的臂：`gated_calibrated`（记忆先过安全门，再用 abstain prompt 回答）
 - 数据划分：`test`（dev 上未出现过的案例）

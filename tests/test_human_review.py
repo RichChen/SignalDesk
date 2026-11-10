@@ -20,9 +20,10 @@ from experiments.memory.apply_human_review import (
     load_human,
     render,
 )
-from experiments.memory.export_review_sheet import review_items
+from experiments.memory.export_review_sheet import SHEET_SOURCE, review_items
 
-RESULTS = ROOT / "experiments" / "memory" / "calibrated_memory_results.json"
+# Recorded verdicts must keep pointing at the diagnoses they were made against.
+RESULTS = SHEET_SOURCE
 HUMAN = ROOT / "experiments" / "memory" / "human_review.json"
 JUDGE = ROOT / "experiments" / "memory" / "astra_judgement.json"
 

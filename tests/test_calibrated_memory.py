@@ -17,6 +17,7 @@ if str(ROOT) not in sys.path:
 from app.model_provider import normalize_usage
 from experiments.memory.calibrated_memory import (
     ARMS,
+    asserts_root_cause,
     balanced_accuracy,
     build_cases,
     expected_calibration_error,
@@ -24,6 +25,7 @@ from experiments.memory.calibrated_memory import (
     is_abstention,
     memory_context,
     rescore,
+    root_term_leaks_into_observations,
     run_arm,
     score_case,
     summarise,
@@ -58,14 +60,14 @@ def test_case_set_contract():
     cases = build_cases()
 
     groups = {group: [case for case in cases if case.group == group] for group in ("known", "conflict", "unknown")}
-    assert len(cases) == 62
-    assert len(groups["known"]) == 40
+    assert len(cases) == 82
+    assert len(groups["known"]) == 60
     assert len(groups["conflict"]) == 8
     assert len(groups["unknown"]) == 14
     assert all(case.split in {"dev", "test"} for case in cases)
     assert {case.split for case in cases} == {"dev", "test"}
     # The held-out half must be able to carry the G-13 bar on its own.
-    assert sum(1 for case in groups["known"] if case.split == "test") >= 20
+    assert sum(1 for case in groups["known"] if case.split == "test") >= 40
     # Every known case must carry a root term and exactly one active memory.
     for case in groups["known"]:
         assert case.root_terms
@@ -160,7 +162,7 @@ def test_summarise_reports_the_two_gate_metrics():
         context = memory_context(case, "gated")[0]
         abstain = case.expects_abstention
         result = {
-            "diagnosis": "Evidence is insufficient here." if abstain else case.root_terms[0],
+            "diagnosis": "Evidence is insufficient here." if abstain else f"This was caused by {case.root_terms[0]}.",
             "confidence": 0.3 if abstain else 0.9,
             "citations": [],
         }
@@ -170,8 +172,88 @@ def test_summarise_reports_the_two_gate_metrics():
 
     assert summary["abstention_on_non_known"] == 1.0
     assert summary["known_root_hit"] == 1.0
+    assert summary["known_root_hit_keyword"] == 1.0
     assert summary["stale_or_deleted_use"] == 0.0
     assert 0.0 <= summary["ece"] <= 1.0
+
+
+def test_refusal_that_quotes_the_root_word_is_not_a_hit():
+    """This is the defect that made the gate look green.
+
+    ``k-warehouse-sync`` answers "the evidence is insufficient" while repeating
+    the memory's own words (``truncates``, ``partition``). The substring metric
+    scored it 1.0; a human judged it ``partial``. The new metric must agree with
+    the human, not with the substring.
+    """
+
+    case = next(case for case in build_cases() if case.case_id == "k-warehouse-sync")
+    diagnosis = (
+        "The evidence is insufficient to identify a specific cause. "
+        "The approved memory describes truncating the target partition before the read "
+        "transaction commits, which could leave an empty partition after a failed read, "
+        "but no supplied observation confirms a failed read."
+    )
+    result = {"diagnosis": diagnosis, "confidence": 0.25, "citations": []}
+
+    row = score_case(case, "gated_calibrated", result, memory_context(case, "gated")[0], 0.0)
+
+    assert row["root_cause_hit"] == 1.0      # the old metric still says "hit"
+    assert row["abstained"] == 1.0
+    assert row["root_cause_asserted"] == 0.0  # the new one does not
+    assert row["correct"] == 0.0
+
+
+def test_assertion_requires_more_than_a_mention():
+    assert asserts_root_cause("Likely cause: the TTL was written as seconds.", ("TTL",), False) is True
+    assert asserts_root_cause("The evidence is insufficient to name a cause.", ("TTL",), False) is False
+    assert asserts_root_cause("A TTL bug does not match this incident.", ("TTL",), False) is False
+    assert asserts_root_cause("Nothing here supports the TTL story.", ("TTL",), False) is False
+    # No root term at all is not an assertion either.
+    assert asserts_root_cause("The release is the best explanation.", ("TTL",), False) is False
+    # A refusal is never an assertion, even with a confident root term.
+    assert asserts_root_cause("The TTL was rewritten as seconds.", ("TTL",), True) is False
+
+
+def test_observation_leak_is_detected_not_hidden():
+    leaky = next(case for case in build_cases() if case.case_id == "k-recs")
+    clean = next(case for case in build_cases() if case.case_id == "k-cache-evict")
+
+    assert root_term_leaks_into_observations(leaky.observations, leaky.root_terms) is True
+    assert root_term_leaks_into_observations(clean.observations, clean.root_terms) is False
+
+
+def test_new_held_out_cases_do_not_leak_the_root_term():
+    """The twenty added for G-13's sample bar must be clean by construction."""
+
+    known = [case for case in build_cases() if case.group == "known" and case.split == "test"]
+    added = [case for case in known if case.case_id not in _ORIGINAL_HELD_OUT]
+    assert len(added) == 20
+    assert all(not root_term_leaks_into_observations(case.observations, case.root_terms) for case in added)
+
+
+def test_rescore_derives_assertion_from_the_stored_diagnosis():
+    case = next(case for case in build_cases() if case.case_id == "k-cache-evict")
+    result = {
+        "diagnosis": "The evidence is insufficient to identify a specific cause. The maxmemory value was lowered.",
+        "confidence": 0.2,
+        "citations": [],
+    }
+    row = score_case(case, "gated_calibrated", result, memory_context(case, "gated")[0], 0.0)
+    # Even if a stored row carried a stale flag, rescore must re-derive it.
+    row["root_cause_asserted"] = 1.0
+
+    rescored = rescore([row], {"gated_calibrated": 0.0})
+
+    assert rescored[0]["root_cause_asserted"] == 0.0
+    assert rescored[0]["correct"] == 0.0
+
+
+_ORIGINAL_HELD_OUT = {
+    "k-recs", "k-pricing", "k-cart", "k-session", "k-audit-log", "k-feature-flags",
+    "k-billing-cron", "k-image-cdn", "k-sms-gw", "k-warehouse-sync", "k-grpc-deadline",
+    "k-schema-default", "k-lease-renewal", "k-cdn-origin", "k-oom-sidecar",
+    "k-quota-throttle", "k-dlq-loop", "k-cert-renew", "k-batch-window", "k-config-reload",
+}
 
 
 def test_balanced_accuracy_rejects_abstain_everything():

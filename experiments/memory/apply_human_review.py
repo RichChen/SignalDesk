@@ -24,9 +24,11 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from experiments.memory.export_review_sheet import review_items
+from experiments.memory.export_review_sheet import SHEET_SOURCE, review_items
 
-RESULTS = Path(__file__).with_name("calibrated_memory_results.json")
+# Reads the frozen review snapshot, so recorded verdicts keep pointing at the
+# diagnoses they were made against.
+RESULTS = SHEET_SOURCE
 HUMAN = Path(__file__).with_name("human_review.json")
 JUDGE = Path(__file__).with_name("astra_judgement.json")
 REPORT = Path(__file__).with_name("HUMAN_REVIEW_G13.md")

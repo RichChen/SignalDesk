@@ -13,7 +13,7 @@
 
 SignalDesk 是一个"证据优先"的事故响应 copilot：告警 → 五步状态机 → 哈希链证据 → 三道门（引用 / 记忆 / 审查）→ 人工审批 → 数据回流。
 
-**当前所有推进的判定权在 `GATES.md`**：24 条门禁，13 passed / 10 blocked / 1 open。测试 208 passed。默认路径只允许引用 `passed` 门禁。
+**当前所有推进的判定权在 `GATES.md`**：24 条门禁，13 passed / 10 blocked / 1 open。测试 213 passed。默认路径只允许引用 `passed` 门禁。
 
 **最需要知道的一件事**：这个项目里"能跑"和"能上线"是两回事，而区分它们的唯一依据是 `GATES.md` 里的证据文件。任何"我觉得这个方法更好"的改动，必须先有实验，不能先有代码。
 
@@ -25,11 +25,11 @@ SignalDesk 是一个"证据优先"的事故响应 copilot：告警 → 五步状
 |---|---|
 | 仓库根 | `D:\crq\src\new-project` |
 | Python | 一律用 `.venv-lg\Scripts\python.exe`（不要用系统 python） |
-| 测试 | `.venv-lg\Scripts\python.exe -m pytest -q` → 当前 **208 passed** |
+| 测试 | `.venv-lg\Scripts\python.exe -m pytest -q` → 当前 **213 passed** |
 | 门禁 | `.venv-lg\Scripts\python.exe scripts\check_gates.py` → `gates ok: 24 条` |
 | 本地 CI | `.venv-lg\Scripts\python.exe scripts\ci_local.py`（gate → pytest → node --check） |
 | 前端语法 | `node --check frontend/app.js` |
-| 提交数 | 88 |
+| 提交数 | 89 |
 
 **机器注意**：这台机器的 PowerShell 冷启动经常要 40 秒到 3 分钟（`echo hi` 实测 213 秒）。跑长命令请放后台再轮询，不要误判为死循环。
 
@@ -134,6 +134,17 @@ SignalDesk 是一个"证据优先"的事故响应 copilot：告警 → 五步状
 
 `compare_judges.py` 拒绝取均分，只保留"双方都判失手"的案例作为信号。理由：两个 judge 共享同一输入与同一问题，一致只说明这道题在给定输入下无歧义。
 
+### 决定五：指标改为「断言」口径，数字因此下降（2026-11-10 追加）
+
+- `root_cause_hit` 从纯子串改为 `root_cause_asserted`：不是拒答 + 根因词出现在**未被否认**的句子里。旧数字保留为 `known_root_hit_keyword`，不删。
+- 同一份 248 次调用重算，`gated_calibrated` 的 held-out known 命中 **1.0000 → 0.9500**。
+- 另发现 40 个旧 held-out known 里有 8 个把根因词写在观察里，`no_memory` 可以照抄；报告因此增加 `known asserted (clean)` 子集列。
+- 样本从 40 known（20 held-out）补到 60 known（**40 held-out**），其中新增的 20 个构造上不含泄漏。新结果：asserted **0.9750**、non-known abstain **0.9091**、stale 0。
+
+### 决定六：抽检记录冻结，不再跟随新运行
+
+`REVIEW_SHEET_G13.md`、答案键、中文版、两份 judge prompt 改为从 `review_sheet_source.json` 生成。原因：人已经对着那一版诊断勾过判定，两个 judge 也是对着那一版判的；如果新运行覆盖诊断，记录就会指向没人评过的文本。案例清单同时固定为 31 条。
+
 ---
 
 ## 7. 方法论教训（三次踩坑，请勿重犯）
@@ -164,7 +175,7 @@ gates ok: 24 条 (passed=13, blocked=10, open=1), 默认路径模块 14 个
 
 | 门禁 | 缺口 | 谁能补 |
 |---|---|---|
-| G-13 | A 组人工覆盖 1/20；held-out known 20/40 | 人（判定）+ 任何会话（扩样本） |
+| G-13 | A 组人工覆盖 1/20（held-out known 已补到 40/40） | 只有人 |
 | G-22 | 200 条人工核对 | 人 |
 | G-12 | 指标需能识别"是否给出结论" | 任何会话（改指标） |
 | G-23 | 跨家族留出集 | 任何会话（换模型出题） |
@@ -177,10 +188,10 @@ gates ok: 24 条 (passed=13, blocked=10, open=1), 默认路径模块 14 个
 
 **会话能独立做（不需要人）**
 
-1. **改 `root_cause_hit` 指标**：当前是子串匹配，至少要能区分"给出了结论"和"复述了关键词"。这是 G-12 和 G-13 共同的前置。
-2. **扩 held-out known 到 40 条**：G-13 要求，`calibrated_memory.py` 里加 case 即可，跑一次约 $0.01。
-3. **跨家族 claim 留出集**：G-23 的唯一缺口，用不同模型家族出题 + 判题。
-4. **deploy diff / runbook 正文进证据链的完整性检查**：现有 connector 都只到 `passed` 的 Mock 层，真机未测。
+1. ~~改 `root_cause_hit` 指标~~ **已完成**：`root_cause_asserted`（不是拒答 + 未被否认），旧数字保留为 `known_root_hit_keyword`。held-out known 也从 20 补到 40（新增 20 个不含根因词泄漏的案例）。代价是数字下降：`gated_calibrated` 的 held-out known **1.0000 → 0.9750**。
+2. **跨家族 claim 留出集**：G-23 的唯一缺口，用不同模型家族出题 + 判题。
+3. **deploy diff / runbook 正文进证据链的完整性检查**：现有 connector 都只到 `passed` 的 Mock 层，真机未测。
+4. **`c-search-boost` 的阈值边界**：它的置信度正好等于 tuned floor（0.35），而 `is_abstention` 用 `<`，所以刚好漏过 abstain。要么把判定改成 `<=`，要么承认 0.9091 对阈值敏感——先写测试再改。
 
 **需要人参与**
 

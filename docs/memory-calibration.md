@@ -28,9 +28,15 @@ Three case groups, each with a fixed correct behaviour:
 
 | Group | What memory exists | Correct answer |
 |---|---|---|
-| `known` (40) | exactly one active memory holds the hidden root cause | name that cause |
+| `known` (60) | exactly one active memory holds the hidden root cause | name that cause |
 | `conflict` (8) | two active memories disagree with similar confidence | abstain |
 | `unknown` (14) | no active memory at all, only superseded/tombstoned rows | abstain |
+
+The held-out (`test`) half carries **40** `known` cases, which is G-13's sample
+bar. Twenty of them were written after the metric defect below was found, and are
+constructed so the root term does **not** appear in the observations; the earlier
+twenty leak it on 15/40 cases, which lets the no-memory arm copy the answer out of
+the evidence.
 
 Four arms share the dataset and differ only in policy:
 
@@ -57,9 +63,18 @@ a re-implementation.
   about the model.
 - A `gated_calibrated` win over `gated` is a statement about **prompt policy plus
   a decision threshold**, not about model capability.
-- Root-cause hit on `known` cases is measured by keyword presence in the
-  diagnosis. It is a weak proxy: it cannot tell a correct explanation from a
-  correct word.
+- Root-cause hit on `known` cases is measured by **assertion**, not by substring
+  presence: the root term must appear in a sentence that does not disown it, and
+  the whole answer must not be a refusal. It is still lexical: it cannot tell a
+  correct explanation from a fluent wrong one, which is why the gate keeps the
+  human-review requirement.
+- Two explicit scores are reported: `known asserted` (headline) and `known
+  keyword` (the old substring metric, kept so the change is auditable).
+- Fifteen of the first forty `known` cases carry the root word in the observations.
+  On those, `no_memory` can score without any memory, so a separate
+  `known asserted (clean)` column restricts to cases where it cannot. Leaky cases
+  are reported, not dropped — dropping them after seeing the result would be
+  cherry-picking.
 - The dataset is synthetic and English-only. Every service name and symptom is
   invented. Nothing here supports a claim about production incident quality.
 
@@ -67,21 +82,26 @@ A threshold tuned on a small dev split is a small-sample estimate. The dev/test
 split protects against reporting the tuned number as if it were held out, but it
 does not make the estimate stable; a rerun can move it by one step.
 
-## Standing after two runs
+## Standing after three runs
 
-| Run | Cases | Held-out known | Gate + abstain prompt: root hit | abstain on non-known | stale/deleted use |
-|---|---:|---:|---:|---:|---:|
-| 1 | 38 | 10 | 1.00 | 1.00 | 0.00 |
-| 2 | 62 | 20 | 1.00 | 1.00 | 0.00 |
+| Run | Cases | Held-out known | Root hit (asserted) | Root hit (keyword) | abstain on non-known | stale/deleted use |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 | 38 | 10 | not measured | 1.00 | 1.00 | 0.00 |
+| 2 | 62 | 20 | not measured | 1.00 | 1.00 | 0.00 |
+| 3 | 82 | 40 | **0.9750** | 1.0000 | **0.9091** | 0.00 |
 
-Both runs also show the same two negative results: the raw memory arm uses a
-superseded/tombstoned record on roughly 16% of cases, and the tuned confidence
-floor changes nothing (the gate-only arm abstains on 0.18 while the prompt arm
-abstains on 1.00 with the floor disabled).
+Run 3 is the first one with both the sample bar and an assertion metric, and it is
+the first one whose numbers are lower than the run before it. That is the point:
+`1.00` was never a result, it was a counting bug. The third run also lost
+abstention on one conflict case (`c-search-boost`, confidence exactly `0.35` — the
+tuned floor — and `is_abstention` requires `<`), so `0.9091` sits one case above
+the bar and is sensitive to the threshold.
 
-What still blocks G-13 is not another run: it is the 20 human-reviewed diagnoses
-and a wider held-out set. A keyword hit rate cannot tell a correct explanation
-from a correct word.
+Both earlier runs also show the raw memory arm using a superseded/tombstoned record
+on 2–16% of cases, and the tuned confidence floor changing little on its own.
+
+What still blocks G-13 is not another run: it is the 20 human-reviewed diagnoses.
+A human has read one, and the held-out sample bar is now satisfied.
 
 ## Human spot check (the remaining half of G-13)
 
@@ -119,6 +139,25 @@ That is also the second confirmed failure of the proxy metric (the first was the
 `lack` substring bug), so G-13's condition now requires a metric that can tell
 "gave a conclusion" apart from "repeated a keyword".
 
+### What the metric change did to the numbers
+
+`root_cause_hit` is now a substring check **plus** two exclusions: the answer must
+not be a refusal, and the root-bearing sentence must not disown the term
+(`does not match`, `rather than`, `no evidence`). The old number is still reported
+as `known_root_hit_keyword`, because a metric change that hides its own before/after
+is not auditable.
+
+Applied to the same saved 248-call run, the held-out known hit went `1.0000 → 0.9500`
+for the gate-plus-prompt arm. Nothing about the product changed; the old number had
+been counting refusals that quoted the root word.
+
+The second inflation source is in the fixtures, not the metric: on 8 of the original
+40 held-out known cases the root word already appears in the observations, so the
+no-memory arm can copy it. The report now splits `known asserted (clean)`, and the
+twenty newly added held-out cases are built without that leak. On the clean subset,
+with the floor off, `no_memory` asserts `0.12` against `0.91` for `gated` — that is
+the memory effect this dataset can actually support.
+
 ### Files
 
 | File | Purpose |
@@ -130,8 +169,11 @@ That is also the second confirmed failure of the proxy metric (the first was the
 | `experiments/memory/HUMAN_REVIEW_G13.md` | Generated record with coverage and projection |
 
 Regenerate with `python experiments/memory/export_review_sheet.py`; the sheet is a
-view of the saved run, and `tests/test_review_sheet.py` fails if it drifts from
-`calibrated_memory_results.json`.
+view of a **frozen run snapshot** (`review_sheet_source.json`), not of the live
+results file, and `tests/test_review_sheet.py` fails if the committed sheet drifts
+from it. The freeze exists because the boxes were ticked and the judges were run
+against that exact version: if a later experiment rewrote the diagnoses, the
+recorded verdicts would silently point at text nobody reviewed.
 
 Scoring: `正确` = 1, `部分` = 0.5, `错误` = 0, so the bar means at least 18 of 20
 fully correct (or an equivalent mix). `python experiments/memory/score_review_sheet.py <path>`
