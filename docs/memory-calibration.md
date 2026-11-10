@@ -85,12 +85,49 @@ from a correct word.
 
 ## Human spot check (the remaining half of G-13)
 
-Two generated files carry the review:
+The owner reviewed 1 of 20 held-out diagnoses — the case both judges flagged —
+and scored it **`partial` (0.5)**:
+
+> The model recognised the `truncate-before-commit` mechanism from the approved
+> memory, but only wrote "evidence is insufficient"; it never offered the memory as
+> the leading hypothesis, and never pointed out that the memory describes an *empty*
+> partition while the incident reports *partial* tables.
+
+Recorded in `human_review.json` (the authoritative record) and rendered into
+`HUMAN_REVIEW_G13.md`. Two numbers appear there and must not be confused:
+
+| Number | Value | What it is |
+|---|---:|---|
+| Reviewed-subset mean | `0.5000` | Measured, 1 case |
+| Projected whole-set mean | `0.9750` | **Projection** — 19 cases inherit judge verdicts |
+
+`apply_human_review.py` enforces three rules that the tests pin:
+
+1. a judge verdict is never promoted into a human verdict;
+2. coverage is reported as `n/20`, never rounded up;
+3. any projection appears next to the measured number and is labelled as such.
+
+### Consequence: one earlier claim is withdrawn
+
+"Approved memory lifts root-cause hit from 0.55 to 1.00" is **withdrawn**. The
+supportable statement is narrower:
+
+> Memory helps when the incident matches the memory. When it does not, the model
+> abstains — and the current keyword metric mislabels that abstention as a hit.
+
+That is also the second confirmed failure of the proxy metric (the first was the
+`lack` substring bug), so G-13's condition now requires a metric that can tell
+"gave a conclusion" apart from "repeated a keyword".
+
+### Files
 
 | File | Purpose |
 |---|---|
-| `experiments/memory/REVIEW_SHEET_G13.md` | Blind review sheet: the exact inputs the model saw, its diagnosis, confidence and citations, with `[ ]` checkboxes. 20 required diagnoses plus 11 abstention cases. |
-| `experiments/memory/REVIEW_ANSWER_KEY_G13.md` | Expected cause per case, the approved memory text used as the grading standard, and the keyword verdict. Open only after filling the sheet. |
+| `experiments/memory/REVIEW_SHEET_G13.md` | Blind review sheet: the exact inputs the model saw, with `[ ]` checkboxes |
+| `experiments/memory/REVIEW_SHEET_G13_ZH.md` | Chinese reading copy, English original inline |
+| `experiments/memory/REVIEW_ANSWER_KEY_G13.md` | Expected cause, approved memory text, keyword verdict |
+| `experiments/memory/human_review.json` | **Authoritative human verdicts** |
+| `experiments/memory/HUMAN_REVIEW_G13.md` | Generated record with coverage and projection |
 
 Regenerate with `python experiments/memory/export_review_sheet.py`; the sheet is a
 view of the saved run, and `tests/test_review_sheet.py` fails if it drifts from

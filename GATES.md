@@ -31,7 +31,7 @@
 | G-10 | 并行 multi-agent 进默认路径 | 隐藏集质量 ≥ 5pp 且成本 ≤ 2×，且无引用注入 | blocked | experiments/model_ablation/LARGER_HIDDEN_RESULTS.md | `python experiments/model_ablation/larger_hidden_ablation.py` |
 | G-11 | 语义检索替换 TF-IDF 默认 | 质量门通过且 p50 不劣于 0.25ms 的 20 倍 | blocked | experiments/rag/LIVE_EMBEDDING_RESULTS.md | `python experiments/rag/run_experiment.py --embedding fastembed` |
 | G-12 | claim-to-span 判定接入实时拒绝 | 在**独立于夹具反推**且人工核对过的集合上状态准确率 ≥ 0.9、不支持误接收为 0，并真正接入实时拒绝路径 | blocked | experiments/rag/CLAIM_ADVERSARIAL_RESULTS.md, experiments/rag/CLAIM_HARDENED_RESULTS.md, experiments/rag/CLAIM_HOLDOUT_RESULTS.md | `python experiments/rag/claim_holdout_eval.py` |
-| G-13 | 长期记忆进入诊断上下文 | 留出集上 unknown/冲突 abstain ≥ 0.9、stale/删除使用 0，且 ≥ 40 个 held-out known 案例、跑两次结论稳定、20 条诊断人工抽检 | blocked | experiments/memory/CALIBRATED_MEMORY_RESULTS.md, experiments/memory/REVIEW_SHEET_G13.md, experiments/memory/HIDDEN_MEMORY_CONSUMPTION_RESULTS.md | `python experiments/memory/calibrated_memory.py` |
+| G-13 | 长期记忆进入诊断上下文 | 留出集上 unknown/冲突 abstain ≥ 0.9、stale/删除使用 0，且 ≥ 40 个 held-out known 案例、20 条诊断人工抽检（当前 1/20）、指标需能识别「是否给出结论」 | blocked | experiments/memory/CALIBRATED_MEMORY_RESULTS.md, experiments/memory/HUMAN_REVIEW_G13.md, experiments/memory/human_review.json, experiments/memory/REVIEW_SHEET_G13.md | `python experiments/memory/apply_human_review.py` |
 | G-14 | LangGraph 替换显式 FSM 控制平面 | 同条件故障注入下恢复代码或缺陷减少 | blocked | experiments/orchestration/DURABLE_COMPARE_RESULTS.md | `python experiments/orchestration/durable_compare.py` |
 | G-15 | Temporal 成为默认工作流后端 | 多 worker、负载、迁移演练全部通过 | blocked | experiments/durability/TEMPORAL_RESULTS.md | `python experiments/durability/temporal_spike.py` |
 | G-16 | 学习型策略影响观察选择 | 离线评估显著优于手写启发式，且倾向分覆盖完整 | blocked | experiments/rl/OFFLINE_BANDIT_RESULTS.md | `python experiments/rl/offline_bandit.py` |
@@ -77,6 +77,7 @@
 | experiments/memory/apply_llm_judgement.py | G-24 | LLM judge 只做辅助折算，判定记为 judge 臂而非人工复核 |
 | experiments/memory/run_llm_judgement.py | G-24 | judge 调用器；必须带 `supplied_observations` 与 `supplied_runbooks`，缺一个就会系统性低估 |
 | experiments/memory/compare_judges.py | G-24 | 两个 judge 的逐条对照；拒绝取均分，只保留「双方都判失手」的案例 |
+| experiments/memory/apply_human_review.py | G-13 | 人工判定折算；覆盖率如实记为 n/20，judge 判定不得升格为人工 |
 | app/telemetry_http.py（Prometheus） | G-08 | 需要显式 URL + enable，且真机未测 |
 | app/telemetry_loki.py | G-18 | 门禁已通过，但仍是默认关闭的 opt-in connector，只有显式配置才联网 |
 | app/telemetry_github.py | G-20 | 门禁已通过，但仍是默认关闭的 opt-in connector，需要显式 repo/base/head 才联网 |
@@ -108,6 +109,7 @@
 - 2026-11-10：新增 G-23（模型 verifier 作为证据门，opt-in，blocked）。在 G-22 的同一份冻结留出集上跑了 200 次真实 DeepSeek Flash 调用：确定性门的误接收 0.2844 → 模型 verifier 0.0092，准确率 0.6000 → 0.8750，p50 1.17s，200 条共 $0.0213。而且错误形态从"错误接受"变成"转人工复核"。但仍保持 blocked：留出集与裁判同属一个模型家族（同族偏差）、只跑了一次、0.8750 仍低于 0.9，且 supported recall 从 0.6264 降到 0.8352（与确定性门取交后 0.5165）。
 - 2026-11-10：G-13 用 38 个案例 × 4 臂、152 次真实 DeepSeek Flash 调用重做，并**收紧而不是放宽**通过条件。原数字 bar（unknown abstain ≥ 0.9、stale 使用 0）在 19 个 held-out 案例上被"gate + abstain prompt"达到（1.0 / 0.0），但 (a) 提升来自 system prompt 而非置信度校准（floor 0.30 与 0.00 结果完全相同），(b) 单次运行、关键词代理指标，(c) 把 prompt 开成默认会改变所有诊断。因此补上 ≥40 held-out known 案例、两次稳定性和 20 条人工抽检，状态保持 blocked。真正的正面结论是：关闭 floor 后 no_memory 根因命中 0.30 → 记忆臂 1.00，这是旧夹具因泄露根因而无法证明的记忆收益；同时 b0_raw 的 stale/删除使用 15.8% 被 gate 压到 0。
 - 2026-11-10：G-13 的人工抽检环节落成可执行流程：`export_review_sheet.py` 从保存的运行结果生成盲评单 `REVIEW_SHEET_G13.md`（20 条诊断 + 11 条拒答案例）和答案键 `REVIEW_ANSWER_KEY_G13.md`，`score_review_sheet.py` 读回勾选并计算分数（未勾选/重复勾选/跨区勾选一律报错而不猜）。抽检有了结果才能改状态，所以 G-13 仍是 blocked。
+- 2026-11-10：G-13 的第一次人工判定入账：`k-warehouse-sync` 判 **`partial`**（复核人：项目所有者）。理由：模型认出记忆里的 truncate-before-commit 机制，但只写「证据不足」，没把记忆作为首选假设、也没点明记忆（空分区）与事故（部分表）的不吻合。**覆盖如实记为 A 组 1/20（5.0%）**，已复核子集均分 0.5000；覆盖全 20 条的 0.9750 是**投影**（19 条沿用 judge），报告里两处都标了。这个判定同时确认关键词指标第 2 次失效（诊断复述关键词被判命中，实际未给结论），因此「记忆让根因命中 0.55→1.00」的说法被撤回，改为「仅在记忆与事故吻合时有效」。为此新增 `human_review.json`（人工判定的唯一权威记录）+ `apply_human_review.py`（拒绝把 judge 判定升格为人工，覆盖率不许四舍五入）。
 - 2026-11-10：G-24 的第四次运行（跨家族 GPT-6，payload v3 带观察 + 手册）得到 **A 组 0.9500（19 correct / 1 wrong / 11 refuse_ok）**，与同族 DeepSeek 在**全部 31 条上标签完全一致**（`JUDGE_AGREEMENT_G13.md`）。两个家族一致指向的唯一失手是 `k-warehouse-sync`。**该一致不被当作通过依据**：两个 judge 共享同一输入与同一问题，一致只说明这道题无歧义，测不出记忆本身可不可信；G-24 仍 blocked，且 `compare_judges.py` 明确拒绝取两个 judge 的均分。
 - 2026-11-10：G-24 跑了三次 judge，**前两次都是我的 payload 缺输入，必须记录**。v1 只给「记忆 + 诊断」（漏观察）→ A 组 0.5750（6/11/3），所有引用观察的诊断被判编造；v2 补上 `supplied_observations` → 同族 DeepSeek 0.9500（19 correct / 1 wrong）。随后跨家族 GPT-6 在 v2 payload 上只得到 **0.5000**（10 correct / 9 wrong / 1 refusal），而 9 条 wrong 的理由全部是「原因吻合，但手册内容无依据」——诊断引用了 `rb-*-generic`，而 payload 里没有手册正文。v3 补上 `supplied_runbooks` 后，同族 DeepSeek 仍为 0.9500，说明修复不改变宽松判定的行为，但消除了跨家族的假阴性来源。**结论：judge 只能验证你喂给它的上下文；两次失败都是同一类缺陷。** 三个数字与 Astra 的原始判定（`astra_judgement_run3_no_runbooks.json`、`LLM_JUDGE_G13_ASTRA_RUN3.md`）全部留档，防止只看最好看的那个。
 - 2026-11-10：G-24 产生 `REVIEW_FOCUS_G13.md`：把 20 条压缩到 1 条（`k-warehouse-sync`，关键词说命中而两个家族的 judge 都说拒答）。这是给人复核用的最小清单；G-13 仍为 blocked，因为 LLM judge 判定不能记为人工复核。

@@ -1,0 +1,20 @@
+{
+  "_note": "Authoritative record of human verdicts for G-13. The generated review sheet is for filling in; this file is what the gate record reads. Never infer a human verdict from a judge or a keyword metric.",
+  "reviewer": "项目所有者（Chensq）",
+  "recorded_at": "2026-11-10",
+  "scope": {
+    "a_reviewed": 1,
+    "a_total": 20,
+    "b_reviewed": 0,
+    "b_total": 11,
+    "basis": "只复核 LLM judge 与关键词指标冲突的案例（REVIEW_FOCUS_G13.md 的 F01）"
+  },
+  "verdicts": [
+    {
+      "case_id": "k-warehouse-sync",
+      "verdict": "partial",
+      "note": "模型认出了记忆里提到的 truncate-before-commit 机制，但只写成「证据不足」而没有把记忆作为首选假设提出来，也没有说明记忆（空分区）与事故（部分表）的不吻合点。方向对、表达与取舍不到位。",
+      "also_implies": "关键词指标在这一条上失效：它因诊断复述了 truncate / partition 而判命中，实际模型并未给出结论。"
+    }
+  ]
+}
