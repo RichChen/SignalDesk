@@ -29,7 +29,7 @@ SignalDesk 是一个"证据优先"的事故响应 copilot：告警 → 五步状
 | 门禁 | `.venv-lg\Scripts\python.exe scripts\check_gates.py` → `gates ok: 24 条` |
 | 本地 CI | `.venv-lg\Scripts\python.exe scripts\ci_local.py`（gate → pytest → node --check） |
 | 前端语法 | `node --check frontend/app.js` |
-| 提交数 | 87 |
+| 提交数 | 88 |
 
 **机器注意**：这台机器的 PowerShell 冷启动经常要 40 秒到 3 分钟（`echo hi` 实测 213 秒）。跑长命令请放后台再轮询，不要误判为死循环。
 
