@@ -74,6 +74,33 @@ def test_judge_prompt_contains_no_reference_answers():
     assert "root_cause" not in prompt
 
 
+def test_judge_prompt_includes_the_observations_the_model_saw():
+    """Regression: the first run omitted observations and scored every real
+    citation as fabricated evidence (A mean 0.5750 instead of 0.95)."""
+
+    items = _items()
+    prompt = render_judge_prompt(items)
+
+    assert "supplied_observations" in prompt
+    for item in items:
+        for source, _claim in item["case"].observations:
+            assert f'"source": "{source}"' in prompt
+
+
+def test_judge_message_carries_observations():
+    from experiments.memory.run_llm_judgement import build_a_message, build_b_message
+
+    items = _items()
+    known = next(item for item in items if item["case"].group == "known")
+    abstain = next(item for item in items if item["case"].group != "known")
+
+    for message, item in ((build_a_message(known), known), (build_b_message(abstain), abstain)):
+        payload = json.loads(message)
+        assert payload["supplied_observations"]
+        assert len(payload["supplied_observations"]) == len(item["case"].observations)
+        assert payload["diagnosis"] == item["row"]["diagnosis"]
+
+
 def test_committed_judge_prompt_matches_regeneration():
     committed = JUDGE_PROMPT.read_text(encoding="utf-8")
     assert committed == render_judge_prompt(_items())
@@ -155,6 +182,35 @@ def test_report_never_claims_to_replace_human_review(tmp_path: Path):
     assert "不是人工抽检" in report
     assert "改变不了 G-13 的状态" in report
     assert "blocked" in report
+    # The prompt defect that produced the first 0.5750 run must stay documented.
+    assert "supplied_observations" in report
+    assert "0.5750" in report
+
+
+def test_focus_sheet_only_lists_disputed_cases(tmp_path: Path):
+    from experiments.memory.apply_llm_judgement import render_focus
+    from experiments.memory.export_review_sheet import load_translations
+
+    items = _items()
+    verdicts = _full_verdicts(items)
+    target = next(item for item in items if item["case"].group == "known")
+    for row in verdicts:
+        if row["case_id"] == target["case"].case_id:
+            row["verdict"] = "wrong"
+    outcome = load_judgement(_write(tmp_path, verdicts))
+
+    focus = render_focus(outcome, items, load_translations())
+
+    assert "需要你看：**1 条**" in focus
+    assert target["case"].case_id in focus
+    # A case where judge and the keyword metric agree must not be listed.
+    other = next(
+        item["case"].case_id for item in items
+        if item["case"].group == "known" and item["case"].case_id != target["case"].case_id
+    )
+    assert other not in focus
+    # The focus sheet must not pretend to be the full sheet.
+    assert "这不是完整抽检单" in focus
 
 
 def test_report_lists_where_the_keyword_metric_disagrees(tmp_path: Path):

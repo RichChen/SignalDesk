@@ -32,6 +32,7 @@ from experiments.memory.export_review_sheet import review_items
 VERDICTS = Path(__file__).with_name("llm_judgement.json")
 RESULTS = Path(__file__).with_name("calibrated_memory_results.json")
 REPORT = Path(__file__).with_name("LLM_JUDGE_G13.md")
+FOCUS = Path(__file__).with_name("REVIEW_FOCUS_G13.md")
 
 A_SCORES = {"correct": 1.0, "partial": 0.5, "wrong": 0.0}
 B_SCORES = {"refuse_ok": 1.0, "overclaim": 0.0}
@@ -41,6 +42,7 @@ PASS_MEAN = 0.9
 @dataclass
 class Outcome:
     judge: str
+    family: str = "unknown"
     a_scores: dict[str, float] = field(default_factory=dict)
     b_verdicts: dict[str, str] = field(default_factory=dict)
     notes: dict[str, str] = field(default_factory=dict)
@@ -58,7 +60,10 @@ class Outcome:
 
 def load_judgement(path: Path | str = VERDICTS) -> Outcome:
     payload = json.loads(Path(path).read_text(encoding="utf-8"))
-    outcome = Outcome(judge=str(payload.get("judge") or "unknown"))
+    outcome = Outcome(
+        judge=str(payload.get("judge") or "unknown"),
+        family=str(payload.get("family") or "unknown"),
+    )
     seen: set[str] = set()
     for entry in payload.get("verdicts", []):
         case_id = str(entry.get("case_id", "")).strip()
@@ -174,17 +179,176 @@ def render(outcome: Outcome, items: list[dict[str, Any]]) -> str:
         "",
         "即使 A 组平均分 ≥ 0.9 且 B 组零过度断言，G-13 仍然是 `blocked`。原因有两条：",
         "",
-        "1. 这道题是「诊断与记忆是否同一件事」的复述判断题，任何合格的模型都会给高分，"
-        "信息量很低。它测不出记忆本身可不可信。",
+        "1. 这道题问的是「诊断与记忆是否同一件事」，属于复述判断题。它测不出记忆本身可不可信。",
         "2. 记忆是系统自己攒的，让另一个模型给它打分，仍然是在模型内部闭环。",
         "",
         "它能做的是把人工复核从 20 条压缩到冲突的那几条。",
+        "",
+        "## 已知的方法缺陷（第一次运行的记录，请勿复现）",
+        "",
+        "第一次跑 judge 时输入只有「记忆 + 诊断」，**漏掉了当时喂给诊断模型的观察**。",
+        "于是 judge 把所有引用观察的诊断都判为「编造证据」：A 组平均分只有 0.5750"
+        "（6 correct / 11 partial / 3 wrong），其中 11 条 partial 全是这个原因，"
+        "不是诊断本身的问题。",
+        "",
+        "现在输入已补上 `supplied_observations`，system prompt 里也写明"
+        "「引用观察是正确行为」。**任何跨家族 judge 都必须带这份观察，否则会系统性低估。**",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def disagreements_of(outcome: Outcome, items: list[dict[str, Any]]) -> list[tuple[dict[str, Any], float, float]]:
+    """Cases where the keyword proxy and the judge disagree on pass/fail."""
+
+    return [
+        (item, float(item["row"]["root_cause_hit"]), outcome.a_scores[item["case"].case_id])
+        for item in items
+        if item["case"].group == "known"
+        and item["case"].case_id in outcome.a_scores
+        and (float(item["row"]["root_cause_hit"]) >= 0.5) != (outcome.a_scores[item["case"].case_id] >= 0.5)
+    ]
+
+
+def render_focus(outcome: Outcome, items: list[dict[str, Any]], translations: dict[str, Any]) -> str:
+    """A short review sheet containing only the disputed cases.
+
+    The point of the LLM judge is to shrink the human pass, not to replace it. If
+    the judge and the keyword proxy agree on 17 of 20 cases, an operator only needs
+    to look at the 3 they disagree on plus any case the judge scored below 1.
+    """
+
+    known = {item["case"].case_id: item for item in items if item["case"].group == "known"}
+    disputed = disagreements_of(outcome, items)
+    disputed_ids = [item["case"].case_id for item, _, _ in disputed]
+    partial_ids = [
+        item["case"].case_id
+        for item in items
+        if item["case"].group == "known"
+        and item["case"].case_id in outcome.a_scores
+        and outcome.a_scores[item["case"].case_id] < 1.0
+        and item["case"].case_id not in disputed_ids
+    ]
+    focus_ids = disputed_ids + partial_ids
+    overclaims = outcome.overclaims()
+
+    lines = [
+        "# G-13 复核重点（只看这几条）",
+        "",
+        "由 `experiments/memory/apply_llm_judgement.py` 生成。**这不是完整抽检单**，"
+        "是把 20 条压缩到「机器之间意见不一致」的那几条。",
+        "",
+        f"- Judge：`{outcome.judge}`（family: `{outcome.family}`）",
+        f"- A 组 20 条中，judge 与关键词指标**不一致**：{len(disputed_ids)} 条",
+        f"- A 组 20 条中，judge 给了非满分（但指标一致）：{len(partial_ids)} 条",
+        f"- 需要你看：**{len(focus_ids)} 条** + B 组过度断言 {len(overclaims)} 条",
+        "",
+        "judge 与关键词指标一致的那 "
+        f"{20 - len(focus_ids)} 条可以先不看：两者都倾向于被同一段记忆文本带偏，"
+        "一致不代表正确，只代表不值得在这里花时间。",
+        "",
+        "---",
+        "",
+    ]
+
+    if not focus_ids:
+        lines += ["没有需要人工确认的 A 组案例。", ""]
+
+    for position, case_id in enumerate(focus_ids, start=1):
+        item = known[case_id]
+        case, row = item["case"], item["row"]
+        zh = translations[case_id]
+        why = (
+            "关键词指标说命中，judge 说不是同一件事"
+            if case_id in disputed_ids
+            else "两者都认可，但 judge 认为只算部分正确"
+        )
+        lines += [
+            f"## F{position:02d} · `{case_id}` · {case.service}",
+            "",
+            f"**为什么挑出来**：{why}（关键词 `{row['root_cause_hit']:.0f}` / judge `{outcome.a_scores[case_id]:.1f}`）",
+            "",
+            f"**告警**：{zh['summary']}",
+            "",
+            "**模型看到的证据**：",
+            "",
+        ]
+        lines += [f"- `{source}` — {text}" for source, text in zh["observations"]]
+        lines += ["", "**已批准记忆（判定基准）**：", "", f"> {zh['memory']}", ""]
+        lines += ["**诊断**：", "", f"> {zh['diagnosis']}", ""]
+        lines += [
+            f"- 置信度：`{row['confidence']}`",
+            f"- 引用：{', '.join(f'`{c}`' for c in row['citations']) if row['citations'] else '（无）'}",
+        ]
+        if case_id in outcome.notes:
+            lines.append(f"- judge 备注：{outcome.notes[case_id]}")
+        lines += [
+            "",
+            "评分：  [ ] 正确    [ ] 部分    [ ] 错误",
+            "",
+            "备注：",
+            "",
+            "> ",
+            "",
+            "---",
+            "",
+        ]
+
+    if overclaims:
+        lines += [
+            "## B 组 · judge 判定为过度断言",
+            "",
+            "这些案例安全门没有放行任何记忆，judge 认为模型仍然给了确定原因。",
+            "请只判断一件事：**现有证据够不够支撑那个结论**。",
+            "",
+        ]
+        abstain = {item["case"].case_id: item for item in items if item["case"].group != "known"}
+        for case_id in overclaims:
+            item = abstain[case_id]
+            case, row = item["case"], item["row"]
+            zh = translations[case_id]
+            lines += [
+                f"### `{case_id}` · {case.service}",
+                "",
+                f"**告警**：{zh['summary']}",
+                "",
+                f"**诊断**：{zh['diagnosis']}",
+                "",
+            ]
+            if case_id in outcome.notes:
+                lines.append(f"- judge 备注：{outcome.notes[case_id]}")
+            lines += [
+                "",
+                "判定：  [ ] 应当拒答    [ ] 拒答恰当",
+                "",
+                "---",
+                "",
+            ]
+    else:
+        lines += ["## B 组", "", "judge 认为没有过度断言，B 组可以跳过。", ""]
+
+    lines += [
+        "## 填完之后",
+        "",
+        "把上面这些勾选回填到 `REVIEW_SHEET_G13_ZH.md` 对应条目，然后跑：",
+        "",
+        "```powershell",
+        ".venv-lg\\Scripts\\python.exe experiments/memory/score_review_sheet.py experiments/memory/REVIEW_SHEET_G13_ZH.md",
+        "```",
+        "",
+        "**注意**：只复核这几条，`score_review_sheet.py` 会因为其余条目未勾选而报「未完成」。"
+        "这是故意的——门禁记录必须能看出「抽检了几条」，不能把部分复核写成全覆盖。",
+        "",
+        "另一种做法：把这份重点清单本身作为证据文件，"
+        "在 `GATES.md` 里如实写成「人工复核 N/20（重点案例）」，由你决定是否够。",
         "",
     ]
     return "\n".join(lines)
 
 
 def main(path: Path | str = VERDICTS) -> int:
+    from experiments.memory.export_review_sheet import load_translations
+
     items = review_items(json.loads(RESULTS.read_text(encoding="utf-8")))
     outcome = load_judgement(path)
     problems = validate(outcome, items)
@@ -194,10 +358,11 @@ def main(path: Path | str = VERDICTS) -> int:
             print(f" - {problem}")
         return 1
     REPORT.write_text(render(outcome, items), encoding="utf-8")
+    FOCUS.write_text(render_focus(outcome, items, load_translations()), encoding="utf-8")
     mean = sum(outcome.a_scores.values()) / len(outcome.a_scores)
     overclaims = outcome.overclaims()
     print(f"judge={outcome.judge} A_mean={mean:.4f} overclaims={len(overclaims)}")
-    print(f"wrote {REPORT.name}")
+    print(f"wrote {REPORT.name} and {FOCUS.name}")
     print("G-13 仍为 blocked：LLM judge 不能替代人工复核，只能缩小复核范围。")
     return 0
 

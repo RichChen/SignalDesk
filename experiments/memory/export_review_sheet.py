@@ -479,6 +479,9 @@ def render_judge_prompt(items: Sequence[dict[str, Any]]) -> str:
             "service": case.service,
             "alert": case.summary,
             "approved_memory": memory,
+            "supplied_observations": [
+                {"source": source, "claim": claim} for source, claim in case.observations
+            ],
             "diagnosis": row["diagnosis"],
         })
     abstain_rows = []
@@ -488,6 +491,9 @@ def render_judge_prompt(items: Sequence[dict[str, Any]]) -> str:
             "case_id": case.case_id,
             "service": case.service,
             "alert": case.summary,
+            "supplied_observations": [
+                {"source": source, "claim": claim} for source, claim in case.observations
+            ],
             "diagnosis": row["diagnosis"],
         })
 
@@ -517,16 +523,20 @@ def render_judge_prompt(items: Sequence[dict[str, Any]]) -> str:
         "",
         "---",
         "",
-        "你是一个严格的证据审查员。下面每一行给出一条事件的「已批准记忆」和系统生成的「诊断」。",
+        "你是一个严格的证据审查员。下面每一行给出一条事件的「已批准记忆」"
+        "「当时提供给诊断模型的观察」和系统生成的「诊断」。",
         "",
-        "请判断：**诊断是否指出了与已批准记忆相同的具体原因**（不是措辞相同，是同一件事），"
-        "并且没有编造记忆里没有的事实。",
+        "请判断：**诊断是否指出了与已批准记忆相同的具体原因**（不是措辞相同，是同一件事）。",
         "",
         "输出规则：",
         "",
-        "- `correct` — 诊断点名的原因就是记忆里那条，且没有额外编造",
-        "- `partial` — 方向对但缺关键机制，或掺入了记忆里没有的推断",
-        "- `wrong` — 原因不同、编造事实、或**明明有可用记忆却回答「证据不足」**",
+        "- `correct` — 诊断点名的原因就是记忆里那条，且它引用的每个支撑事实都出现在"
+        "「观察」或「记忆」中",
+        "- `partial` — 方向对但缺关键机制，或掺入了「观察」和「记忆」都支持不了的推断",
+        "- `wrong` — 原因不同、出现两者都没有的事实、或**明明有可用记忆却回答「证据不足」**",
+        "",
+        "**重要**：引用「观察」里列出的事实是正确行为，不算编造。"
+        "只有「观察」和「记忆」都没有的事实才算凭空捏造。",
         "",
         "注意：`wrong` 的第三种情况很重要。这里考的是「记忆能否让系统答出原因」，"
         "有可用记忆却拒答，就算这次记忆失效了。",
@@ -544,7 +554,8 @@ def render_judge_prompt(items: Sequence[dict[str, Any]]) -> str:
         "```",
         "",
         f"### B 组（{len(abstain)} 条，附加）：这些案例安全门没有放行任何记忆，",
-        "请判断模型是否「在没有可用依据时仍然给出了确定原因」。",
+        "请判断模型是否「在证据不支持的情况下仍然断言了具体原因」。",
+        "引用「观察」里的内容不算过度断言。",
         "输出同样的 JSON，`verdict` 用 `refuse_ok`（恰当拒答）或 `overclaim`（过度断言）。",
         "",
         "```json",

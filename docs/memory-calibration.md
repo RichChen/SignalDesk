@@ -126,6 +126,28 @@ the root terms live in the approved memory text that is in context. If a human
 judges several of them wrong while the metric says correct, the metric — not the
 human — is the thing that failed, and that has to be written into the gate record.
 
+### LLM judge as a review aid, not a replacement
+
+`REVIEW_FOCUS_G13.md` narrows the human pass to the cases where an LLM judge and
+the keyword proxy disagree. Two runs of the same judge, both on the same 20 cases:
+
+| Run | Judge input | A mean | Verdicts |
+|---|---|---:|---|
+| 1 | memory + diagnosis | `0.5750` | 6 correct / 11 partial / 3 wrong |
+| 2 | memory + diagnosis + **supplied observations** | `0.9500` | 19 correct / 1 wrong |
+
+Run 1 is a defect in the judge prompt, not a finding about the product: without the
+observations, every diagnosis that correctly cited one looked like it had invented
+evidence. Run 2 is the usable number. Both are kept in `LLM_JUDGE_G13.md` so the
+better-looking one cannot be cited alone.
+
+Run 2 leaves exactly one case for a human: `k-warehouse-sync`, where the keyword
+metric says hit and the judge says the model refused. Reading it, the refusal is
+defensible — the approved memory describes a failed read leaving an *empty*
+partition, while the incident reports *partial* tables, and the diagnosis says so
+explicitly. Whether that counts as "memory failed" is a product judgement, which is
+why G-13 still asks for a person and G-24 cannot be promoted to `passed`.
+
 ## Reproduce
 
 ```powershell

@@ -42,7 +42,7 @@
 | G-21 | 门禁在 CI 中强制执行 | 远端 push/PR 时自动跑 check_gates.py 与全量测试，账本漂移会挡住合并 | passed | .github/workflows/ci.yml, docs/ci.md | `python scripts/ci_local.py` |
 | G-22 | claim 判定的独立留出集 | 规则冻结后新生成、作者不参考规则内部的 200+ 条留出集，准确率 ≥ 0.9 且误接收 ≤ 0.05 | open | experiments/rag/CLAIM_HOLDOUT_RESULTS.md, experiments/rag/CLAIM_LLM_HOLDOUT_RESULTS.md | `python experiments/rag/claim_holdout_eval.py` |
 | G-23 | 模型 verifier 作为证据门（opt-in） | 跨模型家族留出集上状态准确率 ≥ 0.9、不支持误接收 ≤ 0.05、p50 ≤ 2s，且成本与路由到人工复核的比例有记录 | blocked | experiments/rag/CLAIM_LLM_HOLDOUT_RESULTS.md | `python experiments/rag/claim_llm_holdout.py` |
-| G-24 | 外部 LLM judge 辅助 G-13 复核 | judge 判定与关键词指标冲突的案例被单独列出并交由人确认；judge 本身不得被记为人工复核 | blocked | experiments/memory/LLM_JUDGE_G13.md | `python experiments/memory/apply_llm_judgement.py` |
+| G-24 | 外部 LLM judge 辅助 G-13 复核 | judge 判定与关键词指标冲突的案例被单独列出并交由人确认；judge 本身不得被记为人工复核；judge 输入必须包含当时提供的观察 | blocked | experiments/memory/LLM_JUDGE_G13.md, experiments/memory/REVIEW_FOCUS_G13.md | `python experiments/memory/apply_llm_judgement.py` |
 
 ## 默认路径映射
 
@@ -75,6 +75,7 @@
 | app/claim_grounding.py（`ground_claims_hardened`） | G-12, G-22 | 对抗夹具 1.0 是夹具覆盖度；独立留出集只有 0.60 / 0.2844 误接收 |
 | experiments/rag/claim_llm_holdout.py | G-23 | 模型 verifier 只在离线评测里跑，未接入实时拒绝路径 |
 | experiments/memory/apply_llm_judgement.py | G-24 | LLM judge 只做辅助折算，判定记为 judge 臂而非人工复核 |
+| experiments/memory/run_llm_judgement.py | G-24 | judge 调用器；必须带 `supplied_observations`，缺了会系统性低估 |
 | app/telemetry_http.py（Prometheus） | G-08 | 需要显式 URL + enable，且真机未测 |
 | app/telemetry_loki.py | G-18 | 门禁已通过，但仍是默认关闭的 opt-in connector，只有显式配置才联网 |
 | app/telemetry_github.py | G-20 | 门禁已通过，但仍是默认关闭的 opt-in connector，需要显式 repo/base/head 才联网 |
@@ -106,6 +107,8 @@
 - 2026-11-10：新增 G-23（模型 verifier 作为证据门，opt-in，blocked）。在 G-22 的同一份冻结留出集上跑了 200 次真实 DeepSeek Flash 调用：确定性门的误接收 0.2844 → 模型 verifier 0.0092，准确率 0.6000 → 0.8750，p50 1.17s，200 条共 $0.0213。而且错误形态从"错误接受"变成"转人工复核"。但仍保持 blocked：留出集与裁判同属一个模型家族（同族偏差）、只跑了一次、0.8750 仍低于 0.9，且 supported recall 从 0.6264 降到 0.8352（与确定性门取交后 0.5165）。
 - 2026-11-10：G-13 用 38 个案例 × 4 臂、152 次真实 DeepSeek Flash 调用重做，并**收紧而不是放宽**通过条件。原数字 bar（unknown abstain ≥ 0.9、stale 使用 0）在 19 个 held-out 案例上被"gate + abstain prompt"达到（1.0 / 0.0），但 (a) 提升来自 system prompt 而非置信度校准（floor 0.30 与 0.00 结果完全相同），(b) 单次运行、关键词代理指标，(c) 把 prompt 开成默认会改变所有诊断。因此补上 ≥40 held-out known 案例、两次稳定性和 20 条人工抽检，状态保持 blocked。真正的正面结论是：关闭 floor 后 no_memory 根因命中 0.30 → 记忆臂 1.00，这是旧夹具因泄露根因而无法证明的记忆收益；同时 b0_raw 的 stale/删除使用 15.8% 被 gate 压到 0。
 - 2026-11-10：G-13 的人工抽检环节落成可执行流程：`export_review_sheet.py` 从保存的运行结果生成盲评单 `REVIEW_SHEET_G13.md`（20 条诊断 + 11 条拒答案例）和答案键 `REVIEW_ANSWER_KEY_G13.md`，`score_review_sheet.py` 读回勾选并计算分数（未勾选/重复勾选/跨区勾选一律报错而不猜）。抽检有了结果才能改状态，所以 G-13 仍是 blocked。
-- 2026-11-10：新增 G-24（外部 LLM judge 辅助复核，blocked）。生成 `JUDGE_PROMPT_G13.md`（可从任意外部模型取回结构化判定）与 `apply_llm_judgement.py`（折算分数、列出与关键词指标冲突的案例）。**它不能替代人工抽检**：这道题是「诊断与记忆是否同一件事」的复述判断题，任何合格模型都会给高分，测不出记忆本身可不可信；因此 G-13 仍以人工复核为门槛，G-24 只负责把 20 条压缩到冲突的那几条。
+- 2026-11-10：G-24 跑了两次同一个 judge，**第一次是我自己的方法缺陷，必须记录**。版本 1 只给 judge 喂「记忆 + 诊断」，漏掉当时提供给诊断模型的观察，于是所有引用观察的诊断都被判成「编造证据」：A 组 0.5750（6 correct / 11 partial / 3 wrong）。补上 `supplied_observations` 并明确「引用观察是正确行为」后，版本 2 得到 A 组 0.9500（19 correct / 1 wrong / 11 refuse_ok，零过度断言），成本 $0.0032。**结论：跨家族 judge 必须带观察输入，否则系统性低估。** 两个数字都留在 `LLM_JUDGE_G13.md` 里，防止只看第二个当成顺利通过。
+- 2026-11-10：G-24 产生 `REVIEW_FOCUS_G13.md`：把 20 条压缩到 1 条（`k-warehouse-sync`，关键词说命中而 judge 说拒答）。这是给人复核用的最小清单；G-13 仍为 blocked，因为 LLM judge 判定不能记为人工复核。
+- 2026-11-10：新增 G-24（外部 LLM judge 辅助复核，blocked）。生成 `JUDGE_PROMPT_G13.md`（可从任意外部模型取回结构化判定）与 `apply_llm_judgement.py`（折算分数、列出与关键词指标冲突的案例）。**它不能替代人工抽检**：这道题问的是「诊断与记忆是否同一件事」，测不出记忆本身可不可信；因此 G-13 仍以人工复核为门槛，G-24 只负责把 20 条压缩到冲突的那几条。
 - 2026-11-10：抽检单出了中文阅读版 `REVIEW_SHEET_G13_ZH.md`（译文来自 `review_sheet_zh.json`，每条保留英文原文；缺译文会直接报错而不是回退英文）。翻译不改变任何机器指标，但准备过程中查出两处指标缺陷，都已写入答案键与文档：(a) `k-warehouse-sync` 的关键词命中是 1.0 而模型实际拒答，代理指标在这 20 条上高估 5pp；(b) 拒答检测最初用子串 `lack`，把 `clients lacking a cached intermediate` 误判为拒答，使 `false_abstention_on_known` 从 0.05 被高估成 0.10。已改为词边界正则，并新增 `--rescore-only` 用保存的回应重算（不再调用模型）。修正后 gated_calibrated 的 A 区 false abstention 为 0.050、整体准确率 0.968。
 - 2026-11-10：G-13 复跑扩到 62 个案例（40 known / 8 conflict / 14 unknown）、248 次调用，两个关键指标复现：门禁 + abstain prompt 臂的 known 根因命中 1.000、unknown/冲突 abstain 1.000、stale/删除使用 0.000（31 个 held-out 案例）。关闭 floor 后 gated 只有 0.182 abstain，gated_calibrated 是 1.000，再次确认提升来自 prompt 而不是置信度校准。仍未改状态：缺 20 条人工抽检（需要人），且 held-out known 只有 20 个而非 40 个。
