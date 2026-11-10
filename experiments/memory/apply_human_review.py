@@ -46,6 +46,7 @@ class HumanReview:
     verdicts: dict[str, str] = field(default_factory=dict)
     notes: dict[str, str] = field(default_factory=dict)
     problems: list[str] = field(default_factory=list)
+    disputes: list[dict[str, Any]] = field(default_factory=list)
 
 
 def load_human(path: Path | str = HUMAN) -> HumanReview:
@@ -54,6 +55,7 @@ def load_human(path: Path | str = HUMAN) -> HumanReview:
         reviewer=str(payload.get("reviewer") or "unknown"),
         recorded_at=str(payload.get("recorded_at") or "unknown"),
         scope=payload.get("scope") or {},
+        disputes=list(payload.get("disputes") or []),
     )
     for entry in payload.get("verdicts", []):
         case_id = str(entry.get("case_id", "")).strip()
@@ -102,6 +104,44 @@ def evaluate(review: HumanReview, items: list[dict[str, Any]], judge: dict[str, 
     reviewed_scores = [A_SCORES[review.verdicts[case_id]] for case_id in reviewed_a]
     reviewed_mean = round(sum(reviewed_scores) / len(reviewed_scores), 4) if reviewed_scores else None
 
+    # A disputed case carries two human verdicts by the same reviewer. The script
+    # does not pick one: it reports the standing record and the conservative
+    # reading (the lower score) side by side, and refuses to let the gate move
+    # while the dispute is unresolved.
+    conflicts: list[str] = []
+    conservative_scores: list[float] = []
+    optimistic_scores: list[float] = []
+    for case_id, score in zip(reviewed_a, reviewed_scores):
+        dispute = next((item for item in review.disputes if item.get("case_id") == case_id), None)
+        if dispute is None:
+            conservative_scores.append(score)
+            optimistic_scores.append(score)
+            continue
+        alternatives = [str(item.get("verdict", "")).lower() for item in dispute.get("verdicts", [])]
+        usable = [A_SCORES[item] for item in alternatives if item in A_SCORES]
+        others = [item for item in alternatives if item != review.verdicts[case_id]]
+        if not usable:
+            review.problems.append(f"`{case_id}`: 冲突记录里没有可用的判定")
+            conservative_scores.append(score)
+            optimistic_scores.append(score)
+            continue
+        conservative = min(usable)
+        conservative_scores.append(conservative)
+        optimistic_scores.append(max(usable))
+        conflicts.append(
+            f"`{case_id}`：记录的判定是 `{review.verdicts[case_id]}`"
+            f"（{A_SCORES[review.verdicts[case_id]]:.1f}），"
+            f"另有 {', '.join(f'`{name}`' for name in others)}"
+            f"（最低 {conservative:.1f}）。需复核人确认以哪个为准。"
+            + (f" 争议记录：{dispute.get('reason')}" if dispute.get("reason") else "")
+        )
+    conservative_mean = (
+        round(sum(conservative_scores) / len(conservative_scores), 4) if conservative_scores else None
+    )
+    optimistic_mean = (
+        round(sum(optimistic_scores) / len(optimistic_scores), 4) if optimistic_scores else None
+    )
+
     # Projection: keep the judge verdict for cases nobody has reviewed yet. This is
     # explicitly not a human result.
     projected_scores: list[float] = []
@@ -140,6 +180,9 @@ def evaluate(review: HumanReview, items: list[dict[str, Any]], judge: dict[str, 
         "reviewed_a": reviewed_a,
         "reviewed_b": reviewed_b,
         "reviewed_mean": reviewed_mean,
+        "conservative_mean": conservative_mean,
+        "optimistic_mean": optimistic_mean,
+        "conflicts": conflicts,
         "projected_mean": projected_mean,
         "projected_from_judge": projected_from_judge,
         "b_violations": b_violations,
@@ -202,14 +245,24 @@ def render(result: dict[str, Any], items: list[dict[str, Any]]) -> str:
             f"- **已复核子集均分：`{result['reviewed_mean']:.4f}`**"
             f"（{coverage['a_reviewed']} 条，这是唯一实测的数字）",
         ]
-    if result["projected_mean"] is not None:
+    if result["conservative_mean"] is not None and result["conflicts"]:
+        lines += [
+            f"- **保守读数（冲突案例一律取较低分）：`{result['conservative_mean']:.4f}`**"
+            "——冲突未解决时，以这个数字判断是否过线",
+        ]
+        if result.get("optimistic_mean") is not None:
+            lines += [
+                f"- 宽松读数（冲突案例取较高分）：`{result['optimistic_mean']:.4f}`"
+                "——仅供对照，不作为结论",
+            ]
+    if result["projected_mean"] is not None and not result["complete"]:
         lines += [
             f"- 覆盖全 20 条时的**投影**均分：`{result['projected_mean']:.4f}`"
             f"——其中 {result['projected_from_judge']} 条沿用了 judge 判定，"
             "**属于投影，不是人工结果**",
-            f"- 门槛：`{PASS_MEAN}`",
         ]
     lines += [
+        f"- 门槛：`{PASS_MEAN}`",
         f"- B 组「应当拒答」条数：{len(result['b_violations'])}"
         + (
             "（已复核部分）" if coverage["b_reviewed"] else "（B 组尚未复核）"
@@ -220,7 +273,7 @@ def render(result: dict[str, Any], items: list[dict[str, Any]]) -> str:
     ]
 
     for case_id in result["reviewed_a"]:
-        if case_id == "k-warehouse-sync":
+        if case_id == "k-warehouse-sync" and result["verdicts"].get(case_id) == "partial":
             lines += [
                 "`k-warehouse-sync` 判 `partial`，含义有三条：",
                 "",
@@ -236,18 +289,25 @@ def render(result: dict[str, Any], items: list[dict[str, Any]]) -> str:
                 "",
             ]
 
+    if result.get("conflicts"):
+        lines += ["## 判定冲突（必须由人解决，脚本不替你选）", ""]
+        lines += [f"- {line}" for line in result["conflicts"]]
+        lines += [
+            "",
+            "同一个人对同一条案例给出过两个不同判定时，两个都留在记录里，"
+            "并同时算两个数字。取哪一个必须由复核人明确说，"
+            "不能由脚本按「后写的赢」或「取更高的」来定。",
+            "",
+        ]
+
     if result["problems"]:
         lines += ["## 记录问题", ""]
         lines += [f"- {problem}" for problem in result["problems"]]
         lines += [""]
 
+    lines += ["## 这一轮之后 G-13 还差什么", ""]
+    lines += [f"- {line}" for line in _remaining_lines(result)]
     lines += [
-        "## 为什么 G-13 仍然是 blocked",
-        "",
-        f"- A 组人工覆盖 {coverage['a_reviewed']}/{coverage['a_total']}，门禁要求 20。",
-        "- held-out known 目前 20 条，门禁要求 ≥ 40。",
-        "- 关键词代理指标已知失效 2 次（`k-warehouse-sync` 的复述命中、"
-        "以及早前 `lack` 子串误判），需要先换成能识别「是否给出结论」的判定。",
         "",
         "## 复现",
         "",
@@ -258,6 +318,38 @@ def render(result: dict[str, Any], items: list[dict[str, Any]]) -> str:
         "",
     ]
     return "\n".join(lines)
+
+
+def _remaining_lines(result: dict[str, Any]) -> list[str]:
+    """What still blocks G-13, computed from the record rather than remembered."""
+
+    coverage = result["coverage"]
+    lines: list[str] = []
+    if result["conflicts"]:
+        lines.append("**有未解决的判定冲突**（见上一节），冲突期间不能改状态。")
+    if coverage["a_reviewed"] < coverage["a_total"]:
+        lines.append(
+            f"A 组人工覆盖 {coverage['a_reviewed']}/{coverage['a_total']}，门禁要求 20。"
+        )
+    else:
+        lines.append(
+            f"A 组人工覆盖已满（{coverage['a_reviewed']}/{coverage['a_total']}），"
+            f"实测均分 `{result['reviewed_mean']:.4f}`，门槛 `{PASS_MEAN}`。"
+        )
+    if result["b_violations"]:
+        lines.append(
+            f"B 组有 {len(result['b_violations'])} 条被判「应当拒答」，"
+            "门禁要求为 0。"
+        )
+    else:
+        reviewed_b = coverage["b_reviewed"]
+        scope = "已复核部分" if reviewed_b < coverage["b_total"] else "全部"
+        lines.append(f"B 组（{scope}）无「应当拒答」。")
+    lines.append(
+        "机器侧的三项（held-out known ≥ 40、abstain ≥ 0.9、stale/删除使用 0）"
+        "见 `CALIBRATED_MEMORY_RESULTS.md`；本文件只负责人工那部分。"
+    )
+    return lines
 
 
 def main(human_path: Path | str = HUMAN) -> int:
@@ -273,11 +365,24 @@ def main(human_path: Path | str = HUMAN) -> int:
     print(
         f"reviewer={result['reviewer']} "
         f"A={result['coverage']['a_reviewed']}/{result['coverage']['a_total']} "
-        f"reviewed_mean={result['reviewed_mean']} projected_mean={result['projected_mean']} "
+        f"B={result['coverage']['b_reviewed']}/{result['coverage']['b_total']} "
+        f"reviewed_mean={result['reviewed_mean']} "
+        f"conservative={result['conservative_mean']} "
         f"b_violations={len(result['b_violations'])}"
     )
     print(f"wrote {REPORT.name}")
-    print("G-13 仍为 blocked：覆盖不足（部分复核），不能写成全覆盖。")
+    if result["conflicts"]:
+        print(f"有 {len(result['conflicts'])} 处判定冲突未解决，状态不能改：")
+        for line in result["conflicts"]:
+            print(f" - {line}")
+        return 0
+    if not result["complete"]:
+        print("G-13 仍为 blocked：人工覆盖不足。")
+        return 0
+    if result["b_violations"]:
+        print("G-13 仍为 blocked：B 组存在「应当拒答」。")
+        return 0
+    print("人工抽检完成且无冲突；G-13 的人工条件已满足，可据 GATES.md 规则改状态。")
     return 0
 
 

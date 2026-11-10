@@ -817,7 +817,25 @@ def render_compact_sheet_zh(items: Sequence[dict[str, Any]], translations: dict[
     return "\n".join(lines)
 
 
-def export(results: Path | str = SHEET_SOURCE, sheet: Path | str = SHEET, key: Path | str = KEY) -> tuple[Path, Path]:
+def export(
+    results: Path | str = SHEET_SOURCE,
+    sheet: Path | str = SHEET,
+    key: Path | str = KEY,
+    *,
+    aux: bool = True,
+) -> tuple[Path, Path]:
+    """Write the review artefacts.
+
+    ``aux`` controls the three side artefacts (Chinese sheet, compact sheet, judge
+    prompts). They are written to their committed paths, so a caller that only wants
+    ``sheet`` and ``key`` in a temp directory must pass ``aux=False``. This used to be
+    unconditional, and running the test suite quietly regenerated the compact sheet
+    and erased a reviewer's ticks — a read-only looking test destroying the artefact
+    it was checking.
+    """
+
+    if Path(sheet) != SHEET or Path(key) != KEY:
+        aux = False
     payload = json.loads(Path(results).read_text(encoding="utf-8"))
     items = review_items(payload)
     if not items:
@@ -825,9 +843,12 @@ def export(results: Path | str = SHEET_SOURCE, sheet: Path | str = SHEET, key: P
     sheet_path, key_path = Path(sheet), Path(key)
     sheet_path.write_text(render_sheet(items), encoding="utf-8")
     key_path.write_text(render_key(items), encoding="utf-8")
-    ZH_SHEET.write_text(render_sheet_zh(review_items(payload), load_translations()), encoding="utf-8")
+    if not aux:
+        return sheet_path, key_path
+    translations = load_translations()
+    ZH_SHEET.write_text(render_sheet_zh(review_items(payload), translations), encoding="utf-8")
     COMPACT_SHEET.write_text(
-        render_compact_sheet_zh(review_items(payload), load_translations()), encoding="utf-8"
+        render_compact_sheet_zh(review_items(payload), translations), encoding="utf-8"
     )
     JUDGE_PROMPT.write_text(render_judge_prompt(items), encoding="utf-8")
     COMPACT_PROMPT.write_text(render_compact_prompt(review_items(payload)), encoding="utf-8")

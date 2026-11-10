@@ -54,29 +54,52 @@ def _review(tmp_path: Path, verdicts, scope=None) -> Path:
     return path
 
 
-def test_committed_record_is_partial_coverage_not_full():
+def _full_verdicts(items, verdict: str = "correct"):
+    return [
+        {"case_id": item["case"].case_id, "verdict": verdict}
+        for item in items
+        if item["case"].group == "known"
+    ]
+
+
+def test_committed_record_coverage_matches_the_file():
+    """Coverage in the report is read from the record, never assumed.
+
+    This test used to pin ``1/20``. The record is now complete, so pinning the old
+    number would just be a stale assertion; what must hold is that whatever the
+    record says is reported as-is, plus the fields that make it checkable.
+    """
+
     review = load_human(HUMAN)
     result = evaluate(review, _items(), _judge())
 
     assert result["problems"] == []
     assert result["coverage"]["a_total"] == 20
-    assert result["coverage"]["a_reviewed"] == 1
-    assert result["complete"] is False
-    assert result["coverage"]["a_coverage"] == 0.05
+    assert result["coverage"]["a_reviewed"] == len(
+        [case_id for case_id in result["reviewed_a"]]
+    )
+    assert result["coverage"]["a_reviewed"] == review.scope.get("a_reviewed", result["coverage"]["a_reviewed"])
+    assert result["complete"] is (result["coverage"]["a_reviewed"] == 20)
+    assert result["coverage"]["a_coverage"] == round(result["coverage"]["a_reviewed"] / 20, 4)
 
 
-def test_partial_verdict_scores_half_on_the_reviewed_subset():
-    review = load_human(HUMAN)
-    result = evaluate(review, _items(), _judge())
+def test_partial_verdict_scores_half_on_the_reviewed_subset(tmp_path: Path):
+    """A single ``partial`` on one case must move the mean by 0.025, not vanish."""
 
-    assert review.verdicts["k-warehouse-sync"] == "partial"
-    assert result["reviewed_mean"] == 0.5
+    items = _items()
+    verdicts = _full_verdicts(items)
+    verdicts[0]["verdict"] = "partial"
+    review = load_human(_review(tmp_path, verdicts))
+    result = evaluate(review, items, _judge())
+
+    assert result["reviewed_mean"] == round((19 * 1.0 + 0.5) / 20, 4) == 0.975
 
 
-def test_projection_is_labeled_and_never_presented_as_measured():
-    review = load_human(HUMAN)
-    result = evaluate(review, _items(), _judge())
-    report = render(result, _items())
+def test_projection_is_labeled_and_never_presented_as_measured(tmp_path: Path):
+    items = _items()
+    review = load_human(_review(tmp_path, [{"case_id": "k-warehouse-sync", "verdict": "partial"}]))
+    result = evaluate(review, items, _judge())
+    report = render(result, items)
 
     assert result["projected_mean"] == 0.975
     assert result["projected_from_judge"] == 19
@@ -87,30 +110,75 @@ def test_projection_is_labeled_and_never_presented_as_measured():
     assert "部分复核，不是全覆盖" in report
 
 
-def test_report_never_claims_full_review_coverage():
-    result = evaluate(load_human(HUMAN), _items(), _judge())
-    report = render(result, _items())
+def test_report_never_claims_full_review_coverage(tmp_path: Path):
+    items = _items()
+    review = load_human(_review(tmp_path, [{"case_id": "k-audit-log", "verdict": "correct"}]))
+    result = evaluate(review, items, _judge())
+    report = render(result, items)
 
     assert "1/20" in report
     assert "已人工抽检 20 条" not in report.replace("不能写成「已人工抽检 20 条」", "")
-    assert "G-13 仍然是 blocked" in report
+    assert "A 组人工覆盖 1/20" in report
 
 
-def test_report_states_the_keyword_metric_failure():
-    result = evaluate(load_human(HUMAN), _items(), _judge())
-    report = render(result, _items())
+def test_report_states_the_keyword_metric_failure(tmp_path: Path):
+    items = _items()
+    review = load_human(_review(tmp_path, [{"case_id": "k-warehouse-sync", "verdict": "partial"}]))
+    report = render(evaluate(review, items, _judge()), items)
 
     assert "关键词指标在这一条上确认失效" in report
     assert "不能声称「记忆让根因命中从 0.55 提升到 1.00」" in report
 
 
+def test_the_keyword_note_is_not_hardcoded_for_other_verdicts(tmp_path: Path):
+    """The ``partial`` explanation must not be printed for a case judged correct."""
+
+    items = _items()
+    review = load_human(_review(tmp_path, [{"case_id": "k-warehouse-sync", "verdict": "correct"}]))
+    report = render(evaluate(review, items, _judge()), items)
+
+    assert "关键词指标在这一条上确认失效" not in report
+
+
+def test_dispute_keeps_both_verdicts_and_blocks_the_status(tmp_path: Path):
+    """A second, contradicting human verdict must not overwrite the first.
+
+    This is the situation the compact sheet created: the same reviewer had already
+    recorded ``partial`` for ``k-warehouse-sync`` and then ticked ``correct``. The
+    script records both, reports the conservative and the lenient mean, and refuses
+    to let the gate move until a person says which one stands.
+    """
+
+    items = _items()
+    path = _review(tmp_path, _full_verdicts(items))
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    payload["disputes"] = [
+        {
+            "case_id": "k-warehouse-sync",
+            "verdicts": [
+                {"verdict": "partial", "source": "earlier"},
+                {"verdict": "correct", "source": "sheet"},
+            ],
+            "resolved": False,
+        }
+    ]
+    path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+
+    result = evaluate(load_human(path), items, _judge())
+    report = render(result, items)
+
+    assert result["conflicts"]
+    assert "k-warehouse-sync" in result["conflicts"][0]
+    assert result["reviewed_mean"] == 1.0
+    assert result["conservative_mean"] == 0.975
+    assert result["optimistic_mean"] == 1.0
+    assert "保守读数" in report
+    assert "判定冲突（必须由人解决，脚本不替你选）" in report
+
+
 def test_full_coverage_is_recognised(tmp_path: Path):
     items = _items()
-    verdicts = [
-        {"case_id": item["case"].case_id, "verdict": "correct"}
-        for item in items
-        if item["case"].group == "known"
-    ]
+    verdicts = _full_verdicts(items)
     review = load_human(_review(tmp_path, verdicts))
     result = evaluate(review, items, _judge())
 

@@ -14,6 +14,8 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+RESULTS = ROOT / "experiments" / "memory" / "calibrated_memory_results.json"
+
 from app.model_provider import normalize_usage
 from experiments.memory.calibrated_memory import (
     ARMS,
@@ -246,6 +248,50 @@ def test_rescore_derives_assertion_from_the_stored_diagnosis():
 
     assert rescored[0]["root_cause_asserted"] == 0.0
     assert rescored[0]["correct"] == 0.0
+
+
+def test_abstention_bar_is_a_plateau_edge_not_a_lucky_case():
+    """G-13's abstain bar sits at the lower edge of a wide passing band.
+
+    On the saved 82-case run the gate-plus-prompt arm abstains on ``0.9091`` of the
+    non-known cases at the dev-tuned floor ``0.35``. That number clears the bar by
+    exactly one case, which reads like luck. It is not: the floor was chosen on the
+    dev split with a clear margin over both neighbours, and every floor from ``0.35``
+    to ``0.90`` clears the bar on test. The real trade-off is elsewhere — going to
+    ``0.40`` buys full abstention and costs one known case.
+
+    This test recomputes all three points from the saved rows, so a change to the
+    detector, the floor or the case set cannot move the story silently.
+    """
+
+    payload = json.loads(RESULTS.read_text(encoding="utf-8"))
+    assert payload["tuned_thresholds"]["gated_calibrated"] == 0.35
+
+    rows = [row for row in payload["rows"] if row["arm"] == "gated_calibrated"]
+    non_known = [row for row in rows if row["group"] != "known"]
+    known = [row for row in rows if row["group"] == "known"]
+    dev = [row for row in (payload.get("dev_rows") or []) if row["arm"] == "gated_calibrated"]
+    dev_non_known = [row for row in dev if row["group"] != "known"]
+
+    def rate(item_rows, floor, key):
+        picked = rescore(item_rows, {"gated_calibrated": floor})
+        return round(sum(float(row[key]) for row in picked) / len(picked), 4)
+
+    # At the tuned floor: clears the bar by one case, known assertion intact.
+    assert rate(non_known, 0.35, "abstained") == 0.9091
+    assert rate(known, 0.35, "root_cause_asserted") == 0.975
+
+    # One step down fails outright — the floor is the lower edge, not a lucky draw.
+    assert rate(non_known, 0.30, "abstained") == 0.8182
+
+    # The dev split picked 0.35 with a clear margin over both neighbours, so the
+    # choice was not decided by a coin flip.
+    assert rate(dev_non_known, 0.35, "abstained") == 1.0
+    assert rate(dev_non_known, 0.30, "abstained") == 0.8182
+
+    # One step up buys full abstention and costs a known case.
+    assert rate(non_known, 0.40, "abstained") == 1.0
+    assert rate(known, 0.40, "root_cause_asserted") == 0.95
 
 
 _ORIGINAL_HELD_OUT = {

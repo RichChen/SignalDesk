@@ -92,18 +92,79 @@ does not make the estimate stable; a rerun can move it by one step.
 
 Run 3 is the first one with both the sample bar and an assertion metric, and it is
 the first one whose numbers are lower than the run before it. That is the point:
-`1.00` was never a result, it was a counting bug. The third run also lost
-abstention on one conflict case (`c-search-boost`, confidence exactly `0.35` — the
-tuned floor — and `is_abstention` requires `<`), so `0.9091` sits one case above
-the bar and is sensitive to the threshold.
+`1.00` was never a result, it was a counting bug.
 
 Both earlier runs also show the raw memory arm using a superseded/tombstoned record
-on 2–16% of cases, and the tuned confidence floor changing little on its own.
+on 2–16% of cases.
 
-What still blocks G-13 is not another run: it is the 20 human-reviewed diagnoses.
-A human has read one, and the held-out sample bar is now satisfied.
+### The `0.9091` is a plateau edge, not a lucky case
 
-## Human spot check (the remaining half of G-13)
+`c-search-boost` misses abstention with confidence exactly `0.35` — the tuned floor —
+because `is_abstention` requires `<`. That looks like the gate passing by one case, so
+the whole floor grid was recomputed from the saved responses (no model calls):
+
+| Floor | Test abstain on non-known | Test known asserted | Dev abstain |
+|---:|---:|---:|---:|
+| 0.00 | 0.8182 | 0.9750 | 0.8182 |
+| 0.30 | 0.8182 | 0.9750 | 0.8182 |
+| **0.35** (tuned) | **0.9091** | **0.9750** | **1.0000** |
+| 0.40 | 1.0000 | 0.9500 | 1.0000 |
+| 0.50–0.90 | 1.0000 | 0.9500 | 1.0000 |
+
+Two conclusions, and they point in opposite directions:
+
+- **The tuned floor is not a knife edge.** On dev, `0.35` scored `1.0000` balanced
+  accuracy against `0.9091` at `0.30` and `0.9750` at `0.40`, so it was chosen with a
+  visible margin, and every floor from `0.35` upward clears the bar on test. `0.9091`
+  is the lower edge of a wide passing band.
+- **The bar is met at the price of a ceiling.** Raising the floor to `0.40` buys full
+  abstention (`1.0000`) and costs one known case (`0.9750 → 0.9500`). The choice
+  between those two is a product stance, not a measurement.
+
+`test_abstention_bar_is_a_plateau_edge_not_a_lucky_case` recomputes all of the above
+from the saved rows, so a change to the detector, the floor or the case set cannot
+move this story quietly.
+
+What still blocks G-13 is no longer the machine half.
+
+## Human spot check: complete, with one unresolved dispute
+
+The owner reviewed all **20** held-out diagnoses and all **11** abstention cases in
+`REVIEW_SHEET_G13_COMPACT.md`. Scored result: **A mean `1.0000`**, B section
+`0` overclaims.
+
+One case carries two human verdicts. `k-warehouse-sync` was first recorded as
+`partial` (the model recognised the mechanism but offered only "evidence is
+insufficient"), and the later full pass ticked it `correct`. Both are kept in
+`human_review.json` under `disputes`; neither overwrites the other.
+
+| Reading | A mean | What it assumes |
+|---|---:|---|
+| Conservative (dispute takes the lower score) | `0.9750` | `k-warehouse-sync` stays `partial` |
+| As-filled | `1.0000` | `k-warehouse-sync` is `correct` |
+
+**Both clear the `0.9` bar**, so the dispute does not decide whether the gate
+passes — it decides which number gets written down. Per `GATES.md`, the status does
+not change while a dispute is open.
+
+The reviewer may not have judged the same question twice: the compact sheet shows
+only the lead of the diagnosis, and that lead is the refusal itself. Ticking
+`正确` there plausibly means "refusing was the right call", which is a different
+proposition from "the diagnosis named the memory's cause". That is exactly why the
+two readings are recorded side by side instead of reconciled by a script.
+
+### Two scoring-tool defects found during the pass
+
+1. **The scorer only accepted ASCII `x`.** A sheet filled with `×` — the character a
+   Chinese IME produces — was reported as "31 items unticked", i.e. as if the
+   reviewer had done nothing. It now accepts `x X × ✕ ✖ ✓ ✔ √ ｘ Ｘ ☑` and reports
+   anything else as unrecognised rather than guessing.
+2. **A test run erased the filled sheet.** `export()` rewrote the Chinese sheet, the
+   compact sheet and both judge prompts unconditionally, even when called with temp
+   paths for a drift check. The ticks were re-applied from `human_review.json`, and
+   `export()` now writes side artefacts only for the default paths, with two tests
+   pinning it.
+
 
 The owner reviewed 1 of 20 held-out diagnoses — the case both judges flagged —
 and scored it **`partial` (0.5)**:

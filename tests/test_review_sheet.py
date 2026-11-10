@@ -275,9 +275,58 @@ def test_compact_sheet_refuses_to_render_without_a_translation():
 
 def test_committed_compact_sheet_matches_regeneration():
     from experiments.memory.export_review_sheet import COMPACT_SHEET
+    from experiments.memory.score_review_sheet import normalise_ticks
 
     committed = COMPACT_SHEET.read_text(encoding="utf-8")
-    assert committed == render_compact_sheet_zh(review_items(_payload()), load_translations())
+    # The reviewer fills this file in, so the ticks are data. Compare the
+    # structure with the ticks cleared, otherwise a filled sheet looks like drift.
+    assert normalise_ticks(committed) == normalise_ticks(
+        render_compact_sheet_zh(review_items(_payload()), load_translations())
+    )
+
+
+def test_export_to_a_temp_path_does_not_touch_the_committed_artefacts(tmp_path: Path):
+    """Running the tests must never rewrite a sheet a human has filled in.
+
+    ``export`` used to write the Chinese sheet, the compact sheet and the two judge
+    prompts unconditionally, even when the caller asked for nothing but a temp copy.
+    A test run therefore regenerated the compact sheet and erased the reviewer's
+    ticks — a read-only looking test destroying the artefact it was checking.
+    """
+
+    from experiments.memory.export_review_sheet import (
+        COMPACT_PROMPT,
+        COMPACT_SHEET,
+        JUDGE_PROMPT,
+        ZH_SHEET,
+    )
+
+    watched = [COMPACT_SHEET, ZH_SHEET, JUDGE_PROMPT, COMPACT_PROMPT]
+    before = {path: path.read_bytes() for path in watched}
+
+    sheet, key = tmp_path / "sheet.md", tmp_path / "key.md"
+    export(RESULTS, sheet, key)
+
+    for path in watched:
+        assert path.read_bytes() == before[path], f"{path.name} was rewritten by a temp export"
+
+
+def test_committed_compact_sheet_keeps_the_reviewer_ticks():
+    """The filled compact sheet is a record, not a template.
+
+    If this fails because the file lost its ticks, do not just re-tick it: find out
+    what rewrote it (``export`` used to) and fix that first.
+    """
+
+    from experiments.memory.export_review_sheet import COMPACT_SHEET
+    from experiments.memory.score_review_sheet import parse
+
+    report = parse(COMPACT_SHEET.read_text(encoding="utf-8"))
+
+    assert report.problems == []
+    assert report.unresolved() == []
+    assert len(report.a_items()) == 20
+    assert len(report.b_items()) == 11
 
 
 def test_answer_key_flags_where_the_keyword_metric_fails():
