@@ -26,7 +26,7 @@
 | G-05 | 记忆安全门对冲突一律 abstain | 歧义冲突全部 abstain，tombstone 全部拒绝 | passed | experiments/memory/SAFETY_REPLAY_RESULTS.md | `python experiments/memory/safety_replay.py` |
 | G-06 | 证据哈希链不可静默改写 | 逐条 prev_hash 衔接，篡改可被检出 | passed | tests/test_core.py | `python -m pytest -q tests/test_core.py` |
 | G-07 | 审批门之前不存在副作用 | 风险动作落 PENDING，审批后才产生人工决策 | passed | tests/test_core.py | `python -m pytest -q tests/test_core.py` |
-| G-08 | 只读 connector 边界与 provenance | 外部只读证据带 connector/access 标记，默认不联网 | passed | experiments/connectors/CONNECTOR_E2E_REPLAY.md | `python experiments/connectors/connector_e2e_replay.py` |
+| G-08 | 只读 connector 边界与 provenance | 外部只读证据带 connector/access 标记；默认 demo fixture 也显式标注来源；默认不联网 | passed | experiments/connectors/CONNECTOR_E2E_REPLAY.md, tests/test_telemetry.py | `python experiments/connectors/connector_e2e_replay.py` |
 | G-09 | 崩溃恢复与重复副作用 | 6 个故障点全部恢复 COMPLETED，副作用恰好 1 次 | passed | experiments/durability/RESULTS.md | `python experiments/durability/durable_spike.py` |
 | G-10 | 并行 multi-agent 进默认路径 | 隐藏集质量 ≥ 5pp 且成本 ≤ 2×，且无引用注入 | blocked | experiments/model_ablation/LARGER_HIDDEN_RESULTS.md | `python experiments/model_ablation/larger_hidden_ablation.py` |
 | G-11 | 语义检索替换 TF-IDF 默认 | 质量门通过且 p50 不劣于 0.25ms 的 20 倍 | blocked | experiments/rag/LIVE_EMBEDDING_RESULTS.md | `python experiments/rag/run_experiment.py --embedding fastembed` |
@@ -72,6 +72,18 @@
 | app/telemetry_loki.py | G-18 | 门禁已通过，但仍是默认关闭的 opt-in connector，只有显式配置才联网 |
 | app/workflow_adapter.py（Temporal） | G-15 | 缺多 worker、负载与迁移证据 |
 | 语义检索 provider（FastEmbed / SentenceTransformer） | G-11 | 延迟换质量，还没到能当默认的程度 |
+
+## 复现命令的执行条件
+
+上面每条 `passed` 门禁的复现命令都在 2026-11-10 于本机实际跑过（离线、确定性、无网络）。下列条目需要外部资源，不能当作"随手就能复现"：
+
+| 门禁 | 额外条件 |
+|---|---|
+| G-10 | `larger_hidden_ablation.py` 需要 `SIGNALDESK_LLM_*` 指向真实 provider，会产生付费调用 |
+| G-11 | `--embedding fastembed` 需要先装 `.[embeddings]` 可选依赖，并会下载模型 |
+| G-13 | `hidden_memory_consumption.py` 需要真实 provider，会产生付费调用 |
+| G-14 | `durable_compare.py` 需要 `langgraph` 所在的隔离环境，缺依赖会直接报错而不是伪造数字 |
+| G-15 | `temporal_spike.py` 需要固定版本 Temporal server 与 `.[temporal]` 依赖 |
 
 ## 变更记录
 

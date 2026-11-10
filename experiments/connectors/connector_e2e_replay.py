@@ -7,11 +7,19 @@ from __future__ import annotations
 
 import hashlib
 import json
+import sys
+import gc
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 import httpx
+
+# Allow direct execution (``python experiments/connectors/connector_e2e_replay.py``)
+# from the repository root without installing the package.
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 from app.db import Database
 from app.evidence_review import EvidenceReviewService
@@ -128,7 +136,11 @@ def run_replay(db_path: str | Path) -> dict[str, object]:
 
 def run() -> dict[str, object]:
     with TemporaryDirectory(prefix="signaldesk-connector-replay-") as directory:
-        return run_replay(Path(directory) / "replay.db")
+        result = run_replay(Path(directory) / "replay.db")
+        # SQLite connections are only released once their reference cycles are
+        # collected; Windows keeps the database file locked until then.
+        gc.collect()
+        return result
 
 
 if __name__ == "__main__":

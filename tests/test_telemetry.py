@@ -41,6 +41,33 @@ def test_demo_telemetry_default_shape_is_unchanged():
     assert observations[0].detail == "5xx=21% over the last 10 minutes"
 
 
+def test_demo_telemetry_declares_fixture_provenance():
+    observations = DemoTelemetry().inspect({"service": "notification-api", "payload": {}})
+
+    for observation in observations:
+        assert observation.metadata["connector"] == "demo-fixture"
+        assert observation.metadata["access"] == "read-only"
+
+
+def test_wrapping_demo_telemetry_keeps_the_fixture_connector_name():
+    observations = ReadOnlyTelemetry([DemoTelemetry()]).inspect({"service": "notification-api", "payload": {}})
+
+    assert {item.metadata["connector"] for item in observations} == {"demo-fixture"}
+
+
+def test_default_investigation_records_fixture_provenance(tmp_path):
+    db = Database(tmp_path / "fixture-provenance.db")
+    seed_demo(db)
+    db.create_run({"id": "run-fixture", "incident_id": "inc-001", "status": "QUEUED", "current_step": "queued", "started_at": "now"})
+
+    InvestigationEngine(db, sleeper=lambda _: None).run("run-fixture")
+
+    evidence = db.list_evidence("inc-001", "run-fixture")
+    metric_evidence = [item for item in evidence if item["source"] == "metrics"][0]
+    assert metric_evidence["metadata"]["connector"] == "demo-fixture"
+    assert metric_evidence["metadata"]["access"] == "read-only"
+
+
 def test_investigation_persists_connector_provenance(tmp_path):
     db = Database(tmp_path / "connector.db")
     seed_demo(db)
