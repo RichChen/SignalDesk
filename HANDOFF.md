@@ -13,7 +13,7 @@
 
 SignalDesk 是一个"证据优先"的事故响应 copilot：告警 → 五步状态机 → 哈希链证据 → 三道门（引用 / 记忆 / 审查）→ 人工审批 → 数据回流。
 
-**当前所有推进的判定权在 `GATES.md`**：28 条门禁，18 passed / 9 blocked / 1 open。测试 411 passed。默认路径只允许引用 `passed` 门禁。
+**当前所有推进的判定权在 `GATES.md`**：29 条门禁，19 passed / 9 blocked / 1 open。测试 411 passed。默认路径只允许引用 `passed` 门禁。
 
 **最需要知道的一件事**：这个项目里"能跑"和"能上线"是两回事，而区分它们的唯一依据是 `GATES.md` 里的证据文件。任何"我觉得这个方法更好"的改动，必须先有实验，不能先有代码。
 
@@ -26,7 +26,7 @@ SignalDesk 是一个"证据优先"的事故响应 copilot：告警 → 五步状
 | 仓库根 | `D:\crq\src\new-project` |
 | Python | 一律用 `.venv-lg\Scripts\python.exe`（不要用系统 python） |
 | 测试 | `.venv-lg\Scripts\python.exe -m pytest -q` → 当前 **411 passed** |
-| 门禁 | `.venv-lg\Scripts\python.exe scripts\check_gates.py` → `gates ok: 28 条` |
+| 门禁 | `.venv-lg\Scripts\python.exe scripts\check_gates.py` → `gates ok: 29 条` |
 | 本地 CI | `.venv-lg\Scripts\python.exe scripts\ci_local.py`（gate → pytest → node --check） |
 | 前端语法 | `node --check frontend/app.js` |
 | 提交数 | 99 |
@@ -178,7 +178,7 @@ SignalDesk 是一个"证据优先"的事故响应 copilot：告警 → 五步状
 ## 8. 现在的门禁状态
 
 ```
-gates ok: 28 条 (passed=18, blocked=9, open=1), 默认路径模块 21 个
+gates ok: 29 条 (passed=19, blocked=9, open=1), 默认路径模块 21 个
 ```
 
 **唯一 open 的 G-22**：claim 判定的独立留出集，需要 ≥ 200 条人工核对。
@@ -192,6 +192,8 @@ gates ok: 28 条 (passed=18, blocked=9, open=1), 默认路径模块 21 个
 | G-23 | ① 跨族延迟/成本未测（粘贴的判定没有时间戳与账单）② 语义等价模式不可复现（lx-13 与 lt-19 判定不一致） | 需要另一个家族的 API 凭据 |
 | 队列 + 多 worker | **队列与 worker 已就位（G-26 passed）**；多 worker 仍需先决定是否移除进程锁（见 `docs/architecture.md` 里「我做了又撤掉的那个改动」） | 任何会话 |
 | 多租户 + 鉴权 | **已就位（G-27 passed）**，默认关闭；`docs/security.md` 列了 6 条残余风险（尤其 `db.py` 本身不带 tenant 过滤，隔离依赖卡点 + 路由遍历测试） | —— |
+| 限流 | **已就位（G-28 passed）**，默认关闭；存储是进程内的，N worker 时有效上限约 N 倍 | —— |
+| 双进程部署 | **已演练（G-29 passed）**；未做容器化、反向代理/TLS、worker 守护（`--recover` 需外部调度） | 任何会话 |
 | G-15 | 多 worker / 负载 / 迁移演练 | 需要基建 |
 
 ---
@@ -238,6 +240,7 @@ gates ok: 28 条 (passed=18, blocked=9, open=1), 默认路径模块 21 个
 | 持久队列 / worker | `app/queue.py`、`app/worker.py`、`docs/architecture.md` |
 | 鉴权 / 租户隔离 | `app/tenancy.py`、`docs/security.md` |
 | 限流 | `app/ratelimit.py`、`docs/security.md`（含「进程内存储」的边界） |
+| 双进程部署演练 | `experiments/deploy/two_process_drill.py`、`drill_negative_check.py`、`docs/architecture.md` |
 | 抽检单（已填） | `experiments/memory/REVIEW_SHEET_G13_COMPACT.md` |
 | 抽检单 → 记录 | `experiments/memory/import_human_review.py` |
 | claim 标签裁定 | `experiments/rag/CLAIM_LABEL_ADJUDICATION.md` + `experiments/rag/claim_label_overrides.py` |
@@ -250,6 +253,7 @@ gates ok: 28 条 (passed=18, blocked=9, open=1), 默认路径模块 21 个
 ## 11. 一句话给接手方
 
 **这个项目的价值不在功能列表，在于它记录了哪些想法被实验否掉了，以及为什么。** 你接手后最重要的工作不是加功能，是别让已经否掉的东西悄悄回到默认路径——`check_gates.py` 只能挡住代码，挡不住人。
+
 
 
 

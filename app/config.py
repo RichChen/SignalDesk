@@ -42,6 +42,11 @@ class Settings:
         if item.strip()
     )
     workflow_backend: str = os.getenv("SIGNALDESK_WORKFLOW_BACKEND", "inprocess")
+    # How a started run is executed: "thread" inside the API process (single-process demo),
+    # or "queue" where a separate worker claims it. With "queue" the API writes the run and
+    # queue rows and returns immediately, which is the only shape that survives an API
+    # restart mid-investigation.
+    dispatch: str = os.getenv("SIGNALDESK_DISPATCH", "thread").strip().lower()
     temporal_target: str = os.getenv("SIGNALDESK_TEMPORAL_TARGET", "127.0.0.1:7233")
     temporal_namespace: str = os.getenv("SIGNALDESK_TEMPORAL_NAMESPACE", "default")
     temporal_task_queue: str = os.getenv("SIGNALDESK_TEMPORAL_TASK_QUEUE", "signaldsk")

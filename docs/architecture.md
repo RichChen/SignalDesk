@@ -150,3 +150,59 @@ Run it with:
 `dispatch="thread"` remains the default for the demo and the tests, so nothing changes for
 a single-process run. A multi-process deployment sets the API engine to `dispatch="queue"`
 and runs workers separately.
+
+## Two-process deployment (G-29)
+
+Every component was tested alone — dialect, idempotency, queue, pool, auth, rate limiting —
+and none of them had been run together. Assembly is where wiring mistakes live, so there is a
+drill and it runs in the suite.
+
+```powershell
+# API: writes the run, returns immediately
+$env:SIGNALDESK_DISPATCH = "queue"
+.venv-lg\Scripts\python.exe -m uvicorn app.main:app --port 8000
+
+# Worker: claims and executes, in another process
+.venv-lg\Scripts\python.exe -m app.worker --name worker-1 --recover
+```
+
+`SIGNALDESK_DISPATCH=queue` is what makes the split real. With `thread` (the default) the API
+walks the FSM in its own thread, so a separate worker would find nothing to claim and an API
+restart would lose the run.
+
+### What the drill asserts
+
+| Step | Assertion | Why it matters |
+|---|---|---|
+| after `POST /investigate` | run is `QUEUED`, **0 evidence, no diagnosis** | proves the API did not execute inline — the one property a separate worker depends on |
+| queue depth | `pending == 1` | the run is durable, not just in memory |
+| after `worker --once` | `AWAITING_APPROVAL`, diagnosis present, ≥5 evidence rows | the other process did the work |
+| `GET /evidence/verify` | `valid == true` | the chain written by the worker is checkable by the API |
+| `POST /approve` | action becomes `APPROVED` | approval still needs a human and is recorded by the API |
+
+Measured run: `dispatch=queue`, 1 incident, 1 run, worker process claimed `run-fede7b7490`,
+finished with 5 evidence rows, chain valid, queue `done: 1`.
+
+### The drill is tested for being able to fail
+
+A drill that cannot fail is decoration. `drill_negative_check.py` forces
+`SIGNALDESK_DISPATCH=thread` and neutralises the health-based check, so only the
+post-`investigate` assertions remain. The drill then fails with
+`status: RUNNING, current_step: triage` — the API executing inline. Both guard rails are
+therefore live, not assumed.
+
+```powershell
+$env:SIGNALDESK_TEST_DEPLOY_DRILL = "1"
+.venv-lg\Scripts\python.exe -m pytest -q tests\test_deploy_drill.py
+```
+
+Skipped by default because it spawns two processes and takes ~13s.
+
+### What this still does not cover
+
+- **One worker only.** The drill proves the split works; it does not prove two workers scale.
+  That question is open because of the process lock finding recorded above.
+- **No container, no proxy.** There is no Dockerfile and no reverse proxy in front, so TLS,
+  `X-Forwarded-For` handling, and graceful shutdown on SIGTERM are all untested.
+- **Worker supervision.** `--recover` must be run by something (cron, a supervisor, or the
+  container entrypoint). Nothing in the repo schedules it.

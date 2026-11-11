@@ -37,7 +37,12 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 FRONTEND_DIR = BASE_DIR / "frontend"
 db = Database(settings.db_path)
 seed_demo(db)
-engine = InvestigationEngine(db, provider=provider_from_settings(settings), settings=settings)
+engine = InvestigationEngine(
+    db,
+    provider=provider_from_settings(settings),
+    settings=settings,
+    dispatch=settings.dispatch,
+)
 workflow_adapter = build_workflow_adapter(settings, engine)
 knowledge = A0RRFKnowledgeRetriever(db)
 memories = MemoryService(db)

@@ -24,4 +24,7 @@ postgres = ["psycopg[binary]>=3.2,<4"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+markers = [
+    "slow: takes tens of seconds and spawns processes; opt in via its own env var",
+]
 
