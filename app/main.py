@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from typing import Any, Literal
 
-from fastapi import BackgroundTasks, FastAPI, Header, HTTPException, Response
+from fastapi import BackgroundTasks, Depends, FastAPI, Header, HTTPException, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
@@ -17,6 +17,8 @@ from .db import Database, utc_now
 from .demo import seed_demo
 from .evidence_review import EvidenceReviewService
 from .investigator import InvestigationEngine, RunAlreadyActive
+from . import tenancy
+from .tenancy import Principal
 from .idempotency import (
     IdempotencyConflict,
     IdempotencyInFlight,
@@ -42,7 +44,14 @@ specialists = MultiSpecialistService(db)
 evidence_reviews = EvidenceReviewService(db)
 
 app = FastAPI(title="SignalDesk", version="0.1.0", description="Evidence-first incident response copilot")
-app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+app.add_middleware(
+    CORSMiddleware,
+    # Same-origin by default. The previous wildcard let any site on the internet read
+    # authenticated responses, which becomes a real leak the moment auth is switched on.
+    allow_origins=list(settings.cors_origins) or [],
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type", "Authorization", "Idempotency-Key"],
+)
 
 
 class IncidentIn(BaseModel):
@@ -52,6 +61,54 @@ class IncidentIn(BaseModel):
     summary: str
     source: str = "webhook"
     payload: dict[str, Any] = Field(default_factory=dict)
+
+
+def _bearer(authorization: str | None) -> str | None:
+    if not authorization:
+        return None
+    scheme, _, value = authorization.partition(" ")
+    return value.strip() if scheme.lower() == "bearer" and value.strip() else None
+
+
+def _principal_or_none(authorization: str | None) -> tenancy.Principal | None:
+    """Resolve the caller, or ``None`` when auth is off.
+
+    ``None`` means "the deployment did not ask for authentication", and every guard below
+    then behaves as before. ``AuthError`` is raised only when auth **is** required, so the
+    demo path cannot silently fall back to anonymous access.
+    """
+
+    if not settings.auth_required:
+        return None
+    return tenancy.authenticate(db, _bearer(authorization))
+
+
+def current_principal(authorization: str | None = Header(default=None)) -> tenancy.Principal | None:
+    try:
+        return _principal_or_none(authorization)
+    except tenancy.AuthError as exc:
+        # ``WWW-Authenticate`` is what makes a browser or client retry with a credential.
+        raise HTTPException(401, str(exc), headers={"WWW-Authenticate": "Bearer"})
+
+
+def _guard_incident(principal: tenancy.Principal | None, incident_id: str) -> dict[str, Any]:
+    """Authorize one incident, or 404.
+
+    A foreign id and a missing id get the same answer on purpose: a 403 would confirm that
+    the id exists, which leaks across tenants even without returning the body.
+    """
+
+    incident = db.get_incident(incident_id)
+    if incident is None:
+        raise HTTPException(404, "incident not found")
+    if principal is not None and str(incident.get("tenant_id")) != principal.tenant_id:
+        raise HTTPException(404, "incident not found")
+    return incident
+
+
+def _guard_write(principal: tenancy.Principal | None) -> None:
+    if principal is not None and not principal.can_write:
+        raise HTTPException(403, "role does not permit writes")
 
 
 class TraceEventIn(BaseModel):
@@ -115,8 +172,16 @@ def demo() -> dict[str, Any]:
 
 
 @app.get("/api/incidents")
-def list_incidents() -> list[dict[str, Any]]:
-    return db.list_incidents()
+def list_incidents(principal: Principal | None = Depends(current_principal)) -> list[dict[str, Any]]:
+    """List incidents, scoped to the caller's tenant when auth is on.
+
+    A list has no single resource to authorize, so this is the one read that filters in SQL
+    rather than through ``_guard_incident``.
+    """
+
+    if principal is None:
+        return db.list_incidents()
+    return tenancy.tenant_incidents(db, principal)
 
 
 @app.post("/api/incidents", status_code=201)
@@ -124,6 +189,7 @@ def create_incident(
     body: IncidentIn,
     response: Response,
     idempotency_key: str | None = Header(default=None, alias="Idempotency-Key"),
+    principal: Principal | None = Depends(current_principal),
 ) -> dict[str, Any]:
     """Open an incident, at most once per ``Idempotency-Key``.
 
@@ -134,10 +200,13 @@ def create_incident(
 
     import uuid
 
+    _guard_write(principal)
     payload = body.model_dump()
 
     def action() -> dict[str, Any]:
         incident = {"id": f"inc-{uuid.uuid4().hex[:10]}", **payload}
+        if principal is not None:
+            incident["tenant_id"] = principal.tenant_id
         db.insert_incident(incident)
         return db.get_incident(incident["id"]) or incident
 
@@ -165,6 +234,7 @@ def ingest_trace(
     body: AgentTraceIn,
     response: Response,
     idempotency_key: str | None = Header(default=None, alias="Idempotency-Key"),
+    principal: Principal | None = Depends(current_principal),
 ) -> dict[str, Any]:
     """Ingest a trace and open an incident on risk signals, at most once per key.
 
@@ -173,10 +243,16 @@ def ingest_trace(
     anomaly appears as two events.
     """
 
+    _guard_write(principal)
     payload = body.model_dump()
 
     def action() -> dict[str, Any]:
-        return ingest_agent_trace(db, payload)
+        result = ingest_agent_trace(db, payload)
+        # Stamp the incident this trace created, or the row would be invisible to the
+        # tenant that sent it and visible to nobody.
+        if principal is not None and result.get("incident_id"):
+            db.update_incident(result["incident_id"], tenant_id=principal.tenant_id)
+        return result
 
     if not idempotency_key:
         response.headers["X-Idempotency-Hint"] = (
@@ -195,7 +271,12 @@ def ingest_trace(
 
 
 @app.get("/api/knowledge/search")
-def search_knowledge(q: str, service: str | None = None, limit: int = 3) -> dict[str, Any]:
+def search_knowledge(
+    q: str,
+    service: str | None = None,
+    limit: int = 3,
+    principal: Principal | None = Depends(current_principal),
+) -> dict[str, Any]:
     if not q.strip():
         raise HTTPException(400, "q must not be empty")
     if not 1 <= limit <= 20:
@@ -204,15 +285,23 @@ def search_knowledge(q: str, service: str | None = None, limit: int = 3) -> dict
 
 
 @app.post("/api/memories", status_code=201)
-def create_memory(body: MemoryIn) -> dict[str, Any]:
+def create_memory(
+    body: MemoryIn, principal: Principal | None = Depends(current_principal)
+) -> dict[str, Any]:
+    _guard_write(principal)
+    payload = body.model_dump()
+    if principal is not None:
+        payload["tenant_id"] = principal.tenant_id
     try:
-        return memories.create(**body.model_dump())
+        return memories.create(**payload)
     except ValueError as exc:
         raise HTTPException(400, str(exc))
 
 
 @app.post("/api/memories/assess")
-def assess_memories(body: MemoryAssessmentIn) -> dict[str, Any]:
+def assess_memories(
+    body: MemoryAssessmentIn, principal: Principal | None = Depends(current_principal)
+) -> dict[str, Any]:
     """Run the opt-in deterministic contradiction/confidence safety gate."""
     try:
         return memories.assess_key(**body.model_dump())
@@ -221,7 +310,11 @@ def assess_memories(body: MemoryAssessmentIn) -> dict[str, Any]:
 
 
 @app.get("/api/memories")
-def list_memories(status: str | None = None, service: str | None = None) -> list[dict[str, Any]]:
+def list_memories(
+    status: str | None = None,
+    service: str | None = None,
+    principal: Principal | None = Depends(current_principal),
+) -> list[dict[str, Any]]:
     try:
         return memories.list(status=status, service=service)
     except ValueError as exc:
@@ -229,7 +322,12 @@ def list_memories(status: str | None = None, service: str | None = None) -> list
 
 
 @app.post("/api/memories/{memory_id}/transition")
-def transition_memory(memory_id: str, body: MemoryTransitionIn) -> dict[str, Any]:
+def transition_memory(
+    memory_id: str,
+    body: MemoryTransitionIn,
+    principal: Principal | None = Depends(current_principal),
+) -> dict[str, Any]:
+    _guard_write(principal)
     try:
         return memories.transition(memory_id, body.status)
     except KeyError:
@@ -239,10 +337,10 @@ def transition_memory(memory_id: str, body: MemoryTransitionIn) -> dict[str, Any
 
 
 @app.get("/api/incidents/{incident_id}")
-def get_incident(incident_id: str) -> dict[str, Any]:
-    incident = db.get_incident(incident_id)
-    if not incident:
-        raise HTTPException(404, "incident not found")
+def get_incident(
+    incident_id: str, principal: Principal | None = Depends(current_principal)
+) -> dict[str, Any]:
+    incident = _guard_incident(principal, incident_id)
     incident["runs"] = db.list_runs(incident_id)
     incident["timeline"] = db.list_timeline(incident_id)
     incident["evidence"] = db.list_evidence(incident_id)
@@ -251,9 +349,12 @@ def get_incident(incident_id: str) -> dict[str, Any]:
 
 
 @app.get("/api/incidents/{incident_id}/evidence/review")
-def review_evidence(incident_id: str, run_id: str | None = None) -> dict[str, Any]:
-    if not db.get_incident(incident_id):
-        raise HTTPException(404, "incident not found")
+def review_evidence(
+    incident_id: str,
+    run_id: str | None = None,
+    principal: Principal | None = Depends(current_principal),
+) -> dict[str, Any]:
+    _guard_incident(principal, incident_id)
     if run_id:
         run = db.get_run(run_id)
         if not run or run["incident_id"] != incident_id:
@@ -262,14 +363,21 @@ def review_evidence(incident_id: str, run_id: str | None = None) -> dict[str, An
 
 
 @app.get("/api/incidents/{incident_id}/evidence/verify")
-def verify_evidence(incident_id: str) -> dict[str, Any]:
-    if not db.get_incident(incident_id):
-        raise HTTPException(404, "incident not found")
+def verify_evidence(
+    incident_id: str, principal: Principal | None = Depends(current_principal)
+) -> dict[str, Any]:
+    _guard_incident(principal, incident_id)
     return db.verify_evidence_chain(incident_id)
 
 
 @app.post("/api/incidents/{incident_id}/investigate")
-def investigate(incident_id: str, background_tasks: BackgroundTasks) -> dict[str, Any]:
+def investigate(
+    incident_id: str,
+    background_tasks: BackgroundTasks,
+    principal: Principal | None = Depends(current_principal),
+) -> dict[str, Any]:
+    _guard_write(principal)
+    _guard_incident(principal, incident_id)
     try:
         run = engine.start(incident_id)
     except KeyError:
@@ -286,13 +394,19 @@ def investigate(incident_id: str, background_tasks: BackgroundTasks) -> dict[str
 
 
 @app.get("/api/queue")
-def queue_health() -> dict[str, Any]:
+def queue_health(principal: Principal | None = Depends(current_principal)) -> dict[str, Any]:
     """Queue depth by state, plus a warning when runs are rotting.
 
     ``processing`` rows with an expired lease mean a worker died; they are recoverable with
     ``python -m app.worker --recover``. Surfacing the count is the difference between an
     operator noticing a dead worker and a run silently never finishing.
+
+    Queue depth is deployment-wide, not per tenant, so it is admin-only when auth is on: an
+    ordinary tenant should not learn how busy everybody else is.
     """
+
+    if principal is not None and not principal.is_admin:
+        raise HTTPException(403, "admin role required")
 
     from .queue import stats as queue_stats
 
@@ -309,7 +423,11 @@ def queue_health() -> dict[str, Any]:
 
 
 @app.post("/api/incidents/{incident_id}/investigate/specialists")
-def investigate_specialists(incident_id: str) -> dict[str, Any]:
+def investigate_specialists(
+    incident_id: str, principal: Principal | None = Depends(current_principal)
+) -> dict[str, Any]:
+    _guard_write(principal)
+    _guard_incident(principal, incident_id)
     try:
         return specialists.run(incident_id)
     except KeyError:
@@ -317,20 +435,25 @@ def investigate_specialists(incident_id: str) -> dict[str, Any]:
 
 
 @app.get("/api/runs/{run_id}")
-def get_run(run_id: str) -> dict[str, Any]:
+def get_run(run_id: str, principal: Principal | None = Depends(current_principal)) -> dict[str, Any]:
     run = db.get_run(run_id)
     if not run:
         raise HTTPException(404, "run not found")
+    # A run is reachable only through its incident, so the tenant check is on the incident.
+    _guard_incident(principal, run["incident_id"])
     run["timeline"] = db.list_timeline(run["incident_id"], run_id)
     run["evidence"] = db.list_evidence(run["incident_id"], run_id)
     return run
 
 
 @app.get("/api/runs/{run_id}/events")
-async def run_events(run_id: str) -> StreamingResponse:
+async def run_events(
+    run_id: str, principal: Principal | None = Depends(current_principal)
+) -> StreamingResponse:
     run = db.get_run(run_id)
     if not run:
         raise HTTPException(404, "run not found")
+    _guard_incident(principal, run["incident_id"])
 
     async def stream():
         sent = 0
@@ -348,10 +471,17 @@ async def run_events(run_id: str) -> StreamingResponse:
 
 
 @app.post("/api/actions/{action_id}/approve")
-def approve_action(action_id: str) -> dict[str, Any]:
-    action = db.decide_action(action_id, "APPROVED")
+def approve_action(
+    action_id: str, principal: Principal | None = Depends(current_principal)
+) -> dict[str, Any]:
+    _guard_write(principal)
+    action = db.get_action(action_id)
     if not action:
         raise HTTPException(404, "action not found")
+    # Approving is the highest-risk write in the product, so the tenant check comes before
+    # the state change, not after.
+    _guard_incident(principal, action["incident_id"])
+    action = db.decide_action(action_id, "APPROVED")
     db.add_timeline(action["incident_id"], "action", f"Approved: {action['label']}. Demo connector recorded intent without mutating infrastructure.", {"action_id": action_id, "mode": "simulated"}, action.get("run_id"))
     if action.get("run_id"):
         engine.decision_logger.close_for_run(
@@ -369,10 +499,15 @@ def approve_action(action_id: str) -> dict[str, Any]:
 
 
 @app.post("/api/actions/{action_id}/reject")
-def reject_action(action_id: str) -> dict[str, Any]:
-    action = db.decide_action(action_id, "REJECTED")
+def reject_action(
+    action_id: str, principal: Principal | None = Depends(current_principal)
+) -> dict[str, Any]:
+    _guard_write(principal)
+    action = db.get_action(action_id)
     if not action:
         raise HTTPException(404, "action not found")
+    _guard_incident(principal, action["incident_id"])
+    action = db.decide_action(action_id, "REJECTED")
     db.add_timeline(action["incident_id"], "action", f"Rejected: {action['label']}.", {"action_id": action_id}, action.get("run_id"))
     if action.get("run_id"):
         engine.decision_logger.close_for_run(

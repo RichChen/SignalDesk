@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import dataclasses
 import sys
 import gc
 from pathlib import Path
@@ -98,14 +99,20 @@ def run_replay(db_path: str | Path) -> dict[str, object]:
 
     # Exercise the actual GET handler through an ASGI client while retaining a
     # local database. No network transport is involved in this request.
-    old_db, old_reviews = main.db, main.evidence_reviews
+    #
+    # ``settings`` is also pinned for the duration: auth is off by default, but a machine
+    # with ``SIGNALDESK_AUTH_REQUIRED=1`` exported would make this replay answer 401 and
+    # fail for a reason that has nothing to do with the connector contract. A replay must
+    # describe one fixed configuration, not inherit the shell it happens to run in.
+    old_db, old_reviews, old_settings = main.db, main.evidence_reviews, main.settings
     main.db = db
     main.evidence_reviews = EvidenceReviewService(db)
+    main.settings = dataclasses.replace(old_settings, auth_required=False)
     try:
         with TestClient(main.app) as client:
             response = client.get("/api/incidents/inc-replay/evidence/review", params={"run_id": "run-replay"})
     finally:
-        main.db, main.evidence_reviews = old_db, old_reviews
+        main.db, main.evidence_reviews, main.settings = old_db, old_reviews, old_settings
     response.raise_for_status()
     review = response.json()
     run_after = db.get_run("run-replay")

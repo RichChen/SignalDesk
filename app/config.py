@@ -19,6 +19,17 @@ class Settings:
     # project has not evaluated. Wiring it on by default would change behaviour for
     # incidents nobody has measured.
     memory_in_diagnosis: bool = os.getenv("SIGNALDESK_MEMORY_IN_DIAGNOSIS", "false").strip().lower() in {"1", "true", "yes", "on"}
+    # Multi-tenancy and API-key auth. Off by default so the offline demo keeps working with
+    # no setup; **on for any deployment that is reachable from a network**, because with it
+    # off every endpoint is open and every read returns every tenant's data.
+    auth_required: bool = os.getenv("SIGNALDESK_AUTH_REQUIRED", "false").strip().lower() in {"1", "true", "yes", "on"}
+    # CORS defaults to same-origin only. A wildcard plus credentials would let any site on
+    # the internet read authenticated responses.
+    cors_origins: tuple[str, ...] = tuple(
+        item.strip()
+        for item in os.getenv("SIGNALDESK_CORS_ORIGINS", "").split(",")
+        if item.strip()
+    )
     workflow_backend: str = os.getenv("SIGNALDESK_WORKFLOW_BACKEND", "inprocess")
     temporal_target: str = os.getenv("SIGNALDESK_TEMPORAL_TARGET", "127.0.0.1:7233")
     temporal_namespace: str = os.getenv("SIGNALDESK_TEMPORAL_NAMESPACE", "default")

@@ -90,7 +90,7 @@ def test_evidence_review_contract_returns_projection_shape(tmp_path: Path, monke
     monkeypatch.setattr(main, "db", db)
     monkeypatch.setattr(main, "evidence_reviews", EvidenceReviewService(db))
 
-    result = main.review_evidence("inc-contract")
+    result = main.review_evidence("inc-contract", principal=None)
 
     assert set(result) == {
         "incident_id",
@@ -120,11 +120,12 @@ def test_evidence_review_contract_rejects_unknown_incident_and_run(tmp_path: Pat
     monkeypatch.setattr(main, "db", db)
 
     with pytest.raises(HTTPException) as missing_incident:
-        main.review_evidence("missing")
+        main.review_evidence("missing", principal=None)
     assert missing_incident.value.status_code == 404
     assert missing_incident.value.detail == "incident not found"
 
     with pytest.raises(HTTPException) as missing_run:
-        main.review_evidence("inc-contract", run_id="missing-run")
+        main.review_evidence("inc-contract", run_id="missing-run", principal=None)
     assert missing_run.value.status_code == 404
     assert missing_run.value.detail == "run not found"
+

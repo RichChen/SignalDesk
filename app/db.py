@@ -33,6 +33,8 @@ def _is_unique_violation(exc: BaseException) -> bool:
     return isinstance(exc, sqlite3.IntegrityError) and "unique" in str(exc).lower()
 
 
+DEFAULT_TENANT_ID = "ten-default"
+
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS incidents (
     id TEXT PRIMARY KEY,
@@ -159,6 +161,20 @@ CREATE TABLE IF NOT EXISTS run_queue (
 );
 CREATE INDEX IF NOT EXISTS run_queue_claimable
     ON run_queue (state, available_at);
+CREATE TABLE IF NOT EXISTS tenants (
+    id TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS api_keys (
+    key_id TEXT PRIMARY KEY,
+    tenant_id TEXT NOT NULL REFERENCES tenants(id),
+    role TEXT NOT NULL,
+    label TEXT NOT NULL DEFAULT '',
+    secret_hash TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    revoked_at TEXT
+);
 """
 
 
@@ -219,6 +235,18 @@ class Database:
                 conn.execute(
                     self._sql("ALTER TABLE evidence ADD COLUMN metadata_json TEXT NOT NULL DEFAULT '{}'")
                 )
+            # Tenancy arrived after the first databases existed, so incidents and memories
+            # gain a tenant column with a default rather than requiring a migration step.
+            # The default names the built-in tenant that demo data belongs to; anything
+            # created through the API must set it explicitly.
+            for table in ("incidents", "memories"):
+                columns = self.dialect.table_columns(conn, table)
+                if "tenant_id" not in columns:
+                    conn.execute(
+                        self._sql(
+                            f"ALTER TABLE {table} ADD COLUMN tenant_id TEXT NOT NULL DEFAULT 'ten-default'"
+                        )
+                    )
     @staticmethod
     def _json(value: Any) -> str:
         return json.dumps(value, ensure_ascii=False, sort_keys=True)
@@ -236,12 +264,13 @@ class Database:
         with self._lock, self.connect() as conn:
             conn.execute(
                 """INSERT OR REPLACE INTO incidents
-                (id,title,service,severity,status,summary,source,payload_json,created_at,updated_at)
-                VALUES (?,?,?,?,?,?,?,?,?,?)""",
+                (id,title,service,severity,status,summary,source,payload_json,tenant_id,created_at,updated_at)
+                VALUES (?,?,?,?,?,?,?,?,?,?,?)""",
                 (
                     incident["id"], incident["title"], incident["service"], incident["severity"],
                     incident.get("status", "OPEN"), incident["summary"], incident.get("source", "webhook"),
-                    self._json(incident.get("payload", {})), now, incident.get("updated_at", now),
+                    self._json(incident.get("payload", {})),
+                    incident.get("tenant_id", DEFAULT_TENANT_ID), now, incident.get("updated_at", now),
                 ),
             )
 
@@ -488,6 +517,13 @@ class Database:
         with self._lock, self.connect() as conn:
             rows = conn.execute("SELECT * FROM actions WHERE incident_id = ? ORDER BY created_at", (incident_id,)).fetchall()
         return [dict(row) for row in rows]
+
+    def get_action(self, action_id: str) -> dict[str, Any] | None:
+        """Read an action without changing it, so authorization can run first."""
+
+        with self._lock, self.connect() as conn:
+            row = conn.execute("SELECT * FROM actions WHERE id = ?", (action_id,)).fetchone()
+        return self._row(row)
 
     def decide_action(self, action_id: str, status: str) -> dict[str, Any] | None:
         now = utc_now()

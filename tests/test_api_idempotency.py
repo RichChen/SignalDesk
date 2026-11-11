@@ -39,23 +39,23 @@ def _response() -> Response:
 
 def test_same_key_returns_the_same_incident():
     key = "test-http-idem-1"
-    first = create_incident(BODY, _response(), idempotency_key=key)
-    second = create_incident(BODY, _response(), idempotency_key=key)
+    first = create_incident(BODY, _response(), idempotency_key=key, principal=None)
+    second = create_incident(BODY, _response(), idempotency_key=key, principal=None)
 
     assert first["id"] == second["id"]
     assert first["title"] == "Queue depth alert"
 
 
 def test_different_key_creates_a_different_incident():
-    first = create_incident(BODY, _response(), idempotency_key="test-http-idem-a")
-    second = create_incident(BODY, _response(), idempotency_key="test-http-idem-b")
+    first = create_incident(BODY, _response(), idempotency_key="test-http-idem-a", principal=None)
+    second = create_incident(BODY, _response(), idempotency_key="test-http-idem-b", principal=None)
 
     assert first["id"] != second["id"]
 
 
 def test_reused_key_with_a_different_body_is_a_409():
     key = "test-http-idem-conflict"
-    create_incident(BODY, _response(), idempotency_key=key)
+    create_incident(BODY, _response(), idempotency_key=key, principal=None)
 
     with pytest.raises(fastapi.HTTPException) as excinfo:
         create_incident(
@@ -67,6 +67,7 @@ def test_reused_key_with_a_different_body_is_a_409():
             ),
             _response(),
             idempotency_key=key,
+            principal=None,
         )
 
     assert excinfo.value.status_code == 409
@@ -74,7 +75,7 @@ def test_reused_key_with_a_different_body_is_a_409():
 
 def test_no_key_still_works_and_says_so_in_a_header():
     response = _response()
-    incident = create_incident(BODY, response, idempotency_key=None)
+    incident = create_incident(BODY, response, idempotency_key=None, principal=None)
 
     assert incident["id"].startswith("inc-")
     assert "not deduplicated" in response.headers["X-Idempotency-Hint"]
@@ -84,7 +85,7 @@ def test_no_key_does_not_write_an_idempotency_row():
     """A throwaway row per request would grow the table without ever replaying."""
 
     before = _count_keys()
-    create_incident(BODY, _response(), idempotency_key=None)
+    create_incident(BODY, _response(), idempotency_key=None, principal=None)
 
     assert _count_keys() == before
 
@@ -131,7 +132,8 @@ def test_investigate_refuses_a_second_active_run():
     )
 
     with pytest.raises(fastapi.HTTPException) as excinfo:
-        investigate(incident_id, None)  # type: ignore[arg-type]
+        investigate(incident_id, None, principal=None)  # type: ignore[arg-type]
 
     assert excinfo.value.status_code == 409
     assert excinfo.value.detail["run_id"] == run_id
+
