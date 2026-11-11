@@ -7,7 +7,7 @@ from typing import Any, Literal
 
 from fastapi import BackgroundTasks, Depends, FastAPI, Header, HTTPException, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
+from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -18,6 +18,7 @@ from .demo import seed_demo
 from .evidence_review import EvidenceReviewService
 from .investigator import InvestigationEngine, RunAlreadyActive
 from . import action_executor
+from . import postmortem
 from . import ratelimit
 from . import tenancy
 from .tenancy import Principal
@@ -498,6 +499,38 @@ def verify_evidence(
 ) -> dict[str, Any]:
     _guard_incident(principal, incident_id)
     return db.verify_evidence_chain(incident_id)
+
+
+@app.get("/api/incidents/{incident_id}/postmortem")
+def get_postmortem(
+    incident_id: str,
+    run_id: str | None = None,
+    format: str = "json",
+    principal: Principal | None = Depends(current_principal),
+) -> Any:
+    """Generate a postmortem from the frozen timeline and hash chain.
+
+    No model call: the report is derived from rows already in the database, so it cannot drift
+    from the record. ``format=md`` returns the human-readable rendering; the JSON form carries
+    the same content plus the per-finding verification state.
+    """
+
+    _guard_incident(principal, incident_id)
+    if run_id:
+        run = db.get_run(run_id)
+        if not run or run["incident_id"] != incident_id:
+            raise HTTPException(404, "run not found")
+    report = postmortem.generate(db, incident_id, run_id)
+    problems = postmortem.verify(report, db, incident_id)
+    if problems:
+        # A structurally broken report must not be served as if it were sound.
+        raise HTTPException(
+            500,
+            {"detail": "postmortem failed self-verification", "problems": problems[:10]},
+        )
+    if format in {"md", "markdown"}:
+        return PlainTextResponse(postmortem.render_markdown(report))
+    return {**report, "verification": {"ok": True, "problems": []}}
 
 
 @app.post("/api/incidents/{incident_id}/investigate")

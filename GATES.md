@@ -51,6 +51,7 @@
 | G-30 | 容器化部署 | 同一镜像跑 API 与 worker 两个角色；镜像**以非 root 运行**、**不含 `.env` 与本地数据**；`docker compose` 起 postgres + api + worker，API 报 `dispatch=queue`；容器内真实链路（入队 → worker 执行 → 链校验 → 审批）通过；**多进程并发启动不得崩**（`CREATE TABLE IF NOT EXISTS` 在 PG 上是竞态的，必须加进程间锁且**先提交后释放**）；SIGTERM 须在秒级停止而非吃满宽限期；worker 的 `--recover-every` 须能在容器内自动捞回崩溃同伴的 run | passed | Dockerfile, docker-compose.yml, .dockerignore, tests/test_packaging.py, tests/test_dsn_resolution.py, tests/test_schema_concurrency.py, docs/deployment.md | `docker compose --env-file .env.drill -p sddrill up -d --build` |
 | G-31 | 审批后动作执行（闭环） | 只允许**白名单**内的 action kind 执行（未知 kind 拒绝并说明）；高风险动作需**两个不同批准人**（同一凭证点两次算一次）；**审批前不得执行**；执行**至多一次**（重试回放而非重做）；每次执行记录 before/after 与**回滚计划**；无可回滚计划的动作不得执行；回滚只对已执行动作生效且本身幂等。默认 `SIGNALDESK_ACTION_EXECUTION=off` 保持原行为，`simulate` 只写审计不碰基础设施——**本仓库不含任何接触真实基础设施的执行器** | passed | tests/test_action_execution.py, tests/test_action_execution_api.py, docs/action-execution.md | `python -m pytest -q tests/test_action_execution.py tests/test_action_execution_api.py` |
 | G-32 | 审批过期与结果回灌 | 批准是**有窗口**的陈述：超过 `SIGNALDESK_APPROVAL_TTL_SECONDS` 不再计数，重新批准可刷新窗口；`TTL ≤ 0` 必须**fail-closed**（一律不计数），否则配置失误会允许本应禁止的执行；不可解析的时间戳视为过期。终局 reward 由「人工决定 × 动作命运」按**公开公式**推导并附 `reward_basis`，不得写死；`policy_decisions` 的 terminal 记录**不可被重复调用改写**（幂等），事实变化只能经独立的 `revise_for_run` 显式修订并记 `revision_reason` 与 `revisions` 计数 | passed | tests/test_approval_expiry.py, docs/action-execution.md, docs/rl-roadmap.md | `python -m pytest -q tests/test_approval_expiry.py` |
+| G-33 | 复盘稿从证据链生成 | 输入只能是已落库的 timeline + evidence，**不得调用模型**；「观察」一节每条必须引用**本事故链内**的 evidence id，引用不存在或属于别的事故即判失败；无引用的结论必须显式记为 unresolved 而非静默丢弃；记录类条目（abstain / action 状态 / 范围限制）可无引用，但必须标注为「记录而非证据主张」；链校验失败时报告必须自行声明「以上引用全部未经核实」；端点须在**自检不通过时拒绝返回**而不是照常输出。**明确不保证**「id 支撑这句话」——那与 claim-grounding 未解决的是同一件事 | passed | app/postmortem.py, tests/test_postmortem.py, tests/test_postmortem_api.py, docs/postmortem.md | `python -m pytest -q tests/test_postmortem.py tests/test_postmortem_api.py` |
 
 ## 默认路径映射
 
@@ -79,6 +80,7 @@
 | app/tenancy.py | G-27 |
 | app/ratelimit.py | G-28 |
 | app/action_executor.py | G-31, G-32 |
+| app/postmortem.py | G-33 |
 | app/model_provider.py | G-07 |
 
 ## 门禁通过 ≠ 默认开启
@@ -134,6 +136,10 @@ G-13 已 passed，记忆可以在 `SIGNALDESK_MEMORY_IN_DIAGNOSIS=1` 下进入�
 - 2026-11-10：裁定后的数字（`CLAIM_LABEL_ADJUDICATION.md`，**不调用任何模型**，只用已落盘的判定重算）：同族 verifier 状态准确率 **0.8750 → 0.9200**、supported recall 0.8352 → 0.9268、**不支持误接收 0.0092 → 0.0085（几乎不动）**、判 partial 比例 0.12 不变；跨族 **0.9100 → 0.9400**、误接收 0.0175 → 0.0167；确定性 hardened 门 0.6000 → 0.5550、误接收 0.2844 → 0.3390（**变差**，因为 9 条从 supported 变 partial 后 hardened 无法给出 partial，只能算错）。安全指标几乎不动、确定性门变差，这两点一起说明这不是「调标签把分数刷上去」。
 - 2026-11-10：**剩下四条规则全部裁定并执行**（裁定人：项目所有者），累计 **19 条**标签改为覆盖层：`semantic_equivalence`（1：lt-19 → supported）、`compound_ungrounded_clause`（5：lt-16/xs-02/xs-04/xs-06/xs-14 → partial）、`cross_source_window_attribution`（1：xs-01 → partial）、`translation_specificity`（3：ml-05/ml-07/ml-13 → partial），加上此前的 `time_window_quantity_subset`（9）。两条边界刻意保留：**与来源矛盾的子句仍判 unsupported**（xs-08/10/12/16/18/20 等不动），**有效期区间不适用收窄规则**（tw-15/16 不动）。
 - 2026-11-10：裁定后数字（`CLAIM_LABEL_ADJUDICATION.md`）：同族 llm **0.8750 → 0.9600**、跨族 **0.9100 → 0.9800**、hardened **0.6000 → 0.5500**（变差）。**并且做了循环性检查**：跨族样本只覆盖 200 条中的 100 条，**从未被外部判定方看过的 100 条在冻结标签下只有 0.8800**——这是没有选择效应的数字；裁定后在同样 100 条上是 0.9600，检验的是「规则能否泛化」。19 条裁定**全部朝判定方说的方向改**，这一点写进报告与测试，不当作脚注。
+- 2026-11-10：**新增 G-33（复盘稿从证据链生成）并判 passed**。做法是「不调模型、只引用已落库的 timeline 与 evidence」——重新问模型会产出与记录不再匹配的叙述，而没有任何东西会发现。四条规则各有测试：观察一节每条必须引用**本事故链内**的 evidence id；引用不存在或属于别的事故即判失败；无引用的结论显式记为 `no_citation` 而非静默丢弃；记录类条目（abstain / action 状态 / 范围限制）可无引用但必须标注为「记录而非证据主张」。`verify()` **重新对数据库解析每个引用**，不信报告自己的标签；端点自检不通过时返回 **500** 而不是照常输出——把一个结构上坏掉的文档当成权威，比不输出更糟。
+- 2026-11-10：复盘模块**明确不保证「id 支撑这句话」**，并写进报告正文与 `docs/postmortem.md`。这是与 claim-grounding 未解决完全相同的那件事，所以不能假装它闭环了：报告里「观察」一节的说法是「id 能解析已核实；该行是否*支持*这句未核实」。另：`ruled_out` 一节承载的是「没得出什么结论」（记忆门 abstain 及原因、引用门拒绝及理由），这是真实复盘里最有价值、也最容易被省略的部分。
+- 2026-11-10：修掉一处可移植性 bug。我最初在 `render_markdown` 里用了嵌套同引号 f-string（形如 `f"{d["k"]}"`），那是 **Python 3.12 才允许**的语法，而项目声明 `>=3.11`。顺带发现 `ast.parse(..., feature_version=(3,11))` **抓不到**这种写法（实测未报错），所以不能靠它把关，改为正则扫描该模式（`f"[^"]*\["`）。
+- 2026-11-10：复盘渲染做过一次可读性修正。初版在「观察」每行都重复同一句限定语，六行六个重复——那正是让人跳过限定语的方式。改为在列表上方说一次，逐条只显示**异常**状态。
 - 2026-11-10：**新增 G-32（审批过期 + 结果回灌）并判 passed**，补上闭环最后两个缺口。**(a) 批准是有窗口的陈述**：超过 `SIGNALDESK_APPROVAL_TTL_SECONDS`（默认 4h）不再计数，重新批准**刷新**窗口（审批是 upsert 而非 DO NOTHING——否则过期的批准人永远无法恢复，只能再造一个凭证，那更糟）；`TTL ≤ 0` **一律不计数**（fail-closed：配置失误应当拦住执行，而不是放行）；不可解析的时间戳视为过期。`executability()` 接收同一个窗口参数，否则报告会说「就绪」而守卫拒绝。**(b) 终局 reward 由「人工决定 × 动作命运」按公开公式推导并附 `reward_basis`**，不再在 approve 路径写死 `1.0`——那让策略记录对失败、回滚、未执行的动作都声称「成功」。实测三种情形给出三个不同数字：执行后回滚 `0.1`（basis `rolled_back`、`revisions=1`、原因留档）、执行成功 `1.0`、拒绝 `0.0`。
 - 2026-11-10：reward 回灌与幂等的冲突**由既有测试抓出并被判定为测试正确**。我最初让 `close_for_run` 在「数值不同」时改写终局记录，`test_close_for_run_is_terminal_and_idempotent` 立刻红——它守的是「重复点击不能改写已记录的结果」。改为两者分离：`close_for_run` 对 terminal 记录**永不改写**（幂等），事实变化只能经独立的 `revise_for_run` 显式修订，并记 `revision_reason` 与 `revisions` 计数。延期（等第二个批准人）时以 `terminal=False` 关闭，由 `/execute` 在其后终局关闭——否则一个永远等不到第二人的动作会把 reward 冻在一个未定义的值上。
 - 2026-11-10：**如实记下仍未做到的**：(a) 没有过期清扫任务，过期动作只在执行时被拒，队列视图无法显示「5 个批准已腐烂」；(b) reward 里**没有真实恢复结果**——没有事后 outcome 字段、没有 time-to-resolution、没有 operator 倾向分，所以用这个 reward 训出来的策略学的是「有没有人点批准」，那是合理性的代理，不是正确性。
