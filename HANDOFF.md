@@ -13,7 +13,7 @@
 
 SignalDesk 是一个"证据优先"的事故响应 copilot：告警 → 五步状态机 → 哈希链证据 → 三道门（引用 / 记忆 / 审查）→ 人工审批 → 数据回流。
 
-**当前所有推进的判定权在 `GATES.md`**：33 条门禁，23 passed / 9 blocked / 1 open。测试 504 passed。默认路径只允许引用 `passed` 门禁。
+**当前所有推进的判定权在 `GATES.md`**：33 条门禁，23 passed / 9 blocked / 1 open。测试 511 passed。默认路径只允许引用 `passed` 门禁。
 
 **最需要知道的一件事**：这个项目里"能跑"和"能上线"是两回事，而区分它们的唯一依据是 `GATES.md` 里的证据文件。任何"我觉得这个方法更好"的改动，必须先有实验，不能先有代码。
 
@@ -25,7 +25,7 @@ SignalDesk 是一个"证据优先"的事故响应 copilot：告警 → 五步状
 |---|---|
 | 仓库根 | `D:\crq\src\new-project` |
 | Python | 一律用 `.venv-lg\Scripts\python.exe`（不要用系统 python） |
-| 测试 | `.venv-lg\Scripts\python.exe -m pytest -q` → 当前 **504 passed** |
+| 测试 | `.venv-lg\Scripts\python.exe -m pytest -q` → 当前 **511 passed** |
 | 门禁 | `.venv-lg\Scripts\python.exe scripts\check_gates.py` → `gates ok: 33 条` |
 | 本地 CI | `.venv-lg\Scripts\python.exe scripts\ci_local.py`（gate → pytest → node --check） |
 | 前端语法 | `node --check frontend/app.js` |
@@ -260,6 +260,7 @@ gates ok: 33 条 (passed=23, blocked=9, open=1), 默认路径模块 23 个
 ## 11. 一句话给接手方
 
 **这个项目的价值不在功能列表，在于它记录了哪些想法被实验否掉了，以及为什么。** 你接手后最重要的工作不是加功能，是别让已经否掉的东西悄悄回到默认路径——`check_gates.py` 只能挡住代码，挡不住人。
+
 
 
 
