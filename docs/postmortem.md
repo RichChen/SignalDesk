@@ -84,3 +84,29 @@ The exemption is explicit and labelled, not an oversight.
   cannot be attached to a review workflow.
 - **Section ordering is fixed.** A real postmortem often leads with impact and duration; this one
   leads with evidence because that is what it can substantiate.
+
+## Guarding the ledger itself
+
+While building this, the change log in `GATES.md` was overwritten **five times** by the same
+mistake: anchoring a text replacement on an entry's opening, which consumes the opening and glues
+two entries together. Each was found by eye afterwards, and none of them looked wrong in a diff —
+the file still read as an ordinary list.
+
+`tests/test_ledger_history.py` now compares the working tree against `HEAD`:
+
+- every committed entry must still be present **verbatim**;
+- no entry may appear twice;
+- the entry count may not decrease;
+- every entry must begin with a date, because a consumed opening leaves a fragment without one.
+
+Its boundary is stated in the test rather than implied: it catches an overwrite *before it is
+committed*. Once an overwrite is committed and later repaired in a new commit, `HEAD` becomes the
+new baseline and the guard passes. **It protects the working session, not history.**
+
+`experiments/deploy/ledger_guard_check.py` manufactures the exact mistake and asserts the guard
+goes red, so the guard is itself verified rather than assumed.
+
+One failure mode was worth recording: the guard initially **skipped itself** on Windows, because
+`git show` output was decoded as gbk and raised inside a reader thread — surfacing as a warning,
+not a failure. A test that disables itself on an encoding detail is worse than no test, since it
+looks like coverage. The decoding is now explicit and all seven checks run.
