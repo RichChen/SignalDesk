@@ -87,7 +87,37 @@ class PostgresDialect:
         # issues; if that changes, the Postgres run fails on a syntax error.
         return text.replace("?", "%s")
 
+    # Advisory lock key for schema bootstrap. Any constant works as long as every process
+    # in the deployment uses the same one.
+    SCHEMA_LOCK_KEY = 0x53580F1A
+
+    def acquire_schema_lock(self, conn: Any) -> None:
+        inner = getattr(conn, "_inner", conn)
+        with inner.cursor() as cursor:
+            cursor.execute("SELECT pg_advisory_lock(%s)", (self.SCHEMA_LOCK_KEY,))
+
+    def release_schema_lock(self, conn: Any) -> None:
+        inner = getattr(conn, "_inner", conn)
+        try:
+            with inner.cursor() as cursor:
+                cursor.execute("SELECT pg_advisory_unlock(%s)", (self.SCHEMA_LOCK_KEY,))
+        except Exception:  # pragma: no cover - connection already gone
+            # The lock dies with the session anyway, so a failed unlock is not fatal.
+            pass
+
     def bootstrap(self, conn: Any, schema: str) -> None:
+        """Execute the DDL. The caller holds the schema lock (see ``acquire_schema_lock``).
+
+        ``CREATE TABLE IF NOT EXISTS`` is **not** safe under concurrency in Postgres: two
+        sessions can both find a table absent and both attempt the creation, and one fails
+        with ``duplicate key value violates unique constraint "pg_type_typname_nsp_index"``.
+        That is exactly what happened when the API and the worker containers started at the
+        same moment — the worker crashed on boot and only came up on its restart policy.
+
+        The same race applies to ``ALTER TABLE ... ADD COLUMN`` in the migration block, which
+        is why the lock covers the whole of ``init_schema`` rather than just this method.
+        """
+
         inner = getattr(conn, "_inner", conn)
         with inner.cursor() as cursor:
             for statement in _statements(self.translate(schema)):
@@ -130,6 +160,17 @@ class SqliteDialect:
     def translate(self, sql: str) -> str:
         return sql
 
+    def acquire_schema_lock(self, conn: Any) -> None:
+        """No-op for SQLite.
+
+        SQLite runs as a single writer here (the queue, the pool and the worker all assume
+        one process), and the in-process lock already serialises bootstrap. Pretending to hold
+        a cross-process lock would be worse than admitting there is none.
+        """
+
+    def release_schema_lock(self, conn: Any) -> None:
+        pass
+
     def bootstrap(self, conn: Any, schema: str) -> None:
         inner = getattr(conn, "_inner", conn)
         inner.executescript(schema)
@@ -146,11 +187,28 @@ class SqliteDialect:
 
 
 def dialect_for(path_or_dsn: str) -> PostgresDialect | SqliteDialect:
-    """Pick a dialect from a DSN or a file path."""
+    """Pick a dialect from a DSN or a file path.
+
+    A value that *looks like* a DSN but is malformed raises rather than falling back to
+    SQLite. That distinction is not pedantry: ``Path("postgresql://host/db")`` collapses the
+    ``//`` and yields ``postgresql:/host/db``, which a lenient check would treat as a relative
+    file path. The deployment then runs on SQLite — one private database per container — while
+    every health endpoint reports success, and the API and worker disagree about the queue.
+    Failing loudly at startup is the only safe behaviour.
+    """
 
     text = str(path_or_dsn)
-    if text.startswith(("postgresql://", "postgres://")):
+    lowered = text.lower()
+    if lowered.startswith(("postgresql://", "postgres://")):
         return PostgresDialect(text)
+    if lowered.startswith(("postgresql:", "postgres:")):
+        raise ValueError(
+            "malformed Postgres DSN: expected 'postgresql://user:pass@host:port/db', got "
+            f"{text!r}. A single slash means the value passed through path normalisation, "
+            "which would silently fall back to SQLite."
+        )
+    if "://" in text:
+        raise ValueError(f"unsupported database URL scheme: {text.split('://', 1)[0]}://")
     return SqliteDialect(text)
 
 

@@ -7,7 +7,14 @@ from pathlib import Path
 
 @dataclass(frozen=True)
 class Settings:
-    db_path: Path = Path(os.getenv("SIGNALDESK_DB_PATH", "./data/signaldsk.db"))
+    # A file path means SQLite; a ``postgresql://`` URL means Postgres.
+    #
+    # This must stay a **string**, not a Path: ``Path("postgresql://host/db")`` collapses the
+    # double slash and produces ``postgresql:/host/db``, which no longer looks like a DSN. The
+    # dialect then fell back to SQLite, and a two-container deployment ended up with two
+    # private SQLite files that could not see each other's queue. That is the worst shape of
+    # bug — everything reports healthy while the API and the worker disagree about reality.
+    db_path: str = os.getenv("SIGNALDESK_DB_PATH", "./data/signaldsk.db")
     llm_base_url: str = os.getenv("SIGNALDESK_LLM_BASE_URL", "")
     llm_api_key: str = os.getenv("SIGNALDESK_LLM_API_KEY", "")
     llm_model: str = os.getenv("SIGNALDESK_LLM_MODEL", "")

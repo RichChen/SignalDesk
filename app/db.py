@@ -217,36 +217,63 @@ class Database:
         return self.dialect.translate(sql)
 
     def init_schema(self) -> None:
+        """Create or migrate the schema exactly once across processes.
+
+        The whole block runs under a cross-process advisory lock on Postgres, because **both**
+        halves race under concurrent startup: ``CREATE TABLE IF NOT EXISTS`` can fail with a
+        ``pg_type`` unique violation, and two processes that both see a missing column both
+        issue ``ALTER TABLE ... ADD COLUMN`` and one fails with "column already exists".
+        Neither is caught by ``IF NOT EXISTS``.
+
+        This was not theoretical: the API and worker containers start together, and the worker
+        crashed on boot before it came up on its restart policy.
+        """
+
         with self._lock, self.connect() as conn:
-            self.dialect.bootstrap(conn, SCHEMA)
-            # Keep existing demo databases compatible with the richer citation catalog.
-            # ALTER TABLE is safe here because each column has a non-null default and the
-            # migration is idempotent.
-            columns = self.dialect.table_columns(conn, "runbooks")
-            for name, definition in (
-                ("version", "TEXT NOT NULL DEFAULT 'current'"),
-                ("status", "TEXT NOT NULL DEFAULT 'active'"),
-                ("source_type", "TEXT NOT NULL DEFAULT 'runbook'"),
-            ):
-                if name not in columns:
-                    conn.execute(self._sql(f"ALTER TABLE runbooks ADD COLUMN {name} {definition}"))
-            evidence_columns = self.dialect.table_columns(conn, "evidence")
-            if "metadata_json" not in evidence_columns:
+            self.dialect.acquire_schema_lock(conn)
+            try:
+                self.dialect.bootstrap(conn, SCHEMA)
+                self._migrate(conn)
+                # Commit **before** releasing the lock. Releasing first let a second process
+                # acquire the lock while this one's DDL was still uncommitted: it could not
+                # see the new tables, tried to create them again, and lost on the
+                # ``pg_type_typname_nsp_index`` unique constraint the moment this commit
+                # landed. The lock only works if the work is visible before it is handed over.
+                conn.commit()
+            finally:
+                self.dialect.release_schema_lock(conn)
+
+    def _migrate(self, conn: Any) -> None:
+        """Idempotent additive migrations. Caller holds the schema lock."""
+
+        # Keep existing demo databases compatible with the richer citation catalog.
+        # ALTER TABLE is safe here because each column has a non-null default and the
+        # migration is idempotent.
+        columns = self.dialect.table_columns(conn, "runbooks")
+        for name, definition in (
+            ("version", "TEXT NOT NULL DEFAULT 'current'"),
+            ("status", "TEXT NOT NULL DEFAULT 'active'"),
+            ("source_type", "TEXT NOT NULL DEFAULT 'runbook'"),
+        ):
+            if name not in columns:
+                conn.execute(self._sql(f"ALTER TABLE runbooks ADD COLUMN {name} {definition}"))
+        evidence_columns = self.dialect.table_columns(conn, "evidence")
+        if "metadata_json" not in evidence_columns:
+            conn.execute(
+                self._sql("ALTER TABLE evidence ADD COLUMN metadata_json TEXT NOT NULL DEFAULT '{}'")
+            )
+        # Tenancy arrived after the first databases existed, so incidents and memories
+        # gain a tenant column with a default rather than requiring a migration step.
+        # The default names the built-in tenant that demo data belongs to; anything
+        # created through the API must set it explicitly.
+        for table in ("incidents", "memories"):
+            columns = self.dialect.table_columns(conn, table)
+            if "tenant_id" not in columns:
                 conn.execute(
-                    self._sql("ALTER TABLE evidence ADD COLUMN metadata_json TEXT NOT NULL DEFAULT '{}'")
-                )
-            # Tenancy arrived after the first databases existed, so incidents and memories
-            # gain a tenant column with a default rather than requiring a migration step.
-            # The default names the built-in tenant that demo data belongs to; anything
-            # created through the API must set it explicitly.
-            for table in ("incidents", "memories"):
-                columns = self.dialect.table_columns(conn, table)
-                if "tenant_id" not in columns:
-                    conn.execute(
-                        self._sql(
-                            f"ALTER TABLE {table} ADD COLUMN tenant_id TEXT NOT NULL DEFAULT 'ten-default'"
-                        )
+                    self._sql(
+                        f"ALTER TABLE {table} ADD COLUMN tenant_id TEXT NOT NULL DEFAULT 'ten-default'"
                     )
+                )
     @staticmethod
     def _json(value: Any) -> str:
         return json.dumps(value, ensure_ascii=False, sort_keys=True)

@@ -1,10 +1,96 @@
-services:
-  signaldsk:
-    build: .
-    ports:
-      - "8000:8000"
-    environment:
-      SIGNALDESK_DB_PATH: /app/data/signaldsk.db
-    volumes:
-      - ./data:/app/data
+# Three services, and the shape is the point: the API never executes an investigation.
+#
+#   postgres  durable state, shared by both application services
+#   api       accepts requests, writes run + queue rows, returns immediately
+#   worker    claims runs and executes them; recovers a crashed peer's leases
+#
+# The API and worker are the same image with different commands, so they cannot drift.
+#
+# Notable choices:
+#   * ``SIGNALDESK_DISPATCH=queue`` on the API is what makes the split real. Left at the
+#     default ``thread`` the API would execute inline and the worker would sit idle — the
+#     exact wiring mistake the two-process drill exists to catch.
+#   * The worker runs with ``--recover-every 30`` so a crashed peer's run is requeued without
+#     anything external having to schedule ``--recover``. Nothing in the repo did that before.
+#   * Postgres is not published to the host. Only the API's port is, because a database
+#     reachable from outside the compose network is a second, weaker front door.
+#   * Secrets come from the environment (``.env``), never from this file or the image.
 
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-signaldsk}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-signaldsk}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-signaldsk} -d $${POSTGRES_DB:-signaldsk}"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+    restart: unless-stopped
+
+  api:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SIGNALDESK_DB_PATH: postgresql://${POSTGRES_USER:-signaldsk}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-signaldsk}
+      SIGNALDESK_DISPATCH: queue
+      # Both default to off in the image so an offline demo needs no setup. A deployment
+      # that is reachable from a network must turn them on; ``/api/health`` reports which
+      # mode it is in so an operator does not have to guess.
+      SIGNALDESK_AUTH_REQUIRED: ${SIGNALDESK_AUTH_REQUIRED:-0}
+      SIGNALDESK_RATE_LIMIT: ${SIGNALDESK_RATE_LIMIT:-0}
+      SIGNALDESK_RATE_LIMIT_PER_IP: ${SIGNALDESK_RATE_LIMIT_PER_IP:-300}
+      SIGNALDESK_RATE_LIMIT_PER_TENANT: ${SIGNALDESK_RATE_LIMIT_PER_TENANT:-120}
+      SIGNALDESK_RATE_LIMIT_AUTH_FAILURES: ${SIGNALDESK_RATE_LIMIT_AUTH_FAILURES:-10}
+      # Only enable behind a proxy that rewrites X-Forwarded-For.
+      SIGNALDESK_TRUST_FORWARDED_FOR: ${SIGNALDESK_TRUST_FORWARDED_FOR:-0}
+      SIGNALDESK_MEMORY_IN_DIAGNOSIS: ${SIGNALDESK_MEMORY_IN_DIAGNOSIS:-0}
+      SIGNALDESK_CORS_ORIGINS: ${SIGNALDESK_CORS_ORIGINS:-}
+      SIGNALDESK_LLM_BASE_URL: ${SIGNALDESK_LLM_BASE_URL:-}
+      SIGNALDESK_LLM_API_KEY: ${SIGNALDESK_LLM_API_KEY:-}
+      SIGNALDESK_LLM_MODEL: ${SIGNALDESK_LLM_MODEL:-}
+    ports:
+      - "${API_PORT:-8000}:8000"
+    # SIGTERM first, then the container runtime's grace period. The worker drains its current
+    # job; the API has no background execution to drain.
+    stop_grace_period: 20s
+    restart: unless-stopped
+
+  worker:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+      api:
+        condition: service_started
+    command:
+      [
+        "python", "-m", "app.worker",
+        "--name", "${WORKER_NAME:-worker-1}",
+        "--lease", "120",
+        "--recover-every", "30",
+      ]
+    environment:
+      SIGNALDESK_DB_PATH: postgresql://${POSTGRES_USER:-signaldsk}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-signaldsk}
+      # A worker never dispatches to a thread, but the setting is pinned so the two services
+      # read the same configuration and a misread cannot hide here.
+      SIGNALDESK_DISPATCH: queue
+      SIGNALDESK_LLM_BASE_URL: ${SIGNALDESK_LLM_BASE_URL:-}
+      SIGNALDESK_LLM_API_KEY: ${SIGNALDESK_LLM_API_KEY:-}
+      SIGNALDESK_LLM_MODEL: ${SIGNALDESK_LLM_MODEL:-}
+      SIGNALDESK_MEMORY_IN_DIAGNOSIS: ${SIGNALDESK_MEMORY_IN_DIAGNOSIS:-0}
+    # The worker has no HTTP surface, so the image's healthcheck would always fail.
+    healthcheck:
+      disable: true
+    stop_grace_period: 120s
+    restart: unless-stopped
+
+volumes:
+  pgdata:

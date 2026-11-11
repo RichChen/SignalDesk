@@ -1,0 +1,41 @@
+# Build context exclusions.
+#
+# The image only needs ``app/``, ``frontend/``, ``scripts/``, ``pyproject.toml`` and
+# ``requirements.txt``. Everything below is either large, machine-specific, or a secret.
+# Without this file a ``docker build .`` sends the entire working tree — including
+# ``.env`` with real API keys and a 150KB SQLite database holding local state.
+
+# Secrets. Never send these to the build context at all.
+.env
+.env.*
+!.env.example
+
+# Virtualenvs: hundreds of MB, and platform-specific binaries that are useless in the image.
+.venv/
+.venv-*/
+.deps/
+experiments/**/.venv*/
+__pycache__/
+*.py[cod]
+
+# Local runtime state. The container creates its own; baking ours in would ship
+# one developer's incidents to every deployment.
+data/
+!data/.gitkeep
+
+# Research corpus (~350k words) and experiment outputs are not needed at runtime.
+research/
+experiments/
+
+# Tooling and VCS metadata.
+.git/
+.gitignore
+.github/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+
+# Local development artefacts.
+*.log
+drill.db*

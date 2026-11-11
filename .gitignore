@@ -17,4 +17,8 @@ data/**/*.db
 data/**/*.db-*
 data/**/*.log
 .env
+# Per-environment files (``.env.drill``, ``.env.staging``) hold real secrets too. The
+# template is the one file that must stay committed.
+.env.*
+!.env.example
 

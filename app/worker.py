@@ -58,7 +58,17 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--recover",
         action="store_true",
-        help="requeue runs whose lease expired before claiming new work",
+        help="requeue runs whose lease expired before claiming anything (one-shot)",
+    )
+    parser.add_argument(
+        "--recover-every",
+        type=float,
+        default=60.0,
+        help=(
+            "seconds between automatic stale-lease recovery in the long-running loop; "
+            "0 disables it. Defaults on because a crashed peer's run otherwise stays stuck "
+            "forever unless something external runs --recover, and nothing did."
+        ),
     )
     args = parser.parse_args(argv)
 
@@ -83,15 +93,36 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps({"worker": args.name, "job": job.run_id if job else None, "queue": stats(db)}))
         return 0
 
+    stopped = {"flag": False}
+
     def _stop(signum: int, frame: Any) -> None:
         LOG.info("signal %s received; finishing the current job then stopping", signum)
+        stopped["flag"] = True
         worker.stop()
 
     signal.signal(signal.SIGINT, _stop)
     signal.signal(signal.SIGTERM, _stop)
 
-    LOG.info("worker %s starting (lease=%ss, max_attempts=%s)", args.name, args.lease, args.max_attempts)
-    while True:
+    LOG.info(
+        "worker %s starting (lease=%ss, max_attempts=%s, recover_every=%ss)",
+        args.name,
+        args.lease,
+        args.max_attempts,
+        args.recover_every,
+    )
+
+    last_recovery = time.monotonic()
+    while not stopped["flag"]:
+        # Recover before claiming: a stale row that is due should become claimable in this
+        # same iteration rather than waiting for the next one.
+        if args.recover_every > 0 and time.monotonic() - last_recovery >= args.recover_every:
+            last_recovery = time.monotonic()
+            try:
+                requeued = recover_stale(db, max_attempts=args.max_attempts)
+                if requeued:
+                    LOG.info("requeued %d stale run(s): %s", len(requeued), requeued)
+            except Exception:  # pragma: no cover - defensive worker boundary
+                LOG.exception("stale-lease recovery failed; continuing")
         try:
             job = worker.run_once()
         except Exception:  # pragma: no cover - defensive worker boundary
@@ -99,7 +130,14 @@ def main(argv: list[str] | None = None) -> int:
             time.sleep(args.idle_sleep)
             continue
         if job is None:
-            time.sleep(args.idle_sleep)
+            # Sleep in short slices so SIGTERM is honoured promptly instead of after the
+            # whole idle interval. Docker sends SIGKILL once the grace period ends, so a
+            # worker that ignores the signal always dies the hard way.
+            slept = 0.0
+            while slept < args.idle_sleep and not stopped["flag"]:
+                time.sleep(min(0.2, args.idle_sleep - slept))
+                slept += 0.2
+    LOG.info("worker %s stopped", args.name)
     return 0
 
 
