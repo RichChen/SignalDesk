@@ -28,6 +28,7 @@ from __future__ import annotations
 import json
 import uuid
 from dataclasses import dataclass, field
+from datetime import datetime, timedelta, timezone
 from typing import Any, Protocol
 
 from .db import Database, utc_now
@@ -66,6 +67,12 @@ class ActionRefused(Exception):
     """The action is not executable, and the message says why."""
 
 
+# An approval is a statement about a moment, not a permanent grant. Without a window, an
+# action approved during one incident could be executed weeks later against a system whose
+# state has moved on — which is exactly the class of mistake approvals exist to prevent.
+APPROVAL_TTL_SECONDS = 4 * 60 * 60
+
+
 @dataclass(frozen=True)
 class ExecutionResult:
     ok: bool
@@ -73,6 +80,47 @@ class ExecutionResult:
     after: dict[str, Any]
     detail: str = ""
     rollback: dict[str, Any] = field(default_factory=dict)
+
+
+def _now_utc() -> datetime:
+    return datetime.now(timezone.utc).replace(microsecond=0)
+
+
+def _parse(ts: str | None) -> datetime | None:
+    if not ts:
+        return None
+    text = str(ts).replace("Z", "+00:00")
+    try:
+        parsed = datetime.fromisoformat(text)
+    except ValueError:
+        return None
+    return parsed if parsed.tzinfo else parsed.replace(tzinfo=timezone.utc)
+
+
+def approval_expiry(created_at: str, ttl_seconds: int = APPROVAL_TTL_SECONDS) -> str:
+    """When this approval stops counting."""
+
+    stamped = _parse(created_at) or _now_utc()
+    return (stamped + timedelta(seconds=ttl_seconds)).isoformat().replace("+00:00", "Z")
+
+
+def is_expired(created_at: str, *, ttl_seconds: int = APPROVAL_TTL_SECONDS, now: str | None = None) -> bool:
+    """Whether an approval has fallen outside its window.
+
+    ``ttl_seconds <= 0`` means **nothing counts**. A zero or negative window is a configuration
+    that says "do not accept approvals", and the safe reading of that is to refuse rather than
+    to treat the boundary as still valid — a setting that accidentally permits execution is
+    worse than one that accidentally blocks it.
+    """
+
+    if ttl_seconds <= 0:
+        return True
+    stamped = _parse(created_at)
+    if stamped is None:
+        # An unparseable timestamp cannot be trusted as fresh.
+        return True
+    reference = _parse(now) or _now_utc()
+    return reference > stamped + timedelta(seconds=ttl_seconds)
 
 
 class Executor(Protocol):
@@ -127,29 +175,37 @@ def record_approval(
     action_id: str,
     approver: str,
     decision: str = "APPROVED",
+    ttl_seconds: int = APPROVAL_TTL_SECONDS,
 ) -> dict[str, Any]:
-    """Record one person's decision.
+    """Record — or refresh — one person's decision.
 
     Approvals are rows rather than a status field precisely so the two-person rule can be
-    checked: ``approver`` must identify a person or credential, and the same one twice is one
-    approval.
+    checked: ``approver`` identifies a credential, and the same one twice is one approval.
+
+    Re-approving **refreshes** the window instead of being ignored. That matters because an
+    approval expires: if the insert were ``DO NOTHING``, a person whose approval lapsed could
+    never restore it, and the only way out would be creating a second credential — which is a
+    worse outcome than a refresh.
     """
 
+    created_at = utc_now()
     row = {
         "id": f"apr-{uuid.uuid4().hex[:10]}",
         "action_id": action_id,
         "approver": approver,
         "decision": decision,
-        "created_at": utc_now(),
+        "created_at": created_at,
     }
     with db._lock, db.connect() as conn:
         conn.execute(
             """INSERT INTO action_approvals (id,action_id,approver,decision,created_at)
             VALUES (?,?,?,?,?)
-            ON CONFLICT (action_id,approver) DO NOTHING""",
-            (row["id"], action_id, approver, decision, row["created_at"]),
+            ON CONFLICT (action_id,approver) DO UPDATE SET
+                decision = EXCLUDED.decision,
+                created_at = EXCLUDED.created_at""",
+            (row["id"], action_id, approver, decision, created_at),
         )
-    return row
+    return {**row, "expires_at": approval_expiry(created_at, ttl_seconds)}
 
 
 def approvals_for(db: Database, action_id: str) -> list[dict[str, Any]]:
@@ -161,12 +217,30 @@ def approvals_for(db: Database, action_id: str) -> list[dict[str, Any]]:
     return [dict(row) for row in rows]
 
 
-def distinct_approvers(db: Database, action_id: str) -> list[str]:
-    return [
-        str(row["approver"])
-        for row in approvals_for(db, action_id)
-        if str(row["decision"]).upper() == "APPROVED"
-    ]
+def distinct_approvers(
+    db: Database,
+    action_id: str,
+    *,
+    ttl_seconds: int | None = None,
+    now: str | None = None,
+) -> list[str]:
+    """Approvers whose approval is still inside the window.
+
+    ``ttl_seconds=None`` returns every recorded approval regardless of age, which is what the
+    audit view wants; the execution guard always passes a window.
+    """
+
+    counted: list[str] = []
+    for row in approvals_for(db, action_id):
+        if str(row["decision"]).upper() != "APPROVED":
+            continue
+        if ttl_seconds is not None and is_expired(
+            str(row["created_at"]), ttl_seconds=ttl_seconds, now=now
+        ):
+            continue
+        if str(row["approver"]) not in counted:
+            counted.append(str(row["approver"]))
+    return counted
 
 
 def execute_action(
@@ -174,6 +248,7 @@ def execute_action(
     *,
     action_id: str,
     executor: Executor,
+    approval_ttl_seconds: int = APPROVAL_TTL_SECONDS,
 ) -> dict[str, Any]:
     """Run an approved action at most once, recording before/after and the rollback plan."""
 
@@ -188,14 +263,24 @@ def execute_action(
             f"action is {action.get('status')}, not APPROVED; nothing may execute before a human decision"
         )
 
-    approvers = distinct_approvers(db, action_id)
+    approvers = distinct_approvers(db, action_id, ttl_seconds=approval_ttl_seconds)
     required = int(spec["approvals_required"])
     if len(approvers) < required:
         missing = required - len(approvers)
+        stale = [
+            str(row["approver"])
+            for row in approvals_for(db, action_id)
+            if str(row["decision"]).upper() == "APPROVED"
+            and str(row["approver"]) not in approvers
+        ]
+        expired_note = (
+            f"; {len(stale)} approval(s) outside the {approval_ttl_seconds}s window "
+            f"({', '.join(stale)})" if stale else ""
+        )
         raise ActionRefused(
             f"needs {missing} more approval(s): action kind {action['kind']!r} requires "
             f"{required} distinct approver(s), {len(approvers)} recorded "
-            f"({', '.join(approvers) or 'none'})"
+            f"({', '.join(approvers) or 'none'}){expired_note}"
         )
 
     existing = get_execution(db, action_id)
@@ -312,11 +397,73 @@ def _finish_execution(
         )
 
 
-def executability(db: Database, action: dict[str, Any]) -> dict[str, Any]:
+def terminal_reward(*, decision: str, execution: str | None) -> tuple[float, str]:
+    """Derive the terminal reward from the decision **and** the action's fate.
+
+    Returns ``(reward, basis)``. The basis is stored alongside the number so anyone using these
+    rows for training can filter or recompute; a reward with no stated derivation is a number
+    nobody can argue with or audit.
+
+    The formula, and why each case differs:
+
+    | decision | execution | reward | basis |
+    |---|---|---:|---|
+    | rejected | — | 0.0 | `rejected` |
+    | expired | — | 0.0 | `expired` |
+    | approved | executed | 1.0 | `executed` |
+    | approved | rolled_back | 0.1 | `rolled_back` |
+    | approved | failed | 0.05 | `execution_failed` |
+    | approved | deferred | 0.0 | `pending_execution` (non-terminal) |
+    | approved | not_requested | 0.6 | `approval_only` |
+
+    Two of these are deliberately **provisional, not measured**: `approval_only` (execution
+    disabled, so we know a human approved but nothing about whether the action worked) and
+    `pending_execution` (waiting for a second approver). Both are marked in the basis field, and
+    neither should be used as a training target without accounting for that.
+    """
+
+    if decision == "rejected":
+        return 0.0, "rejected"
+    if decision == "expired":
+        return 0.0, "expired"
+    mapping = {
+        "executed": (1.0, "executed"),
+        "rolled_back": (0.1, "rolled_back"),
+        "failed": (0.05, "execution_failed"),
+        "deferred": (0.0, "pending_execution"),
+        "not_requested": (0.6, "approval_only"),
+    }
+    if execution is None:
+        return 0.6, "approval_only"
+    reward, basis = mapping.get(execution, (0.0, f"unknown_execution:{execution}"))
+    return reward, basis
+
+
+def execution_state_label(execution: dict[str, Any] | None) -> str:
+    """Map an execution row to the vocabulary ``terminal_reward`` understands."""
+
+    if execution is None:
+        return "not_requested"
+    state = str(execution.get("state") or "").upper()
+    return {
+        "EXECUTED": "executed",
+        "ROLLED_BACK": "rolled_back",
+        "FAILED": "failed",
+        "EXECUTING": "deferred",
+    }.get(state, "not_requested")
+
+
+def executability(
+    db: Database,
+    action: dict[str, Any],
+    *,
+    ttl_seconds: int = APPROVAL_TTL_SECONDS,
+) -> dict[str, Any]:
     """Explain, without acting, whether this action could execute and what is missing.
 
     The dashboard uses this so an operator sees "needs one more approval" instead of
-    discovering it by clicking.
+    discovering it by clicking. ``ttl_seconds`` must match the deployment's configured window,
+    otherwise the report can claim an action is ready while the execution guard refuses it.
     """
 
     kind = str(action.get("kind") or "")
@@ -325,18 +472,35 @@ def executability(db: Database, action: dict[str, Any]) -> dict[str, Any]:
     except ActionRefused as exc:
         return {"executable": False, "reason": str(exc), "approvals": 0, "required": None}
 
-    approvers = distinct_approvers(db, str(action["id"]))
+    approvers = distinct_approvers(db, str(action["id"]), ttl_seconds=ttl_seconds)
+    stale = [
+        str(row["approver"])
+        for row in approvals_for(db, str(action["id"]))
+        if str(row["decision"]).upper() == "APPROVED" and str(row["approver"]) not in approvers
+    ]
     required = int(spec["approvals_required"])
     execution = get_execution(db, str(action["id"]))
+    if len(approvers) >= required:
+        reason = ""
+    elif stale:
+        reason = (
+            f"needs {required - len(approvers)} more approval(s); "
+            f"{len(stale)} lapsed outside the {ttl_seconds}s window "
+            f"({', '.join(stale)}) — re-approve to restore"
+        )
+    else:
+        reason = f"needs {required - len(approvers)} more approval(s)"
     return {
         "executable": (
             str(action.get("status")).upper() in {"APPROVED", "EXECUTED", "ROLLED_BACK"}
             and len(approvers) >= required
         ),
-        "reason": "" if len(approvers) >= required else f"needs {required - len(approvers)} more approval(s)",
+        "reason": reason,
         "approvals": len(approvers),
         "required": required,
         "approvers": approvers,
+        "expired_approvers": stale,
+        "approval_ttl_seconds": ttl_seconds,
         "risk": spec["risk"],
         "rollback": spec["rollback"],
         "execution": execution,

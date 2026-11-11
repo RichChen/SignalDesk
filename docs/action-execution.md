@@ -121,3 +121,79 @@ The consequences, both intentional:
 
 `/api/health` reports `action_execution` alongside `auth_required`, so an operator can see the
 combination rather than inferring it from a deferral message.
+
+## Approval expiry (G-32)
+
+An approval is a statement about a moment. `SIGNALDESK_APPROVAL_TTL_SECONDS` (default 14400, four
+hours) decides how long it counts.
+
+- Approving again **refreshes** the window. The row is an upsert, not `DO NOTHING`: otherwise a
+  person whose approval lapsed could never restore it, and the only workaround would be issuing a
+  second credential — a worse outcome than a refresh.
+- `TTL <= 0` **accepts nothing**. A zero window whose boundary still counted would let a
+  misconfigured deployment execute actions it meant to forbid, and for this kind of mistake the
+  safe direction is to refuse.
+- An unparseable timestamp is treated as expired. A timestamp that cannot be read cannot be
+  trusted to be fresh.
+- A refusal names the approvers and the window:
+  `needs 1 more approval(s) … 1 approval(s) outside the 0s window (local-operator)`.
+
+`executability()` takes the same window as a parameter. A report computed with a different TTL
+would happily say "ready" while the guard refuses, so the caller must pass the configured value.
+
+## Reward feedback (G-32)
+
+`policy_decisions.reward` used to be written as `1.0` on the approve path regardless of what
+happened to the action. That made the policy record claim "this worked" about actions that failed,
+were rolled back, or never ran.
+
+Reward is now derived from **the human decision and the action's fate**, with the derivation
+stored next to the number:
+
+| decision | execution | reward | `reward_basis` |
+|---|---|---:|---|
+| rejected | — | 0.0 | `rejected` |
+| expired | — | 0.0 | `expired` |
+| approved | executed | 1.0 | `executed` |
+| approved | rolled_back | 0.1 | `rolled_back` |
+| approved | failed | 0.05 | `execution_failed` |
+| approved | deferred | 0.0 | `pending_execution` (non-terminal) |
+| approved | not_requested | 0.6 | `approval_only` |
+
+Two entries are **provisional, and marked as such**: `approval_only` (execution disabled, so we
+know a human approved and nothing about whether the action worked) and `pending_execution`
+(waiting for a second approver). Do not use either as a training target without accounting for
+that.
+
+### Immutable closes, explicit revisions
+
+`close_for_run` is idempotent: a terminal decision is **never rewritten** by it, so a duplicate
+approve click cannot change a recorded reward. When the facts genuinely change — an executed
+action is later rolled back — the rollback endpoint calls `revise_for_run` instead, which
+overwrites deliberately and records `revision_reason` plus a `revisions` count.
+
+Keeping these apart matters: collapsing them into "different number means new fact" would let any
+repeated request rewrite history, which is exactly what the terminal marker exists to prevent. An
+existing test (`test_close_for_run_is_terminal_and_idempotent`) asserted that and caught this.
+
+A deferred approval closes **non-terminally**: the action's fate is unknown, so freezing a reward
+there would record a number describing nothing. The `/execute` endpoint closes it terminally once
+the second approver arrives.
+
+### Verified live
+
+| Scenario | Recorded |
+|---|---|
+| approve, execute, then roll back | `reward=0.1`, basis `rolled_back`, `revisions=1`, reason recorded |
+| approve, execute | `reward=1.0`, basis `executed` |
+| reject | `reward=0.0`, basis `rejected`, execution `not_requested` |
+| approve with `TTL=0` | deferred: `1 approval(s) outside the 0s window`, `/execute` returns 409 |
+
+### Still open
+
+- **No expiry sweep.** Lapsed actions are refused at execution time but nothing marks the action
+  itself as expired, so a queue view cannot show "5 approvals rotted". A scheduled sweep needs a
+  scheduler that this repository still does not have for anything except the queue.
+- **Reward is still not a learning signal.** It records a human decision and a simulated outcome;
+  the values for `approval_only` and `pending_execution` are placeholders that say so. Training on
+  them without filtering would teach the policy to predict the placeholder.

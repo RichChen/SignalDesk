@@ -33,6 +33,35 @@ reward = new_grounded_evidence
 
 Start with the heuristic policy as the baseline and log every candidate action, not just the chosen one. A LinUCB or Thompson policy can then be evaluated offline with inverse propensity scoring or a doubly robust estimator. Exploration is limited to read-only connectors.
 
+### What terminal reward actually means now
+
+The step reward above is aspirational; what exists is a **terminal** reward written when the
+incident reaches a decision. It is derived from the human decision and the action's fate, with the
+derivation stored beside the number (`docs/action-execution.md`):
+
+| decision | execution | reward | basis |
+|---|---|---:|---|
+| rejected | — | 0.0 | `rejected` |
+| approved | executed | 1.0 | `executed` |
+| approved | rolled_back | 0.1 | `rolled_back` |
+| approved | failed | 0.05 | `execution_failed` |
+| approved | not_requested | 0.6 | `approval_only` |
+| approved | deferred | 0.0 | `pending_execution` |
+
+Two of these are **placeholders that say so**. `approval_only` means execution was disabled, so
+there is evidence a human approved and none about whether the action worked. `pending_execution`
+means a second approver never arrived. Training on either without filtering teaches the policy to
+predict the placeholder, which is worse than having no reward at all.
+
+Also note what the reward does **not** contain: it is not grounded in whether the incident actually
+recovered. There is no post-incident outcome field, no time-to-resolution, and no operator tendency
+score. A policy fitted on this reward learns "did a human click approve", which is a proxy for
+plausibility, not for correctness.
+
+Terminal records are immutable through `close_for_run`; a change of fact (a rollback) goes through
+`revise_for_run`, which records why and how many times. A decision that needs frequent revision is
+itself a signal that the reward definition is wrong.
+
 ## 2. Preference optimization for reports
 
 Collect paired operator choices between two diagnosis cards. The comparison should score evidence entailment, citation coverage, uncertainty calibration, action safety, and concision. DPO or a reward model is a better fit than PPO for this stage because the data is naturally pairwise and the report is not the real-time control policy.

@@ -45,6 +45,9 @@ class Settings:
     # intent and nothing runs. "simulate" executes against the simulated executor, which records
     # a before/after and mutates nothing. There is no "real" mode, because none exists yet.
     action_execution_mode: str = os.getenv("SIGNALDESK_ACTION_EXECUTION", "off").strip().lower()
+    # An approval states something true at a moment. Past this window it stops counting, so an
+    # action approved during one incident cannot be executed against a system that has moved on.
+    approval_ttl_seconds: int = int(os.getenv("SIGNALDESK_APPROVAL_TTL_SECONDS", "14400"))
     # CORS defaults to same-origin only. A wildcard plus credentials would let any site on
     # the internet read authenticated responses.
     cors_origins: tuple[str, ...] = tuple(

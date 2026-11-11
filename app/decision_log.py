@@ -105,6 +105,7 @@ class ObservationDecisionLogger:
         *,
         reward: float,
         outcome: dict[str, Any],
+        terminal: bool = True,
     ) -> list[dict[str, Any]]:
         """Close all observation decisions after the incident outcome is known.
 
@@ -112,16 +113,60 @@ class ObservationDecisionLogger:
         so the telemetry decision stays open at that point. Approval or
         rejection calls this method with the terminal reward and outcome. The
         terminal marker makes repeated webhook/UI calls idempotent.
+
+        ``terminal=False`` exists for a genuine intermediate state: an approval that is
+        waiting for a second approver. Closing it as terminal would freeze a reward that does
+        not describe the action's fate yet, and leaving it open with no way to close later
+        would lose the record. A non-terminal close can be overwritten by a later terminal one.
         """
+
         closed: list[dict[str, Any]] = []
         for decision in self.db.list_policy_decisions(run_id=run_id):
             if decision["done"] and decision.get("outcome", {}).get("terminal") is True:
+                # A terminal decision is immutable through this path. Repeated webhook or UI
+                # calls must not be able to rewrite a recorded outcome — that is the whole
+                # point of the terminal marker. A genuine change of fact (an executed action
+                # that was later rolled back) goes through ``revise_for_run`` instead, which is
+                # called by the one endpoint that knows a revision happened.
                 closed.append(decision)
                 continue
-            merged = {**decision.get("outcome", {}), **outcome, "terminal": True}
+            merged = {**decision.get("outcome", {}), **outcome, "terminal": terminal}
             updated = self.db.update_policy_decision(
                 decision["id"], done=True, reward=reward, outcome=merged
             )
             if updated:
                 closed.append(updated)
         return closed
+
+    def revise_for_run(
+        self,
+        run_id: str,
+        *,
+        reward: float,
+        outcome: dict[str, Any],
+        reason: str,
+    ) -> list[dict[str, Any]]:
+        """Overwrite a terminal decision because the facts changed.
+
+        Separate from ``close_for_run`` on purpose. Closing is idempotent and refuses to touch a
+        terminal decision; revising is an explicit act that must name the reason. Keeping them
+        apart means a duplicate approve click cannot rewrite a reward, while a rollback can
+        still correct one that is no longer true.
+        """
+
+        revised: list[dict[str, Any]] = []
+        for decision in self.db.list_policy_decisions(run_id=run_id):
+            prior = decision.get("outcome", {}) or {}
+            merged = {
+                **prior,
+                **outcome,
+                "terminal": True,
+                "revisions": int(prior.get("revisions") or 0) + 1,
+                "revision_reason": reason,
+            }
+            updated = self.db.update_policy_decision(
+                decision["id"], done=True, reward=reward, outcome=merged
+            )
+            if updated:
+                revised.append(updated)
+        return revised

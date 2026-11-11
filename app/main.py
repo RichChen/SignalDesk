@@ -613,20 +613,31 @@ def approve_action(
     _guard_incident(principal, action["incident_id"])
 
     # Record *who* approved, not just that it was approved: the two-person rule for a
-    # high-risk action is only checkable if approvals are rows.
+    # high-risk action is only checkable if approvals are rows. The window starts now, so a
+    # lapsed approval can be refreshed by approving again.
     approver = principal.key_id if principal is not None else "local-operator"
-    action_executor.record_approval(db, action_id=action_id, approver=approver)
+    approval = action_executor.record_approval(
+        db,
+        action_id=action_id,
+        approver=approver,
+        ttl_seconds=settings.approval_ttl_seconds,
+    )
     action = db.decide_action(action_id, "APPROVED")
 
     execution = None
+    deferred: str | None = None
     if settings.action_execution_mode in {"simulate", "simulated"}:
         try:
             execution = action_executor.execute_action(
-                db, action_id=action_id, executor=action_executor.SimulatedExecutor()
+                db,
+                action_id=action_id,
+                executor=action_executor.SimulatedExecutor(),
+                approval_ttl_seconds=settings.approval_ttl_seconds,
             )
         except action_executor.ActionRefused as exc:
             # Refusing here is normal and informative: "needs one more approval". The approval
             # itself already succeeded and stays recorded.
+            deferred = str(exc)
             db.add_timeline(
                 action["incident_id"],
                 "action",
@@ -634,15 +645,19 @@ def approve_action(
                 {"action_id": action_id, "reason": str(exc)},
                 action.get("run_id"),
             )
-            return {**action, "execution": None, "deferred": str(exc)}
-        db.add_timeline(
-            action["incident_id"],
-            "action",
-            f"Executed (simulated): {action['label']}.",
-            {"action_id": action_id, "execution_state": execution["state"], "executor": execution["executor"]},
-            action.get("run_id"),
-        )
-        action = db.get_action(action_id) or action
+        else:
+            db.add_timeline(
+                action["incident_id"],
+                "action",
+                f"Executed (simulated): {action['label']}.",
+                {
+                    "action_id": action_id,
+                    "execution_state": execution["state"],
+                    "executor": execution["executor"],
+                },
+                action.get("run_id"),
+            )
+            action = db.get_action(action_id) or action
     else:
         db.add_timeline(
             action["incident_id"],
@@ -653,19 +668,33 @@ def approve_action(
         )
 
     if action.get("run_id"):
+        state = action_executor.execution_state_label(execution)
+        if deferred:
+            state = "deferred"
+        reward, basis = action_executor.terminal_reward(decision="approved", execution=state)
         engine.decision_logger.close_for_run(
             action["run_id"],
-            reward=1.0,
+            reward=reward,
             outcome={
-                "phase": "execution" if execution else "approval",
-                "status": "EXECUTED" if execution else "APPROVED",
+                "phase": "execution" if execution else ("deferred" if deferred else "approval"),
+                "status": action.get("status"),
                 "human_decision": "approved",
                 "action_id": action_id,
-                "executed": bool(execution),
+                "execution": state,
+                "reward_basis": basis,
                 "simulated": True,
             },
+            # A deferred approval is a real intermediate state, not a terminal one: the action's
+            # fate is unknown until the second approver arrives. Freezing a reward here would
+            # record a number that describes nothing.
+            terminal=not deferred,
         )
-    return {**action, "execution": execution}
+    return {
+        **action,
+        "execution": execution,
+        "approval_expires_at": approval["expires_at"],
+        **({"deferred": deferred} if deferred else {}),
+    }
 
 
 @app.post("/api/actions/{action_id}/execute")
@@ -687,7 +716,10 @@ def execute_action_endpoint(
         raise HTTPException(409, "action execution is disabled (SIGNALDESK_ACTION_EXECUTION=off)")
     try:
         execution = action_executor.execute_action(
-            db, action_id=action_id, executor=action_executor.SimulatedExecutor()
+            db,
+            action_id=action_id,
+            executor=action_executor.SimulatedExecutor(),
+            approval_ttl_seconds=settings.approval_ttl_seconds,
         )
     except action_executor.ActionRefused as exc:
         raise HTTPException(409, str(exc))
@@ -698,6 +730,26 @@ def execute_action_endpoint(
         {"action_id": action_id, "execution_state": execution["state"]},
         action.get("run_id"),
     )
+    # Close the decision that a deferral left open. Without this, an action that waited for a
+    # second approver would keep its policy decision non-terminal forever, and the observation
+    # that produced it would never receive a reward.
+    if action.get("run_id"):
+        reward, basis = action_executor.terminal_reward(
+            decision="approved", execution=action_executor.execution_state_label(execution)
+        )
+        engine.decision_logger.close_for_run(
+            action["run_id"],
+            reward=reward,
+            outcome={
+                "phase": "execution",
+                "status": (db.get_action(action_id) or action).get("status"),
+                "human_decision": "approved",
+                "action_id": action_id,
+                "execution": action_executor.execution_state_label(execution),
+                "reward_basis": basis,
+                "simulated": True,
+            },
+        )
     return execution
 
 
@@ -725,6 +777,25 @@ def rollback_action_endpoint(
         {"action_id": action_id, "execution_state": execution["state"]},
         action.get("run_id"),
     )
+    # A rollback changes the action's fate, so the reward recorded for "executed" is no longer
+    # true. This is a revision, not a close: it must name why, and it overwrites a terminal
+    # decision only through this explicit path.
+    if action.get("run_id"):
+        reward, basis = action_executor.terminal_reward(decision="approved", execution="rolled_back")
+        engine.decision_logger.revise_for_run(
+            action["run_id"],
+            reward=reward,
+            outcome={
+                "phase": "rollback",
+                "status": (db.get_action(action_id) or action).get("status"),
+                "human_decision": "approved",
+                "action_id": action_id,
+                "execution": "rolled_back",
+                "reward_basis": basis,
+                "simulated": True,
+            },
+            reason=f"action {action_id} was rolled back after execution",
+        )
     return execution
 
 
@@ -740,14 +811,17 @@ def reject_action(
     action = db.decide_action(action_id, "REJECTED")
     db.add_timeline(action["incident_id"], "action", f"Rejected: {action['label']}.", {"action_id": action_id}, action.get("run_id"))
     if action.get("run_id"):
+        reward, basis = action_executor.terminal_reward(decision="rejected", execution=None)
         engine.decision_logger.close_for_run(
             action["run_id"],
-            reward=0.0,
+            reward=reward,
             outcome={
                 "phase": "approval",
                 "status": "REJECTED",
                 "human_decision": "rejected",
                 "action_id": action_id,
+                "execution": "not_requested",
+                "reward_basis": basis,
             },
         )
     return action
