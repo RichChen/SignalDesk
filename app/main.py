@@ -17,6 +17,7 @@ from .db import Database, utc_now
 from .demo import seed_demo
 from .evidence_review import EvidenceReviewService
 from .investigator import InvestigationEngine, RunAlreadyActive
+from . import action_executor
 from . import ratelimit
 from . import tenancy
 from .tenancy import Principal
@@ -285,6 +286,7 @@ def health() -> dict[str, Any]:
         "auth_required": settings.auth_required,
         "rate_limit_enabled": settings.rate_limit_enabled,
         "memory_in_diagnosis": settings.memory_in_diagnosis,
+        "action_execution": settings.action_execution_mode,
     }
 
 
@@ -609,21 +611,121 @@ def approve_action(
     # Approving is the highest-risk write in the product, so the tenant check comes before
     # the state change, not after.
     _guard_incident(principal, action["incident_id"])
+
+    # Record *who* approved, not just that it was approved: the two-person rule for a
+    # high-risk action is only checkable if approvals are rows.
+    approver = principal.key_id if principal is not None else "local-operator"
+    action_executor.record_approval(db, action_id=action_id, approver=approver)
     action = db.decide_action(action_id, "APPROVED")
-    db.add_timeline(action["incident_id"], "action", f"Approved: {action['label']}. Demo connector recorded intent without mutating infrastructure.", {"action_id": action_id, "mode": "simulated"}, action.get("run_id"))
+
+    execution = None
+    if settings.action_execution_mode in {"simulate", "simulated"}:
+        try:
+            execution = action_executor.execute_action(
+                db, action_id=action_id, executor=action_executor.SimulatedExecutor()
+            )
+        except action_executor.ActionRefused as exc:
+            # Refusing here is normal and informative: "needs one more approval". The approval
+            # itself already succeeded and stays recorded.
+            db.add_timeline(
+                action["incident_id"],
+                "action",
+                f"Approval recorded; execution deferred: {exc}",
+                {"action_id": action_id, "reason": str(exc)},
+                action.get("run_id"),
+            )
+            return {**action, "execution": None, "deferred": str(exc)}
+        db.add_timeline(
+            action["incident_id"],
+            "action",
+            f"Executed (simulated): {action['label']}.",
+            {"action_id": action_id, "execution_state": execution["state"], "executor": execution["executor"]},
+            action.get("run_id"),
+        )
+        action = db.get_action(action_id) or action
+    else:
+        db.add_timeline(
+            action["incident_id"],
+            "action",
+            f"Approved: {action['label']}. Execution is disabled (SIGNALDESK_ACTION_EXECUTION=off).",
+            {"action_id": action_id, "mode": "recorded-only"},
+            action.get("run_id"),
+        )
+
     if action.get("run_id"):
         engine.decision_logger.close_for_run(
             action["run_id"],
             reward=1.0,
             outcome={
-                "phase": "approval",
-                "status": "APPROVED",
+                "phase": "execution" if execution else "approval",
+                "status": "EXECUTED" if execution else "APPROVED",
                 "human_decision": "approved",
                 "action_id": action_id,
+                "executed": bool(execution),
                 "simulated": True,
             },
         )
-    return action
+    return {**action, "execution": execution}
+
+
+@app.post("/api/actions/{action_id}/execute")
+def execute_action_endpoint(
+    action_id: str, principal: Principal | None = Depends(current_principal)
+) -> dict[str, Any]:
+    """Retry execution of an already-approved action.
+
+    Exists because execution can legitimately be deferred (a high-risk action waiting for a
+    second approver). Re-running it is safe: ``execute_action`` replays rather than repeats.
+    """
+
+    _guard_write(principal)
+    action = db.get_action(action_id)
+    if not action:
+        raise HTTPException(404, "action not found")
+    _guard_incident(principal, action["incident_id"])
+    if settings.action_execution_mode not in {"simulate", "simulated"}:
+        raise HTTPException(409, "action execution is disabled (SIGNALDESK_ACTION_EXECUTION=off)")
+    try:
+        execution = action_executor.execute_action(
+            db, action_id=action_id, executor=action_executor.SimulatedExecutor()
+        )
+    except action_executor.ActionRefused as exc:
+        raise HTTPException(409, str(exc))
+    db.add_timeline(
+        action["incident_id"],
+        "action",
+        f"Executed (simulated): {action['label']}.",
+        {"action_id": action_id, "execution_state": execution["state"]},
+        action.get("run_id"),
+    )
+    return execution
+
+
+@app.post("/api/actions/{action_id}/rollback")
+def rollback_action_endpoint(
+    action_id: str, principal: Principal | None = Depends(current_principal)
+) -> dict[str, Any]:
+    """Undo an executed action. Refused for anything that never ran."""
+
+    _guard_write(principal)
+    action = db.get_action(action_id)
+    if not action:
+        raise HTTPException(404, "action not found")
+    _guard_incident(principal, action["incident_id"])
+    try:
+        execution = action_executor.rollback_action(
+            db, action_id=action_id, executor=action_executor.SimulatedExecutor()
+        )
+    except action_executor.ActionRefused as exc:
+        raise HTTPException(409, str(exc))
+    db.add_timeline(
+        action["incident_id"],
+        "action",
+        f"Rolled back (simulated): {action['label']}.",
+        {"action_id": action_id, "execution_state": execution["state"]},
+        action.get("run_id"),
+    )
+    return execution
 
 
 @app.post("/api/actions/{action_id}/reject")

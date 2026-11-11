@@ -92,6 +92,23 @@ CREATE TABLE IF NOT EXISTS actions (
     created_at TEXT NOT NULL,
     decided_at TEXT
 );
+CREATE TABLE IF NOT EXISTS action_approvals (
+    id TEXT PRIMARY KEY,
+    action_id TEXT NOT NULL,
+    approver TEXT NOT NULL,
+    decision TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    UNIQUE (action_id, approver)
+);
+CREATE TABLE IF NOT EXISTS action_executions (
+    action_id TEXT PRIMARY KEY,
+    state TEXT NOT NULL,
+    executor TEXT NOT NULL,
+    started_at TEXT NOT NULL,
+    finished_at TEXT,
+    result_json TEXT NOT NULL DEFAULT '{}',
+    rolled_back_at TEXT
+);
 CREATE TABLE IF NOT EXISTS runbooks (
     id TEXT PRIMARY KEY,
     title TEXT NOT NULL,
@@ -274,6 +291,14 @@ class Database:
                         f"ALTER TABLE {table} ADD COLUMN tenant_id TEXT NOT NULL DEFAULT 'ten-default'"
                     )
                 )
+        # ``kind`` makes an action machine-readable. Before it, only a free-text label existed,
+        # so "is this action allowed to run" could not be answered by anything but a string
+        # comparison. ``unknown`` is deliberately not executable.
+        action_columns = self.dialect.table_columns(conn, "actions")
+        if "kind" not in action_columns:
+            conn.execute(
+                self._sql("ALTER TABLE actions ADD COLUMN kind TEXT NOT NULL DEFAULT 'unknown'")
+            )
     @staticmethod
     def _json(value: Any) -> str:
         return json.dumps(value, ensure_ascii=False, sort_keys=True)
@@ -535,9 +560,9 @@ class Database:
     def add_action(self, action: dict[str, Any]) -> None:
         with self._lock, self.connect() as conn:
             conn.execute(
-                """INSERT OR REPLACE INTO actions (id,incident_id,run_id,label,description,risk,status,created_at,decided_at)
-                VALUES (?,?,?,?,?,?,?,?,?)""",
-                (action["id"], action["incident_id"], action.get("run_id"), action["label"], action["description"], action["risk"], action.get("status", "PENDING"), action["created_at"], action.get("decided_at")),
+                """INSERT OR REPLACE INTO actions (id,incident_id,run_id,label,description,risk,status,created_at,decided_at,kind)
+                VALUES (?,?,?,?,?,?,?,?,?,?)""",
+                (action["id"], action["incident_id"], action.get("run_id"), action["label"], action["description"], action["risk"], action.get("status", "PENDING"), action["created_at"], action.get("decided_at"), action.get("kind", "unknown")),
             )
 
     def list_actions(self, incident_id: str) -> list[dict[str, Any]]:
@@ -556,6 +581,18 @@ class Database:
         now = utc_now()
         with self._lock, self.connect() as conn:
             conn.execute("UPDATE actions SET status = ?, decided_at = ? WHERE id = ?", (status, now, action_id))
+            row = conn.execute("SELECT * FROM actions WHERE id = ?", (action_id,)).fetchone()
+        return self._row(row)
+
+    def update_action_status(self, action_id: str, status: str) -> dict[str, Any] | None:
+        """Change only the status, leaving the human decision timestamp untouched.
+
+        ``decide_action`` records a decision; execution and rollback are not decisions, and
+        overwriting ``decided_at`` with an execution time would destroy the audit trail.
+        """
+
+        with self._lock, self.connect() as conn:
+            conn.execute("UPDATE actions SET status = ? WHERE id = ?", (status, action_id))
             row = conn.execute("SELECT * FROM actions WHERE id = ?", (action_id,)).fetchone()
         return self._row(row)
 

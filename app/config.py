@@ -41,6 +41,10 @@ class Settings:
     # Only set this behind a proxy that overwrites X-Forwarded-For. Otherwise the header is
     # attacker-controlled and keying the limit on it defeats the limit.
     trust_forwarded_for: bool = os.getenv("SIGNALDESK_TRUST_FORWARDED_FOR", "false").strip().lower() in {"1", "true", "yes", "on"}
+    # Action execution is opt-in. "off" preserves the original behaviour: approving records an
+    # intent and nothing runs. "simulate" executes against the simulated executor, which records
+    # a before/after and mutates nothing. There is no "real" mode, because none exists yet.
+    action_execution_mode: str = os.getenv("SIGNALDESK_ACTION_EXECUTION", "off").strip().lower()
     # CORS defaults to same-origin only. A wildcard plus credentials would let any site on
     # the internet read authenticated responses.
     cors_origins: tuple[str, ...] = tuple(

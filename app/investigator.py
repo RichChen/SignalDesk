@@ -177,7 +177,7 @@ class InvestigationEngine:
             else:
                 label = "Schedule a follow-up check"
                 description = "Create a low-risk follow-up task to verify search freshness and consumer health in 15 minutes."
-            action = {"id": f"action-{uuid.uuid4().hex[:10]}", "incident_id": incident["id"], "run_id": run_id, "label": label, "description": description, "risk": "medium" if incident["service"] == "notification-api" else "low", "status": "PENDING", "created_at": utc_now()}
+            action = {"id": f"action-{uuid.uuid4().hex[:10]}", "incident_id": incident["id"], "run_id": run_id, "label": label, "description": description, "risk": "medium" if incident["service"] == "notification-api" else "low", "status": "PENDING", "created_at": utc_now(), "kind": "pause_rollout" if incident["service"] == "notification-api" else "schedule_followup"}
             self.db.add_action(action)
             self._event(incident, run_id, "approval", "A medium-risk action is waiting for human approval; no mutation was executed.", {"action_id": action["id"]})
             self.db.update_run(run_id, status="AWAITING_APPROVAL", current_step="policy_gate", diagnosis=diagnosis, confidence=confidence)

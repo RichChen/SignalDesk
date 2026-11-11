@@ -124,6 +124,9 @@ def ingest_agent_trace(db: Database, trace: dict[str, Any]) -> dict[str, Any]:
                 "id": f"action-{uuid.uuid4().hex[:10]}", "incident_id": incident_id, "run_id": None,
                 "label": finding.recommended_action.split(" and ")[0], "description": finding.recommended_action,
                 "risk": "high" if finding.severity == "SEV1" else "medium", "status": "PENDING", "created_at": created_at,
+                # Agent findings map to the quarantine kind; anything else stays ``unknown`` and
+                # is therefore not executable, which is the safe default for a generated label.
+                "kind": "quarantine_session" if "quarantine" in finding.recommended_action.lower() else "unknown",
             }
             db.add_action(action)
             actions_seen.add(finding.recommended_action)
