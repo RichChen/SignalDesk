@@ -10,5 +10,11 @@ __pycache__/
 .ruff_cache/
 data/*.db
 data/*.db-*
+# Drill and smoke artefacts live under subdirectories too. A pattern without ``**/`` only
+# matched files directly in ``data/``, so a first ``git add -A`` committed a 114KB SQLite
+# file and two logs. State produced by running something does not belong in the repository.
+data/**/*.db
+data/**/*.db-*
+data/**/*.log
 .env
 

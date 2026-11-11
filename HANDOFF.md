@@ -241,6 +241,7 @@ gates ok: 29 条 (passed=19, blocked=9, open=1), 默认路径模块 21 个
 | 鉴权 / 租户隔离 | `app/tenancy.py`、`docs/security.md` |
 | 限流 | `app/ratelimit.py`、`docs/security.md`（含「进程内存储」的边界） |
 | 双进程部署演练 | `experiments/deploy/two_process_drill.py`、`drill_negative_check.py`、`docs/architecture.md` |
+| 仓库卫生 | `tests/test_repo_hygiene.py`（运行产物不得入库） |
 | 抽检单（已填） | `experiments/memory/REVIEW_SHEET_G13_COMPACT.md` |
 | 抽检单 → 记录 | `experiments/memory/import_human_review.py` |
 | claim 标签裁定 | `experiments/rag/CLAIM_LABEL_ADJUDICATION.md` + `experiments/rag/claim_label_overrides.py` |
