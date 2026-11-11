@@ -93,3 +93,78 @@ viewer gets `403` on write; a foreign incident gets `404`.
    Disable them if an attacker learning the schema matters more than the convenience.
 6. **Tenant data is shared at rest.** There is one database and no encryption per tenant;
    isolation is enforced by queries, not by storage.
+
+## Rate limiting (G-28)
+
+Three budgets, because three different problems look similar from the outside:
+
+| Limit | Keyed by | Applied | Default |
+|---|---|---|---:|
+| `per_ip` | client IP | middleware, **before routing** | 300 / 60s |
+| `per_tenant` | verified tenant id | after the key is checked | 120 / 60s |
+| `auth_failures` | client IP | on authentication **failure only** | 10 / 60s |
+
+```powershell
+$env:SIGNALDESK_RATE_LIMIT = "1"
+$env:SIGNALDESK_RATE_LIMIT_PER_IP = "300"
+$env:SIGNALDESK_RATE_LIMIT_PER_TENANT = "120"
+$env:SIGNALDESK_RATE_LIMIT_AUTH_FAILURES = "10"
+$env:SIGNALDESK_RATE_LIMIT_WINDOW = "60"
+```
+
+Off by default for the same reason as auth: the test suite and the demo issue many requests
+from one client address, and a default budget would make them flaky rather than reveal
+anything. **Both belong on for any deployment.**
+
+### Why the three are separate
+
+- **`per_ip` before routing** is the only layer that protects a deployment with auth off, and
+  the only layer that stops a flood before it reaches the database or a model call.
+- **`per_tenant` after verification** cannot be spoofed. Keying it on the `Authorization`
+  header would let anyone invent a token and pick their own bucket.
+- **`auth_failures` counts failures only.** Counting successes lets an attacker spend the
+  budget on valid traffic and never trip the brute-force limit. Once the budget is gone the
+  server answers `429` *before* hashing the candidate secret, so each further guess gets
+  cheaper for the attacker and more expensive for nobody.
+
+### What the store protects against, including itself
+
+The first version keyed buckets by the raw `Authorization` header. An attacker sends a
+million distinct tokens, the dict grows by a million entries, and the limiter becomes the
+denial of service. So:
+
+- buckets are keyed by **verified tenant** or **client IP**, never by an unvalidated header;
+- the store has a hard cap (`max_keys`, 10k) with LRU eviction, and touching a key refreshes
+  it, so an active caller keeps its bucket while junk is evicted.
+
+`X-Forwarded-For` is **ignored** unless `SIGNALDESK_TRUST_FORWARDED_FOR=1`. Any client can
+send that header, so trusting it by default would let an attacker create a fresh bucket per
+request — a limiter its own key can spoof looks like protection while providing none. Only
+enable it behind a proxy that overwrites the header.
+
+### Verified against a live server
+
+With `auth=1`, `per_ip=5`, `per_tenant=4`, `auth_failures=3`:
+
+```
+token requests  -> 200, 200, 200, 200, 429, 429   (tenant budget of 4)
+health x5       -> 200, 200, 200, 200, 200        (probe never limited)
+bad token x6    -> 401, 401, 401, 429, 429, 429   (failure budget of 3)
+429 headers     -> Retry-After: 20, X-RateLimit-Limit: 3, X-RateLimit-Remaining: 0
+health while blocked -> 200
+```
+
+`/api/health` reports the posture (`auth_required`, `rate_limit_enabled`, `dispatch`,
+`memory_in_diagnosis`), because a protected deployment and an open one look identical from
+outside until someone checks.
+
+### The limit of this implementation
+
+**The store is in-process.** With N worker processes the effective budget is roughly N times
+the configured value, and no process sees what another has spent. That is acceptable for
+slowing brute force and absorbing floods — both are attacks that hit every process — but it is
+**not** a strict global quota. A strict quota needs a shared store (Redis, or the database at
+the cost of a write per request). This is stated here rather than left implied.
+
+Also uncovered: no per-endpoint weighting (a cheap `GET` and an expensive `investigate` cost
+the same token), and no cost accounting for model calls, which dominate real latency.

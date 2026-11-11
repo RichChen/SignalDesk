@@ -46,6 +46,7 @@
 | G-25 | 写入口的幂等与单活运行 | 同一 `Idempotency-Key` + 同 body 只产生一次副作用并可回放；同 key 不同 body 拒绝；并发重复拒绝；过期租约可接管；同一 incident 不得同时有两个 QUEUED/RUNNING run。须在**真 Postgres** 上用多连接并发验证，不能只在 SQLite 内验证 | passed | tests/test_idempotency.py, tests/test_postgres_concurrency.py | `$env:SIGNALDESK_TEST_POSTGRES="..."; python -m pytest -q tests/test_postgres_concurrency.py` |
 | G-26 | 持久队列与 worker 恢复 | run 必须先入队再生效；同一 run 只能被一个 worker 领取（CAS）；worker 崩溃后租约过期可被 `recover_stale` 重新入队并把 run 从 RUNNING 复位成 QUEUED；失败有重试上限，超出即 dead-letter 并把 run 标 FAILED；队列不得与单活运行守卫互相卡死 | passed | tests/test_queue.py, tests/test_queue_recovery.py, docs/architecture.md | `python -m pytest -q tests/test_queue.py` |
 | G-27 | 鉴权与租户隔离 | 所有 `/api/*` 端点（除文档化的少数例外）必须解析调用方身份；密钥只存摘要、可吊销；跨租户访问一律返回 **404 而非 403**（403 会确认 id 存在）；写操作需 operator 及以上；队列健康等全局信息仅 admin；CORS 不得使用通配符；**auth 开启时不得有任何端点回退为匿名**。须有遍历路由的测试防止新增端点漏加守卫 | passed | tests/test_tenancy.py, tests/test_authz_routes.py, tests/test_auth_e2e.py, docs/security.md | `python -m pytest -q tests/test_authz_routes.py tests/test_auth_e2e.py` |
+| G-28 | 请求限流 | 三层预算：IP（路由前，auth 关闭时也生效）、租户（**验证身份之后**，不可用伪造 token 换桶）、认证失败（**只计失败**且更严，使每次猜错变贵）。存储必须有硬上限与 LRU 淘汰（否则用 header 刷桶就是内存 DoS）；`X-Forwarded-For` 默认忽略（否则限流键可被伪造，等于没有限流）；超限返回 429 + `Retry-After`；health 永不被限流。**须在进程内实现的前提下如实说明**：N 个 worker 时有效上限约为 N 倍 | passed | tests/test_ratelimit.py, tests/test_ratelimit_e2e.py, docs/security.md | `python -m pytest -q tests/test_ratelimit.py tests/test_ratelimit_e2e.py` |
 
 ## 默认路径映射
 
@@ -72,6 +73,7 @@
 | app/queue.py | G-26 |
 | app/worker.py | G-26 |
 | app/tenancy.py | G-27 |
+| app/ratelimit.py | G-28 |
 | app/model_provider.py | G-07 |
 
 ## 门禁通过 ≠ 默认开启
@@ -128,6 +130,10 @@ G-13 已 passed，记忆可以在 `SIGNALDESK_MEMORY_IN_DIAGNOSIS=1` 下进入�
 - 2026-11-10：裁定后的数字（`CLAIM_LABEL_ADJUDICATION.md`，**不调用任何模型**，只用已落盘的判定重算）：同族 verifier 状态准确率 **0.8750 → 0.9200**、supported recall 0.8352 → 0.9268、**不支持误接收 0.0092 → 0.0085（几乎不动）**、判 partial 比例 0.12 不变；跨族 **0.9100 → 0.9400**、误接收 0.0175 → 0.0167；确定性 hardened 门 0.6000 → 0.5550、误接收 0.2844 → 0.3390（**变差**，因为 9 条从 supported 变 partial 后 hardened 无法给出 partial，只能算错）。安全指标几乎不动、确定性门变差，这两点一起说明这不是「调标签把分数刷上去」。
 - 2026-11-10：**剩下四条规则全部裁定并执行**（裁定人：项目所有者），累计 **19 条**标签改为覆盖层：`semantic_equivalence`（1：lt-19 → supported）、`compound_ungrounded_clause`（5：lt-16/xs-02/xs-04/xs-06/xs-14 → partial）、`cross_source_window_attribution`（1：xs-01 → partial）、`translation_specificity`（3：ml-05/ml-07/ml-13 → partial），加上此前的 `time_window_quantity_subset`（9）。两条边界刻意保留：**与来源矛盾的子句仍判 unsupported**（xs-08/10/12/16/18/20 等不动），**有效期区间不适用收窄规则**（tw-15/16 不动）。
 - 2026-11-10：裁定后数字（`CLAIM_LABEL_ADJUDICATION.md`）：同族 llm **0.8750 → 0.9600**、跨族 **0.9100 → 0.9800**、hardened **0.6000 → 0.5500**（变差）。**并且做了循环性检查**：跨族样本只覆盖 200 条中的 100 条，**从未被外部判定方看过的 100 条在冻结标签下只有 0.8800**——这是没有选择效应的数字；裁定后在同样 100 条上是 0.9600，检验的是「规则能否泛化」。19 条裁定**全部朝判定方说的方向改**，这一点写进报告与测试，不当作脚注。
+- 2026-11-10：**新增 G-28（请求限流）并判 passed**。三层预算，因为三个问题从外面看很像：`per_ip`（在路由前，auth 关闭时也生效，是唯一能挡住「未到数据库/模型调用就被打爆」的层）、`per_tenant`（**验证身份之后**，不可用伪造 token 换桶）、`auth_failures`（**只计失败**且最严）。默认关闭，理由与 auth 相同：测试与 demo 都从同一地址发大量请求，默认预算会让它们变红而不是揭示问题。超限返回 429 + `Retry-After` + `X-RateLimit-*`；health 永不被限流（探针回 429 看起来就是故障）。`/api/health` 现在报告部署姿态（auth / rate_limit / dispatch / memory_in_diagnosis），因为「已加固」和「全开放」从外面长一样。
+- 2026-11-10：限流存储**自己的安全性**是这轮的主要设计点。第一版按原始 `Authorization` 头分桶——攻击者发一百万个不同 token，字典就长一百万条，限流器本身成了 DoS。现在桶键只用**已验证的 tenant id** 或 **客户端 IP**，存储有硬上限 + LRU 淘汰（活跃调用者 touch 后保留，垃圾被挤出）。`X-Forwarded-For` 默认**忽略**：任何客户端都能发这个头，默认信任等于允许攻击者每请求换一个新桶——一个键可被伪造的限流看起来像防护、实际没有。另修一处语义错误：原打算用 `cost=0` 做「是否已被封」的预检，但 `tokens >= 0` 恒真，预检永远不会触发，改为独立的 `peek()`。
+- 2026-11-10：限流在**真实服务**上验证（`auth=1`、`per_ip=5`、`per_tenant=4`、`auth_failures=3`）：带 token 连续请求 → `200,200,200,200,429,429`（租户预算 4）hit；health 连打 5 次 → 全 `200`（探针豁免）；错误 token 连打 6 次 → `401,401,401,429,429,429`（失败预算 3）；429 响应带 `Retry-After: 20`（60s/3 令牌）、`X-RateLimit-Limit: 3`、`X-RateLimit-Remaining: 0`；**被封期间 health 仍 200**。
+- 2026-11-10：如实记下限流的边界：**存储是进程内的**，N 个 worker 时有效预算约为 N 倍，进程间互相看不见对方的花费。挡住暴力破解和吸收洪峰足够（这两类攻击会打到每个进程），但**不是严格全局配额**；严格配额需要共享存储（Redis，或用数据库付一次写入）。另：没有按端点加权（便宜的 `GET` 与昂贵的 `investigate` 消耗同样一个令牌），也没有对模型调用计费。
 - 2026-11-10：**新增 G-27（鉴权 + 租户隔离）并判 passed**。之前没有任何「调用方是谁」的概念：所有端点开放、所有读返回所有租户的数据，一旦联网就泄露。设计两个决定：**密钥只存 sha256 摘要**（无法回显，库被拖走也不能当凭据用），**授权在资源边界一次完成**（拒绝给 30 处 SQL 各加 tenant 过滤——那种做法会**失效开放**，第一个忘记加条件的查询就泄露；单一卡点失效关闭）。跨租户一律返回 **404 而非 403**：403 会确认 id 存在，本身就是跨租户泄露。角色分 viewer/operator/admin，写操作需 operator 及以上，队列深度等全局信息仅 admin。CORS 从 `allow_origins=["*"]` 收紧为同源（通配符 + 凭据会让任意站点读取已认证响应）。
 - 2026-11-10：**一个真 bug 和一个真漏洞都是测试抓到的，不是我想到的**。(a) 密钥最初用 `sdk_<id>_<secret>` 格式，而 `secrets.token_urlsafe` 的字母表含 `_`，一旦随机密钥里出现下划线就**整把钥匙无法解析**——改为 `.` 分隔，并加断言防止分隔符回流。(b) 遍历路由的测试第一次跑就查出 `/evidence/review` 与 `/evidence/verify` **没加守卫**，而这两个端点正是返回证据内容的。路由遍历测试逐条断言：除文档化例外外每个路由必须接受 `principal` 依赖、每个含 `{incident_id}` 的路由必须调用 `_guard_incident`、每个写路由必须调用 `_guard_write`——新增端点漏加守卫会让构建失败而不是静默开门。
 - 2026-11-10：鉴权在**真实 HTTP 服务**上验证（起 uvicorn 开 `SIGNALDESK_AUTH_REQUIRED=1`），不是只在 TestClient 里：无 token → 401（带 `WWW-Authenticate: Bearer`）、伪造 token → 401、health 仍开放 → 200、有效 token → 200、创建事故落到自己的租户、同 key 重放同 id、同 key 换 body → 409；跨租户取事故 → **404**、跨租户列表 → **0 条**、跨租户取证据 → 404、viewer 创建 → 403、viewer 查队列 → 403、viewer 读自己租户 → 200。

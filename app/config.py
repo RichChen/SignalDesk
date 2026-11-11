@@ -23,6 +23,17 @@ class Settings:
     # no setup; **on for any deployment that is reachable from a network**, because with it
     # off every endpoint is open and every read returns every tenant's data.
     auth_required: bool = os.getenv("SIGNALDESK_AUTH_REQUIRED", "false").strip().lower() in {"1", "true", "yes", "on"}
+    # Rate limiting, off by default for the same reason as auth: the demo and the test suite
+    # issue many requests from one client address, and a default budget would make them flaky
+    # rather than reveal anything. Turn both on for a deployment.
+    rate_limit_enabled: bool = os.getenv("SIGNALDESK_RATE_LIMIT", "false").strip().lower() in {"1", "true", "yes", "on"}
+    rate_limit_window_seconds: float = float(os.getenv("SIGNALDESK_RATE_LIMIT_WINDOW", "60"))
+    rate_limit_per_ip: int = int(os.getenv("SIGNALDESK_RATE_LIMIT_PER_IP", "300"))
+    rate_limit_per_tenant: int = int(os.getenv("SIGNALDESK_RATE_LIMIT_PER_TENANT", "120"))
+    rate_limit_auth_failures: int = int(os.getenv("SIGNALDESK_RATE_LIMIT_AUTH_FAILURES", "10"))
+    # Only set this behind a proxy that overwrites X-Forwarded-For. Otherwise the header is
+    # attacker-controlled and keying the limit on it defeats the limit.
+    trust_forwarded_for: bool = os.getenv("SIGNALDESK_TRUST_FORWARDED_FOR", "false").strip().lower() in {"1", "true", "yes", "on"}
     # CORS defaults to same-origin only. A wildcard plus credentials would let any site on
     # the internet read authenticated responses.
     cors_origins: tuple[str, ...] = tuple(

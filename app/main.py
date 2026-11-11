@@ -5,9 +5,9 @@ import json
 from pathlib import Path
 from typing import Any, Literal
 
-from fastapi import BackgroundTasks, Depends, FastAPI, Header, HTTPException, Response
+from fastapi import BackgroundTasks, Depends, FastAPI, Header, HTTPException, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -17,6 +17,7 @@ from .db import Database, utc_now
 from .demo import seed_demo
 from .evidence_review import EvidenceReviewService
 from .investigator import InvestigationEngine, RunAlreadyActive
+from . import ratelimit
 from . import tenancy
 from .tenancy import Principal
 from .idempotency import (
@@ -53,6 +54,67 @@ app.add_middleware(
     allow_headers=["Content-Type", "Authorization", "Idempotency-Key"],
 )
 
+# Limits are rebuilt when settings change (tests swap settings), so keep the factory separate
+# from the instance.
+def _build_limiters(current: Any) -> ratelimit.LimiterSet:
+    return ratelimit.build(
+        per_ip_capacity=current.rate_limit_per_ip,
+        per_tenant_capacity=current.rate_limit_per_tenant,
+        auth_failure_capacity=current.rate_limit_auth_failures,
+        window_seconds=current.rate_limit_window_seconds,
+    )
+
+
+limiters = _build_limiters(settings)
+_limiter_settings = settings
+
+
+def _current_limiters() -> ratelimit.LimiterSet:
+    """Return the limiters matching the live settings, rebuilding if they changed."""
+
+    global limiters, _limiter_settings
+    if _limiter_settings is not settings:
+        limiters = _build_limiters(settings)
+        _limiter_settings = settings
+    return limiters
+
+
+# Paths that must answer without a rate limit: a probe that gets 429 looks like an outage,
+# and static assets are not a resource worth defending.
+_RATE_LIMIT_EXEMPT = {"/", "/api/health"}
+_RATE_LIMIT_EXEMPT_PREFIXES = ("/static/", "/docs", "/redoc", "/openapi.json", "/favicon")
+
+
+@app.middleware("http")
+async def rate_limit_by_ip(request: Any, call_next: Any):
+    """Per-caller budget before any handler runs.
+
+    This is the only layer that protects a deployment with auth off, and the only layer that
+    stops a flood from reaching the database or a model call.
+    """
+
+    path = request.url.path
+    if (
+        not settings.rate_limit_enabled
+        or path in _RATE_LIMIT_EXEMPT
+        or path.startswith(_RATE_LIMIT_EXEMPT_PREFIXES)
+    ):
+        return await call_next(request)
+
+    decision = _current_limiters().per_ip.take(
+        ratelimit.client_ip(request, trust_forwarded=settings.trust_forwarded_for)
+    )
+    if not decision.allowed:
+        return JSONResponse(
+            status_code=429,
+            content={"detail": "rate limit exceeded", "limit": decision.limit},
+            headers=decision.headers,
+        )
+    response = await call_next(request)
+    for name, value in decision.headers.items():
+        response.headers.setdefault(name, value)
+    return response
+
 
 class IncidentIn(BaseModel):
     title: str
@@ -83,12 +145,58 @@ def _principal_or_none(authorization: str | None) -> tenancy.Principal | None:
     return tenancy.authenticate(db, _bearer(authorization))
 
 
-def current_principal(authorization: str | None = Header(default=None)) -> tenancy.Principal | None:
+def current_principal(
+    request: Request, authorization: str | None = Header(default=None)
+) -> tenancy.Principal | None:
+    """Resolve the caller, then apply the credential-level budgets.
+
+    Two limits live here rather than in the middleware, because both need the identity that
+    only this function can produce:
+
+    * ``auth_failures`` counts *failures only* and is strict. Counting successes would let an
+      attacker spend the budget on valid requests and never trip the brute-force limit.
+    * ``per_tenant`` is keyed by the verified tenant id, so one tenant cannot exhaust the
+      budget of another and a forged token cannot pick its bucket.
+    """
+
+    enabled = settings.rate_limit_enabled
+    limiters_now = _current_limiters()
+    ip = ratelimit.client_ip(request, trust_forwarded=settings.trust_forwarded_for)
+
+    if enabled and settings.auth_required:
+        # Refuse before spending a hash comparison when the failure budget is gone: the point
+        # of a brute-force limit is to make each guess expensive, not to answer it cheaply.
+        gate = limiters_now.auth_failures.peek(ip)
+        if not gate.allowed:
+            raise HTTPException(
+                429,
+                {"detail": "too many failed authentication attempts"},
+                headers=gate.headers,
+            )
+
     try:
-        return _principal_or_none(authorization)
+        principal = _principal_or_none(authorization)
     except tenancy.AuthError as exc:
+        if enabled and settings.auth_required:
+            failure = limiters_now.auth_failures.take(ip)
+            if not failure.allowed:
+                raise HTTPException(
+                    429,
+                    {"detail": "too many failed authentication attempts"},
+                    headers=failure.headers,
+                )
         # ``WWW-Authenticate`` is what makes a browser or client retry with a credential.
         raise HTTPException(401, str(exc), headers={"WWW-Authenticate": "Bearer"})
+
+    if enabled and principal is not None:
+        budget = limiters_now.per_tenant.take(principal.tenant_id)
+        if not budget.allowed:
+            raise HTTPException(
+                429,
+                {"detail": "tenant rate limit exceeded", "limit": budget.limit},
+                headers=budget.headers,
+            )
+    return principal
 
 
 def _guard_incident(principal: tenancy.Principal | None, incident_id: str) -> dict[str, Any]:
@@ -156,8 +264,23 @@ def index() -> FileResponse:
 
 
 @app.get("/api/health")
-def health() -> dict[str, str]:
-    return {"status": "ok", "service": "signaldesk", "workflow_backend": workflow_adapter.backend}
+def health() -> dict[str, Any]:
+    """Liveness plus the deployment posture.
+
+    The posture is reported on purpose. A deployment with auth and rate limiting off looks
+    identical to a hardened one from the outside, so an operator — or a monitor — needs a way
+    to see which mode it is in without reading the environment of the running process.
+    """
+
+    return {
+        "status": "ok",
+        "service": "signaldesk",
+        "workflow_backend": workflow_adapter.backend,
+        "dispatch": engine.dispatch,
+        "auth_required": settings.auth_required,
+        "rate_limit_enabled": settings.rate_limit_enabled,
+        "memory_in_diagnosis": settings.memory_in_diagnosis,
+    }
 
 
 @app.get("/api/demo")
