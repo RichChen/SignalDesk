@@ -27,6 +27,10 @@ jobs:
       - name: Check gate ledger
         run: python scripts/check_gates.py
       - name: Run tests
+        env:
+          # Match scripts/ci_local.py: a fresh SQLite file so local demo keys cannot
+          # contaminate the suite. Postgres opt-in tests still skip without a DSN.
+          SIGNALDESK_DB_PATH: ${{ runner.temp }}/signaldsk-ci.db
         run: pytest -q
 
   frontend:

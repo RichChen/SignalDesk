@@ -66,7 +66,7 @@ def _dsn() -> str:
 
 
 def _drop_all(dsn: str) -> None:
-    import psycopg
+    psycopg = pytest.importorskip("psycopg")
 
     with psycopg.connect(dsn, autocommit=True) as conn:
         for table in TABLES:

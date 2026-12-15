@@ -56,7 +56,7 @@ def _dsn() -> str:
 
 
 def _fresh(dsn: str, *, pool_size: int = 4) -> Database:
-    import psycopg
+    psycopg = pytest.importorskip("psycopg")
 
     with psycopg.connect(dsn, autocommit=True) as conn:
         for table in TABLES:

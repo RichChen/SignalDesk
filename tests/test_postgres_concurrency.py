@@ -52,9 +52,8 @@ def _dsn() -> str:
 
 @pytest.fixture()
 def pg() -> Database:
-    import psycopg
-
     dsn = _dsn()
+    psycopg = pytest.importorskip("psycopg")
     with psycopg.connect(dsn, autocommit=True) as conn:
         for table in TABLES:
             conn.execute(f"DROP TABLE IF EXISTS {table} CASCADE")

@@ -41,7 +41,7 @@ def _dsn() -> str:
 def _fresh_postgres(dsn: str) -> Database:
     """Drop and recreate the schema so each run starts from nothing."""
 
-    import psycopg
+    psycopg = pytest.importorskip("psycopg")
 
     with psycopg.connect(dsn, autocommit=True) as conn:
         for table in (
@@ -187,9 +187,8 @@ def test_postgres_survives_a_reconnect(tmp_path: Path):
 def test_postgres_enforces_the_foreign_key():
     """``PRAGMA foreign_keys`` has no Postgres twin because Postgres always enforces it."""
 
-    import psycopg
-
     dsn = _dsn()
+    psycopg = pytest.importorskip("psycopg")
     _fresh_postgres(dsn)
     Database(dsn)
 
