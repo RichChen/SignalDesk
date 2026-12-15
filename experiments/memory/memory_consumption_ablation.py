@@ -93,7 +93,9 @@ def select_fastembed(cases: list[Case]) -> dict[str, dict[str, Any]]:
     vectors = [provider.embed(f"{item['service']} {item['body']}") for item in entries]
     selected: dict[str, dict[str, Any]] = {}
     for case in cases:
-        query_vector = provider.embed(f"{case.service} {case.summary} {' '.join(case.root_terms)}")
+        # Retrieval must not see held-out root terms. They are labels used only for scoring;
+        # including them turns candidate selection into an oracle lookup.
+        query_vector = provider.embed(f"{case.service} {case.summary}")
         best_index = max(range(len(entries)), key=lambda idx: _cosine(query_vector, vectors[idx]))
         selected[case.case_id] = {**entries[best_index], "similarity": round(_cosine(query_vector, vectors[best_index]), 6)}
     return selected

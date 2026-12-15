@@ -141,6 +141,20 @@ def test_an_expired_claim_can_be_taken_over(db: Database):
     assert taken.holder is True
 
 
+def test_stale_holder_cannot_complete_or_release_a_taken_over_claim(db: Database):
+    key = new_key()
+    stale = claim(db, key=key, scope="incident.create", body=BODY, lease_seconds=-1)
+    fresh = claim(db, key=key, scope="incident.create", body=BODY)
+    assert stale.token and fresh.token and stale.token != fresh.token
+
+    complete(db, key=key, response={"owner": "stale"}, token=stale.token)
+    release(db, key=key, token=stale.token)
+    complete(db, key=key, response={"owner": "fresh"}, token=fresh.token)
+
+    replay = claim(db, key=key, scope="incident.create", body=BODY)
+    assert replay.replay == {"owner": "fresh"}
+
+
 def test_takeover_requires_the_stale_row_to_still_be_stale(db: Database):
     """The takeover is a compare-and-swap, so a fresh claim cannot be stolen."""
 

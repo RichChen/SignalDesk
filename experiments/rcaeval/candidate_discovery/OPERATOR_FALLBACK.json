@@ -1,0 +1,51 @@
+{
+  "cases": [
+    {
+      "id": "19f2adaa5f6bed93",
+      "alert": "Service metric anomaly",
+      "trace_scan_attempted": true,
+      "metric_ranking": [
+        {
+          "service": "emailservice",
+          "metric": "emailservice_cpu",
+          "score": 768.4651330108854,
+          "reference": 0.3024302450368952,
+          "observed": 19.87548545944432
+        },
+        {
+          "service": "checkoutservice",
+          "metric": "checkoutservice_latency-50",
+          "score": 1.650585605103169,
+          "reference": 0.09587053571428572,
+          "observed": 0.1532258064516129
+        }
+      ],
+      "seed": "emailservice",
+      "metric_top2": [
+        "emailservice",
+        "checkoutservice"
+      ],
+      "metric_top3": [
+        "emailservice",
+        "checkoutservice",
+        "productcatalogservice"
+      ],
+      "graph_candidates": [
+        "emailservice",
+        "checkoutservice"
+      ],
+      "selected_neighbor": null,
+      "neighbors": [],
+      "windows": {
+        "reference": {
+          "start_unix_s": 1705602244,
+          "stop_unix_s": 1705602604
+        },
+        "observed": {
+          "start_unix_s": 1705602965,
+          "stop_unix_s": 1705603325
+        }
+      }
+    }
+  ]
+}

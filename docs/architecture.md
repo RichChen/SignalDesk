@@ -73,11 +73,13 @@ A second concurrent request gets `409` with the id of the run already in flight.
 ### Verification, and what it cost
 
 `tests/test_postgres_concurrency.py` races eight connections for one key against real
-Postgres and asserts the guarded action ran exactly once. That test takes about two
-minutes, which is itself a finding: `Database.connect()` opens a connection per statement,
-so every call pays a TCP connect and TLS-less handshake. It is correct but it is not fast,
-and **connection pooling is required before running more than a handful of workers**. That
-is tracked as the next storage step, not a solved problem.
+Postgres and asserts the guarded action ran exactly once. The suite originally took about
+two minutes because every statement opened a new connection. The Postgres pool now reduces
+that setup cost, and the measured result is recorded below.
+
+`tests/test_postgres_queue_concurrency.py` applies the same multi-client check to the durable
+run queue. It verifies one claim winner and that an expired worker lease cannot complete a
+newer claim with the old fencing token.
 
 ### Connection pooling (added after measuring)
 
@@ -123,6 +125,8 @@ request.
 | Concern | Mechanism |
 |---|---|
 | Two workers, one run | claim is a compare-and-swap on `state='pending'`; the loser moves to the next candidate |
+| Lease handoff | each claim has a random fencing token; renewal and terminal queue writes require the current worker id and token, and the worker heartbeats while the engine runs |
+| Stale engine work | queue workers pass the token into `InvestigationEngine`; timeline, evidence, run, incident, and action writes stop when the token is no longer current |
 | Worker dies mid-run | the queue row carries a lease; once it expires, `recover_stale` requeues the row **and** resets the run from `RUNNING` to `QUEUED` |
 | Poison run | every claim increments `attempts`; past the budget the row goes `dead` and the run is marked `FAILED`, which frees the incident |
 | Observability | `GET /api/queue` returns counts by state plus `stale_leases` |

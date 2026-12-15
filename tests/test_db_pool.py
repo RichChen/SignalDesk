@@ -178,6 +178,20 @@ def test_pooled_connection_rolls_back_and_discards_on_error():
     assert pool.idle == before
 
 
+def test_commit_failure_is_reported_and_connection_discarded(monkeypatch):
+    pool = ConnectionPool(_FakeConnection, max_size=1)
+    conn = pool.borrow()
+
+    def failing_commit():
+        raise RuntimeError("commit lost")
+
+    monkeypatch.setattr(conn, "commit", failing_commit)
+    with pytest.raises(RuntimeError, match="commit lost"):
+        with PooledConnection(conn, pool, PostgresDialect("postgresql://x")):
+            pass
+    assert conn.closed and pool.borrow() is not conn
+
+
 def test_close_returns_to_the_pool_instead_of_closing():
     conn = _FakeConnection()
     pool = ConnectionPool(lambda: conn, max_size=1)

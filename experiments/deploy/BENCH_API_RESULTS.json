@@ -1,0 +1,58 @@
+{
+  "base_url": "http://127.0.0.1:8000",
+  "captured_at": "2026-12-15T02:49:09Z",
+  "cases": [
+    {
+      "concurrency": 1,
+      "requests": 60,
+      "ok": 60,
+      "errors": 0,
+      "elapsed_s": 0.809,
+      "qps": 74.16,
+      "p50_ms": 15.283,
+      "p95_ms": 16.1,
+      "p99_ms": 16.869,
+      "mean_ms": 13.448,
+      "endpoint": "health"
+    },
+    {
+      "concurrency": 8,
+      "requests": 60,
+      "ok": 60,
+      "errors": 0,
+      "elapsed_s": 0.0813,
+      "qps": 737.76,
+      "p50_ms": 5.96,
+      "p95_ms": 28.938,
+      "p99_ms": 30.174,
+      "mean_ms": 9.584,
+      "endpoint": "health"
+    },
+    {
+      "concurrency": 1,
+      "requests": 60,
+      "ok": 60,
+      "errors": 0,
+      "elapsed_s": 0.896,
+      "qps": 66.96,
+      "p50_ms": 15.474,
+      "p95_ms": 19.344,
+      "p99_ms": 37.265,
+      "mean_ms": 14.902,
+      "endpoint": "knowledge_search"
+    },
+    {
+      "concurrency": 8,
+      "requests": 60,
+      "ok": 60,
+      "errors": 0,
+      "elapsed_s": 0.1104,
+      "qps": 543.34,
+      "p50_ms": 10.175,
+      "p95_ms": 28.851,
+      "p99_ms": 32.983,
+      "mean_ms": 13.356,
+      "endpoint": "knowledge_search"
+    }
+  ]
+}

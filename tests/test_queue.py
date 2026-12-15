@@ -18,7 +18,9 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from app.db import Database
+from app.db_dialect import TranslatingConnection
 from app.demo import seed_demo
+from app.investigator import InvestigationEngine
 from app.queue import (
     DEFAULT_MAX_ATTEMPTS,
     Job,
@@ -31,6 +33,7 @@ from app.queue import (
     recover_stale,
     run_pending,
     stats,
+    renew_lease,
 )
 
 
@@ -79,6 +82,93 @@ def test_enqueue_is_idempotent(db: Database):
     assert stats(db)["pending"] == 1
 
 
+def test_queue_start_rolls_back_run_and_incident_when_enqueue_fails(db: Database):
+    import sqlite3
+
+    engine = InvestigationEngine(db, dispatch="queue", sleeper=lambda _: None)
+    before = db.get_incident("inc-002")
+    with db.connect() as conn:
+        conn.execute("""CREATE TRIGGER reject_queue BEFORE INSERT ON run_queue
+                     BEGIN SELECT RAISE(ABORT, 'injected enqueue failure'); END""")
+    with pytest.raises(sqlite3.IntegrityError, match="injected enqueue failure"):
+        engine.start("inc-002")
+    assert db.get_incident("inc-002") == before
+    assert db.list_runs("inc-002") == []
+    assert stats(db)["pending"] == 0
+    with db.connect() as conn:
+        conn.execute("DROP TRIGGER reject_queue")
+    run = engine.start("inc-002")
+    assert Worker(db, engine).run_once().run_id == run["id"]
+    assert db.get_run(run["id"])["status"] == "AWAITING_APPROVAL"
+
+
+@pytest.mark.parametrize("crash_after_commit", [False, True])
+def test_worker_crash_at_proposal_checkpoint_has_one_pending_action(db, monkeypatch, crash_after_commit):
+    class WorkerDeath(BaseException):
+        pass
+
+    engine = InvestigationEngine(db, dispatch="queue", sleeper=lambda _: None)
+    run_id = engine.start("inc-002")["id"]
+    first = Worker(db, engine, name="first")
+    with monkeypatch.context() as fault:
+        if crash_after_commit:
+            publish = db.publish_approval_proposal
+
+            def crash_after_publish(*args, **kwargs):
+                publish(*args, **kwargs)
+                raise WorkerDeath()
+
+            fault.setattr(db, "publish_approval_proposal", crash_after_publish)
+        else:
+            execute = TranslatingConnection.execute
+
+            def crash_after_insert(conn, sql, params=()):
+                result = execute(conn, sql, params)
+                if sql.lstrip().startswith("INSERT INTO actions"):
+                    raise WorkerDeath()
+                return result
+
+            fault.setattr(TranslatingConnection, "execute", crash_after_insert)
+        with pytest.raises(WorkerDeath):
+            first.run_once()
+
+    # An independent worker sees either the entire handoff or none of it.
+    db = Database(db.path)
+    assert len(db.list_actions("inc-002")) == int(crash_after_commit)
+    with db.connect() as conn:
+        conn.execute("UPDATE run_queue SET lease_expires_at = '2000' WHERE state = 'processing'")
+    recovered = recover_stale(db)
+    assert recovered == ([] if crash_after_commit else [run_id])
+    second = Worker(db, InvestigationEngine(db, dispatch="queue", sleeper=lambda _: None), name="next")
+    second.run_once()
+    actions = db.list_actions("inc-002")
+    assert len(actions) == 1
+    assert actions[0]["run_id"] == run_id and actions[0]["status"] == "PENDING"
+    events = [row for row in db.list_timeline("inc-002", run_id) if row["kind"] == "approval"]
+    assert [row["metadata"]["action_id"] for row in events] == [actions[0]["id"]]
+    assert len(db.list_policy_decisions(run_id=run_id)) == 1
+    assert db.get_run(run_id)["status"] == db.get_incident("inc-002")["status"] == "AWAITING_APPROVAL"
+    assert db.verify_evidence_chain("inc-002")["valid"]
+    assert stats(db) == {"pending": 0, "processing": 0, "done": 1, "dead": 0}
+
+
+@pytest.mark.parametrize("incident_id, kind, label", [
+    ("inc-002", "schedule_followup", "Schedule a follow-up check"),
+    ("inc-001", "unknown", "Pause the latest rollout"),
+])
+def test_recovered_legacy_partial_proposal_keeps_original_action_and_event(db, incident_id, kind, label):
+    engine = InvestigationEngine(db, dispatch="queue", sleeper=lambda _: None)
+    run_id = engine.start(incident_id)["id"]
+    action = dict(id="legacy-random-id", incident_id=incident_id, run_id=run_id, kind=kind,
+                  label=label, description="old proposal", risk="low", created_at="old")
+    db.add_action(action)
+    db.add_timeline(incident_id, "approval", "old proposal", {"action_id": action["id"]}, run_id)
+    Worker(db, engine).run_once()
+    assert [row["id"] for row in db.list_actions(incident_id)] == [action["id"]]
+    events = [row for row in db.list_timeline(incident_id, run_id) if row["kind"] == "approval"]
+    assert [row["message"] for row in events] == ["old proposal"]
+
+
 def test_claim_marks_the_row_processing(db: Database):
     _run(db, "run-a")
     enqueue(db, run_id="run-a", incident_id="inc-001")
@@ -98,6 +188,45 @@ def test_a_second_worker_cannot_claim_the_same_run(db: Database):
 
     with pytest.raises(QueueEmpty):
         claim_next(db, worker_id="w2")
+
+
+def test_stale_worker_cannot_complete_after_recovery_and_reclaim(db: Database):
+    _run(db, "run-fenced")
+    enqueue(db, run_id="run-fenced", incident_id="inc-001")
+    old = claim_next(db, worker_id="old", lease_seconds=-1)
+    db.update_run("run-fenced", status="RUNNING", current_step="telemetry")
+    recover_stale(db)
+    fresh = claim_next(db, worker_id="fresh", lease_seconds=600)
+
+    assert old.lease_token != fresh.lease_token
+    assert complete(db, run_id=old.run_id, worker_id=old.worker_id, lease_token=old.lease_token) is False
+    assert fail(db, run_id=old.run_id, error="late old worker", worker_id=old.worker_id, lease_token=old.lease_token) == "stale"
+    assert stats(db)["processing"] == 1
+
+
+def test_lease_renewal_requires_current_fencing_token(db: Database):
+    _run(db, "run-renew")
+    enqueue(db, run_id="run-renew", incident_id="inc-001")
+    job = claim_next(db, worker_id="w1", lease_seconds=1)
+    assert renew_lease(db, run_id=job.run_id, worker_id=job.worker_id, lease_token=job.lease_token, lease_seconds=60)
+    assert not renew_lease(db, run_id=job.run_id, worker_id="old", lease_token=job.lease_token, lease_seconds=60)
+
+
+def test_stale_engine_cannot_append_business_records_after_reclaim(db: Database):
+    _run(db, "run-side-effect-fenced")
+    enqueue(db, run_id="run-side-effect-fenced", incident_id="inc-001")
+    old = claim_next(db, worker_id="old", lease_seconds=-1)
+    db.update_run(old.run_id, status="RUNNING", current_step="telemetry")
+    assert recover_stale(db) == [old.run_id]
+    fresh = claim_next(db, worker_id="fresh", lease_seconds=600)
+
+    InvestigationEngine(db, sleeper=lambda _: None).run_with_lease(
+        old.run_id, old.worker_id, old.lease_token
+    )
+
+    assert fresh.lease_token != old.lease_token
+    assert db.list_timeline("inc-001", old.run_id) == []
+    assert db.list_evidence("inc-001", old.run_id) == []
 
 
 def test_claims_are_handed_out_in_order(db: Database):
@@ -182,6 +311,16 @@ def test_recover_stale_leaves_a_live_lease_alone(db: Database):
 
     assert recover_stale(db) == []
     assert stats(db)["processing"] == 1
+
+
+def test_recover_stale_does_not_replay_a_terminal_run(db: Database):
+    _run(db, "run-terminal")
+    enqueue(db, run_id="run-terminal", incident_id="inc-001")
+    claim_next(db, worker_id="dead-worker", lease_seconds=-1)
+    db.update_run("run-terminal", status="AWAITING_APPROVAL", current_step="policy_gate")
+
+    assert recover_stale(db) == []
+    assert stats(db)["done"] == 1
 
 
 def test_recover_stale_buries_a_run_with_no_attempts_left(db: Database):

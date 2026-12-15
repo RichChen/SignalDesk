@@ -187,6 +187,7 @@ def run_replay(db_path: str | Path) -> dict[str, object]:
         ) and any(entry.get("provider") == "github" for entry in review["evidence_provenance"]),
         "run_status": run_after["status"],
         "action_status": actions[0]["status"] if actions else None,
+        "action_kind": actions[0]["kind"] if actions else None,
         "approval_events": sum(1 for item in db.list_timeline("inc-replay", "run-replay") if item["kind"] == "approval"),
         "token_leaked": token_leaked,
         # Every HTTP call goes through MockTransport and the review call runs

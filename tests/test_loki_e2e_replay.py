@@ -12,7 +12,8 @@ def test_loki_e2e_replay_is_offline_and_preserves_review_boundary(tmp_path):
     assert result["request_url"].startswith("http://loki.replay/loki/api/v1/query_range?")
     assert result["streams"] == 2
     assert result["loki_evidence_count"] == 2
-    assert result["evidence_count"] == 8
+    # Two incident log streams, a runbook and synthesis, with no seeded rollout.
+    assert result["evidence_count"] == 4
     assert result["connector_metadata_ok"] is True
     assert len(result["content_hash"]) == 64
     assert result["chain_valid"] is True
@@ -22,5 +23,6 @@ def test_loki_e2e_replay_is_offline_and_preserves_review_boundary(tmp_path):
     assert result["review_abstain"] is True
     assert result["run_status"] == "AWAITING_APPROVAL"
     assert result["action_status"] == "PENDING"
+    assert result["action_kind"] == "schedule_followup"
     assert result["approval_events"] == 1
     assert result["external_network_requests"] == 0

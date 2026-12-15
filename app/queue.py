@@ -20,6 +20,10 @@ Three properties matter, and each has a test that would fail without it:
 3. **Failure is bounded.** Every claim increments ``attempts``. Past ``max_attempts`` the
    row moves to ``dead`` and the run is marked ``FAILED``, because retrying a poison run
    forever is not resilience.
+4. **A lease is fenced.** Each claim carries a random token. Renewal and terminal queue
+   writes require the worker id and token, so a worker that resumes after expiry cannot
+   complete or requeue a newer worker's claim. ``Worker`` renews its lease in a small
+   heartbeat thread while the engine is running.
 
 The queue does not decide whether a run should exist; ``InvestigationEngine.start`` still
 does, including the one-active-run guard (G-25). This only decides who executes it.
@@ -30,11 +34,12 @@ from __future__ import annotations
 import json
 import threading
 import time
+import uuid
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from typing import Any, Callable
 
-from .db import Database, utc_now
+from .db import Database, insert_queue_entry, utc_now
 
 DEFAULT_LEASE_SECONDS = 120
 DEFAULT_MAX_ATTEMPTS = 3
@@ -57,18 +62,14 @@ class Job:
     incident_id: str
     attempts: int
     worker_id: str
+    lease_token: str
 
 
 def enqueue(db: Database, *, run_id: str, incident_id: str, available_at: str | None = None) -> None:
     """Make a run claimable. Idempotent so a retried start cannot queue twice."""
 
     with db._lock, db.connect() as conn:
-        conn.execute(
-            """INSERT INTO run_queue (run_id,incident_id,state,attempts,available_at,enqueued_at)
-            VALUES (?,?,?,?,?,?)
-            ON CONFLICT (run_id) DO NOTHING""",
-            (run_id, incident_id, "pending", 0, available_at or utc_now(), utc_now()),
-        )
+        insert_queue_entry(conn, run_id, incident_id, available_at)
 
 
 def claim_next(
@@ -109,12 +110,13 @@ def claim_next(
                 )
                 continue
 
+            lease_token = uuid.uuid4().hex
             updated = conn.execute(
                 """UPDATE run_queue
                 SET state = 'processing', worker_id = ?, lease_expires_at = ?,
-                    attempts = attempts + 1, claimed_at = ?
+                    attempts = attempts + 1, claimed_at = ?, lease_token = ?
                 WHERE run_id = ? AND state = 'pending'""",
-                (worker_id, _shift(lease_seconds), clock, candidate["run_id"]),
+                (worker_id, _shift(lease_seconds), clock, lease_token, candidate["run_id"]),
             )
             if updated.rowcount == 1:
                 return Job(
@@ -122,20 +124,36 @@ def claim_next(
                     incident_id=candidate["incident_id"],
                     attempts=candidate["attempts"] + 1,
                     worker_id=worker_id,
+                    lease_token=lease_token,
                 )
             # Lost the CAS; another worker took it. Look for the next candidate.
     raise QueueEmpty("no run could be claimed")
 
 
-def complete(db: Database, *, run_id: str) -> None:
+def complete(
+    db: Database,
+    *,
+    run_id: str,
+    worker_id: str | None = None,
+    lease_token: str | None = None,
+) -> bool:
     """Mark a run finished. Called after the FSM reaches a terminal state."""
 
+    if (worker_id is None) != (lease_token is None):
+        return False
+
     with db._lock, db.connect() as conn:
-        conn.execute(
-            """UPDATE run_queue SET state = 'done', lease_expires_at = NULL, completed_at = ?
-            WHERE run_id = ?""",
-            (utc_now(), run_id),
+        query = (
+            """UPDATE run_queue SET state = 'done', lease_expires_at = NULL,
+            worker_id = NULL, lease_token = NULL, completed_at = ?
+            WHERE run_id = ?"""
         )
+        params: list[Any] = [utc_now(), run_id]
+        if worker_id is not None and lease_token is not None:
+            query += " AND state = 'processing' AND worker_id = ? AND lease_token = ?"
+            params.extend([worker_id, lease_token])
+        cursor = conn.execute(query, params)
+        return cursor.rowcount == 1
 
 
 def fail(
@@ -145,6 +163,8 @@ def fail(
     error: str,
     max_attempts: int = DEFAULT_MAX_ATTEMPTS,
     retry_after_seconds: int = 0,
+    worker_id: str | None = None,
+    lease_token: str | None = None,
 ) -> str:
     """Record a failure and decide between retry and dead-lettering.
 
@@ -152,26 +172,64 @@ def fail(
     instead of inferring it from side effects.
     """
 
+    if (worker_id is None) != (lease_token is None):
+        return "stale"
+
     with db._lock, db.connect() as conn:
         row = conn.execute(
-            "SELECT attempts FROM run_queue WHERE run_id = ?", (run_id,)
+            "SELECT attempts, state, worker_id, lease_token FROM run_queue WHERE run_id = ?",
+            (run_id,),
         ).fetchone()
+        guard = ""
+        guard_params: list[Any] = []
+        if worker_id is not None and lease_token is not None:
+            if row is None:
+                return "stale"
+            current = dict(row)
+            if current.get("state") != "processing" or current.get("worker_id") != worker_id or current.get("lease_token") != lease_token:
+                return "stale"
+            guard = " AND state = 'processing' AND worker_id = ? AND lease_token = ?"
+            guard_params = [worker_id, lease_token]
         attempts = int(dict(row)["attempts"]) if row else max_attempts
         if attempts >= max_attempts:
-            conn.execute(
-                """UPDATE run_queue SET state = 'dead', last_error = ?, lease_expires_at = NULL
-                WHERE run_id = ?""",
-                (error[:500], run_id),
+            cursor = conn.execute(
+                """UPDATE run_queue SET state = 'dead', last_error = ?, lease_expires_at = NULL,
+                worker_id = NULL, lease_token = NULL
+                WHERE run_id = ?""" + guard,
+                [error[:500], run_id, *guard_params],
             )
+            if cursor.rowcount != 1 and guard:
+                return "stale"
             return "dead"
-        conn.execute(
+        cursor = conn.execute(
             """UPDATE run_queue
             SET state = 'pending', last_error = ?, lease_expires_at = NULL,
-                worker_id = NULL, available_at = ?
-            WHERE run_id = ?""",
-            (error[:500], _shift(retry_after_seconds), run_id),
+                worker_id = NULL, lease_token = NULL, available_at = ?
+            WHERE run_id = ?""" + guard,
+            [error[:500], _shift(retry_after_seconds), run_id, *guard_params],
         )
+        if cursor.rowcount != 1 and guard:
+            return "stale"
         return "pending"
+
+
+def renew_lease(
+    db: Database,
+    *,
+    run_id: str,
+    worker_id: str,
+    lease_token: str,
+    lease_seconds: int = DEFAULT_LEASE_SECONDS,
+) -> bool:
+    """Extend a lease only for the worker that owns its fencing token."""
+
+    with db._lock, db.connect() as conn:
+        cursor = conn.execute(
+            """UPDATE run_queue SET lease_expires_at = ?
+            WHERE run_id = ? AND state = 'processing' AND worker_id = ? AND lease_token = ?""",
+            (_shift(lease_seconds), run_id, worker_id, lease_token),
+        )
+        return cursor.rowcount == 1
 
 
 def recover_stale(
@@ -193,18 +251,49 @@ def recover_stale(
     requeued: list[str] = []
     with db._lock, db.connect() as conn:
         rows = conn.execute(
-            """SELECT run_id, attempts FROM run_queue
-            WHERE state = 'processing' AND lease_expires_at IS NOT NULL AND lease_expires_at < ?""",
+            """SELECT run_id, attempts, lease_token FROM run_queue
+            WHERE state = 'processing' AND lease_expires_at < ? ORDER BY run_id""",
             (clock,),
         ).fetchall()
 
         for raw in rows:
             record = dict(raw)
             run_id = record["run_id"]
+            # Under Postgres READ COMMITTED the initial scan does not lock the row.
+            # Recheck the observed ownership and expiry under a write lock before
+            # touching the run. Legacy processing rows may have a NULL lease token.
+            locked = conn.execute(
+                """UPDATE run_queue SET state = state WHERE run_id = ? AND state = 'processing'
+                AND attempts = ? AND COALESCE(lease_token, '') = ? AND lease_expires_at < ?""",
+                (run_id, record["attempts"], record["lease_token"] or "", clock),
+            )
+            if locked.rowcount != 1:
+                continue
+            run_row = conn.execute("SELECT status, version FROM runs WHERE id = ?", (run_id,)).fetchone()
+            run_status = str(dict(run_row)["status"]) if run_row else ""
+            # A worker can die after the FSM reaches a terminal state but before it marks
+            # the queue row done. Replaying such a run would append a second action and
+            # evidence chain, so reconcile the queue instead of restarting the FSM.
+            if run_status in {"AWAITING_APPROVAL", "ABSTAINED", "COMPLETED"}:
+                conn.execute(
+                    """UPDATE run_queue SET state = 'done', lease_expires_at = NULL,
+                    worker_id = NULL, lease_token = NULL, completed_at = ?
+                    WHERE run_id = ? AND state = 'processing'""",
+                    (clock, run_id),
+                )
+                continue
+            if run_status == "FAILED":
+                conn.execute(
+                    """UPDATE run_queue SET state = 'dead', lease_expires_at = NULL,
+                    worker_id = NULL, lease_token = NULL, last_error = ?
+                    WHERE run_id = ? AND state = 'processing'""",
+                    ("run already failed before lease recovery", run_id),
+                )
+                continue
             if int(record["attempts"]) >= max_attempts:
                 conn.execute(
                     """UPDATE run_queue SET state = 'dead', lease_expires_at = NULL,
-                    last_error = ? WHERE run_id = ?""",
+                    worker_id = NULL, lease_token = NULL, last_error = ? WHERE run_id = ?""",
                     ("lease expired with no attempts left", run_id),
                 )
                 conn.execute(
@@ -215,7 +304,8 @@ def recover_stale(
 
             claimed = conn.execute(
                 """UPDATE run_queue
-                SET state = 'pending', worker_id = NULL, lease_expires_at = NULL, available_at = ?
+                SET state = 'pending', worker_id = NULL, lease_expires_at = NULL,
+                    lease_token = NULL, available_at = ?
                 WHERE run_id = ? AND state = 'processing'""",
                 (clock, run_id),
             )
@@ -224,7 +314,7 @@ def recover_stale(
             # Reset the run so the FSM can walk again from triage: everything it wrote is
             # already in the hash chain, so restarting appends rather than rewrites.
             conn.execute(
-                "UPDATE runs SET status = 'QUEUED', current_step = 'queued', finished_at = NULL WHERE id = ?",
+                "UPDATE runs SET status = 'QUEUED', current_step = 'queued', finished_at = NULL, version = COALESCE(version, 1) + 1 WHERE id = ?",
                 (run_id,),
             )
             requeued.append(run_id)
@@ -282,23 +372,55 @@ class Worker:
         except QueueEmpty:
             return None
 
+        heartbeat_stop = threading.Event()
+        heartbeat = None
+        if self.lease_seconds > 0:
+            heartbeat = threading.Thread(
+                target=self._renew_until_done,
+                args=(job, heartbeat_stop),
+                daemon=True,
+            )
+            heartbeat.start()
         try:
-            self.engine.run(job.run_id)
+            run_with_lease = getattr(self.engine, "run_with_lease", None)
+            if run_with_lease is not None:
+                run_with_lease(job.run_id, job.worker_id, job.lease_token)
+            else:
+                self.engine.run(job.run_id)
         except Exception as exc:  # pragma: no cover - defensive worker boundary
             state = fail(
                 self.db,
                 run_id=job.run_id,
                 error=f"{type(exc).__name__}: {exc}",
                 max_attempts=self.max_attempts,
+                worker_id=job.worker_id,
+                lease_token=job.lease_token,
             )
+            if state == "pending":
+                self.db.update_run(
+                    job.run_id,
+                    status="QUEUED",
+                    current_step="queued",
+                    finished_at=None,
+                    error=None,
+                )
             if state == "dead":
                 self.db.update_run(job.run_id, status="FAILED", error=str(exc)[:500], finished_at=utc_now())
             return job
+        finally:
+            heartbeat_stop.set()
+            if heartbeat is not None:
+                heartbeat.join(timeout=1.0)
 
         run = self.db.get_run(job.run_id)
         status = (run or {}).get("status")
-        if status in {"AWAITING_APPROVAL", "COMPLETED"}:
-            complete(self.db, run_id=job.run_id)
+        if status in {"AWAITING_APPROVAL", "ABSTAINED", "COMPLETED"}:
+            complete(
+                self.db,
+                run_id=job.run_id,
+                worker_id=job.worker_id,
+                lease_token=job.lease_token,
+            )
         else:
             # The FSM stopped somewhere unexpected. Treat it as a failure so the retry
             # budget applies instead of leaving a silently stuck row.
@@ -307,12 +429,34 @@ class Worker:
                 run_id=job.run_id,
                 error=f"run ended in status {status!r}",
                 max_attempts=self.max_attempts,
+                worker_id=job.worker_id,
+                lease_token=job.lease_token,
             )
+            if state == "pending":
+                self.db.update_run(
+                    job.run_id,
+                    status="QUEUED",
+                    current_step="queued",
+                    finished_at=None,
+                    error=None,
+                )
             if state == "dead":
                 self.db.update_run(
                     job.run_id, status="FAILED", error=f"stuck in {status}", finished_at=utc_now()
                 )
         return job
+
+    def _renew_until_done(self, job: Job, stop: threading.Event) -> None:
+        interval = max(0.1, self.lease_seconds / 3)
+        while not stop.wait(interval):
+            if not renew_lease(
+                self.db,
+                run_id=job.run_id,
+                worker_id=job.worker_id,
+                lease_token=job.lease_token,
+                lease_seconds=self.lease_seconds,
+            ):
+                return
 
     def serve_forever(self) -> None:  # pragma: no cover - loop, exercised via run_once
         while not self._stop.is_set():

@@ -17,10 +17,9 @@ This module closes that gap with four rules, each of which has a test:
    state its own rollback is not allowed to run.
 
 The default executor is **simulated**: it records what it would have changed and mutates
-nothing. ``SIGNALDESK_ACTION_EXECUTION=off`` preserves the old behaviour exactly. There is no
-executor here that touches real infrastructure, and adding one is a deliberate, separately
-gated decision — the honest description is "the loop is closed against a sandbox, not against
-production".
+nothing. ``SIGNALDESK_ACTION_EXECUTION=off`` preserves the old behaviour exactly. The opt-in
+``sandbox`` and ``canary`` executors are also in-memory rehearsals. There is no executor here
+that touches real infrastructure, and adding one is a deliberate, separately gated decision.
 """
 
 from __future__ import annotations
@@ -139,6 +138,7 @@ class SimulatedExecutor:
     """
 
     name = "simulated"
+    stage = "simulate"
 
     def execute(self, action: dict[str, Any], spec: dict[str, Any]) -> ExecutionResult:
         target = str(action.get("description") or action.get("label") or "")
@@ -146,7 +146,7 @@ class SimulatedExecutor:
             ok=True,
             before={"state": "unchanged", "target": target},
             after={"state": "simulated", "target": target, "effect": spec.get("summary", "")},
-            detail="simulated: intent recorded, no infrastructure was contacted",
+            detail=f"{self.stage}: intent recorded, no infrastructure was contacted",
             rollback={"plan": spec.get("rollback", ""), "applied": False},
         )
 
@@ -157,6 +157,37 @@ class SimulatedExecutor:
             after={"state": "rolled_back"},
             detail="simulated: rollback recorded, no infrastructure was contacted",
         )
+
+
+class SandboxExecutor(SimulatedExecutor):
+    """Run an approved action against an isolated in-memory sandbox.
+
+    The sandbox intentionally has no connector or network access. It exists to exercise the
+    same approval, fencing, retry and rollback records that a future connector would use.
+    """
+
+    name = "sandbox"
+    stage = "sandbox"
+
+
+class CanaryExecutor(SimulatedExecutor):
+    """Record a canary rehearsal without contacting production infrastructure."""
+
+    name = "canary"
+    stage = "canary"
+
+
+def executor_for_mode(mode: str) -> Executor:
+    """Select an explicitly enabled rehearsal executor. None of these contacts production."""
+
+    normalized = str(mode or "").strip().lower()
+    if normalized in {"simulate", "simulated"}:
+        return SimulatedExecutor()
+    if normalized == "sandbox":
+        return SandboxExecutor()
+    if normalized == "canary":
+        return CanaryExecutor()
+    raise ActionRefused(f"action execution mode {mode!r} is disabled")
 
 
 def spec_for(kind: str) -> dict[str, Any]:
@@ -249,8 +280,18 @@ def execute_action(
     action_id: str,
     executor: Executor,
     approval_ttl_seconds: int = APPROVAL_TTL_SECONDS,
+    run_id: str | None = None,
+    run_version: int | None = None,
+    worker_id: str | None = None,
+    lease_token: str | None = None,
+    idempotency_key: str | None = None,
 ) -> dict[str, Any]:
-    """Run an approved action at most once, recording before/after and the rollback plan."""
+    """Run an approved action with approval, stage and lease fencing.
+
+    ``run_id``/``run_version`` and ``worker_id``/``lease_token`` are optional for the legacy
+    HTTP path. Queue workers should pass them so an old run or expired lease cannot submit a
+    new action after recovery. A failed attempt may be retried with a fresh idempotency key.
+    """
 
     action = db.get_action(action_id)
     if action is None:
@@ -258,10 +299,27 @@ def execute_action(
 
     spec = spec_for(str(action.get("kind") or ""))
 
-    if str(action.get("status")).upper() not in {"APPROVED", "EXECUTING", "EXECUTED"}:
+    if str(action.get("status")).upper() not in {"APPROVED", "EXECUTING", "EXECUTED", "FAILED"}:
         raise ActionRefused(
             f"action is {action.get('status')}, not APPROVED; nothing may execute before a human decision"
         )
+
+    if (worker_id is None) != (lease_token is None):
+        raise ActionRefused("worker_id and lease_token must be supplied together")
+    expected_run_id = run_id or action.get("run_id")
+    if run_id is not None and action.get("run_id") != run_id:
+        raise ActionRefused("stale run: action belongs to a different run")
+    if run_version is not None:
+        current_run = db.get_run(str(expected_run_id)) if expected_run_id else None
+        current_version = int((current_run or {}).get("version", 1))
+        if current_run is None or current_version != int(run_version):
+            raise ActionRefused(
+                f"stale run version: expected {run_version}, current {current_version}"
+            )
+    if worker_id is not None and not db.queue_lease_matches(
+        str(expected_run_id), str(worker_id), str(lease_token)
+    ):
+        raise ActionRefused("stale lease: action submission is fenced")
 
     approvers = distinct_approvers(db, action_id, ttl_seconds=approval_ttl_seconds)
     required = int(spec["approvals_required"])
@@ -283,20 +341,32 @@ def execute_action(
             f"({', '.join(approvers) or 'none'}){expired_note}"
         )
 
-    existing = get_execution(db, action_id)
-    if existing is not None:
-        # At most once: a retry is a replay, not a second side effect.
-        return {**existing, "replayed": True}
-
-    if not _claim_execution(db, action_id=action_id, executor=executor.name):
-        raise ActionRefused("execution was claimed by another request")
+    stage = str(getattr(executor, "stage", "simulate"))
+    if stage not in {"simulate", "sandbox", "canary"}:
+        raise ActionRefused(f"unknown execution stage {stage!r}")
+    claim = _claim_execution(
+        db,
+        action=action,
+        executor=executor.name,
+        stage=stage,
+        run_id=expected_run_id,
+        run_version=run_version,
+        lease_token=lease_token,
+        idempotency_key=idempotency_key,
+    )
+    if claim["replayed"]:
+        return {**claim["execution"], "replayed": True}
+    token = str(claim["execution_token"])
+    attempt = int(claim["attempt"])
 
     try:
         result = executor.execute(action, spec)
     except Exception as exc:
-        _finish_execution(
+        finished = _finish_execution(
             db,
             action_id=action_id,
+            attempt=attempt,
+            execution_token=token,
             state="FAILED",
             result={
                 "ok": False,
@@ -304,22 +374,30 @@ def execute_action(
                 "rollback": {"plan": spec.get("rollback", ""), "applied": False},
             },
         )
+        if not finished:
+            raise ActionRefused("stale execution token: failed result was discarded") from exc
         db.update_action_status(action_id, "FAILED")
         raise
 
-    _finish_execution(
+    terminal_state = "EXECUTED" if result.ok else "FAILED"
+    finished = _finish_execution(
         db,
         action_id=action_id,
-        state="EXECUTED",
+        attempt=attempt,
+        execution_token=token,
+        state=terminal_state,
         result={
             "ok": result.ok,
             "before": result.before,
             "after": result.after,
             "detail": result.detail,
             "rollback": result.rollback,
+            "stage": stage,
         },
     )
-    db.update_action_status(action_id, "EXECUTED")
+    if not finished:
+        raise ActionRefused("stale execution token: completed result was discarded")
+    db.update_action_status(action_id, terminal_state)
     execution = get_execution(db, action_id)
     assert execution is not None
     return execution
@@ -338,21 +416,51 @@ def rollback_action(db: Database, *, action_id: str, executor: Executor) -> dict
     if execution["state"] == "ROLLED_BACK" or execution["rolled_back_at"]:
         # A replay of a rollback is a replay, not a second undo.
         return {**execution, "replayed": True}
+    if execution["state"] == "ROLLING_BACK":
+        raise ActionRefused("rollback is already in progress")
     if execution["state"] != "EXECUTED":
         raise ActionRefused(
             f"only an executed action can be rolled back; this one is {execution['state']}"
         )
 
-    result = executor.rollback(execution)
+    # Claim the rollback before calling the executor. The executor is currently simulated,
+    # but this boundary must still prevent two API workers from invoking a future connector
+    # twice. A process that dies here leaves an explicit in-progress state for recovery rather
+    # than silently permitting a second side effect.
+    with db._lock, db.connect() as conn:
+        claimed = conn.execute(
+            "UPDATE action_executions SET state = 'ROLLING_BACK' WHERE action_id = ? AND state = 'EXECUTED'",
+            (action_id,),
+        )
+    if claimed.rowcount != 1:
+        latest = get_execution(db, action_id)
+        if latest and latest.get("state") == "ROLLED_BACK":
+            return {**latest, "replayed": True}
+        raise ActionRefused("rollback is already in progress")
+
+    try:
+        result = executor.rollback(execution)
+    except Exception:
+        with db._lock, db.connect() as conn:
+            conn.execute(
+                "UPDATE action_executions SET state = 'EXECUTED' WHERE action_id = ? AND state = 'ROLLING_BACK'",
+                (action_id,),
+            )
+        raise
     payload = dict(execution.get("result") or {})
     payload["rollback"] = {**result.rollback, "applied": True, "detail": result.detail}
     with db._lock, db.connect() as conn:
-        conn.execute(
+        finalized = conn.execute(
             """UPDATE action_executions
             SET state = 'ROLLED_BACK', rolled_back_at = ?, result_json = ?
-            WHERE action_id = ? AND state = 'EXECUTED'""",
+            WHERE action_id = ? AND state = 'ROLLING_BACK'""",
             (utc_now(), json.dumps(payload, ensure_ascii=False, sort_keys=True), action_id),
         )
+    if finalized.rowcount != 1:
+        latest = get_execution(db, action_id)
+        if latest and latest.get("state") == "ROLLED_BACK":
+            return {**latest, "replayed": True}
+        raise ActionRefused("rollback completion was fenced")
     db.update_action_status(action_id, "ROLLED_BACK")
     rolled = get_execution(db, action_id)
     assert rolled is not None
@@ -371,30 +479,86 @@ def get_execution(db: Database, action_id: str) -> dict[str, Any] | None:
     return record
 
 
-def _claim_execution(db: Database, *, action_id: str, executor: str) -> bool:
-    """Insert the execution row before running, so a concurrent retry cannot also run."""
+def _claim_execution(
+    db: Database,
+    *,
+    action: dict[str, Any],
+    executor: str,
+    stage: str,
+    run_id: str | None,
+    run_version: int | None,
+    lease_token: str | None,
+    idempotency_key: str | None,
+) -> dict[str, Any]:
+    """Claim an attempt before running, fencing stale completions and allowing retries."""
 
+    action_id = str(action["id"])
     now = utc_now()
     with db._lock, db.connect() as conn:
-        cursor = conn.execute(
-            """INSERT INTO action_executions
-            (action_id,state,executor,started_at,result_json)
-            VALUES (?,?,?,?,?)
-            ON CONFLICT (action_id) DO NOTHING""",
-            (action_id, "EXECUTING", executor, now, "{}"),
+        row = conn.execute(
+            "SELECT * FROM action_executions WHERE action_id = ?", (action_id,)
+        ).fetchone()
+        existing = dict(row) if row else None
+        if existing is not None:
+            state = str(existing.get("state", "")).upper()
+            if state in {"EXECUTING", "EXECUTED", "ROLLED_BACK"}:
+                return {"replayed": True, "execution": get_execution(db, action_id)}
+            if state == "FAILED" and idempotency_key is None:
+                idempotency_key = f"retry-{uuid.uuid4().hex}"
+            elif idempotency_key is None:
+                idempotency_key = f"{action_id}:{stage}:{run_id or ''}:{run_version or ''}"
+            if existing.get("idempotency_key") == idempotency_key:
+                return {"replayed": True, "execution": get_execution(db, action_id)}
+            attempt = int(existing.get("attempt") or 1) + 1
+        else:
+            attempt = 1
+            idempotency_key = idempotency_key or f"{action_id}:{stage}:{run_id or ''}:{run_version or ''}"
+        token = uuid.uuid4().hex
+        if existing is None:
+            conn.execute(
+                """INSERT INTO action_executions
+                (action_id,state,executor,started_at,result_json,attempt,execution_token,stage,run_id,run_version,lease_token,idempotency_key)
+                VALUES (?,?,?,?,?,?,?,?,?,?,?,?)""",
+                (action_id, "EXECUTING", executor, now, "{}", attempt, token, stage, run_id, run_version, lease_token, idempotency_key),
+            )
+        else:
+            cursor = conn.execute(
+                """UPDATE action_executions SET state='EXECUTING', executor=?, started_at=?, finished_at=NULL,
+                result_json='{}', rolled_back_at=NULL, attempt=?, execution_token=?, stage=?, run_id=?,
+                run_version=?, lease_token=?, idempotency_key=?
+                WHERE action_id=? AND state='FAILED'""",
+                (executor, now, attempt, token, stage, run_id, run_version, lease_token, idempotency_key, action_id),
+            )
+            if cursor.rowcount != 1:
+                return {"replayed": True, "execution": get_execution(db, action_id)}
+        conn.execute(
+            """INSERT INTO action_execution_attempts
+            (id,action_id,attempt,state,executor,stage,run_id,run_version,lease_token,idempotency_key,execution_token,started_at,result_json)
+            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+            (f"ax-{uuid.uuid4().hex[:12]}", action_id, attempt, "EXECUTING", executor, stage, run_id, run_version, lease_token, idempotency_key, token, now, "{}"),
         )
-        return cursor.rowcount == 1
+        return {"replayed": False, "execution_token": token, "attempt": attempt}
 
 
 def _finish_execution(
-    db: Database, *, action_id: str, state: str, result: dict[str, Any]
-) -> None:
+    db: Database, *, action_id: str, attempt: int, execution_token: str, state: str, result: dict[str, Any]
+) -> bool:
+    finished_at = utc_now()
+    encoded = json.dumps(result, ensure_ascii=False, sort_keys=True)
     with db._lock, db.connect() as conn:
-        conn.execute(
+        cursor = conn.execute(
             """UPDATE action_executions SET state = ?, finished_at = ?, result_json = ?
-            WHERE action_id = ?""",
-            (state, utc_now(), json.dumps(result, ensure_ascii=False, sort_keys=True), action_id),
+            WHERE action_id = ? AND attempt = ? AND execution_token = ? AND state = 'EXECUTING'""",
+            (state, finished_at, encoded, action_id, attempt, execution_token),
         )
+        if cursor.rowcount != 1:
+            return False
+        conn.execute(
+            """UPDATE action_execution_attempts SET state=?, finished_at=?, result_json=?
+            WHERE action_id=? AND attempt=? AND execution_token=?""",
+            (state, finished_at, encoded, action_id, attempt, execution_token),
+        )
+        return True
 
 
 def terminal_reward(*, decision: str, execution: str | None) -> tuple[float, str]:

@@ -168,7 +168,10 @@ class PooledConnection:
             else:
                 self._inner.rollback()
         except Exception:
-            healthy = False
+            self._pool.give_back(self._inner, healthy=False)
+            if exc_type is None:
+                raise  # A failed commit must reach the caller.
+            return False  # Preserve the original exception if rollback also failed.
         self._pool.give_back(self._inner, healthy=healthy)
         return False
 

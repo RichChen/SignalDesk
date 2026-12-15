@@ -1,5 +1,7 @@
 ﻿# HANDOFF.md · 交接给后续会话
 
+**2026-12-10 求职版已冻结。** 当前版本从[恢复与验收说明](releases/README.md)进入，[简历成果卡](docs/showcase-card.md)用于面试。调用链补查由接班人按需触发。RL 暂缓，重启条件见发布说明。以下为 11 月 10 日的历史交接，文中的测试数量和待办对应当时的快照。
+
 > 这份文件是**事实交接**：项目现在是什么状态、哪些决定已经做了、哪些还没做、下一个人该从哪里接手。
 > 目标读者是接手本项目的另一个 AI 会话。写它的原则和项目里其余文档一致：**只写有证据的东西，没验证的必须标出来。**
 
@@ -23,7 +25,7 @@ SignalDesk 是一个"证据优先"的事故响应 copilot：告警 → 五步状
 
 | 项 | 值 |
 |---|---|
-| 仓库根 | `D:\crq\src\new-project` |
+| 仓库根 | `<repo-root>` |
 | Python | 一律用 `.venv-lg\Scripts\python.exe`（不要用系统 python） |
 | 测试 | `.venv-lg\Scripts\python.exe -m pytest -q` → 当前 **511 passed** |
 | 门禁 | `.venv-lg\Scripts\python.exe scripts\check_gates.py` → `gates ok: 33 条` |
@@ -228,7 +230,7 @@ gates ok: 33 条 (passed=23, blocked=9, open=1), 默认路径模块 23 个
 
 ## 10. 当前在跑的东西
 
-- 画布：`C:\Users\Administrator\.cursor\projects\d-crq-src-new-project\canvases\signalsdesk-project-map.canvas.tsx`（项目全景图，含交接入口）
+- 画布：`docs/canvas/reference/signalsdesk-project-map.canvas.tsx`（项目全景图，含交接入口）
 - 关键文件速查：
 
 | 想看什么 | 打开哪个 |

@@ -1,0 +1,45 @@
+{
+  "manifest_version": "claim-review-packet.v1",
+  "frozen_at": "2026-11-13",
+  "inputs": {
+    "experiments/rag/claim_holdout_results.json": {
+      "sha256": "9d83d2aa65b95874db94bc2552ec64caf8f2928c46aaf31e4c91b0d72d996b86",
+      "bytes": 313916
+    },
+    "experiments/rag/claim_cross_family_verdicts.json": {
+      "sha256": "4fbf66b3dcf7e0f4e72fe75f00ed2d69308270ac76d43de0600016f555935cd9",
+      "bytes": 12109
+    },
+    "experiments/rag/CLAIM_CROSS_FAMILY_PROMPT.md": {
+      "sha256": "91e972fddaaa893513cbf06bea93b10a336ff8cb8c8513682a1de100e5edcd3f",
+      "bytes": 36200
+    },
+    "experiments/rag/CLAIM_LABEL_DISPUTES.md": {
+      "sha256": "7e945fde18f718816ee8bbd8f03633f599656411372dee191ca11c61c8d80f7d",
+      "bytes": 10015
+    },
+    "experiments/rag/claim_label_overrides.py": {
+      "sha256": "b58bd263d52683c9a53d6fc489118079e9b9c1a8ac8a7bffcd9fd75ea28de9e5",
+      "bytes": 13147
+    },
+    "experiments/rag/claim_llm_holdout_results.json": {
+      "sha256": "d83f326723178058811d11fbb2321a0716f2b2fdb4bae7125c4fc8e6e8b6b33b",
+      "bytes": 238264
+    },
+    "experiments/memory/review_sheet_source.json": {
+      "sha256": "0ea9a6b06506d6037384af81e29361f1cfb1bbbe988722dd776f74d99c765590",
+      "bytes": 153383
+    },
+    "experiments/memory/REVIEW_SHEET_G13_COMPACT.md": {
+      "sha256": "4cddd99e5b4e0f8aeea57c9fc97ff78757483335268f2e0fa3b76a3693a2d14d",
+      "bytes": 19434
+    }
+  },
+  "human_action_required": {
+    "G-13": "review frozen 31-case sheet only if a fresh human record is desired; do not combine with 82-case machine run",
+    "G-22": "no scoring result is changed by this packet; disputed rule decisions are already represented by explicit overrides",
+    "G-23": "latency/cost evidence still requires a real provider run; no offline label score can close the gate",
+    "G-24": "judge output is auxiliary and cannot be promoted to human review"
+  }
+}
+

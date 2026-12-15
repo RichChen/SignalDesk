@@ -1,0 +1,39 @@
+{
+  "id": "507c8a23482285a8",
+  "metric_ranking": [
+    {
+      "service": "emailservice",
+      "metric": "emailservice_latency-90",
+      "score": 933.0892448512583,
+      "reference": 0.004600000000000001,
+      "observed": 0.21921052631578947
+    },
+    {
+      "service": "shippingservice",
+      "metric": "shippingservice_latency-90",
+      "score": 508.12778365703116,
+      "reference": 0.004624080267558528,
+      "observed": 0.12210526315789487
+    },
+    {
+      "service": "paymentservice",
+      "metric": "paymentservice_latency-90",
+      "score": 473.71964116852917,
+      "reference": 0.005062553638248846,
+      "observed": 0.22
+    }
+  ],
+  "windows": {
+    "reference": [
+      1705668201,
+      1705668561
+    ],
+    "observed": [
+      1705668922,
+      1705669282
+    ]
+  },
+  "metrics_sha256": "6c7d7e5038844fc6e3e66ae2561d57ba1bbb8c9950b8017433bfa5791daa269a",
+  "traces_sha256": "7280e269cfc28daa5bc6e44b184ec430996295dd203f55fc2d8fabfff289c02c",
+  "trace_projection_sha256": "4cd5c42beaee44504a2b46ce3c4b01f228f858a842c94ebcc01803cfe7b74a58"
+}

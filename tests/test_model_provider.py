@@ -6,9 +6,13 @@ from app.model_provider import ABSTENTION_SYSTEM_PROMPT, DEFAULT_SYSTEM_PROMPT, 
 
 
 def test_mock_provider_is_deterministic():
-    result = DeterministicMockProvider().synthesize({"service": "notification-api"}, [], [{"id": "rb-1"}])
-    assert result.confidence == 0.89
-    assert result.citations == ["rb-1"]
+    provider = DeterministicMockProvider()
+    args = ({"service": "notification-api"}, [], [{"id": "rb-1"}])
+    result = provider.synthesize(*args)
+    assert provider.synthesize(*args) == result
+    assert result.confidence < 0.45
+    assert "insufficient" in result.diagnosis
+    assert result.citations == []
 
 
 def test_openai_compatible_provider_parses_structured_json():

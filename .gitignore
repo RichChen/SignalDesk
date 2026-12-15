@@ -21,4 +21,10 @@ data/**/*.log
 # template is the one file that must stay committed.
 .env.*
 !.env.example
+# Local scratch artifacts, temporary Postgres/handoff test dirs, and large release archives
+# belong outside Git history (publish release zips via GitHub Releases).
+tmp/
+data/handoff-check-*/
+releases/*.zip
+
 

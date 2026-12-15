@@ -1,0 +1,25 @@
+{
+  "packet_version": "g13-manual-review.v1",
+  "snapshot": "review_sheet_source.json",
+  "snapshot_sha256": "0ea9a6b06506d6037384af81e29361f1cfb1bbbe988722dd776f74d99c765590",
+  "scope": {"a_cases": 20, "b_cases": 11, "total_cases": 31, "calls": 62, "source": "frozen review_sheet_source.json"},
+  "scope_warning": "This packet covers the frozen 31-case human-review snapshot. It must not be combined with the newer 82-case machine run.",
+  "artifacts": {
+    "review_sheet_source.json": "0ea9a6b06506d6037384af81e29361f1cfb1bbbe988722dd776f74d99c765590",
+    "REVIEW_SHEET_G13_COMPACT.md": "4cddd99e5b4e0f8aeea57c9fc97ff78757483335268f2e0fa3b76a3693a2d14d",
+    "REVIEW_SHEET_G13_ZH.md": "4c15b0f9c315f39f4edecc28001b1eb834200ba3759b31726aba2de6c77320e4",
+    "REVIEW_ANSWER_KEY_G13.md": "e70a356e0a5b1aeecd81468ef195d657a94630f2dc6c456077c20519306b4241",
+    "score_review_sheet.py": "846d2b9c5d6cab36940cb5a44a9fdb2a024fc9cb74fe55eaaf76c31b43e80434",
+    "import_human_review.py": "23bc0e78c916fb515e488b49dd8a57df5a19f26ac4a77c9aa7d62e6083f6e75d",
+    "apply_human_review.py": "9cbb12c5bdf4b5ef174f1c2437b4b71a8053729493cb75f81840ff9c0c7d8162"
+  },
+  "commands": {
+    "copy": "Copy-Item experiments/memory/REVIEW_SHEET_G13_COMPACT.md experiments/memory/REVIEW_SHEET_G13_20261113_FILLED.md",
+    "score": ".venv-lg\\Scripts\\python.exe experiments/memory/score_review_sheet.py experiments/memory/REVIEW_SHEET_G13_20261113_FILLED.md",
+    "import": ".venv-lg\\Scripts\\python.exe experiments/memory/import_human_review.py experiments/memory/REVIEW_SHEET_G13_20261113_FILLED.md",
+    "report": ".venv-lg\\Scripts\\python.exe experiments/memory/apply_human_review.py",
+    "verify": ".venv-lg\\Scripts\\python.exe -m pytest -q tests/test_review_sheet.py tests/test_review_scoring.py tests/test_human_review.py"
+  },
+  "answer_key_policy": "Do not open REVIEW_ANSWER_KEY_G13.md until all ticks are saved. Judge output and keyword metrics never become human verdicts."
+}
+

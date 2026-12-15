@@ -89,7 +89,8 @@ viewer gets `403` on write; a foreign incident gets `404`.
 4. **CORS is same-origin by default now.** The previous `allow_origins=["*"]` let any site
    read authenticated responses. If you set `SIGNALDESK_CORS_ORIGINS`, list exact origins —
    never `*`.
-5. **`/docs` and `/openapi.json` stay open.** They reveal the shape of the API, not data.
+5. **Probe and schema routes stay open.** `/api/health` is liveness, `/api/ready` checks store
+   reachability, and `/docs` plus `/openapi.json` reveal the API shape rather than tenant data.
    Disable them if an attacker learning the schema matters more than the convenience.
 6. **Tenant data is shared at rest.** There is one database and no encryption per tenant;
    isolation is enforced by queries, not by storage.

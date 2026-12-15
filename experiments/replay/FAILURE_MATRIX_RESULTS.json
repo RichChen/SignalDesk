@@ -1,0 +1,94 @@
+{
+  "suite": "recovery-matrix.v1",
+  "adapter": "fsm",
+  "manifest_hash": "5ea17a149b6920c1f884f4442f3863dcb00964c8a64f03190e5cce7fc11f4fea",
+  "failure_points": [
+    null,
+    "triage",
+    "evidence",
+    "verify",
+    "synthesize",
+    "approval"
+  ],
+  "rows": [
+    {
+      "adapter": "fsm",
+      "fail_at": null,
+      "crashed": false,
+      "status": "COMPLETED",
+      "evidence_count": 3,
+      "unique_citations": 3,
+      "side_effect_count": 1,
+      "event_count": 10,
+      "checkpoint_writes": 8,
+      "trace_complete": true
+    },
+    {
+      "adapter": "fsm",
+      "fail_at": "triage",
+      "crashed": true,
+      "status": "COMPLETED",
+      "evidence_count": 3,
+      "unique_citations": 3,
+      "side_effect_count": 1,
+      "event_count": 10,
+      "checkpoint_writes": 8,
+      "trace_complete": true
+    },
+    {
+      "adapter": "fsm",
+      "fail_at": "evidence",
+      "crashed": true,
+      "status": "COMPLETED",
+      "evidence_count": 3,
+      "unique_citations": 3,
+      "side_effect_count": 1,
+      "event_count": 10,
+      "checkpoint_writes": 8,
+      "trace_complete": true
+    },
+    {
+      "adapter": "fsm",
+      "fail_at": "verify",
+      "crashed": true,
+      "status": "COMPLETED",
+      "evidence_count": 3,
+      "unique_citations": 3,
+      "side_effect_count": 1,
+      "event_count": 10,
+      "checkpoint_writes": 8,
+      "trace_complete": true
+    },
+    {
+      "adapter": "fsm",
+      "fail_at": "synthesize",
+      "crashed": true,
+      "status": "COMPLETED",
+      "evidence_count": 3,
+      "unique_citations": 3,
+      "side_effect_count": 1,
+      "event_count": 10,
+      "checkpoint_writes": 8,
+      "trace_complete": true
+    },
+    {
+      "adapter": "fsm",
+      "fail_at": "approval",
+      "crashed": true,
+      "status": "COMPLETED",
+      "evidence_count": 3,
+      "unique_citations": 3,
+      "side_effect_count": 1,
+      "event_count": 10,
+      "checkpoint_writes": 8,
+      "trace_complete": true
+    }
+  ],
+  "passed": true,
+  "failures": [],
+  "contract": {
+    "terminal_status": "COMPLETED",
+    "side_effect_count": 1,
+    "trace_complete": true
+  }
+}

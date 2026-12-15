@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 import time
 from dataclasses import dataclass
 from typing import Any, Protocol
@@ -8,11 +9,47 @@ from typing import Any, Protocol
 import httpx
 from pydantic import BaseModel, Field
 
+from .telemetry import TelemetryObservation, correlated_rollout_version
+
 
 class SynthesisResult(BaseModel):
     diagnosis: str = Field(min_length=1)
     confidence: float = Field(ge=0, le=1)
     citations: list[str] = Field(default_factory=list)
+    abstention_detail: str | None = None
+
+
+_ABSTENTION_MARKERS = (
+    re.compile(r"\bevidence\s+is\s+insufficient\b", re.IGNORECASE),
+    re.compile(r"\binsufficient\s+evidence\b", re.IGNORECASE),
+    re.compile(r"\b(?:cannot|can't|unable\s+to)\s+determine\b", re.IGNORECASE),
+    re.compile(r"\b(?:cause|root\s+cause)\s+is\s+unclear\b", re.IGNORECASE),
+    re.compile(r"\bnot\s+enough\s+evidence\b", re.IGNORECASE),
+    re.compile(r"\bno\s+specific\s+(?:cause|root\s+cause)\b", re.IGNORECASE),
+)
+
+
+def abstention_reason(
+    result: SynthesisResult,
+    *,
+    confidence_floor: float = 0.45,
+) -> str | None:
+    """Return a stable refusal reason, or ``None`` when synthesis may continue.
+
+    This is deliberately a narrow product boundary. It is only called when the explicit
+    abstention policy is enabled; the default provider path remains unchanged. Confidence
+    is checked first, then a small set of unambiguous refusal phrases is recognised so a
+    low-confidence answer cannot create an approval action merely because it contains a
+    plausible noun.
+    """
+
+    if result.confidence < confidence_floor:
+        return f"confidence {result.confidence:.3f} is below abstention floor {confidence_floor:.3f}"
+    diagnosis = str(result.diagnosis or "")
+    for marker in _ABSTENTION_MARKERS:
+        if marker.search(diagnosis):
+            return f"diagnosis contains an explicit abstention marker: {marker.pattern}"
+    return None
 
 
 def normalize_usage(usage: Any) -> dict[str, int]:
@@ -75,16 +112,26 @@ class DeterministicMockProvider:
     name = "deterministic-mock"
 
     def synthesize(self, incident: dict[str, Any], observations: list[Any], runbooks: list[dict[str, Any]]) -> SynthesisResult:
-        if incident["service"] == "notification-api":
-            diagnosis = (
-                "The strongest explanation is a dependency timeout introduced or amplified by the latest rollout: "
-                "template-renderer latency is high, timeout logs are clustered, and the deploy predates the alert by seven minutes."
-            )
-            confidence = 0.89
+        service = incident["service"]
+        telemetry = [item for item in observations if isinstance(item, TelemetryObservation)
+                     and item.metadata.get("service", service) == service]
+        claims: dict[str, str] = {}
+        for item in telemetry:
+            if item.source and item.claim:
+                claims.setdefault(item.source, item.claim.rstrip("."))
+        if claims:
+            citations = list(claims)
+            citations.extend(book["id"] for book in runbooks[:3] if "id" in book)
+            diagnosis = ". ".join(claims.values()) + "."
+            version = correlated_rollout_version(service, telemetry)
+            if version:
+                diagnosis += f" Compare {service} instances on {version} with the previous version to test a rollout regression."
+            confidence = 0.89 if version else 0.74
         else:
-            diagnosis = "The signal is currently below the critical threshold. Evidence supports monitoring and a follow-up check rather than an immediate change."
-            confidence = 0.74
-        citations = [book["id"] for book in runbooks[:3] if "id" in book]
+            target = service if service.strip() and service.strip().casefold() != "unknown" else "the candidate services"
+            diagnosis = f"Evidence is insufficient to identify the cause. Collect telemetry for {target} during the alert window."
+            confidence = 0.25
+            citations = []
         return SynthesisResult(diagnosis=diagnosis, confidence=confidence, citations=citations)
 
 

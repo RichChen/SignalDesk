@@ -54,6 +54,7 @@ class Claim:
     key: str
     holder: bool
     replay: dict[str, Any] | None = None
+    token: str | None = None
 
 
 def request_fingerprint(*, scope: str, body: dict[str, Any]) -> str:
@@ -90,15 +91,16 @@ def claim(
     now = utc_now()
     expires = _expiry(lease_seconds)
 
+    claim_token = uuid.uuid4().hex
     with db._lock, db.connect() as conn:
         cursor = conn.execute(
-            """INSERT INTO idempotency_keys (key,scope,request_hash,state,claimed_at,claim_expires_at)
-            VALUES (?,?,?,?,?,?)
+            """INSERT INTO idempotency_keys (key,scope,request_hash,state,claimed_at,claim_expires_at,claim_token)
+            VALUES (?,?,?,?,?,?,?)
             ON CONFLICT (key) DO NOTHING""",
-            (key, scope, fingerprint, "claimed", now, expires),
+            (key, scope, fingerprint, "claimed", now, expires, claim_token),
         )
         if cursor.rowcount == 1:
-            return Claim(key=key, holder=True)
+            return Claim(key=key, holder=True, token=claim_token)
 
         row = conn.execute("SELECT * FROM idempotency_keys WHERE key = ?", (key,)).fetchone()
         if row is None:  # pragma: no cover - lost a race with a delete
@@ -121,28 +123,33 @@ def claim(
         # compare-and-swap rather than a blind overwrite.
         takeover = conn.execute(
             """UPDATE idempotency_keys
-            SET claimed_at = ?, claim_expires_at = ?, state = 'claimed', response_json = NULL
+            SET claimed_at = ?, claim_expires_at = ?, state = 'claimed', response_json = NULL,
+                claim_token = ?
             WHERE key = ? AND claim_expires_at < ?""",
-            (now, expires, key, now),
+            (now, expires, claim_token, key, now),
         )
         if takeover.rowcount == 1:
-            return Claim(key=key, holder=True)
+            return Claim(key=key, holder=True, token=claim_token)
         raise IdempotencyInFlight(f"idempotency key {key!r} was reclaimed concurrently")
 
 
-def complete(db: Database, *, key: str, response: dict[str, Any]) -> None:
+def complete(db: Database, *, key: str, response: dict[str, Any], token: str | None = None) -> None:
     """Store the response so a later repeat replays it instead of redoing the work."""
 
     with db._lock, db.connect() as conn:
-        conn.execute(
+        query = (
             """UPDATE idempotency_keys
             SET state = 'completed', response_json = ?, completed_at = ?
-            WHERE key = ?""",
-            (json.dumps(response, ensure_ascii=False, sort_keys=True), utc_now(), key),
+            WHERE key = ?"""
         )
+        params: list[Any] = [json.dumps(response, ensure_ascii=False, sort_keys=True), utc_now(), key]
+        if token is not None:
+            query += " AND state = 'claimed' AND claim_token = ?"
+            params.append(token)
+        conn.execute(query, params)
 
 
-def release(db: Database, *, key: str) -> None:
+def release(db: Database, *, key: str, token: str | None = None) -> None:
     """Drop a claim after a failure, so a genuine retry can proceed.
 
     Only the claim is removed: a failed attempt produced no completed record to replay,
@@ -150,9 +157,12 @@ def release(db: Database, *, key: str) -> None:
     """
 
     with db._lock, db.connect() as conn:
-        conn.execute(
-            "DELETE FROM idempotency_keys WHERE key = ? AND state = 'claimed'", (key,)
-        )
+        query = "DELETE FROM idempotency_keys WHERE key = ? AND state = 'claimed'"
+        params: list[Any] = [key]
+        if token is not None:
+            query += " AND claim_token = ?"
+            params.append(token)
+        conn.execute(query, params)
 
 
 def run_once(
@@ -177,7 +187,7 @@ def run_once(
     try:
         response = action()
     except BaseException:
-        release(db, key=key)
+        release(db, key=key, token=outcome.token)
         raise
-    complete(db, key=key, response=response)
+    complete(db, key=key, response=response, token=outcome.token)
     return response

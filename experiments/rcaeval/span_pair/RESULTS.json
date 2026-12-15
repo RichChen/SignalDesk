@@ -1,0 +1,1124 @@
+{
+  "revision": "8b6c06a7a15bcecdbf70b611a13b789c5925dc17",
+  "index_sha256": "ec0008c90d0c97076bc98370ac824c3c5a49be95d00bd6d6044ea8061861d271",
+  "direction_results_sha256": "25ede56e8e90fc6dd7f2cef6d053df06f25d402c67f455695dcdba635b9f3f27",
+  "cohort": "retrospective gold-informed mirror pair",
+  "cases": [
+    {
+      "id": "0b42b7eb7bfba736",
+      "case": "re3ob_emailservice_f2_3",
+      "baseline_prediction": "checkoutservice",
+      "baseline_top2": [
+        "checkoutservice",
+        "emailservice"
+      ],
+      "gold_service": "emailservice",
+      "source": {
+        "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re3ob_emailservice_f2_3/traces.parquet",
+        "sha256": "3e1089657f70fe17c3265d3a4494d667ec2367a44a80c685811da021536ded81",
+        "rows": 163385,
+        "bytes": 4447941,
+        "metrics_sha256": "052609f352dd8844f79a9e29d9257d793a8163410ce5da949ffef055724d7294"
+      },
+      "windows": {
+        "reference": {
+          "start_unix_s": 1732372542,
+          "stop_unix_s": 1732372902,
+          "services": {
+            "checkoutservice": {
+              "spans": 1002,
+              "trace_ids": 389,
+              "linked_parent_spans": 601,
+              "spans_with_status_code": 1002,
+              "status_codes": {
+                "0": 1002
+              },
+              "spans_with_parent_id": 687,
+              "spans_with_missing_parent": 0,
+              "duration_p90_us": 5578,
+              "exclusive_p90_us": 5128,
+              "child_overlap_p90_us": 278,
+              "operations": {
+                "hipstershop.CartService/EmptyCart": {
+                  "spans": 74,
+                  "trace_ids": 74,
+                  "linked_parent_spans": 0,
+                  "spans_with_status_code": 74,
+                  "status_codes": {
+                    "0": 74
+                  },
+                  "spans_with_parent_id": 74,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 4900,
+                  "exclusive_p90_us": 4900,
+                  "child_overlap_p90_us": 0
+                },
+                "hipstershop.CartService/GetCart": {
+                  "spans": 74,
+                  "trace_ids": 74,
+                  "linked_parent_spans": 0,
+                  "spans_with_status_code": 74,
+                  "status_codes": {
+                    "0": 74
+                  },
+                  "spans_with_parent_id": 74,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 5276,
+                  "exclusive_p90_us": 5276,
+                  "child_overlap_p90_us": 0
+                },
+                "hipstershop.CheckoutService/PlaceOrder": {
+                  "spans": 74,
+                  "trace_ids": 74,
+                  "linked_parent_spans": 74,
+                  "spans_with_status_code": 74,
+                  "status_codes": {
+                    "0": 74
+                  },
+                  "spans_with_parent_id": 74,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 43433,
+                  "exclusive_p90_us": 11703,
+                  "child_overlap_p90_us": 30872
+                },
+                "hipstershop.CurrencyService/Convert": {
+                  "spans": 243,
+                  "trace_ids": 243,
+                  "linked_parent_spans": 210,
+                  "spans_with_status_code": 243,
+                  "status_codes": {
+                    "0": 243
+                  },
+                  "spans_with_parent_id": 0,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 3078,
+                  "exclusive_p90_us": 2950,
+                  "child_overlap_p90_us": 89
+                },
+                "hipstershop.EmailService/SendOrderConfirmation": {
+                  "spans": 74,
+                  "trace_ids": 74,
+                  "linked_parent_spans": 74,
+                  "spans_with_status_code": 74,
+                  "status_codes": {
+                    "0": 74
+                  },
+                  "spans_with_parent_id": 74,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 4671,
+                  "exclusive_p90_us": 4490,
+                  "child_overlap_p90_us": 211
+                },
+                "hipstershop.PaymentService/Charge": {
+                  "spans": 74,
+                  "trace_ids": 74,
+                  "linked_parent_spans": 74,
+                  "spans_with_status_code": 74,
+                  "status_codes": {
+                    "0": 74
+                  },
+                  "spans_with_parent_id": 74,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 6091,
+                  "exclusive_p90_us": 5793,
+                  "child_overlap_p90_us": 323
+                },
+                "hipstershop.ProductCatalogService/GetProduct": {
+                  "spans": 169,
+                  "trace_ids": 74,
+                  "linked_parent_spans": 169,
+                  "spans_with_status_code": 169,
+                  "status_codes": {
+                    "0": 169
+                  },
+                  "spans_with_parent_id": 169,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 1992,
+                  "exclusive_p90_us": 1986,
+                  "child_overlap_p90_us": 7
+                },
+                "hipstershop.ShippingService/GetQuote": {
+                  "spans": 74,
+                  "trace_ids": 74,
+                  "linked_parent_spans": 0,
+                  "spans_with_status_code": 74,
+                  "status_codes": {
+                    "0": 74
+                  },
+                  "spans_with_parent_id": 74,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 3534,
+                  "exclusive_p90_us": 3534,
+                  "child_overlap_p90_us": 0
+                },
+                "hipstershop.ShippingService/ShipOrder": {
+                  "spans": 74,
+                  "trace_ids": 74,
+                  "linked_parent_spans": 0,
+                  "spans_with_status_code": 74,
+                  "status_codes": {
+                    "0": 74
+                  },
+                  "spans_with_parent_id": 74,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 3521,
+                  "exclusive_p90_us": 3521,
+                  "child_overlap_p90_us": 0
+                },
+                "opentelemetry.proto.collector.trace.v1.TraceService/Export": {
+                  "spans": 72,
+                  "trace_ids": 72,
+                  "linked_parent_spans": 0,
+                  "spans_with_status_code": 72,
+                  "status_codes": {
+                    "0": 72
+                  },
+                  "spans_with_parent_id": 0,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 3557,
+                  "exclusive_p90_us": 3557,
+                  "child_overlap_p90_us": 0
+                }
+              }
+            },
+            "emailservice": {
+              "spans": 74,
+              "trace_ids": 74,
+              "linked_parent_spans": 0,
+              "spans_with_status_code": 74,
+              "status_codes": {
+                "0": 74
+              },
+              "spans_with_parent_id": 74,
+              "spans_with_missing_parent": 0,
+              "duration_p90_us": 211,
+              "exclusive_p90_us": 211,
+              "child_overlap_p90_us": 0,
+              "operations": {
+                "/hipstershop.EmailService/SendOrderConfirmation": {
+                  "spans": 74,
+                  "trace_ids": 74,
+                  "linked_parent_spans": 0,
+                  "spans_with_status_code": 74,
+                  "status_codes": {
+                    "0": 74
+                  },
+                  "spans_with_parent_id": 74,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 211,
+                  "exclusive_p90_us": 211,
+                  "child_overlap_p90_us": 0
+                }
+              }
+            }
+          },
+          "edges": {
+            "checkoutservice->currencyservice": {
+              "links": 210,
+              "parent_spans": 210,
+              "trace_ids": 210,
+              "overlap_p90_us": 97,
+              "caller_operations": {
+                "hipstershop.CurrencyService/Convert": {
+                  "links": 210,
+                  "parent_spans": 210,
+                  "trace_ids": 210,
+                  "overlap_p90_us": 97,
+                  "eligible_parent_spans": 243
+                }
+              }
+            },
+            "checkoutservice->emailservice": {
+              "links": 74,
+              "parent_spans": 74,
+              "trace_ids": 74,
+              "overlap_p90_us": 211,
+              "caller_operations": {
+                "hipstershop.EmailService/SendOrderConfirmation": {
+                  "links": 74,
+                  "parent_spans": 74,
+                  "trace_ids": 74,
+                  "overlap_p90_us": 211,
+                  "eligible_parent_spans": 74
+                }
+              }
+            },
+            "checkoutservice->paymentservice": {
+              "links": 74,
+              "parent_spans": 74,
+              "trace_ids": 74,
+              "overlap_p90_us": 323,
+              "caller_operations": {
+                "hipstershop.PaymentService/Charge": {
+                  "links": 74,
+                  "parent_spans": 74,
+                  "trace_ids": 74,
+                  "overlap_p90_us": 323,
+                  "eligible_parent_spans": 74
+                }
+              }
+            },
+            "checkoutservice->productcatalogservice": {
+              "links": 169,
+              "parent_spans": 169,
+              "trace_ids": 74,
+              "overlap_p90_us": 7,
+              "caller_operations": {
+                "hipstershop.ProductCatalogService/GetProduct": {
+                  "links": 169,
+                  "parent_spans": 169,
+                  "trace_ids": 74,
+                  "overlap_p90_us": 7,
+                  "eligible_parent_spans": 169
+                }
+              }
+            }
+          },
+          "captured_trace_ids_with_all_services": 74
+        },
+        "observed": {
+          "start_unix_s": 1732373263,
+          "stop_unix_s": 1732373623,
+          "services": {
+            "checkoutservice": {
+              "spans": 978,
+              "trace_ids": 383,
+              "linked_parent_spans": 519,
+              "spans_with_status_code": 978,
+              "status_codes": {
+                "0": 910,
+                "14": 68
+              },
+              "spans_with_parent_id": 666,
+              "spans_with_missing_parent": 0,
+              "duration_p90_us": 5758,
+              "exclusive_p90_us": 5336,
+              "child_overlap_p90_us": 276,
+              "operations": {
+                "hipstershop.CartService/EmptyCart": {
+                  "spans": 71,
+                  "trace_ids": 71,
+                  "linked_parent_spans": 0,
+                  "spans_with_status_code": 71,
+                  "status_codes": {
+                    "0": 71
+                  },
+                  "spans_with_parent_id": 71,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 5098,
+                  "exclusive_p90_us": 5098,
+                  "child_overlap_p90_us": 0
+                },
+                "hipstershop.CartService/GetCart": {
+                  "spans": 71,
+                  "trace_ids": 71,
+                  "linked_parent_spans": 0,
+                  "spans_with_status_code": 71,
+                  "status_codes": {
+                    "0": 71
+                  },
+                  "spans_with_parent_id": 71,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 5275,
+                  "exclusive_p90_us": 5275,
+                  "child_overlap_p90_us": 0
+                },
+                "hipstershop.CheckoutService/PlaceOrder": {
+                  "spans": 71,
+                  "trace_ids": 71,
+                  "linked_parent_spans": 71,
+                  "spans_with_status_code": 71,
+                  "status_codes": {
+                    "0": 71
+                  },
+                  "spans_with_parent_id": 71,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 68486,
+                  "exclusive_p90_us": 14364,
+                  "child_overlap_p90_us": 28883
+                },
+                "hipstershop.CurrencyService/Convert": {
+                  "spans": 240,
+                  "trace_ids": 240,
+                  "linked_parent_spans": 205,
+                  "spans_with_status_code": 240,
+                  "status_codes": {
+                    "0": 240
+                  },
+                  "spans_with_parent_id": 0,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 2976,
+                  "exclusive_p90_us": 2903,
+                  "child_overlap_p90_us": 88
+                },
+                "hipstershop.EmailService/SendOrderConfirmation": {
+                  "spans": 71,
+                  "trace_ids": 71,
+                  "linked_parent_spans": 3,
+                  "spans_with_status_code": 71,
+                  "status_codes": {
+                    "0": 3,
+                    "14": 68
+                  },
+                  "spans_with_parent_id": 71,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 3557,
+                  "exclusive_p90_us": 3344,
+                  "child_overlap_p90_us": 0
+                },
+                "hipstershop.PaymentService/Charge": {
+                  "spans": 71,
+                  "trace_ids": 71,
+                  "linked_parent_spans": 71,
+                  "spans_with_status_code": 71,
+                  "status_codes": {
+                    "0": 71
+                  },
+                  "spans_with_parent_id": 71,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 5999,
+                  "exclusive_p90_us": 5703,
+                  "child_overlap_p90_us": 300
+                },
+                "hipstershop.ProductCatalogService/GetProduct": {
+                  "spans": 169,
+                  "trace_ids": 71,
+                  "linked_parent_spans": 169,
+                  "spans_with_status_code": 169,
+                  "status_codes": {
+                    "0": 169
+                  },
+                  "spans_with_parent_id": 169,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 2137,
+                  "exclusive_p90_us": 2132,
+                  "child_overlap_p90_us": 9
+                },
+                "hipstershop.ShippingService/GetQuote": {
+                  "spans": 71,
+                  "trace_ids": 71,
+                  "linked_parent_spans": 0,
+                  "spans_with_status_code": 71,
+                  "status_codes": {
+                    "0": 71
+                  },
+                  "spans_with_parent_id": 71,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 3785,
+                  "exclusive_p90_us": 3785,
+                  "child_overlap_p90_us": 0
+                },
+                "hipstershop.ShippingService/ShipOrder": {
+                  "spans": 71,
+                  "trace_ids": 71,
+                  "linked_parent_spans": 0,
+                  "spans_with_status_code": 71,
+                  "status_codes": {
+                    "0": 71
+                  },
+                  "spans_with_parent_id": 71,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 3714,
+                  "exclusive_p90_us": 3714,
+                  "child_overlap_p90_us": 0
+                },
+                "opentelemetry.proto.collector.trace.v1.TraceService/Export": {
+                  "spans": 72,
+                  "trace_ids": 72,
+                  "linked_parent_spans": 0,
+                  "spans_with_status_code": 72,
+                  "status_codes": {
+                    "0": 72
+                  },
+                  "spans_with_parent_id": 0,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 3860,
+                  "exclusive_p90_us": 3860,
+                  "child_overlap_p90_us": 0
+                }
+              }
+            },
+            "emailservice": {
+              "spans": 3,
+              "trace_ids": 3,
+              "linked_parent_spans": 0,
+              "spans_with_status_code": 3,
+              "status_codes": {
+                "0": 3
+              },
+              "spans_with_parent_id": 3,
+              "spans_with_missing_parent": 0,
+              "duration_p90_us": 213,
+              "exclusive_p90_us": 213,
+              "child_overlap_p90_us": 0,
+              "operations": {
+                "/hipstershop.EmailService/SendOrderConfirmation": {
+                  "spans": 3,
+                  "trace_ids": 3,
+                  "linked_parent_spans": 0,
+                  "spans_with_status_code": 3,
+                  "status_codes": {
+                    "0": 3
+                  },
+                  "spans_with_parent_id": 3,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 213,
+                  "exclusive_p90_us": 213,
+                  "child_overlap_p90_us": 0
+                }
+              }
+            }
+          },
+          "edges": {
+            "checkoutservice->currencyservice": {
+              "links": 205,
+              "parent_spans": 205,
+              "trace_ids": 205,
+              "overlap_p90_us": 90,
+              "caller_operations": {
+                "hipstershop.CurrencyService/Convert": {
+                  "links": 205,
+                  "parent_spans": 205,
+                  "trace_ids": 205,
+                  "overlap_p90_us": 90,
+                  "eligible_parent_spans": 240
+                }
+              }
+            },
+            "checkoutservice->emailservice": {
+              "links": 3,
+              "parent_spans": 3,
+              "trace_ids": 3,
+              "overlap_p90_us": 213,
+              "caller_operations": {
+                "hipstershop.EmailService/SendOrderConfirmation": {
+                  "links": 3,
+                  "parent_spans": 3,
+                  "trace_ids": 3,
+                  "overlap_p90_us": 213,
+                  "eligible_parent_spans": 71
+                }
+              }
+            },
+            "checkoutservice->paymentservice": {
+              "links": 71,
+              "parent_spans": 71,
+              "trace_ids": 71,
+              "overlap_p90_us": 300,
+              "caller_operations": {
+                "hipstershop.PaymentService/Charge": {
+                  "links": 71,
+                  "parent_spans": 71,
+                  "trace_ids": 71,
+                  "overlap_p90_us": 300,
+                  "eligible_parent_spans": 71
+                }
+              }
+            },
+            "checkoutservice->productcatalogservice": {
+              "links": 169,
+              "parent_spans": 169,
+              "trace_ids": 71,
+              "overlap_p90_us": 9,
+              "caller_operations": {
+                "hipstershop.ProductCatalogService/GetProduct": {
+                  "links": 169,
+                  "parent_spans": 169,
+                  "trace_ids": 71,
+                  "overlap_p90_us": 9,
+                  "eligible_parent_spans": 169
+                }
+              }
+            }
+          },
+          "captured_trace_ids_with_all_services": 3
+        }
+      }
+    },
+    {
+      "id": "44e89dc60fa4b153",
+      "case": "re2ob_checkoutservice_delay_2",
+      "baseline_prediction": "emailservice",
+      "baseline_top2": [
+        "emailservice",
+        "shippingservice"
+      ],
+      "gold_service": "checkoutservice",
+      "source": {
+        "url": "https://huggingface.co/datasets/phamquiluan/RCAEval/resolve/8b6c06a7a15bcecdbf70b611a13b789c5925dc17/re2ob_checkoutservice_delay_2/traces.parquet",
+        "sha256": "7280e269cfc28daa5bc6e44b184ec430996295dd203f55fc2d8fabfff289c02c",
+        "rows": 402454,
+        "bytes": 10149026,
+        "metrics_sha256": "6c7d7e5038844fc6e3e66ae2561d57ba1bbb8c9950b8017433bfa5791daa269a"
+      },
+      "windows": {
+        "reference": {
+          "start_unix_s": 1705668201,
+          "stop_unix_s": 1705668561,
+          "services": {
+            "checkoutservice": {
+              "spans": 2286,
+              "trace_ids": 889,
+              "linked_parent_spans": 1490,
+              "spans_with_status_code": 2286,
+              "status_codes": {
+                "0": 2286
+              },
+              "spans_with_parent_id": 1560,
+              "spans_with_missing_parent": 0,
+              "duration_p90_us": 52816,
+              "exclusive_p90_us": 42930,
+              "child_overlap_p90_us": 328,
+              "operations": {
+                "grpc.health.v1.Health/Check": {
+                  "spans": 72,
+                  "trace_ids": 72,
+                  "linked_parent_spans": 0,
+                  "spans_with_status_code": 72,
+                  "status_codes": {
+                    "0": 72
+                  },
+                  "spans_with_parent_id": 0,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 20,
+                  "exclusive_p90_us": 20,
+                  "child_overlap_p90_us": 0
+                },
+                "hipstershop.CartService/EmptyCart": {
+                  "spans": 163,
+                  "trace_ids": 163,
+                  "linked_parent_spans": 0,
+                  "spans_with_status_code": 163,
+                  "status_codes": {
+                    "0": 163
+                  },
+                  "spans_with_parent_id": 163,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 5034,
+                  "exclusive_p90_us": 5034,
+                  "child_overlap_p90_us": 0
+                },
+                "hipstershop.CartService/GetCart": {
+                  "spans": 163,
+                  "trace_ids": 163,
+                  "linked_parent_spans": 0,
+                  "spans_with_status_code": 163,
+                  "status_codes": {
+                    "0": 163
+                  },
+                  "spans_with_parent_id": 163,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 5058,
+                  "exclusive_p90_us": 5058,
+                  "child_overlap_p90_us": 0
+                },
+                "hipstershop.CheckoutService/PlaceOrder": {
+                  "spans": 163,
+                  "trace_ids": 163,
+                  "linked_parent_spans": 163,
+                  "spans_with_status_code": 163,
+                  "status_codes": {
+                    "0": 163
+                  },
+                  "spans_with_parent_id": 163,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 177824,
+                  "exclusive_p90_us": 133514,
+                  "child_overlap_p90_us": 39576
+                },
+                "hipstershop.CurrencyService/Convert": {
+                  "spans": 582,
+                  "trace_ids": 582,
+                  "linked_parent_spans": 582,
+                  "spans_with_status_code": 582,
+                  "status_codes": {
+                    "0": 582
+                  },
+                  "spans_with_parent_id": 0,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 65056,
+                  "exclusive_p90_us": 64683,
+                  "child_overlap_p90_us": 210
+                },
+                "hipstershop.EmailService/SendOrderConfirmation": {
+                  "spans": 163,
+                  "trace_ids": 163,
+                  "linked_parent_spans": 163,
+                  "spans_with_status_code": 163,
+                  "status_codes": {
+                    "0": 163
+                  },
+                  "spans_with_parent_id": 163,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 4713,
+                  "exclusive_p90_us": 4444,
+                  "child_overlap_p90_us": 417
+                },
+                "hipstershop.PaymentService/Charge": {
+                  "spans": 163,
+                  "trace_ids": 163,
+                  "linked_parent_spans": 163,
+                  "spans_with_status_code": 163,
+                  "status_codes": {
+                    "0": 163
+                  },
+                  "spans_with_parent_id": 163,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 6139,
+                  "exclusive_p90_us": 5868,
+                  "child_overlap_p90_us": 299
+                },
+                "hipstershop.ProductCatalogService/GetProduct": {
+                  "spans": 419,
+                  "trace_ids": 163,
+                  "linked_parent_spans": 419,
+                  "spans_with_status_code": 419,
+                  "status_codes": {
+                    "0": 419
+                  },
+                  "spans_with_parent_id": 419,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 2976,
+                  "exclusive_p90_us": 2965,
+                  "child_overlap_p90_us": 21
+                },
+                "hipstershop.ShippingService/GetQuote": {
+                  "spans": 163,
+                  "trace_ids": 163,
+                  "linked_parent_spans": 0,
+                  "spans_with_status_code": 163,
+                  "status_codes": {
+                    "0": 163
+                  },
+                  "spans_with_parent_id": 163,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 4411,
+                  "exclusive_p90_us": 4411,
+                  "child_overlap_p90_us": 0
+                },
+                "hipstershop.ShippingService/ShipOrder": {
+                  "spans": 163,
+                  "trace_ids": 163,
+                  "linked_parent_spans": 0,
+                  "spans_with_status_code": 163,
+                  "status_codes": {
+                    "0": 163
+                  },
+                  "spans_with_parent_id": 163,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 4474,
+                  "exclusive_p90_us": 4474,
+                  "child_overlap_p90_us": 0
+                },
+                "opentelemetry.proto.collector.trace.v1.TraceService/Export": {
+                  "spans": 72,
+                  "trace_ids": 72,
+                  "linked_parent_spans": 0,
+                  "spans_with_status_code": 72,
+                  "status_codes": {
+                    "0": 72
+                  },
+                  "spans_with_parent_id": 0,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 3949,
+                  "exclusive_p90_us": 3949,
+                  "child_overlap_p90_us": 0
+                }
+              }
+            },
+            "emailservice": {
+              "spans": 307,
+              "trace_ids": 307,
+              "linked_parent_spans": 0,
+              "spans_with_status_code": 307,
+              "status_codes": {
+                "0": 307
+              },
+              "spans_with_parent_id": 163,
+              "spans_with_missing_parent": 0,
+              "duration_p90_us": 348,
+              "exclusive_p90_us": 348,
+              "child_overlap_p90_us": 0,
+              "operations": {
+                "/grpc.health.v1.Health/Check": {
+                  "spans": 144,
+                  "trace_ids": 144,
+                  "linked_parent_spans": 0,
+                  "spans_with_status_code": 144,
+                  "status_codes": {
+                    "0": 144
+                  },
+                  "spans_with_parent_id": 0,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 63,
+                  "exclusive_p90_us": 63,
+                  "child_overlap_p90_us": 0
+                },
+                "/hipstershop.EmailService/SendOrderConfirmation": {
+                  "spans": 163,
+                  "trace_ids": 163,
+                  "linked_parent_spans": 0,
+                  "spans_with_status_code": 163,
+                  "status_codes": {
+                    "0": 163
+                  },
+                  "spans_with_parent_id": 163,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 417,
+                  "exclusive_p90_us": 417,
+                  "child_overlap_p90_us": 0
+                }
+              }
+            }
+          },
+          "edges": {
+            "checkoutservice->currencyservice": {
+              "links": 582,
+              "parent_spans": 582,
+              "trace_ids": 582,
+              "overlap_p90_us": 210,
+              "caller_operations": {
+                "hipstershop.CurrencyService/Convert": {
+                  "links": 582,
+                  "parent_spans": 582,
+                  "trace_ids": 582,
+                  "overlap_p90_us": 210,
+                  "eligible_parent_spans": 582
+                }
+              }
+            },
+            "checkoutservice->emailservice": {
+              "links": 163,
+              "parent_spans": 163,
+              "trace_ids": 163,
+              "overlap_p90_us": 417,
+              "caller_operations": {
+                "hipstershop.EmailService/SendOrderConfirmation": {
+                  "links": 163,
+                  "parent_spans": 163,
+                  "trace_ids": 163,
+                  "overlap_p90_us": 417,
+                  "eligible_parent_spans": 163
+                }
+              }
+            },
+            "checkoutservice->paymentservice": {
+              "links": 163,
+              "parent_spans": 163,
+              "trace_ids": 163,
+              "overlap_p90_us": 299,
+              "caller_operations": {
+                "hipstershop.PaymentService/Charge": {
+                  "links": 163,
+                  "parent_spans": 163,
+                  "trace_ids": 163,
+                  "overlap_p90_us": 299,
+                  "eligible_parent_spans": 163
+                }
+              }
+            },
+            "checkoutservice->productcatalogservice": {
+              "links": 419,
+              "parent_spans": 419,
+              "trace_ids": 163,
+              "overlap_p90_us": 21,
+              "caller_operations": {
+                "hipstershop.ProductCatalogService/GetProduct": {
+                  "links": 419,
+                  "parent_spans": 419,
+                  "trace_ids": 163,
+                  "overlap_p90_us": 21,
+                  "eligible_parent_spans": 419
+                }
+              }
+            }
+          },
+          "captured_trace_ids_with_all_services": 163
+        },
+        "observed": {
+          "start_unix_s": 1705668922,
+          "stop_unix_s": 1705669282,
+          "services": {
+            "checkoutservice": {
+              "spans": 2006,
+              "trace_ids": 791,
+              "linked_parent_spans": 1294,
+              "spans_with_status_code": 2006,
+              "status_codes": {
+                "0": 2006
+              },
+              "spans_with_parent_id": 1357,
+              "spans_with_missing_parent": 0,
+              "duration_p90_us": 251295,
+              "exclusive_p90_us": 250437,
+              "child_overlap_p90_us": 323,
+              "operations": {
+                "grpc.health.v1.Health/Check": {
+                  "spans": 72,
+                  "trace_ids": 72,
+                  "linked_parent_spans": 0,
+                  "spans_with_status_code": 72,
+                  "status_codes": {
+                    "0": 72
+                  },
+                  "spans_with_parent_id": 0,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 20,
+                  "exclusive_p90_us": 20,
+                  "child_overlap_p90_us": 0
+                },
+                "hipstershop.CartService/EmptyCart": {
+                  "spans": 142,
+                  "trace_ids": 142,
+                  "linked_parent_spans": 0,
+                  "spans_with_status_code": 142,
+                  "status_codes": {
+                    "0": 142
+                  },
+                  "spans_with_parent_id": 142,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 205529,
+                  "exclusive_p90_us": 205529,
+                  "child_overlap_p90_us": 0
+                },
+                "hipstershop.CartService/GetCart": {
+                  "spans": 142,
+                  "trace_ids": 142,
+                  "linked_parent_spans": 0,
+                  "spans_with_status_code": 142,
+                  "status_codes": {
+                    "0": 142
+                  },
+                  "spans_with_parent_id": 142,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 205168,
+                  "exclusive_p90_us": 205168,
+                  "child_overlap_p90_us": 0
+                },
+                "hipstershop.CheckoutService/PlaceOrder": {
+                  "spans": 142,
+                  "trace_ids": 142,
+                  "linked_parent_spans": 142,
+                  "spans_with_status_code": 142,
+                  "status_codes": {
+                    "0": 142
+                  },
+                  "spans_with_parent_id": 142,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 3535218,
+                  "exclusive_p90_us": 1286962,
+                  "child_overlap_p90_us": 2248256
+                },
+                "hipstershop.CurrencyService/Convert": {
+                  "spans": 505,
+                  "trace_ids": 505,
+                  "linked_parent_spans": 505,
+                  "spans_with_status_code": 505,
+                  "status_codes": {
+                    "0": 505
+                  },
+                  "spans_with_parent_id": 0,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 250433,
+                  "exclusive_p90_us": 249935,
+                  "child_overlap_p90_us": 203
+                },
+                "hipstershop.EmailService/SendOrderConfirmation": {
+                  "spans": 142,
+                  "trace_ids": 142,
+                  "linked_parent_spans": 142,
+                  "spans_with_status_code": 142,
+                  "status_codes": {
+                    "0": 142
+                  },
+                  "spans_with_parent_id": 142,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 205010,
+                  "exclusive_p90_us": 204759,
+                  "child_overlap_p90_us": 417
+                },
+                "hipstershop.PaymentService/Charge": {
+                  "spans": 142,
+                  "trace_ids": 142,
+                  "linked_parent_spans": 142,
+                  "spans_with_status_code": 142,
+                  "status_codes": {
+                    "0": 142
+                  },
+                  "spans_with_parent_id": 142,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 206985,
+                  "exclusive_p90_us": 206732,
+                  "child_overlap_p90_us": 371
+                },
+                "hipstershop.ProductCatalogService/GetProduct": {
+                  "spans": 363,
+                  "trace_ids": 142,
+                  "linked_parent_spans": 363,
+                  "spans_with_status_code": 363,
+                  "status_codes": {
+                    "0": 363
+                  },
+                  "spans_with_parent_id": 363,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 203664,
+                  "exclusive_p90_us": 203649,
+                  "child_overlap_p90_us": 20
+                },
+                "hipstershop.ShippingService/GetQuote": {
+                  "spans": 142,
+                  "trace_ids": 142,
+                  "linked_parent_spans": 0,
+                  "spans_with_status_code": 142,
+                  "status_codes": {
+                    "0": 142
+                  },
+                  "spans_with_parent_id": 142,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 204443,
+                  "exclusive_p90_us": 204443,
+                  "child_overlap_p90_us": 0
+                },
+                "hipstershop.ShippingService/ShipOrder": {
+                  "spans": 142,
+                  "trace_ids": 142,
+                  "linked_parent_spans": 0,
+                  "spans_with_status_code": 142,
+                  "status_codes": {
+                    "0": 142
+                  },
+                  "spans_with_parent_id": 142,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 204320,
+                  "exclusive_p90_us": 204320,
+                  "child_overlap_p90_us": 0
+                },
+                "opentelemetry.proto.collector.trace.v1.TraceService/Export": {
+                  "spans": 72,
+                  "trace_ids": 72,
+                  "linked_parent_spans": 0,
+                  "spans_with_status_code": 72,
+                  "status_codes": {
+                    "0": 72
+                  },
+                  "spans_with_parent_id": 0,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 205233,
+                  "exclusive_p90_us": 205233,
+                  "child_overlap_p90_us": 0
+                }
+              }
+            },
+            "emailservice": {
+              "spans": 286,
+              "trace_ids": 286,
+              "linked_parent_spans": 0,
+              "spans_with_status_code": 286,
+              "status_codes": {
+                "0": 286
+              },
+              "spans_with_parent_id": 142,
+              "spans_with_missing_parent": 0,
+              "duration_p90_us": 335,
+              "exclusive_p90_us": 335,
+              "child_overlap_p90_us": 0,
+              "operations": {
+                "/grpc.health.v1.Health/Check": {
+                  "spans": 144,
+                  "trace_ids": 144,
+                  "linked_parent_spans": 0,
+                  "spans_with_status_code": 144,
+                  "status_codes": {
+                    "0": 144
+                  },
+                  "spans_with_parent_id": 0,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 64,
+                  "exclusive_p90_us": 64,
+                  "child_overlap_p90_us": 0
+                },
+                "/hipstershop.EmailService/SendOrderConfirmation": {
+                  "spans": 142,
+                  "trace_ids": 142,
+                  "linked_parent_spans": 0,
+                  "spans_with_status_code": 142,
+                  "status_codes": {
+                    "0": 142
+                  },
+                  "spans_with_parent_id": 142,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 417,
+                  "exclusive_p90_us": 417,
+                  "child_overlap_p90_us": 0
+                }
+              }
+            }
+          },
+          "edges": {
+            "checkoutservice->currencyservice": {
+              "links": 505,
+              "parent_spans": 505,
+              "trace_ids": 505,
+              "overlap_p90_us": 203,
+              "caller_operations": {
+                "hipstershop.CurrencyService/Convert": {
+                  "links": 505,
+                  "parent_spans": 505,
+                  "trace_ids": 505,
+                  "overlap_p90_us": 203,
+                  "eligible_parent_spans": 505
+                }
+              }
+            },
+            "checkoutservice->emailservice": {
+              "links": 142,
+              "parent_spans": 142,
+              "trace_ids": 142,
+              "overlap_p90_us": 417,
+              "caller_operations": {
+                "hipstershop.EmailService/SendOrderConfirmation": {
+                  "links": 142,
+                  "parent_spans": 142,
+                  "trace_ids": 142,
+                  "overlap_p90_us": 417,
+                  "eligible_parent_spans": 142
+                }
+              }
+            },
+            "checkoutservice->paymentservice": {
+              "links": 142,
+              "parent_spans": 142,
+              "trace_ids": 142,
+              "overlap_p90_us": 371,
+              "caller_operations": {
+                "hipstershop.PaymentService/Charge": {
+                  "links": 142,
+                  "parent_spans": 142,
+                  "trace_ids": 142,
+                  "overlap_p90_us": 371,
+                  "eligible_parent_spans": 142
+                }
+              }
+            },
+            "checkoutservice->productcatalogservice": {
+              "links": 363,
+              "parent_spans": 363,
+              "trace_ids": 142,
+              "overlap_p90_us": 20,
+              "caller_operations": {
+                "hipstershop.ProductCatalogService/GetProduct": {
+                  "links": 363,
+                  "parent_spans": 363,
+                  "trace_ids": 142,
+                  "overlap_p90_us": 20,
+                  "eligible_parent_spans": 363
+                }
+              }
+            }
+          },
+          "captured_trace_ids_with_all_services": 142
+        }
+      }
+    }
+  ]
+}

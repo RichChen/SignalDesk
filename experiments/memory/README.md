@@ -3,7 +3,7 @@
 This experiment is a small deterministic test of the proposed B0 long-term memory layer. It uses no model and no external service, so the result is a lifecycle and retrieval sanity check rather than a claim about semantic memory quality.
 
 ```powershell
-cd D:\crq\src\new-project\experiments\memory
+cd experiments/memory
 python run_experiment.py
 pytest -q
 ```

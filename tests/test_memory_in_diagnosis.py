@@ -13,8 +13,11 @@ These tests pin the properties that make the flag safe to ship off:
 * a memory the gate refused (conflict, tombstone) is never passed, flag or no flag.
 """
 
+import json
 import sys
 from pathlib import Path
+
+import httpx
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
@@ -24,6 +27,8 @@ from app.db import Database
 from app.demo import seed_demo
 from app.investigator import InvestigationEngine
 from app.memory import MemoryService
+from app.model_provider import OpenAICompatibleProvider
+from app.queue import Worker
 
 
 class Recorder:
@@ -122,17 +127,28 @@ def test_flag_on_records_the_memory_in_the_evidence_chain(tmp_path: Path):
 
 
 def test_memory_citation_is_accepted_by_the_gate_when_enabled(tmp_path: Path):
-    db, provider = _run(tmp_path, enabled=True)
-    memory_id = next(
-        row["source"] for row in db.list_evidence("inc-001", "run-w")
-        if (row.get("metadata") or {}).get("source_type") == "memory"
-    )
+    db = Database(tmp_path / "memory-citation.db")
+    seed_demo(db)
+    memory = _approved_memory(db, "notification-api", "Template renderer timed out after deployment.")
+    memory_id = memory["id"]
 
-    from app.citation_gate import sources_from_evidence, validate_citations
+    def respond(request):
+        prompt = json.loads(json.loads(request.content)["messages"][1]["content"])
+        source = next(item for item in prompt["observations"] if item["claim"] == memory["content"])
+        result = {"diagnosis": source["claim"], "confidence": 0.97, "citations": [source["source"]]}
+        return httpx.Response(200, json={"choices": [{"message": {"content": json.dumps(result)}}]})
 
-    sources = sources_from_evidence(provider.calls[0]["observations"], provider.calls[0]["runbooks"])
-    report = validate_citations([memory_id], sources)
+    with httpx.Client(transport=httpx.MockTransport(respond)) as client:
+        provider = OpenAICompatibleProvider("http://test", "test-key", "model", client=client)
+        engine = InvestigationEngine(
+            db, sleeper=lambda _: None, provider=provider, settings=_settings(True), dispatch="queue"
+        )
+        run_id = engine.start("inc-001")["id"]
+        Worker(db, engine).run_once()
 
+    assert db.get_run(run_id)["status"] == "AWAITING_APPROVAL"
+    diagnosis = next(event for event in db.list_timeline("inc-001", run_id) if event["kind"] == "diagnosis")
+    report = diagnosis["metadata"]["citation_gate"]
     assert report["accepted"] == [memory_id]
     assert report["rejected"] == []
     assert report["accepted_by_type"] == {"memory": [memory_id]}

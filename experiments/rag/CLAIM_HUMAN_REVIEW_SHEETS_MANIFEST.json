@@ -1,0 +1,54 @@
+{
+  "manifest_version": "claim-human-review-sheets.v1",
+  "generated_at": "2026-11-13",
+  "purpose": "fillable templates only; no gate state is changed",
+  "g22": {
+    "path": "experiments\\rag\\REVIEW_SHEET_G22.csv",
+    "rows": 200
+  },
+  "g23": {
+    "path": "experiments\\rag\\REVIEW_SHEET_G23.csv",
+    "rows": 100,
+    "contested_rows_requiring_owner_review": [
+      "lt-16",
+      "lt-19",
+      "ml-07",
+      "tw-05",
+      "tw-13",
+      "tw-19",
+      "xs-01",
+      "xs-04"
+    ],
+    "same_family_metrics": {
+      "same_family_cases": 200,
+      "same_family_p50_ms": 1167.151,
+      "same_family_cost_usd": 0.021321,
+      "same_family_partial_count": 24,
+      "same_family_partial_rate": 0.12,
+      "xs_03_known_failure": {
+        "predicted": "partial",
+        "reason": "error:JSONDecodeError",
+        "latency_ms": 0.0,
+        "cost_usd": 0.0
+      }
+    }
+  },
+  "g24": {
+    "path": "experiments\\memory\\REVIEW_SHEET_G24_SIGNOFF.md",
+    "structural_signoff_only": true
+  },
+  "outputs": {
+    "experiments\\rag\\REVIEW_SHEET_G22.csv": {
+      "sha256": "82c02a6fdbf8e9616550e515b356563bc4305ac423114af3c014e515534564c5",
+      "bytes": 40969
+    },
+    "experiments\\rag\\REVIEW_SHEET_G23.csv": {
+      "sha256": "f14e1c9737d06dd241af2c50f053412bb1ea09efbd6eae8c317aaab826a87f50",
+      "bytes": 39178
+    },
+    "experiments\\memory\\REVIEW_SHEET_G24_SIGNOFF.md": {
+      "sha256": "b81dc8113d46c95b2ba3dd5ad37cc7be03db6f5b270e85caf0246de626a856d2",
+      "bytes": 1154
+    }
+  }
+}

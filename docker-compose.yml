@@ -41,6 +41,7 @@ services:
     environment:
       SIGNALDESK_DB_PATH: postgresql://${POSTGRES_USER:-signaldsk}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-signaldsk}
       SIGNALDESK_DISPATCH: queue
+      SIGNALDESK_SEED_DEMO: ${SIGNALDESK_SEED_DEMO:-0}
       # Both default to off in the image so an offline demo needs no setup. A deployment
       # that is reachable from a network must turn them on; ``/api/health`` reports which
       # mode it is in so an operator does not have to guess.
@@ -51,6 +52,9 @@ services:
       SIGNALDESK_RATE_LIMIT_AUTH_FAILURES: ${SIGNALDESK_RATE_LIMIT_AUTH_FAILURES:-10}
       # Only enable behind a proxy that rewrites X-Forwarded-For.
       SIGNALDESK_TRUST_FORWARDED_FOR: ${SIGNALDESK_TRUST_FORWARDED_FOR:-0}
+      # Empty keeps in-process limiters. With ``--profile redis``, set e.g. redis://redis:6379/0.
+      SIGNALDESK_REDIS_URL: ${SIGNALDESK_REDIS_URL:-}
+      SIGNALDESK_REDIS_CACHE_TTL_SECONDS: ${SIGNALDESK_REDIS_CACHE_TTL_SECONDS:-5}
       SIGNALDESK_MEMORY_IN_DIAGNOSIS: ${SIGNALDESK_MEMORY_IN_DIAGNOSIS:-0}
       SIGNALDESK_CORS_ORIGINS: ${SIGNALDESK_CORS_ORIGINS:-}
       SIGNALDESK_LLM_BASE_URL: ${SIGNALDESK_LLM_BASE_URL:-}
@@ -82,6 +86,7 @@ services:
       # A worker never dispatches to a thread, but the setting is pinned so the two services
       # read the same configuration and a misread cannot hide here.
       SIGNALDESK_DISPATCH: queue
+      SIGNALDESK_SEED_DEMO: ${SIGNALDESK_SEED_DEMO:-0}
       SIGNALDESK_LLM_BASE_URL: ${SIGNALDESK_LLM_BASE_URL:-}
       SIGNALDESK_LLM_API_KEY: ${SIGNALDESK_LLM_API_KEY:-}
       SIGNALDESK_LLM_MODEL: ${SIGNALDESK_LLM_MODEL:-}
@@ -90,6 +95,31 @@ services:
     healthcheck:
       disable: true
     stop_grace_period: 120s
+    restart: unless-stopped
+
+  # Run the real Postgres migration/queue smoke without publishing the database port.
+  # This is opt-in so a normal deployment still starts only postgres + api + worker.
+  ops-smoke:
+    profiles: ["ops"]
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: ["python", "scripts/postgres_ops_smoke.py"]
+    environment:
+      SIGNALDESK_TEST_POSTGRES: postgresql://${POSTGRES_USER:-signaldsk}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-signaldsk}
+    restart: "no"
+
+  # Optional shared rate-limit / read-cache store. Default compose stays redis-free.
+  # Enable with: docker compose --profile redis up -d
+  redis:
+    profiles: ["redis"]
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
     restart: unless-stopped
 
 volumes:

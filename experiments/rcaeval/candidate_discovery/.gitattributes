@@ -1,0 +1,4 @@
+# Keep the locked protocol and rule hashes stable across Git checkouts.
+PROTOCOL.md -text
+rule.py text eol=lf
+metrics.py text eol=lf

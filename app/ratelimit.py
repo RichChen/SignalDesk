@@ -29,7 +29,7 @@ from __future__ import annotations
 import threading
 import time
 from dataclasses import dataclass
-from typing import Callable
+from typing import Callable, Protocol
 
 
 @dataclass(frozen=True)
@@ -142,15 +142,25 @@ class TokenBucketLimiter:
                 self._buckets.pop(key, None)
 
 
+class Limiter(Protocol):
+    """In-process or shared (Redis) limiter surface used by the HTTP layer."""
+
+    def take(self, key: str, cost: int = 1) -> Decision: ...
+
+    def peek(self, key: str) -> Decision: ...
+
+    def reset(self, key: str | None = None) -> None: ...
+
+
 @dataclass
 class LimiterSet:
     """The three limits this deployment applies, each with its own budget."""
 
-    per_ip: TokenBucketLimiter
-    per_tenant: TokenBucketLimiter
-    auth_failures: TokenBucketLimiter
+    per_ip: Limiter
+    per_tenant: Limiter
+    auth_failures: Limiter
 
-    def all(self) -> tuple[TokenBucketLimiter, ...]:
+    def all(self) -> tuple[Limiter, ...]:
         return (self.per_ip, self.per_tenant, self.auth_failures)
 
     def reset(self) -> None:

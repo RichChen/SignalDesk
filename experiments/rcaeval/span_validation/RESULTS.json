@@ -1,0 +1,1894 @@
+{
+  "dataset": "RE2-TT",
+  "manifest": {
+    "revision": "8b6c06a7a15bcecdbf70b611a13b789c5925dc17",
+    "index_sha256": "ec0008c90d0c97076bc98370ac824c3c5a49be95d00bd6d6044ea8061861d271",
+    "eligible": 50,
+    "cases": [
+      "006b11c36b45096c",
+      "0646f661cbd8d345",
+      "09ba76510881030a",
+      "0cb4dd8d8f465483",
+      "0e5602eef8c2cc89",
+      "147078e8e1faf4d9"
+    ]
+  },
+  "prediction_sha256": "ed70ec8798f940a0182d814f9a784405f8e1b07441b901699b0abc2a9ab98e3b",
+  "metric_baseline": {
+    "correct": 5,
+    "wrong": 1,
+    "abstained": 0
+  },
+  "with_trace": {
+    "correct": 5,
+    "wrong": 1,
+    "abstained": 0
+  },
+  "paired_transitions": {
+    "correct -> correct": 5,
+    "wrong -> wrong": 1
+  },
+  "trace_decisions": {
+    "insufficient_outcome_coverage": 6
+  },
+  "cases": [
+    {
+      "id": "006b11c36b45096c",
+      "sources": {
+        "id": "006b11c36b45096c",
+        "raw_sha256": "20acb4402d28db43aafb49c412d7fcb442d9de8fb894fe80bf1107c7974d39a7",
+        "raw_bytes": 835322,
+        "csv_gz_sha256": "06a9b15c72ecbab3ec2a5b6c5a8608b02686650b5108514437b62b70f6062878",
+        "csv_gz_bytes": 666126,
+        "rows": 1441,
+        "columns": 346,
+        "trace_sha256": "59750425c8f650741505fab3c2f0d7946725d3a3a25bbb479977bd60665afd79"
+      },
+      "metric_baseline": "ts-order-service",
+      "candidates": [
+        "ts-order-service",
+        "ts-train-service"
+      ],
+      "windows": {
+        "reference": [
+          1706069501,
+          1706069861
+        ],
+        "observed": [
+          1706070222,
+          1706070582
+        ]
+      },
+      "evidence": {
+        "reference": {
+          "captured_request_counts": {
+            "ts-order-service": 63,
+            "ts-train-service": 54
+          },
+          "shared_requests": 0,
+          "shared_comparable_requests": 0,
+          "captured_status_counts": {
+            "None": 2930
+          },
+          "failures": {
+            "ts-order-service": 0,
+            "ts-train-service": 0
+          }
+        },
+        "observed": {
+          "captured_request_counts": {
+            "ts-order-service": 87,
+            "ts-train-service": 59
+          },
+          "shared_requests": 0,
+          "shared_comparable_requests": 0,
+          "captured_status_counts": {
+            "None": 3266
+          },
+          "failures": {
+            "ts-order-service": 0,
+            "ts-train-service": 0
+          }
+        }
+      },
+      "timing_coverage": {
+        "reference": {
+          "start_unix_s": 1706069501,
+          "stop_unix_s": 1706069861,
+          "services": {
+            "ts-order-service": {
+              "spans": 230,
+              "trace_ids": 63,
+              "linked_parent_spans": 167,
+              "spans_with_status_code": 0,
+              "status_codes": {},
+              "spans_with_parent_id": 189,
+              "spans_with_missing_parent": 0,
+              "duration_p90_us": 18428,
+              "exclusive_p90_us": 4695,
+              "child_overlap_p90_us": 14005,
+              "operations": {
+                "GET /api/v1/orderservice/order/{orderId}": {
+                  "spans": 22,
+                  "trace_ids": 22,
+                  "linked_parent_spans": 22,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 22,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 6185,
+                  "exclusive_p90_us": 3411,
+                  "child_overlap_p90_us": 2676
+                },
+                "OrderRepository.findByAccountId": {
+                  "spans": 41,
+                  "trace_ids": 41,
+                  "linked_parent_spans": 41,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 41,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 3247,
+                  "exclusive_p90_us": 1293,
+                  "child_overlap_p90_us": 2044
+                },
+                "OrderRepository.findById": {
+                  "spans": 22,
+                  "trace_ids": 22,
+                  "linked_parent_spans": 22,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 22,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 2676,
+                  "exclusive_p90_us": 1249,
+                  "child_overlap_p90_us": 1532
+                },
+                "POST": {
+                  "spans": 41,
+                  "trace_ids": 41,
+                  "linked_parent_spans": 41,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 41,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 13441,
+                  "exclusive_p90_us": 5088,
+                  "child_overlap_p90_us": 8520
+                },
+                "POST /api/v1/orderservice/order/refresh": {
+                  "spans": 41,
+                  "trace_ids": 41,
+                  "linked_parent_spans": 41,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 0,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 20667,
+                  "exclusive_p90_us": 4861,
+                  "child_overlap_p90_us": 15959
+                },
+                "find ts.orders": {
+                  "spans": 63,
+                  "trace_ids": 63,
+                  "linked_parent_spans": 0,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 63,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 1994,
+                  "exclusive_p90_us": 1994,
+                  "child_overlap_p90_us": 0
+                }
+              }
+            },
+            "ts-train-service": {
+              "spans": 2700,
+              "trace_ids": 54,
+              "linked_parent_spans": 1620,
+              "spans_with_status_code": 0,
+              "status_codes": {},
+              "spans_with_parent_id": 2700,
+              "spans_with_missing_parent": 0,
+              "duration_p90_us": 4649,
+              "exclusive_p90_us": 2076,
+              "child_overlap_p90_us": 2560,
+              "operations": {
+                "GET /api/v1/trainservice/trains/{id}": {
+                  "spans": 540,
+                  "trace_ids": 54,
+                  "linked_parent_spans": 540,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 540,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 5504,
+                  "exclusive_p90_us": 2439,
+                  "child_overlap_p90_us": 3028
+                },
+                "TrainTypeRepository.findById": {
+                  "spans": 1080,
+                  "trace_ids": 54,
+                  "linked_parent_spans": 1080,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 1080,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 1606,
+                  "exclusive_p90_us": 332,
+                  "child_overlap_p90_us": 1282
+                },
+                "find ts.trainType": {
+                  "spans": 1080,
+                  "trace_ids": 54,
+                  "linked_parent_spans": 0,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 1080,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 1282,
+                  "exclusive_p90_us": 1282,
+                  "child_overlap_p90_us": 0
+                }
+              }
+            }
+          },
+          "captured_trace_ids_with_all_services": 0,
+          "candidate_pair_edges": {}
+        },
+        "observed": {
+          "start_unix_s": 1706070222,
+          "stop_unix_s": 1706070582,
+          "services": {
+            "ts-order-service": {
+              "spans": 316,
+              "trace_ids": 87,
+              "linked_parent_spans": 229,
+              "spans_with_status_code": 0,
+              "status_codes": {},
+              "spans_with_parent_id": 261,
+              "spans_with_missing_parent": 0,
+              "duration_p90_us": 23999,
+              "exclusive_p90_us": 4503,
+              "child_overlap_p90_us": 15354,
+              "operations": {
+                "GET /api/v1/orderservice/order/{orderId}": {
+                  "spans": 32,
+                  "trace_ids": 32,
+                  "linked_parent_spans": 32,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 32,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 5886,
+                  "exclusive_p90_us": 3164,
+                  "child_overlap_p90_us": 3040
+                },
+                "OrderRepository.findByAccountId": {
+                  "spans": 55,
+                  "trace_ids": 55,
+                  "linked_parent_spans": 55,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 55,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 3664,
+                  "exclusive_p90_us": 1189,
+                  "child_overlap_p90_us": 2157
+                },
+                "OrderRepository.findById": {
+                  "spans": 32,
+                  "trace_ids": 32,
+                  "linked_parent_spans": 32,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 32,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 3040,
+                  "exclusive_p90_us": 1101,
+                  "child_overlap_p90_us": 1939
+                },
+                "POST": {
+                  "spans": 55,
+                  "trace_ids": 55,
+                  "linked_parent_spans": 55,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 55,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 19613,
+                  "exclusive_p90_us": 12218,
+                  "child_overlap_p90_us": 8290
+                },
+                "POST /api/v1/orderservice/order/refresh": {
+                  "spans": 55,
+                  "trace_ids": 55,
+                  "linked_parent_spans": 55,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 0,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 225505,
+                  "exclusive_p90_us": 4550,
+                  "child_overlap_p90_us": 221355
+                },
+                "find ts.orders": {
+                  "spans": 87,
+                  "trace_ids": 87,
+                  "linked_parent_spans": 0,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 87,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 2157,
+                  "exclusive_p90_us": 2157,
+                  "child_overlap_p90_us": 0
+                }
+              }
+            },
+            "ts-train-service": {
+              "spans": 2950,
+              "trace_ids": 59,
+              "linked_parent_spans": 1770,
+              "spans_with_status_code": 0,
+              "status_codes": {},
+              "spans_with_parent_id": 2950,
+              "spans_with_missing_parent": 0,
+              "duration_p90_us": 4533,
+              "exclusive_p90_us": 2002,
+              "child_overlap_p90_us": 2517,
+              "operations": {
+                "GET /api/v1/trainservice/trains/{id}": {
+                  "spans": 590,
+                  "trace_ids": 59,
+                  "linked_parent_spans": 590,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 590,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 5357,
+                  "exclusive_p90_us": 2410,
+                  "child_overlap_p90_us": 2940
+                },
+                "TrainTypeRepository.findById": {
+                  "spans": 1180,
+                  "trace_ids": 59,
+                  "linked_parent_spans": 1180,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 1180,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 1589,
+                  "exclusive_p90_us": 318,
+                  "child_overlap_p90_us": 1280
+                },
+                "find ts.trainType": {
+                  "spans": 1180,
+                  "trace_ids": 59,
+                  "linked_parent_spans": 0,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 1180,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 1280,
+                  "exclusive_p90_us": 1280,
+                  "child_overlap_p90_us": 0
+                }
+              }
+            }
+          },
+          "captured_trace_ids_with_all_services": 0,
+          "candidate_pair_edges": {}
+        }
+      },
+      "decision": "insufficient_outcome_coverage",
+      "trace_hint": null,
+      "with_trace": "ts-order-service",
+      "root_cause_service": "ts-order-service"
+    },
+    {
+      "id": "0646f661cbd8d345",
+      "sources": {
+        "id": "0646f661cbd8d345",
+        "raw_sha256": "3ae0a6c15a506ef525fd5ebc44357a5b12cf3254697af15bb2e5831c0373b456",
+        "raw_bytes": 931621,
+        "csv_gz_sha256": "4ce533ff7dacc5062e3c727c84e242777f33f1dce065a9b069e65ad084e9e623",
+        "csv_gz_bytes": 738732,
+        "rows": 1441,
+        "columns": 371,
+        "trace_sha256": "c4dac2682f0372a9f80fc4fb1decdf76eaf8333f41cc0529c72a9e0bf48a2c9b"
+      },
+      "metric_baseline": "ts-train-service",
+      "candidates": [
+        "ts-train-service",
+        "ts-admin-travel-service"
+      ],
+      "windows": {
+        "reference": [
+          1705941879,
+          1705942239
+        ],
+        "observed": [
+          1705942600,
+          1705942960
+        ]
+      },
+      "evidence": {
+        "reference": {
+          "captured_request_counts": {
+            "ts-train-service": 687,
+            "ts-admin-travel-service": 56
+          },
+          "shared_requests": 56,
+          "shared_comparable_requests": 0,
+          "captured_status_counts": {
+            "None": 19128
+          },
+          "failures": {
+            "ts-train-service": 0,
+            "ts-admin-travel-service": 0
+          }
+        },
+        "observed": {
+          "captured_request_counts": {
+            "ts-train-service": 666,
+            "ts-admin-travel-service": 54
+          },
+          "shared_requests": 54,
+          "shared_comparable_requests": 0,
+          "captured_status_counts": {
+            "None": 18077
+          },
+          "failures": {
+            "ts-train-service": 0,
+            "ts-admin-travel-service": 0
+          }
+        }
+      },
+      "timing_coverage": {
+        "reference": {
+          "start_unix_s": 1705941879,
+          "stop_unix_s": 1705942239,
+          "services": {
+            "ts-train-service": {
+              "spans": 18960,
+              "trace_ids": 687,
+              "linked_parent_spans": 11376,
+              "spans_with_status_code": 0,
+              "status_codes": {},
+              "spans_with_parent_id": 18960,
+              "spans_with_missing_parent": 0,
+              "duration_p90_us": 4334,
+              "exclusive_p90_us": 1708,
+              "child_overlap_p90_us": 2624,
+              "operations": {
+                "GET /api/v1/trainservice/trains/{id}": {
+                  "spans": 3792,
+                  "trace_ids": 687,
+                  "linked_parent_spans": 3792,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 3792,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 4994,
+                  "exclusive_p90_us": 1990,
+                  "child_overlap_p90_us": 3075
+                },
+                "TrainTypeRepository.findById": {
+                  "spans": 7584,
+                  "trace_ids": 687,
+                  "linked_parent_spans": 7584,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 7584,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 1657,
+                  "exclusive_p90_us": 321,
+                  "child_overlap_p90_us": 1360
+                },
+                "find ts.trainType": {
+                  "spans": 7584,
+                  "trace_ids": 687,
+                  "linked_parent_spans": 0,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 7584,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 1360,
+                  "exclusive_p90_us": 1360,
+                  "child_overlap_p90_us": 0
+                }
+              }
+            },
+            "ts-admin-travel-service": {
+              "spans": 168,
+              "trace_ids": 56,
+              "linked_parent_spans": 168,
+              "spans_with_status_code": 0,
+              "status_codes": {},
+              "spans_with_parent_id": 112,
+              "spans_with_missing_parent": 0,
+              "duration_p90_us": 157257,
+              "exclusive_p90_us": 5388,
+              "child_overlap_p90_us": 152606,
+              "operations": {
+                "GET": {
+                  "spans": 112,
+                  "trace_ids": 56,
+                  "linked_parent_spans": 112,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 112,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 82989,
+                  "exclusive_p90_us": 4486,
+                  "child_overlap_p90_us": 79703
+                },
+                "GET /api/v1/admintravelservice/admintravel": {
+                  "spans": 56,
+                  "trace_ids": 56,
+                  "linked_parent_spans": 56,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 0,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 166738,
+                  "exclusive_p90_us": 5623,
+                  "child_overlap_p90_us": 162093
+                }
+              }
+            }
+          },
+          "captured_trace_ids_with_all_services": 56,
+          "candidate_pair_edges": {}
+        },
+        "observed": {
+          "start_unix_s": 1705942600,
+          "stop_unix_s": 1705942960,
+          "services": {
+            "ts-train-service": {
+              "spans": 17915,
+              "trace_ids": 666,
+              "linked_parent_spans": 10749,
+              "spans_with_status_code": 0,
+              "status_codes": {},
+              "spans_with_parent_id": 17915,
+              "spans_with_missing_parent": 0,
+              "duration_p90_us": 27318,
+              "exclusive_p90_us": 2060,
+              "child_overlap_p90_us": 2916,
+              "operations": {
+                "GET /api/v1/trainservice/trains/{id}": {
+                  "spans": 3583,
+                  "trace_ids": 666,
+                  "linked_parent_spans": 3583,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 3583,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 59911,
+                  "exclusive_p90_us": 39373,
+                  "child_overlap_p90_us": 43600
+                },
+                "TrainTypeRepository.findById": {
+                  "spans": 7166,
+                  "trace_ids": 666,
+                  "linked_parent_spans": 7166,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 7166,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 9268,
+                  "exclusive_p90_us": 342,
+                  "child_overlap_p90_us": 1649
+                },
+                "find ts.trainType": {
+                  "spans": 7166,
+                  "trace_ids": 666,
+                  "linked_parent_spans": 0,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 7166,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 1649,
+                  "exclusive_p90_us": 1649,
+                  "child_overlap_p90_us": 0
+                }
+              }
+            },
+            "ts-admin-travel-service": {
+              "spans": 162,
+              "trace_ids": 54,
+              "linked_parent_spans": 162,
+              "spans_with_status_code": 0,
+              "status_codes": {},
+              "spans_with_parent_id": 108,
+              "spans_with_missing_parent": 0,
+              "duration_p90_us": 422486,
+              "exclusive_p90_us": 4904,
+              "child_overlap_p90_us": 415302,
+              "operations": {
+                "GET": {
+                  "spans": 108,
+                  "trace_ids": 54,
+                  "linked_parent_spans": 108,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 108,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 223857,
+                  "exclusive_p90_us": 4321,
+                  "child_overlap_p90_us": 220047
+                },
+                "GET /api/v1/admintravelservice/admintravel": {
+                  "spans": 54,
+                  "trace_ids": 54,
+                  "linked_parent_spans": 54,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 0,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 437294,
+                  "exclusive_p90_us": 5245,
+                  "child_overlap_p90_us": 433182
+                }
+              }
+            }
+          },
+          "captured_trace_ids_with_all_services": 54,
+          "candidate_pair_edges": {}
+        }
+      },
+      "decision": "insufficient_outcome_coverage",
+      "trace_hint": null,
+      "with_trace": "ts-train-service",
+      "root_cause_service": "ts-train-service"
+    },
+    {
+      "id": "09ba76510881030a",
+      "sources": {
+        "id": "09ba76510881030a",
+        "raw_sha256": "f9a8e05ed7ed99666c2b6f6b59a016c9a9421c939af72a4d7eea620534510ae9",
+        "raw_bytes": 856875,
+        "csv_gz_sha256": "ab9e74498d12242e24ac6f34f462fb4def7fa139f5f727e58a057b887d24b477",
+        "csv_gz_bytes": 668144,
+        "rows": 1441,
+        "columns": 366,
+        "trace_sha256": "2ab8edef51026de531704e6e0cb90f94feccd6d5ae5579c6bca06413620c739d"
+      },
+      "metric_baseline": "ts-travel-service",
+      "candidates": [
+        "ts-travel-service",
+        "ts-travel2-service"
+      ],
+      "windows": {
+        "reference": [
+          1706142510,
+          1706142870
+        ],
+        "observed": [
+          1706143231,
+          1706143591
+        ]
+      },
+      "evidence": {
+        "reference": {
+          "captured_request_counts": {
+            "ts-travel-service": 322,
+            "ts-travel2-service": 541
+          },
+          "shared_requests": 59,
+          "shared_comparable_requests": 0,
+          "captured_status_counts": {
+            "None": 6554
+          },
+          "failures": {
+            "ts-travel-service": 0,
+            "ts-travel2-service": 0
+          }
+        },
+        "observed": {
+          "captured_request_counts": {
+            "ts-travel-service": 283,
+            "ts-travel2-service": 539
+          },
+          "shared_requests": 55,
+          "shared_comparable_requests": 0,
+          "captured_status_counts": {
+            "None": 6116
+          },
+          "failures": {
+            "ts-travel-service": 0,
+            "ts-travel2-service": 0
+          }
+        }
+      },
+      "timing_coverage": {
+        "reference": {
+          "start_unix_s": 1706142510,
+          "stop_unix_s": 1706142870,
+          "services": {
+            "ts-travel-service": {
+              "spans": 2423,
+              "trace_ids": 322,
+              "linked_parent_spans": 2101,
+              "spans_with_status_code": 0,
+              "status_codes": {},
+              "spans_with_parent_id": 2263,
+              "spans_with_missing_parent": 0,
+              "duration_p90_us": 41043,
+              "exclusive_p90_us": 8671,
+              "child_overlap_p90_us": 14421,
+              "operations": {
+                "GET": {
+                  "spans": 1457,
+                  "trace_ids": 322,
+                  "linked_parent_spans": 1457,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 1457,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 14292,
+                  "exclusive_p90_us": 3301,
+                  "child_overlap_p90_us": 11465
+                },
+                "GET /api/v1/travelservice/admin_trip": {
+                  "spans": 59,
+                  "trace_ids": 59,
+                  "linked_parent_spans": 59,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 59,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 278062,
+                  "exclusive_p90_us": 109502,
+                  "child_overlap_p90_us": 147127
+                },
+                "GET /api/v1/travelservice/routes/{tripId}": {
+                  "spans": 103,
+                  "trace_ids": 103,
+                  "linked_parent_spans": 103,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 103,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 22260,
+                  "exclusive_p90_us": 11157,
+                  "child_overlap_p90_us": 9948
+                },
+                "POST /api/v1/travelservice/trips/left": {
+                  "spans": 160,
+                  "trace_ids": 160,
+                  "linked_parent_spans": 160,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 0,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 142455,
+                  "exclusive_p90_us": 78138,
+                  "child_overlap_p90_us": 103860
+                },
+                "TripRepository.findAll": {
+                  "spans": 219,
+                  "trace_ids": 219,
+                  "linked_parent_spans": 219,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 219,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 3893,
+                  "exclusive_p90_us": 2165,
+                  "child_overlap_p90_us": 1525
+                },
+                "TripRepository.findByTripId": {
+                  "spans": 103,
+                  "trace_ids": 103,
+                  "linked_parent_spans": 103,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 103,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 3663,
+                  "exclusive_p90_us": 1908,
+                  "child_overlap_p90_us": 1499
+                },
+                "find ts.trip": {
+                  "spans": 322,
+                  "trace_ids": 322,
+                  "linked_parent_spans": 0,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 322,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 1515,
+                  "exclusive_p90_us": 1515,
+                  "child_overlap_p90_us": 0
+                }
+              }
+            },
+            "ts-travel2-service": {
+              "spans": 4131,
+              "trace_ids": 541,
+              "linked_parent_spans": 3590,
+              "spans_with_status_code": 0,
+              "status_codes": {},
+              "spans_with_parent_id": 3649,
+              "spans_with_missing_parent": 0,
+              "duration_p90_us": 36559,
+              "exclusive_p90_us": 3674,
+              "child_overlap_p90_us": 33097,
+              "operations": {
+                "GET": {
+                  "spans": 2508,
+                  "trace_ids": 541,
+                  "linked_parent_spans": 2508,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 2508,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 14192,
+                  "exclusive_p90_us": 2835,
+                  "child_overlap_p90_us": 12086
+                },
+                "GET /api/v1/travel2service/admin_trip": {
+                  "spans": 59,
+                  "trace_ids": 59,
+                  "linked_parent_spans": 59,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 59,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 74721,
+                  "exclusive_p90_us": 7667,
+                  "child_overlap_p90_us": 67263
+                },
+                "POST /api/v1/travel2service/trips/left": {
+                  "spans": 482,
+                  "trace_ids": 482,
+                  "linked_parent_spans": 482,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 0,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 52013,
+                  "exclusive_p90_us": 5080,
+                  "child_overlap_p90_us": 46894
+                },
+                "TripRepository.findAll": {
+                  "spans": 541,
+                  "trace_ids": 541,
+                  "linked_parent_spans": 541,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 541,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 1486,
+                  "exclusive_p90_us": 361,
+                  "child_overlap_p90_us": 1167
+                },
+                "find ts.trip": {
+                  "spans": 541,
+                  "trace_ids": 541,
+                  "linked_parent_spans": 0,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 541,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 1167,
+                  "exclusive_p90_us": 1167,
+                  "child_overlap_p90_us": 0
+                }
+              }
+            }
+          },
+          "captured_trace_ids_with_all_services": 59,
+          "candidate_pair_edges": {}
+        },
+        "observed": {
+          "start_unix_s": 1706143231,
+          "stop_unix_s": 1706143591,
+          "services": {
+            "ts-travel-service": {
+              "spans": 2069,
+              "trace_ids": 283,
+              "linked_parent_spans": 1786,
+              "spans_with_status_code": 0,
+              "status_codes": {},
+              "spans_with_parent_id": 1942,
+              "spans_with_missing_parent": 0,
+              "duration_p90_us": 66507,
+              "exclusive_p90_us": 11301,
+              "child_overlap_p90_us": 15228,
+              "operations": {
+                "GET": {
+                  "spans": 1220,
+                  "trace_ids": 283,
+                  "linked_parent_spans": 1220,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 1220,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 16030,
+                  "exclusive_p90_us": 4128,
+                  "child_overlap_p90_us": 11351
+                },
+                "GET /api/v1/travelservice/admin_trip": {
+                  "spans": 55,
+                  "trace_ids": 55,
+                  "linked_parent_spans": 55,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 55,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 375834,
+                  "exclusive_p90_us": 189203,
+                  "child_overlap_p90_us": 215226
+                },
+                "GET /api/v1/travelservice/routes/{tripId}": {
+                  "spans": 101,
+                  "trace_ids": 101,
+                  "linked_parent_spans": 101,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 101,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 100395,
+                  "exclusive_p90_us": 80902,
+                  "child_overlap_p90_us": 10167
+                },
+                "POST /api/v1/travelservice/trips/left": {
+                  "spans": 127,
+                  "trace_ids": 127,
+                  "linked_parent_spans": 127,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 0,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 240572,
+                  "exclusive_p90_us": 112918,
+                  "child_overlap_p90_us": 121705
+                },
+                "TripRepository.findAll": {
+                  "spans": 182,
+                  "trace_ids": 182,
+                  "linked_parent_spans": 182,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 182,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 2641,
+                  "exclusive_p90_us": 977,
+                  "child_overlap_p90_us": 1489
+                },
+                "TripRepository.findByTripId": {
+                  "spans": 101,
+                  "trace_ids": 101,
+                  "linked_parent_spans": 101,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 101,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 2732,
+                  "exclusive_p90_us": 1338,
+                  "child_overlap_p90_us": 1418
+                },
+                "find ts.trip": {
+                  "spans": 283,
+                  "trace_ids": 283,
+                  "linked_parent_spans": 0,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 283,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 1458,
+                  "exclusive_p90_us": 1458,
+                  "child_overlap_p90_us": 0
+                }
+              }
+            },
+            "ts-travel2-service": {
+              "spans": 4047,
+              "trace_ids": 539,
+              "linked_parent_spans": 3508,
+              "spans_with_status_code": 0,
+              "status_codes": {},
+              "spans_with_parent_id": 3563,
+              "spans_with_missing_parent": 0,
+              "duration_p90_us": 36389,
+              "exclusive_p90_us": 3683,
+              "child_overlap_p90_us": 32753,
+              "operations": {
+                "GET": {
+                  "spans": 2430,
+                  "trace_ids": 539,
+                  "linked_parent_spans": 2430,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 2430,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 14044,
+                  "exclusive_p90_us": 2712,
+                  "child_overlap_p90_us": 11935
+                },
+                "GET /api/v1/travel2service/admin_trip": {
+                  "spans": 55,
+                  "trace_ids": 55,
+                  "linked_parent_spans": 55,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 55,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 71460,
+                  "exclusive_p90_us": 7579,
+                  "child_overlap_p90_us": 65233
+                },
+                "POST /api/v1/travel2service/trips/left": {
+                  "spans": 484,
+                  "trace_ids": 484,
+                  "linked_parent_spans": 484,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 0,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 50726,
+                  "exclusive_p90_us": 5095,
+                  "child_overlap_p90_us": 45328
+                },
+                "TripRepository.findAll": {
+                  "spans": 539,
+                  "trace_ids": 539,
+                  "linked_parent_spans": 539,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 539,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 1469,
+                  "exclusive_p90_us": 348,
+                  "child_overlap_p90_us": 1140
+                },
+                "find ts.trip": {
+                  "spans": 539,
+                  "trace_ids": 539,
+                  "linked_parent_spans": 0,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 539,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 1140,
+                  "exclusive_p90_us": 1140,
+                  "child_overlap_p90_us": 0
+                }
+              }
+            }
+          },
+          "captured_trace_ids_with_all_services": 55,
+          "candidate_pair_edges": {}
+        }
+      },
+      "decision": "insufficient_outcome_coverage",
+      "trace_hint": null,
+      "with_trace": "ts-travel-service",
+      "root_cause_service": "ts-travel-service"
+    },
+    {
+      "id": "0cb4dd8d8f465483",
+      "sources": {
+        "id": "0cb4dd8d8f465483",
+        "raw_sha256": "ccb433b31dcfdffccfccaae7e8e5660f47b597253d7ef9a7fa61434f1673543a",
+        "raw_bytes": 928472,
+        "csv_gz_sha256": "e77f2466d17bd65e0a5a48013e3f4f9bda81c3bc516b8fdaa5685ed6a78d8571",
+        "csv_gz_bytes": 734751,
+        "rows": 1441,
+        "columns": 365,
+        "trace_sha256": "b9d6e0e843c17598fe376e24f052ee482e9591716a213568ba1f47aa8b330e2e"
+      },
+      "metric_baseline": "ts-route-service",
+      "candidates": [
+        "ts-route-service",
+        "ts-admin-travel-service"
+      ],
+      "windows": {
+        "reference": [
+          1706012854,
+          1706013214
+        ],
+        "observed": [
+          1706013575,
+          1706013935
+        ]
+      },
+      "evidence": {
+        "reference": {
+          "captured_request_counts": {
+            "ts-route-service": 825,
+            "ts-admin-travel-service": 54
+          },
+          "shared_requests": 54,
+          "shared_comparable_requests": 0,
+          "captured_status_counts": {
+            "None": 18195
+          },
+          "failures": {
+            "ts-route-service": 0,
+            "ts-admin-travel-service": 0
+          }
+        },
+        "observed": {
+          "captured_request_counts": {
+            "ts-route-service": 601,
+            "ts-admin-travel-service": 50
+          },
+          "shared_requests": 50,
+          "shared_comparable_requests": 0,
+          "captured_status_counts": {
+            "None": 13961
+          },
+          "failures": {
+            "ts-route-service": 0,
+            "ts-admin-travel-service": 0
+          }
+        }
+      },
+      "timing_coverage": {
+        "reference": {
+          "start_unix_s": 1706012854,
+          "stop_unix_s": 1706013214,
+          "services": {
+            "ts-route-service": {
+              "spans": 18033,
+              "trace_ids": 825,
+              "linked_parent_spans": 12022,
+              "spans_with_status_code": 0,
+              "status_codes": {},
+              "spans_with_parent_id": 18033,
+              "spans_with_missing_parent": 0,
+              "duration_p90_us": 3116,
+              "exclusive_p90_us": 1648,
+              "child_overlap_p90_us": 1472,
+              "operations": {
+                "GET /api/v1/routeservice/routes/{routeId}": {
+                  "spans": 6011,
+                  "trace_ids": 825,
+                  "linked_parent_spans": 6011,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 6011,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 3408,
+                  "exclusive_p90_us": 1846,
+                  "child_overlap_p90_us": 1599
+                },
+                "RouteRepository.findById": {
+                  "spans": 6011,
+                  "trace_ids": 825,
+                  "linked_parent_spans": 6011,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 6011,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 1599,
+                  "exclusive_p90_us": 427,
+                  "child_overlap_p90_us": 1196
+                },
+                "find ts.routes": {
+                  "spans": 6011,
+                  "trace_ids": 825,
+                  "linked_parent_spans": 0,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 6011,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 1196,
+                  "exclusive_p90_us": 1196,
+                  "child_overlap_p90_us": 0
+                }
+              }
+            },
+            "ts-admin-travel-service": {
+              "spans": 162,
+              "trace_ids": 54,
+              "linked_parent_spans": 162,
+              "spans_with_status_code": 0,
+              "status_codes": {},
+              "spans_with_parent_id": 108,
+              "spans_with_missing_parent": 0,
+              "duration_p90_us": 132369,
+              "exclusive_p90_us": 5372,
+              "child_overlap_p90_us": 127306,
+              "operations": {
+                "GET": {
+                  "spans": 108,
+                  "trace_ids": 54,
+                  "linked_parent_spans": 108,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 108,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 69545,
+                  "exclusive_p90_us": 3687,
+                  "child_overlap_p90_us": 66265
+                },
+                "GET /api/v1/admintravelservice/admintravel": {
+                  "spans": 54,
+                  "trace_ids": 54,
+                  "linked_parent_spans": 54,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 0,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 144393,
+                  "exclusive_p90_us": 5689,
+                  "child_overlap_p90_us": 139105
+                }
+              }
+            }
+          },
+          "captured_trace_ids_with_all_services": 54,
+          "candidate_pair_edges": {}
+        },
+        "observed": {
+          "start_unix_s": 1706013575,
+          "stop_unix_s": 1706013935,
+          "services": {
+            "ts-route-service": {
+              "spans": 13812,
+              "trace_ids": 601,
+              "linked_parent_spans": 9208,
+              "spans_with_status_code": 0,
+              "status_codes": {},
+              "spans_with_parent_id": 13812,
+              "spans_with_missing_parent": 0,
+              "duration_p90_us": 3239,
+              "exclusive_p90_us": 1725,
+              "child_overlap_p90_us": 1521,
+              "operations": {
+                "GET /api/v1/routeservice/routes/{routeId}": {
+                  "spans": 4604,
+                  "trace_ids": 601,
+                  "linked_parent_spans": 4604,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 4604,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 3530,
+                  "exclusive_p90_us": 1936,
+                  "child_overlap_p90_us": 1642
+                },
+                "RouteRepository.findById": {
+                  "spans": 4604,
+                  "trace_ids": 601,
+                  "linked_parent_spans": 4604,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 4604,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 1642,
+                  "exclusive_p90_us": 436,
+                  "child_overlap_p90_us": 1228
+                },
+                "find ts.routes": {
+                  "spans": 4604,
+                  "trace_ids": 601,
+                  "linked_parent_spans": 0,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 4604,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 1228,
+                  "exclusive_p90_us": 1228,
+                  "child_overlap_p90_us": 0
+                }
+              }
+            },
+            "ts-admin-travel-service": {
+              "spans": 149,
+              "trace_ids": 50,
+              "linked_parent_spans": 149,
+              "spans_with_status_code": 0,
+              "status_codes": {},
+              "spans_with_parent_id": 99,
+              "spans_with_missing_parent": 0,
+              "duration_p90_us": 2727307,
+              "exclusive_p90_us": 203085,
+              "child_overlap_p90_us": 2600359,
+              "operations": {
+                "GET": {
+                  "spans": 99,
+                  "trace_ids": 50,
+                  "linked_parent_spans": 99,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 99,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 2594659,
+                  "exclusive_p90_us": 203615,
+                  "child_overlap_p90_us": 2362568
+                },
+                "GET /api/v1/admintravelservice/admintravel": {
+                  "spans": 50,
+                  "trace_ids": 50,
+                  "linked_parent_spans": 50,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 0,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 2797338,
+                  "exclusive_p90_us": 5507,
+                  "child_overlap_p90_us": 2792095
+                }
+              }
+            }
+          },
+          "captured_trace_ids_with_all_services": 50,
+          "candidate_pair_edges": {}
+        }
+      },
+      "decision": "insufficient_outcome_coverage",
+      "trace_hint": null,
+      "with_trace": "ts-route-service",
+      "root_cause_service": "ts-travel-service"
+    },
+    {
+      "id": "0e5602eef8c2cc89",
+      "sources": {
+        "id": "0e5602eef8c2cc89",
+        "raw_sha256": "cc813361b308ca7851c5e0675ac3d1911e47151fabbd48c84067aef2f3214987",
+        "raw_bytes": 963234,
+        "csv_gz_sha256": "a0fc646ac7ffe0fa267e3eee34b4822a1b8eb166b775b3735243fa10317e156d",
+        "csv_gz_bytes": 776751,
+        "rows": 1441,
+        "columns": 363,
+        "trace_sha256": "08492a63366cb47ca2c345d242ea4c4aadca8b06d9725d33aedbed88b7a2c534"
+      },
+      "metric_baseline": "ts-auth-service",
+      "candidates": [
+        "ts-auth-service",
+        "ts-ticket-office-service"
+      ],
+      "windows": {
+        "reference": [
+          1705979296,
+          1705979656
+        ],
+        "observed": [
+          1705980017,
+          1705980377
+        ]
+      },
+      "evidence": {
+        "reference": {
+          "captured_request_counts": {
+            "ts-auth-service": 426,
+            "ts-ticket-office-service": 0
+          },
+          "shared_requests": 0,
+          "shared_comparable_requests": 0,
+          "captured_status_counts": {
+            "None": 2124
+          },
+          "failures": {
+            "ts-auth-service": 0,
+            "ts-ticket-office-service": 0
+          }
+        },
+        "observed": {
+          "captured_request_counts": {
+            "ts-auth-service": 459,
+            "ts-ticket-office-service": 0
+          },
+          "shared_requests": 0,
+          "shared_comparable_requests": 0,
+          "captured_status_counts": {
+            "None": 2295
+          },
+          "failures": {
+            "ts-auth-service": 0,
+            "ts-ticket-office-service": 0
+          }
+        }
+      },
+      "timing_coverage": {
+        "reference": {
+          "start_unix_s": 1705979296,
+          "stop_unix_s": 1705979656,
+          "services": {
+            "ts-auth-service": {
+              "spans": 2124,
+              "trace_ids": 426,
+              "linked_parent_spans": 1274,
+              "spans_with_status_code": 0,
+              "status_codes": {},
+              "spans_with_parent_id": 1698,
+              "spans_with_missing_parent": 0,
+              "duration_p90_us": 372716,
+              "exclusive_p90_us": 342071,
+              "child_overlap_p90_us": 6129,
+              "operations": {
+                "POST /api/v1/users/login": {
+                  "spans": 424,
+                  "trace_ids": 424,
+                  "linked_parent_spans": 424,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 0,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 1099377,
+                  "exclusive_p90_us": 1005761,
+                  "child_overlap_p90_us": 83794
+                },
+                "UserRepository.findByUsername": {
+                  "spans": 850,
+                  "trace_ids": 426,
+                  "linked_parent_spans": 850,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 848,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 4670,
+                  "exclusive_p90_us": 2062,
+                  "child_overlap_p90_us": 1968
+                },
+                "find ts-auth-mongo.user": {
+                  "spans": 850,
+                  "trace_ids": 426,
+                  "linked_parent_spans": 0,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 850,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 1968,
+                  "exclusive_p90_us": 1968,
+                  "child_overlap_p90_us": 0
+                }
+              }
+            },
+            "ts-ticket-office-service": {
+              "spans": 0,
+              "trace_ids": 0,
+              "linked_parent_spans": 0,
+              "spans_with_status_code": 0,
+              "status_codes": {},
+              "spans_with_parent_id": 0,
+              "spans_with_missing_parent": 0,
+              "duration_p90_us": null,
+              "exclusive_p90_us": null,
+              "child_overlap_p90_us": null,
+              "operations": {}
+            }
+          },
+          "captured_trace_ids_with_all_services": 0,
+          "candidate_pair_edges": {}
+        },
+        "observed": {
+          "start_unix_s": 1705980017,
+          "stop_unix_s": 1705980377,
+          "services": {
+            "ts-auth-service": {
+              "spans": 2295,
+              "trace_ids": 459,
+              "linked_parent_spans": 1377,
+              "spans_with_status_code": 0,
+              "status_codes": {},
+              "spans_with_parent_id": 1836,
+              "spans_with_missing_parent": 0,
+              "duration_p90_us": 997270,
+              "exclusive_p90_us": 917726,
+              "child_overlap_p90_us": 4955,
+              "operations": {
+                "POST /api/v1/users/login": {
+                  "spans": 459,
+                  "trace_ids": 459,
+                  "linked_parent_spans": 459,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 0,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 1999868,
+                  "exclusive_p90_us": 1950475,
+                  "child_overlap_p90_us": 98214
+                },
+                "UserRepository.findByUsername": {
+                  "spans": 918,
+                  "trace_ids": 459,
+                  "linked_parent_spans": 918,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 918,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 90243,
+                  "exclusive_p90_us": 951,
+                  "child_overlap_p90_us": 2387
+                },
+                "find ts-auth-mongo.user": {
+                  "spans": 918,
+                  "trace_ids": 459,
+                  "linked_parent_spans": 0,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 918,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 2387,
+                  "exclusive_p90_us": 2387,
+                  "child_overlap_p90_us": 0
+                }
+              }
+            },
+            "ts-ticket-office-service": {
+              "spans": 0,
+              "trace_ids": 0,
+              "linked_parent_spans": 0,
+              "spans_with_status_code": 0,
+              "status_codes": {},
+              "spans_with_parent_id": 0,
+              "spans_with_missing_parent": 0,
+              "duration_p90_us": null,
+              "exclusive_p90_us": null,
+              "child_overlap_p90_us": null,
+              "operations": {}
+            }
+          },
+          "captured_trace_ids_with_all_services": 0,
+          "candidate_pair_edges": {}
+        }
+      },
+      "decision": "insufficient_outcome_coverage",
+      "trace_hint": null,
+      "with_trace": "ts-auth-service",
+      "root_cause_service": "ts-auth-service"
+    },
+    {
+      "id": "147078e8e1faf4d9",
+      "sources": {
+        "id": "147078e8e1faf4d9",
+        "raw_sha256": "1e6d61b5ec0835a06652410e71dd353a0899bd65ad31079e4b83ec8ee9f38d15",
+        "raw_bytes": 851342,
+        "csv_gz_sha256": "48de587df4a25bdebd2ec880c7ce2c709806fc23e24c961b3f364b7df03428a1",
+        "csv_gz_bytes": 679544,
+        "rows": 1441,
+        "columns": 341,
+        "trace_sha256": "1e80a9d03cca28b07ab970a35ba02ef4286138abf01652a233a19556683b153d"
+      },
+      "metric_baseline": "ts-order-service",
+      "candidates": [
+        "ts-order-service",
+        "ts-config-service"
+      ],
+      "windows": {
+        "reference": [
+          1706059083,
+          1706059443
+        ],
+        "observed": [
+          1706059804,
+          1706060164
+        ]
+      },
+      "evidence": {
+        "reference": {
+          "captured_request_counts": {
+            "ts-order-service": 71,
+            "ts-config-service": 58
+          },
+          "shared_requests": 0,
+          "shared_comparable_requests": 0,
+          "captured_status_counts": {
+            "None": 430
+          },
+          "failures": {
+            "ts-order-service": 0,
+            "ts-config-service": 0
+          }
+        },
+        "observed": {
+          "captured_request_counts": {
+            "ts-order-service": 60,
+            "ts-config-service": 56
+          },
+          "shared_requests": 0,
+          "shared_comparable_requests": 0,
+          "captured_status_counts": {
+            "None": 385
+          },
+          "failures": {
+            "ts-order-service": 0,
+            "ts-config-service": 0
+          }
+        }
+      },
+      "timing_coverage": {
+        "reference": {
+          "start_unix_s": 1706059083,
+          "stop_unix_s": 1706059443,
+          "services": {
+            "ts-order-service": {
+              "spans": 256,
+              "trace_ids": 71,
+              "linked_parent_spans": 185,
+              "spans_with_status_code": 0,
+              "status_codes": {},
+              "spans_with_parent_id": 213,
+              "spans_with_missing_parent": 4,
+              "duration_p90_us": 36819,
+              "exclusive_p90_us": 15120,
+              "child_overlap_p90_us": 15759,
+              "operations": {
+                "GET /api/v1/orderservice/order/{orderId}": {
+                  "spans": 26,
+                  "trace_ids": 26,
+                  "linked_parent_spans": 26,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 26,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 87183,
+                  "exclusive_p90_us": 76789,
+                  "child_overlap_p90_us": 81129
+                },
+                "OrderRepository.findByAccountId": {
+                  "spans": 45,
+                  "trace_ids": 45,
+                  "linked_parent_spans": 45,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 45,
+                  "spans_with_missing_parent": 2,
+                  "duration_p90_us": 7646,
+                  "exclusive_p90_us": 4208,
+                  "child_overlap_p90_us": 2471
+                },
+                "OrderRepository.findById": {
+                  "spans": 26,
+                  "trace_ids": 26,
+                  "linked_parent_spans": 26,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 26,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 81129,
+                  "exclusive_p90_us": 79651,
+                  "child_overlap_p90_us": 1763
+                },
+                "POST": {
+                  "spans": 45,
+                  "trace_ids": 45,
+                  "linked_parent_spans": 45,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 45,
+                  "spans_with_missing_parent": 2,
+                  "duration_p90_us": 17543,
+                  "exclusive_p90_us": 5146,
+                  "child_overlap_p90_us": 8797
+                },
+                "POST /api/v1/orderservice/order/refresh": {
+                  "spans": 43,
+                  "trace_ids": 43,
+                  "linked_parent_spans": 43,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 0,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 46459,
+                  "exclusive_p90_us": 28102,
+                  "child_overlap_p90_us": 22216
+                },
+                "find ts.orders": {
+                  "spans": 71,
+                  "trace_ids": 71,
+                  "linked_parent_spans": 0,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 71,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 2266,
+                  "exclusive_p90_us": 2266,
+                  "child_overlap_p90_us": 0
+                }
+              }
+            },
+            "ts-config-service": {
+              "spans": 174,
+              "trace_ids": 58,
+              "linked_parent_spans": 116,
+              "spans_with_status_code": 0,
+              "status_codes": {},
+              "spans_with_parent_id": 174,
+              "spans_with_missing_parent": 0,
+              "duration_p90_us": 6506,
+              "exclusive_p90_us": 4138,
+              "child_overlap_p90_us": 2393,
+              "operations": {
+                "ConfigRepository.findAll": {
+                  "spans": 58,
+                  "trace_ids": 58,
+                  "linked_parent_spans": 58,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 58,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 2670,
+                  "exclusive_p90_us": 1053,
+                  "child_overlap_p90_us": 1744
+                },
+                "GET /api/v1/configservice/configs": {
+                  "spans": 58,
+                  "trace_ids": 58,
+                  "linked_parent_spans": 58,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 58,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 7100,
+                  "exclusive_p90_us": 4629,
+                  "child_overlap_p90_us": 2670
+                },
+                "find ts.config": {
+                  "spans": 58,
+                  "trace_ids": 58,
+                  "linked_parent_spans": 0,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 58,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 1744,
+                  "exclusive_p90_us": 1744,
+                  "child_overlap_p90_us": 0
+                }
+              }
+            }
+          },
+          "captured_trace_ids_with_all_services": 0,
+          "candidate_pair_edges": {}
+        },
+        "observed": {
+          "start_unix_s": 1706059804,
+          "stop_unix_s": 1706060164,
+          "services": {
+            "ts-order-service": {
+              "spans": 217,
+              "trace_ids": 60,
+              "linked_parent_spans": 157,
+              "spans_with_status_code": 0,
+              "status_codes": {},
+              "spans_with_parent_id": 180,
+              "spans_with_missing_parent": 0,
+              "duration_p90_us": 84712,
+              "exclusive_p90_us": 54062,
+              "child_overlap_p90_us": 14699,
+              "operations": {
+                "GET /api/v1/orderservice/order/{orderId}": {
+                  "spans": 23,
+                  "trace_ids": 23,
+                  "linked_parent_spans": 23,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 23,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 94983,
+                  "exclusive_p90_us": 88602,
+                  "child_overlap_p90_us": 4361
+                },
+                "OrderRepository.findByAccountId": {
+                  "spans": 37,
+                  "trace_ids": 37,
+                  "linked_parent_spans": 37,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 37,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 3786,
+                  "exclusive_p90_us": 2139,
+                  "child_overlap_p90_us": 1943
+                },
+                "OrderRepository.findById": {
+                  "spans": 23,
+                  "trace_ids": 23,
+                  "linked_parent_spans": 23,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 23,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 4361,
+                  "exclusive_p90_us": 2672,
+                  "child_overlap_p90_us": 1549
+                },
+                "POST": {
+                  "spans": 37,
+                  "trace_ids": 37,
+                  "linked_parent_spans": 37,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 37,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 28907,
+                  "exclusive_p90_us": 21255,
+                  "child_overlap_p90_us": 8603
+                },
+                "POST /api/v1/orderservice/order/refresh": {
+                  "spans": 37,
+                  "trace_ids": 37,
+                  "linked_parent_spans": 37,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 0,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 120052,
+                  "exclusive_p90_us": 104773,
+                  "child_overlap_p90_us": 32311
+                },
+                "find ts.orders": {
+                  "spans": 60,
+                  "trace_ids": 60,
+                  "linked_parent_spans": 0,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 60,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 1881,
+                  "exclusive_p90_us": 1881,
+                  "child_overlap_p90_us": 0
+                }
+              }
+            },
+            "ts-config-service": {
+              "spans": 168,
+              "trace_ids": 56,
+              "linked_parent_spans": 112,
+              "spans_with_status_code": 0,
+              "status_codes": {},
+              "spans_with_parent_id": 168,
+              "spans_with_missing_parent": 0,
+              "duration_p90_us": 6248,
+              "exclusive_p90_us": 3903,
+              "child_overlap_p90_us": 2444,
+              "operations": {
+                "ConfigRepository.findAll": {
+                  "spans": 56,
+                  "trace_ids": 56,
+                  "linked_parent_spans": 56,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 56,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 2624,
+                  "exclusive_p90_us": 1046,
+                  "child_overlap_p90_us": 1757
+                },
+                "GET /api/v1/configservice/configs": {
+                  "spans": 56,
+                  "trace_ids": 56,
+                  "linked_parent_spans": 56,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 56,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 6963,
+                  "exclusive_p90_us": 4339,
+                  "child_overlap_p90_us": 2624
+                },
+                "find ts.config": {
+                  "spans": 56,
+                  "trace_ids": 56,
+                  "linked_parent_spans": 0,
+                  "spans_with_status_code": 0,
+                  "status_codes": {},
+                  "spans_with_parent_id": 56,
+                  "spans_with_missing_parent": 0,
+                  "duration_p90_us": 1757,
+                  "exclusive_p90_us": 1757,
+                  "child_overlap_p90_us": 0
+                }
+              }
+            }
+          },
+          "captured_trace_ids_with_all_services": 0,
+          "candidate_pair_edges": {}
+        }
+      },
+      "decision": "insufficient_outcome_coverage",
+      "trace_hint": null,
+      "with_trace": "ts-order-service",
+      "root_cause_service": "ts-order-service"
+    }
+  ]
+}

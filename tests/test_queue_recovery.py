@@ -61,12 +61,17 @@ def test_start_enqueues_without_executing_when_dispatch_is_queue(db: Database):
     assert db.get_run(run["id"])["status"] == "QUEUED"
 
 
-def test_a_killed_worker_leaves_a_recoverable_run(db: Database):
+@pytest.mark.parametrize(("incident_id", "expected_status"), [
+    ("inc-001", "AWAITING_APPROVAL"),  # Seeded with corroborating telemetry.
+    ("inc-r2", "ABSTAINED"),           # An independent alert without measurements.
+])
+def test_a_killed_worker_leaves_a_recoverable_run(db: Database, incident_id: str, expected_status: str):
     """Simulate: worker claimed the job, set RUNNING, then the process died."""
 
-    _new_incident(db, "inc-r2")
+    if incident_id == "inc-r2":
+        _new_incident(db, incident_id)
     engine = _engine(db)
-    run = engine.start("inc-r2")
+    run = engine.start(incident_id)
 
     # The worker that dies: claims, flips the run to RUNNING, and never returns.
     job = claim_next(db, worker_id="doomed", lease_seconds=-1)
@@ -81,7 +86,7 @@ def test_a_killed_worker_leaves_a_recoverable_run(db: Database):
 
     assert executed == 1
     final = db.get_run(run["id"])
-    assert final["status"] == "AWAITING_APPROVAL"
+    assert final["status"] == expected_status
     assert final["diagnosis"]
     assert stats(db)["done"] == 1
 

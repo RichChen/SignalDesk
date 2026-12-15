@@ -1,0 +1,106 @@
+{
+  "revision": "8b6c06a7a15bcecdbf70b611a13b789c5925dc17",
+  "index_sha256": "ec0008c90d0c97076bc98370ac824c3c5a49be95d00bd6d6044ea8061861d271",
+  "protocol_sha256": "aadb47eac0ed2734dc4cc76dd6f40dbfadfefe08a8360e4a8cc91ee4fc219207",
+  "rule_sha256": "d7ef0232893daa8a5c2694a07cd041e7e69eedd6e0ee6aa6544c37995b4dbbf7",
+  "metrics_rule_sha256": "902156423f1740a929da250e93e69c764474fd16dedef8efc08aacc1c5ecf413",
+  "development": [
+    "6404ffc29c0b6a03",
+    "7681e0c016062853",
+    "345876a0c9648c5a",
+    "09a162eee19c745c",
+    "3b7a4c68bab9276e"
+  ],
+  "heldout": [
+    "04e9c2bc3a8f8153",
+    "3e3c199b857d6692",
+    "11238219c9aa0d7b",
+    "2161318b40320a5d",
+    "1918155090ac7792",
+    "336afffaa6957c51",
+    "15b310134a4ca850",
+    "4239d80bac4021aa",
+    "1639d8207d1e5a17",
+    "2e2f7d218ef26052",
+    "204c4dbd8c435d1e",
+    "386b32c5bede024c",
+    "04a671345e8fa848",
+    "1921d365510bdc41",
+    "48307d9f3bda7d07",
+    "86e89092b8ca2616"
+  ],
+  "heldout_strata": [
+    {
+      "dataset": "RE2-OB",
+      "fault": "cpu",
+      "eligible": 11,
+      "cases": [
+        "04e9c2bc3a8f8153",
+        "3e3c199b857d6692"
+      ]
+    },
+    {
+      "dataset": "RE2-OB",
+      "fault": "mem",
+      "eligible": 11,
+      "cases": [
+        "11238219c9aa0d7b",
+        "2161318b40320a5d"
+      ]
+    },
+    {
+      "dataset": "RE2-OB",
+      "fault": "delay",
+      "eligible": 10,
+      "cases": [
+        "1918155090ac7792",
+        "336afffaa6957c51"
+      ]
+    },
+    {
+      "dataset": "RE2-OB",
+      "fault": "loss",
+      "eligible": 11,
+      "cases": [
+        "15b310134a4ca850",
+        "4239d80bac4021aa"
+      ]
+    },
+    {
+      "dataset": "RE2-TT",
+      "fault": "cpu",
+      "eligible": 9,
+      "cases": [
+        "1639d8207d1e5a17",
+        "2e2f7d218ef26052"
+      ]
+    },
+    {
+      "dataset": "RE2-TT",
+      "fault": "mem",
+      "eligible": 6,
+      "cases": [
+        "204c4dbd8c435d1e",
+        "386b32c5bede024c"
+      ]
+    },
+    {
+      "dataset": "RE2-TT",
+      "fault": "delay",
+      "eligible": 7,
+      "cases": [
+        "04a671345e8fa848",
+        "1921d365510bdc41"
+      ]
+    },
+    {
+      "dataset": "RE2-TT",
+      "fault": "loss",
+      "eligible": 4,
+      "cases": [
+        "48307d9f3bda7d07",
+        "86e89092b8ca2616"
+      ]
+    }
+  ]
+}

@@ -31,6 +31,7 @@ async def evidence_activity(incident_id: str) -> list[str]:
 class IncidentWorkflow:
     def __init__(self) -> None:
         self.approved = False
+        self.approval_transitions = 0
 
     @workflow.run
     async def run(self, incident_id: str) -> dict[str, Any]:
@@ -41,14 +42,24 @@ class IncidentWorkflow:
             retry_policy=RetryPolicy(maximum_attempts=3),
         )
         await workflow.wait_condition(lambda: self.approved)
-        return {"incident_id": incident_id, "evidence": evidence, "status": "COMPLETED"}
+        return {
+            "incident_id": incident_id,
+            "evidence": evidence,
+            "status": "COMPLETED",
+            "approval_transitions": self.approval_transitions,
+        }
 
     @workflow.signal
     async def approve(self) -> None:
-        self.approved = True
+        if not self.approved:
+            self.approved = True
+            self.approval_transitions += 1
 
 
 async def run() -> dict[str, object]:
+    # Keep repeated in-process runs independent; otherwise the module-level activity
+    # counter makes the second run skip the simulated transient failure.
+    attempts.clear()
     client = await Client.connect("127.0.0.1:7233")
     worker = Worker(client, task_queue=TASK_QUEUE, workflows=[IncidentWorkflow], activities=[evidence_activity])
     worker_task = asyncio.create_task(worker.run())
@@ -70,7 +81,8 @@ async def run() -> dict[str, object]:
         await worker_task
     except asyncio.CancelledError:
         pass
-    return {"workflow_id": workflow_id, "result": result, "activity_attempts": attempts_seen, "duplicate_start_rejected": duplicate_start, "duplicate_signal_safe": True}
+    duplicate_signal_safe = result.get("approval_transitions") == 1
+    return {"workflow_id": workflow_id, "result": result, "activity_attempts": attempts_seen, "duplicate_start_rejected": duplicate_start, "duplicate_signal_safe": duplicate_signal_safe}
 
 
 if __name__ == "__main__":

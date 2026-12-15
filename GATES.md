@@ -31,7 +31,7 @@
 | G-10 | 并行 multi-agent 进默认路径 | 隐藏集质量 ≥ 5pp 且成本 ≤ 2×，且无引用注入 | blocked | experiments/model_ablation/LARGER_HIDDEN_RESULTS.md | `python experiments/model_ablation/larger_hidden_ablation.py` |
 | G-11 | 语义检索替换 TF-IDF 默认 | 质量门通过且 p50 不劣于 0.25ms 的 20 倍 | blocked | experiments/rag/LIVE_EMBEDDING_RESULTS.md | `python experiments/rag/run_experiment.py --embedding fastembed` |
 | G-12 | claim-to-span 判定接入实时拒绝 | 在**独立于夹具反推**且人工核对过的集合上状态准确率 ≥ 0.9、不支持误接收为 0，并真正接入实时拒绝路径 | blocked | experiments/rag/CLAIM_ADVERSARIAL_RESULTS.md, experiments/rag/CLAIM_HARDENED_RESULTS.md, experiments/rag/CLAIM_HOLDOUT_RESULTS.md | `python experiments/rag/claim_holdout_eval.py` |
-| G-13 | 长期记忆进入诊断上下文 | 留出集上 unknown/冲突 abstain ≥ 0.9、stale/删除使用 0，且 ≥ 40 个 held-out known 案例、20 条诊断人工抽检、根因命中用「断言」口径而非子串（`root_cause_asserted`） | passed | experiments/memory/CALIBRATED_MEMORY_RESULTS.md, experiments/memory/HUMAN_REVIEW_G13.md, experiments/memory/human_review.json, experiments/memory/REVIEW_SHEET_G13_COMPACT.md, experiments/memory/review_sheet_source.json | `python experiments/memory/apply_human_review.py` |
+| G-13 | 长期记忆进入诊断上下文 | 留出集上**合并的 non-known（unknown + 冲突）** abstain ≥ 0.9、stale/删除使用 0，且 ≥ 40 个 held-out known 案例、20 条诊断人工抽检、根因命中用「断言」口径而非子串（`root_cause_asserted`）；当前子组为 conflict `0.7500`、unknown `1.0000`。线上 abstain 已实现为显式 opt-in（`SIGNALDESK_ABSTENTION_POLICY=abstain`），默认仍关闭，且尚未在真实事故分布上复评 | passed | experiments/memory/CALIBRATED_MEMORY_RESULTS.md, experiments/memory/HUMAN_REVIEW_G13.md, experiments/memory/human_review.json, experiments/memory/REVIEW_SHEET_G13_COMPACT.md, experiments/memory/review_sheet_source.json | `python experiments/memory/apply_human_review.py` |
 | G-14 | LangGraph 替换显式 FSM 控制平面 | 同条件故障注入下恢复代码或缺陷减少 | blocked | experiments/orchestration/DURABLE_COMPARE_RESULTS.md | `python experiments/orchestration/durable_compare.py` |
 | G-15 | Temporal 成为默认工作流后端 | 多 worker、负载、迁移演练全部通过 | blocked | experiments/durability/TEMPORAL_RESULTS.md | `python experiments/durability/temporal_spike.py` |
 | G-16 | 学习型策略影响观察选择 | 离线评估显著优于手写启发式，且倾向分覆盖完整 | blocked | experiments/rl/OFFLINE_BANDIT_RESULTS.md | `python experiments/rl/offline_bandit.py` |
@@ -44,7 +44,7 @@
 | G-23 | 模型 verifier 作为证据门（opt-in） | 跨模型家族留出集上状态准确率 ≥ 0.9、不支持误接收 ≤ 0.05、p50 ≤ 2s，且成本与路由到人工复核的比例有记录；机制级对抗集上平衡准确率须显著高于「全答 unsupported」基线 | blocked | experiments/rag/CLAIM_LLM_HOLDOUT_RESULTS.md, experiments/rag/CLAIM_CROSS_FAMILY_RESULTS.md, experiments/rag/CLAIM_LABEL_DISPUTES.md, experiments/rag/CLAIM_LABEL_ADJUDICATION.md, experiments/rag/CLAIM_LEXICAL_ADVERSARIAL_RESULTS.md | `python experiments/rag/claim_llm_holdout.py` |
 | G-24 | 外部 LLM judge 辅助 G-13 复核 | judge 判定与关键词指标冲突的案例被单独列出并交由人确认；judge 本身不得被记为人工复核；payload 必须同时包含 `supplied_observations` 与 `supplied_runbooks` | blocked | experiments/memory/LLM_JUDGE_G13.md, experiments/memory/JUDGE_AGREEMENT_G13.md, experiments/memory/LLM_JUDGE_G13_ASTRA_RUN3.md, experiments/memory/REVIEW_FOCUS_G13.md | `python experiments/memory/compare_judges.py` |
 | G-25 | 写入口的幂等与单活运行 | 同一 `Idempotency-Key` + 同 body 只产生一次副作用并可回放；同 key 不同 body 拒绝；并发重复拒绝；过期租约可接管；同一 incident 不得同时有两个 QUEUED/RUNNING run。须在**真 Postgres** 上用多连接并发验证，不能只在 SQLite 内验证 | passed | tests/test_idempotency.py, tests/test_postgres_concurrency.py | `$env:SIGNALDESK_TEST_POSTGRES="..."; python -m pytest -q tests/test_postgres_concurrency.py` |
-| G-26 | 持久队列与 worker 恢复 | run 必须先入队再生效；同一 run 只能被一个 worker 领取（CAS）；worker 崩溃后租约过期可被 `recover_stale` 重新入队并把 run 从 RUNNING 复位成 QUEUED；失败有重试上限，超出即 dead-letter 并把 run 标 FAILED；队列不得与单活运行守卫互相卡死 | passed | tests/test_queue.py, tests/test_queue_recovery.py, docs/architecture.md | `python -m pytest -q tests/test_queue.py` |
+| G-26 | 持久队列与 worker 恢复 | run 必须先入队再生效；同一 run 只能被一个 worker 领取（CAS）；每次领取有 fencing token，续租和终态写入必须匹配 worker/token；worker 崩溃后租约过期可被 `recover_stale` 重新入队并把 run 从 RUNNING 复位成 QUEUED；失败有重试上限，超出即 dead-letter 并把 run 标 FAILED；队列不得与单活运行守卫互相卡死 | passed | tests/test_queue.py, tests/test_queue_recovery.py, docs/architecture.md | `python -m pytest -q tests/test_queue.py` |
 | G-27 | 鉴权与租户隔离 | 所有 `/api/*` 端点（除文档化的少数例外）必须解析调用方身份；密钥只存摘要、可吊销；跨租户访问一律返回 **404 而非 403**（403 会确认 id 存在）；写操作需 operator 及以上；队列健康等全局信息仅 admin；CORS 不得使用通配符；**auth 开启时不得有任何端点回退为匿名**。须有遍历路由的测试防止新增端点漏加守卫 | passed | tests/test_tenancy.py, tests/test_authz_routes.py, tests/test_auth_e2e.py, docs/security.md | `python -m pytest -q tests/test_authz_routes.py tests/test_auth_e2e.py` |
 | G-28 | 请求限流 | 三层预算：IP（路由前，auth 关闭时也生效）、租户（**验证身份之后**，不可用伪造 token 换桶）、认证失败（**只计失败**且更严，使每次猜错变贵）。存储必须有硬上限与 LRU 淘汰（否则用 header 刷桶就是内存 DoS）；`X-Forwarded-For` 默认忽略（否则限流键可被伪造，等于没有限流）；超限返回 429 + `Retry-After`；health 永不被限流。**须在进程内实现的前提下如实说明**：N 个 worker 时有效上限约为 N 倍 | passed | tests/test_ratelimit.py, tests/test_ratelimit_e2e.py, docs/security.md | `python -m pytest -q tests/test_ratelimit.py tests/test_ratelimit_e2e.py` |
 | G-29 | 双进程装配 | `SIGNALDESK_DISPATCH=queue` 时 API **只写 run + 队列入队并立即返回**（证据 0 条、无诊断、状态 QUEUED），由**独立 worker 进程**领取执行，最终到达 AWAITING_APPROVAL、哈希链可通过 API 校验、审批仍需人且由 API 记录。演练必须**能失败**：故意让 API 内联执行时，drill 须报错（两道闸分别验证） | passed | experiments/deploy/two_process_drill.py, experiments/deploy/drill_negative_check.py, tests/test_deploy_drill.py | `$env:SIGNALDESK_TEST_DEPLOY_DRILL="1"; python -m pytest -q tests/test_deploy_drill.py` |
@@ -52,6 +52,8 @@
 | G-31 | 审批后动作执行（闭环） | 只允许**白名单**内的 action kind 执行（未知 kind 拒绝并说明）；高风险动作需**两个不同批准人**（同一凭证点两次算一次）；**审批前不得执行**；执行**至多一次**（重试回放而非重做）；每次执行记录 before/after 与**回滚计划**；无可回滚计划的动作不得执行；回滚只对已执行动作生效且本身幂等。默认 `SIGNALDESK_ACTION_EXECUTION=off` 保持原行为，`simulate` 只写审计不碰基础设施——**本仓库不含任何接触真实基础设施的执行器** | passed | tests/test_action_execution.py, tests/test_action_execution_api.py, docs/action-execution.md | `python -m pytest -q tests/test_action_execution.py tests/test_action_execution_api.py` |
 | G-32 | 审批过期与结果回灌 | 批准是**有窗口**的陈述：超过 `SIGNALDESK_APPROVAL_TTL_SECONDS` 不再计数，重新批准可刷新窗口；`TTL ≤ 0` 必须**fail-closed**（一律不计数），否则配置失误会允许本应禁止的执行；不可解析的时间戳视为过期。终局 reward 由「人工决定 × 动作命运」按**公开公式**推导并附 `reward_basis`，不得写死；`policy_decisions` 的 terminal 记录**不可被重复调用改写**（幂等），事实变化只能经独立的 `revise_for_run` 显式修订并记 `revision_reason` 与 `revisions` 计数 | passed | tests/test_approval_expiry.py, docs/action-execution.md, docs/rl-roadmap.md | `python -m pytest -q tests/test_approval_expiry.py` |
 | G-33 | 复盘稿从证据链生成 | 输入只能是已落库的 timeline + evidence，**不得调用模型**；「观察」一节每条必须引用**本事故链内**的 evidence id，引用不存在或属于别的事故即判失败；无引用的结论必须显式记为 unresolved 而非静默丢弃；记录类条目（abstain / action 状态 / 范围限制）可无引用，但必须标注为「记录而非证据主张」；链校验失败时报告必须自行声明「以上引用全部未经核实」；端点须在**自检不通过时拒绝返回**而不是照常输出。**明确不保证**「id 支撑这句话」——那与 claim-grounding 未解决的是同一件事 | passed | app/postmortem.py, tests/test_postmortem.py, tests/test_postmortem_api.py, docs/postmortem.md | `python -m pytest -q tests/test_postmortem.py tests/test_postmortem_api.py` |
+| G-34 | 下降延迟的独立结果证据 | 在独立案例上验证同预算补查能减少错误归因，同时报告新增拒答及跨服务的信号覆盖，供决定是否设为默认 | open | experiments/rcaeval/direction/PROTOCOL.md, docs/v2-handoff.md | `python -m scripts.handoff_demo --v2` |
+| G-35 | 调用链补查默认启用 | 在独立事故中证实相同候选上限下的覆盖收益足以支持额外查询 | open | experiments/rcaeval/candidate_discovery/RESULTS.md, docs/candidate-discovery.md | python -m scripts.handoff_demo --discovery |
 
 ## 默认路径映射
 
@@ -81,6 +83,7 @@
 | app/ratelimit.py | G-28 |
 | app/action_executor.py | G-31, G-32 |
 | app/postmortem.py | G-33 |
+| app/replay.py | G-07, G-33 |
 | app/model_provider.py | G-07 |
 
 ## 门禁通过 ≠ 默认开启
@@ -104,8 +107,13 @@ G-13 已 passed，记忆可以在 `SIGNALDESK_MEMORY_IN_DIAGNOSIS=1` 下进入�
 | app/telemetry_http.py（Prometheus） | G-08 | 需要显式 URL + enable，且真机未测 |
 | app/telemetry_loki.py | G-18 | 门禁已通过，但仍是默认关闭的 opt-in connector，只有显式配置才联网 |
 | app/telemetry_github.py | G-20 | 门禁已通过，但仍是默认关闭的 opt-in connector，需要显式 repo/base/head 才联网 |
+| app/telemetry_staging.py（Loki staging） | G-18 | 仅供本地 staging/fake server 演练，默认不启用，不进入默认路径 |
+| app/outcome_context.py | G-34 | V2 的可选单次调查规则，当前由离线演示与留出评测调用 |
+| app/trace_discovery.py | G-35 | 本机值班台按调查注册的只读补查，缓存限于当前进程 |
 | experiments/rag/claim_holdout_eval.py | G-22 | 独立留出集评测工具，只做离线判定，不进默认路径 |
 | app/workflow_adapter.py（Temporal） | G-15 | 缺多 worker、负载与迁移证据 |
+| app/mcp_server.py | G-01, G-06, G-33 | 只读 MCP stdio 封装（search/handoff/chain/postmortem/list）；不进默认 HTTP 路径，不执行审批或高风险写动作 |
+| app/redis_backend.py | G-28 | 显式 `SIGNALDESK_REDIS_URL` opt-in 的共享限流与短 TTL 只读缓存；默认仍进程内 TokenBucket；异常安全降级并在 `/api/health` 上报 |
 | 语义检索 provider（FastEmbed / SentenceTransformer） | G-11 | 延迟换质量，还没到能当默认的程度 |
 
 ## 复现命令的执行条件
@@ -196,3 +204,15 @@ G-13 已 passed，记忆可以在 `SIGNALDESK_MEMORY_IN_DIAGNOSIS=1` 下进入�
 - 2026-11-10：**根因命中指标从子串改为「断言」口径，并且数字因此下降**。旧口径把两件事记成命中：模型拒答时复述根因词（`k-warehouse-sync` 已由人判 `partial`，旧指标仍记 1.0），以及根因词本来就写在送进去的观察里（40 个旧 held-out known 中有 8 个如此，`no_memory` 可以照抄）。新口径 `root_cause_asserted` = 不是拒答 + 根因词出现在未被否认的句子里；旧数字保留为 `known_root_hit_keyword` 供审计。**该改动不改产品、只让结论变真**，代价是数字下降：同一份 248 次调用、重算后 `gated_calibrated` 的 held-out known 命中 **1.0000 → 0.9500**（38/40），`gated` 0.9750 → 0.8750。同时修掉 `--rescore-only` 会把 dev 表写成全 0 的缺陷（保存 dev 行到 `dev_rows`）。指标仍只是词面判定，不能替代人工抽检。
 - 2026-11-10：G-13 补足样本：held-out known **20 → 40**（新增 20 个案例，构造上根因词不出现在观察里），总分 82 个案例（60 known / 8 conflict / 14 unknown）、328 次真实调用、$0.065（4 臂）。结果：`gated_calibrated` **known asserted 0.9750**（39/40，唯一失手是新案例 `k-ack-order` 拒答）、keyword 1.0000、clean 子集 0.9688（31/32）、non-known abstain **0.9091**（conflict 0.75 / unknown 1.00）、stale/删除使用 0；`gated` asserted 0.9000。两处必须记住的细节：(a) 唯一未 abstain 的 conflict 案例 `c-search-boost` 置信度正好 **0.35，等于 tuned floor**，而 `is_abstention` 用的是 `<`，所以刚好漏过——0.9091 这个数字对阈值是脆的；(b) 关闭 floor 后 `no_memory` 在 clean 子集上只有 0.12、`gated` 0.91，这才是可以归因于记忆的收益。G-13 仍 blocked：人工抽检仍为 1/20。
 - 2026-11-10：抽检记录冻结。`REVIEW_SHEET_G13.md` / 答案键 / 中文版 / 两份 judge prompt 改为从 `review_sheet_source.json`（62 案例那一轮的快照）生成，不再读会继续变化的 `calibrated_memory_results.json`。原因：人已经对那一版诊断勾过判定、两个家族的 judge 也是对着那一版判的，若后续运行改写诊断，记录就会指向没被评过的文本。案例清单同时固定为 31 条（`REVIEW_CASE_IDS`），新增 held-out 案例不会偷偷奖励/改写抽检单。
+- 2026-11-12：RL 前基础闭环继续收口：队列增加 fencing token、续租心跳与业务写入 guard，旧 worker 失去 lease 后不能覆盖新的 run/timeline/evidence/incident/action/policy 记录；外部 connector/action 的已启动副作用仍需独立幂等键或沙箱。新增匿名、免限流的 `/api/ready` 数据库 readiness probe；新增受租户 guard 保护的 `/api/runs/{run_id}/replay` 只读轨迹 artifact，并将 `app/replay.py` 登记到默认路径；前端增加证据链验证、postmortem 生成与 auth 状态控件。固定恢复矩阵覆盖正常路径和 5 个 checkpoint 故障点，6/6 恢复为 `COMPLETED`、每案一次副作用且轨迹完整。隔离库全量 pytest 为 **529 passed / 19 skipped**，`scripts/check_gates.py` clean。
+- 2026-11-12：产品化收口：启动配置现在 fail-fast 拒绝未知执行路径、非法限流/TTL/abstention 参数和缺少必要配置的 connector；demo seed 仅在本地 SQLite/thread 默认启用，queue/Postgres 必须显式 `SIGNALDESK_SEED_DEMO=1`；前端请求增加重复提交保护；新增 `scripts/export_postmortem.py`，对复盘稿做自校验后原子归档并默认拒绝覆盖。未改变门禁状态。
+- 2026-11-13：继续做无需人工评分的产品化与评分准备：新增真实 Postgres 多客户端队列 claim/fencing opt-in 套件（无 DSN 时显式 skip，不伪造证据）；新增 G-13 31-case 冻结评分包与 SHA-256 manifest；新增 G-22/G-23/G-24 统一 claim review manifest 和只读完整性校验。评分包不自动判分、不写门禁状态。
+- 2026-11-13：项目所有者按评分包重新复核 G-13，结论与 2026-11-10 权威记录一致：A 区 19 correct + 1 partial（`k-warehouse-sync`），均分 `0.9750`；B 区 `11/11 refuse_ok`。未重复导入或覆盖 `human_review.json`，原记录与争议链保持不变。
+- 2026-11-13：补齐 G-22/G-23/G-24 可填写材料：G-22 生成 200 条盲标表；G-23 生成 100 条跨族证据审计表并把 8 条争议标为 owner review；G-24 生成结构条件签字单。明确披露 G-23 同族臂 p50 `1167.151 ms`、成本 `$0.021321`、`partial=24/200`，这些不能填入跨族指标；`xs-03` 的 `JSONDecodeError` 被脚本记作 `partial` 且计入指标，已知影响写入 packet。未改变任何门禁状态。
+- 2026-11-13：面试主线产品化收口：新增纯内存 sandbox/canary executor（审批、attempt、idempotency、run/version 与 lease fencing，3 个专门场景）；新增 Loki staging connector（鉴权、429/5xx/timeout 重试、provenance、token 脱敏，staging replay chain 7/7）；新增 Postgres ops smoke（迁移 rehearsal、8 客户端 claim/fencing、备份恢复 runbook），隔离 Docker Postgres 实测通过。上述能力均为 opt-in 或 staging，不改变默认真实副作用边界。
+  - 2026-12-02 复测排除了属于另一条演示事故的 4 条观测。当前 Loki staging 的 3 条记录均通过校验，GitHub 与 Loki MockTransport 回放分别通过 3/3、4/4，均生成只读跟进建议。
+- 2026-11-13：继续保持 simulation-first：新增 browser-free `scripts/demo_smoke.py`，在 simulate/sandbox/canary 三种模式验证高风险单审批 deferred、低风险动作执行、证据链和 postmortem 自校验；修复 rollback 的原子 claim 竞态，重复请求只 replay、不重复副作用或 reward；本地 CI 默认改用临时 SQLite，避免固定幂等 key 被旧工作区污染。门禁状态不变。
+- 2026-11-13：补齐 simulation scenario pack 与隔离 Postgres backup/restore drill：五类动作安全场景输出稳定 `artifact_hash`，三种 rehearsal mode 均通过且外部网络/生产副作用为 0；custom-format dump `28,171` bytes 恢复到临时库后，16 张 public 表与 probe 行均校验成功，临时资源已清理。门禁状态不变。
+- 2026-12-15：新增只读 MCP stdio 服务 `app/mcp_server.py`（零额外依赖的 JSON-RPC：`search_runbooks` / `get_incident_handoff` / `verify_evidence_chain` / `generate_postmortem` / `list_incidents`），登记为非默认能力；不改变任何门禁状态，不接入审批或高风险写路径。
+- 2026-12-15：在 `app/retrieval.py` 增加 Markdown 结构切片与可插拔 `Reranker`（默认 `None`，G-01 行为不变；离线 `LexicalOverlapReranker` + 可选 cross-encoder），并以 `experiments/rag/chunk_rerank_ablation.py` 记录 lexical / A0-RRF / chunk+RRF+rerank 的 Recall@5、MRR 与延迟权衡；不覆盖 G-01，不改门禁状态。
+- 2026-12-15：补齐 G-28 多 worker 缺口的 opt-in 路径：`SIGNALDESK_REDIS_URL` 空则保持进程内限流；开启后用 Redis Lua 令牌桶 + 短 TTL 只读缓存（写路径失效，异常降级并在 health 上报）。`docker compose --profile redis` 可选；`experiments/deploy/bench_api.py` 记录并发 QPS/延迟。不改 G-28 状态。

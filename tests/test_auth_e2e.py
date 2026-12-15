@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-pytest.importorskip("fastapi")
+fastapi = pytest.importorskip("fastapi")
 from fastapi.testclient import TestClient  # noqa: E402
 
 from app import main as app_main  # noqa: E402
@@ -87,6 +87,27 @@ def test_health_stays_open_so_a_probe_can_reach_it():
         response = _client().get("/api/health")
 
     assert response.status_code == 200
+
+
+def test_readiness_stays_open_and_checks_the_store():
+    with auth_required(True):
+        response = _client().get("/api/ready")
+
+    assert response.status_code == 200
+    assert response.json()["status"] == "ready"
+    assert response.json()["database"] == "ok"
+
+
+def test_readiness_fails_closed_when_the_store_is_unavailable(monkeypatch):
+    class BrokenStore:
+        def connect(self):
+            raise RuntimeError("database offline")
+
+    monkeypatch.setattr(app_main, "db", BrokenStore())
+    with pytest.raises(fastapi.HTTPException) as excinfo:
+        app_main.readiness()
+
+    assert excinfo.value.status_code == 503
 
 
 def test_a_foreign_incident_is_404_over_http():

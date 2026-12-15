@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import time
 from pathlib import Path
 from typing import Any, Literal
 
@@ -19,9 +20,12 @@ from .evidence_review import EvidenceReviewService
 from .investigator import InvestigationEngine, RunAlreadyActive
 from . import action_executor
 from . import postmortem
+from . import replay
 from . import ratelimit
+from . import redis_backend
 from . import tenancy
 from .tenancy import Principal
+from .trace_discovery import TraceDiscoveryRegistry
 from .idempotency import (
     IdempotencyConflict,
     IdempotencyInFlight,
@@ -38,7 +42,8 @@ from .workflow_adapter import build_workflow_adapter
 BASE_DIR = Path(__file__).resolve().parent.parent
 FRONTEND_DIR = BASE_DIR / "frontend"
 db = Database(settings.db_path)
-seed_demo(db)
+if settings.seed_demo:
+    seed_demo(db)
 engine = InvestigationEngine(
     db,
     provider=provider_from_settings(settings),
@@ -50,6 +55,7 @@ knowledge = A0RRFKnowledgeRetriever(db)
 memories = MemoryService(db)
 specialists = MultiSpecialistService(db)
 evidence_reviews = EvidenceReviewService(db)
+trace_discovery_registry = TraceDiscoveryRegistry()
 
 app = FastAPI(title="SignalDesk", version="0.1.0", description="Evidence-first incident response copilot")
 app.add_middleware(
@@ -62,9 +68,25 @@ app.add_middleware(
 )
 
 # Limits are rebuilt when settings change (tests swap settings), so keep the factory separate
-# from the instance.
+# from the instance. Redis is opt-in via SIGNALDESK_REDIS_URL; empty keeps in-process buckets.
+redis_runtime = redis_backend.connect_redis(settings.redis_url)
+redis_runtime.cache_ttl_seconds = settings.redis_cache_ttl_seconds
+read_cache = redis_backend.ReadCache(
+    redis_runtime,
+    ttl_seconds=settings.redis_cache_ttl_seconds if settings.redis_url else 0.0,
+)
+
+
 def _build_limiters(current: Any) -> ratelimit.LimiterSet:
-    return ratelimit.build(
+    global redis_runtime, read_cache
+    redis_runtime = redis_backend.connect_redis(current.redis_url)
+    redis_runtime.cache_ttl_seconds = current.redis_cache_ttl_seconds
+    read_cache = redis_backend.ReadCache(
+        redis_runtime,
+        ttl_seconds=current.redis_cache_ttl_seconds if current.redis_url else 0.0,
+    )
+    return redis_backend.build_limiter_set(
+        runtime=redis_runtime if current.redis_url else None,
         per_ip_capacity=current.rate_limit_per_ip,
         per_tenant_capacity=current.rate_limit_per_tenant,
         auth_failure_capacity=current.rate_limit_auth_failures,
@@ -88,7 +110,7 @@ def _current_limiters() -> ratelimit.LimiterSet:
 
 # Paths that must answer without a rate limit: a probe that gets 429 looks like an outage,
 # and static assets are not a resource worth defending.
-_RATE_LIMIT_EXEMPT = {"/", "/api/health"}
+_RATE_LIMIT_EXEMPT = {"/", "/api/health", "/api/ready"}
 _RATE_LIMIT_EXEMPT_PREFIXES = ("/static/", "/docs", "/redoc", "/openapi.json", "/favicon")
 
 
@@ -206,7 +228,9 @@ def current_principal(
     return principal
 
 
-def _guard_incident(principal: tenancy.Principal | None, incident_id: str) -> dict[str, Any]:
+def _guard_incident(
+    principal: tenancy.Principal | None, incident_id: str, *, not_found: str = "incident not found"
+) -> dict[str, Any]:
     """Authorize one incident, or 404.
 
     A foreign id and a missing id get the same answer on purpose: a 403 would confirm that
@@ -215,15 +239,25 @@ def _guard_incident(principal: tenancy.Principal | None, incident_id: str) -> di
 
     incident = db.get_incident(incident_id)
     if incident is None:
-        raise HTTPException(404, "incident not found")
+        raise HTTPException(404, not_found)
     if principal is not None and str(incident.get("tenant_id")) != principal.tenant_id:
-        raise HTTPException(404, "incident not found")
+        raise HTTPException(404, not_found)
     return incident
 
 
 def _guard_write(principal: tenancy.Principal | None) -> None:
     if principal is not None and not principal.can_write:
         raise HTTPException(403, "role does not permit writes")
+
+
+def _invalidate_read_caches(*, run_id: str | None = None) -> None:
+    """Drop short-TTL read caches after a write so workers do not serve stale snapshots."""
+
+    read_cache.invalidate_prefix("knowledge:")
+    if run_id:
+        read_cache.invalidate(f"replay:{run_id}")
+    else:
+        read_cache.invalidate_prefix("replay:")
 
 
 class TraceEventIn(BaseModel):
@@ -288,11 +322,40 @@ def health() -> dict[str, Any]:
         "rate_limit_enabled": settings.rate_limit_enabled,
         "memory_in_diagnosis": settings.memory_in_diagnosis,
         "action_execution": settings.action_execution_mode,
+        "redis": redis_runtime.status.as_dict(),
+    }
+
+
+@app.get("/api/ready")
+def readiness() -> dict[str, Any]:
+    """Readiness probe that verifies the configured store is reachable.
+
+    ``/api/health`` is intentionally a cheap liveness endpoint. Deployments also need a
+    probe that stops routing traffic when the database is unavailable; otherwise an API and
+    worker can both report healthy while every request is failing at the first write.
+    Keep this endpoint anonymous and rate-limit exempt so orchestrators can use it before
+    credentials or tenant context exist.
+    """
+
+    try:
+        with db.connect() as conn:
+            conn.execute("SELECT 1").fetchone()
+    except Exception as exc:
+        raise HTTPException(503, "database is unavailable") from exc
+    return {
+        "status": "ready",
+        "service": "signaldesk",
+        "database": "ok",
+        "dispatch": engine.dispatch,
     }
 
 
 @app.get("/api/demo")
-def demo() -> dict[str, Any]:
+def demo(principal: Principal | None = Depends(current_principal)) -> dict[str, Any]:
+    # The demo payload is intentionally anonymous only. Once tenant auth is enabled, this
+    # endpoint must not become a back door that serializes every tenant's runs and evidence.
+    if settings.auth_required:
+        raise HTTPException(404, "demo endpoint is disabled when authentication is required")
     incidents = db.list_incidents()
     for incident in incidents:
         incident["runs"] = db.list_runs(incident["id"])
@@ -341,6 +404,7 @@ def create_incident(
         db.insert_incident(incident)
         return db.get_incident(incident["id"]) or incident
 
+    idem_body = {**payload, "_tenant_id": principal.tenant_id if principal is not None else None}
     if not idempotency_key:
         # No key means no dedupe claim. Writing a throwaway row would grow the table
         # without ever replaying anything, so the path skips the machinery entirely and
@@ -352,7 +416,7 @@ def create_incident(
 
     try:
         return run_once(
-            db, key=idempotency_key, scope="incident.create", body=payload, action=action
+            db, key=idempotency_key, scope="incident.create", body=idem_body, action=action
         )
     except IdempotencyConflict as exc:
         raise HTTPException(409, str(exc))
@@ -385,6 +449,7 @@ def ingest_trace(
             db.update_incident(result["incident_id"], tenant_id=principal.tenant_id)
         return result
 
+    idem_body = {**payload, "_tenant_id": principal.tenant_id if principal is not None else None}
     if not idempotency_key:
         response.headers["X-Idempotency-Hint"] = (
             "send Idempotency-Key to make retries safe; this request was not deduplicated"
@@ -393,7 +458,7 @@ def ingest_trace(
 
     try:
         return run_once(
-            db, key=idempotency_key, scope="trace.ingest", body=payload, action=action
+            db, key=idempotency_key, scope="trace.ingest", body=idem_body, action=action
         )
     except IdempotencyConflict as exc:
         raise HTTPException(409, str(exc))
@@ -412,7 +477,18 @@ def search_knowledge(
         raise HTTPException(400, "q must not be empty")
     if not 1 <= limit <= 20:
         raise HTTPException(400, "limit must be between 1 and 20")
-    return {"query": q, "service": service, "retrieval": "a0-rrf/tfidf-fallback", "results": knowledge.search(q, service, limit)}
+    cache_key = f"knowledge:{service or '*'}:{limit}:{q.strip().lower()}"
+    cached = read_cache.get(cache_key)
+    if cached is not None:
+        return cached
+    payload = {
+        "query": q,
+        "service": service,
+        "retrieval": "a0-rrf/tfidf-fallback",
+        "results": knowledge.search(q, service, limit),
+    }
+    read_cache.set(cache_key, payload)
+    return payload
 
 
 @app.post("/api/memories", status_code=201)
@@ -421,8 +497,9 @@ def create_memory(
 ) -> dict[str, Any]:
     _guard_write(principal)
     payload = body.model_dump()
-    if principal is not None:
-        payload["tenant_id"] = principal.tenant_id
+    tenant_id = getattr(principal, "tenant_id", None)
+    if tenant_id is not None:
+        payload["tenant_id"] = tenant_id
     try:
         return memories.create(**payload)
     except ValueError as exc:
@@ -435,7 +512,7 @@ def assess_memories(
 ) -> dict[str, Any]:
     """Run the opt-in deterministic contradiction/confidence safety gate."""
     try:
-        return memories.assess_key(**body.model_dump())
+        return memories.assess_key(**body.model_dump(), tenant_id=getattr(principal, "tenant_id", None))
     except ValueError as exc:
         raise HTTPException(400, str(exc))
 
@@ -447,7 +524,7 @@ def list_memories(
     principal: Principal | None = Depends(current_principal),
 ) -> list[dict[str, Any]]:
     try:
-        return memories.list(status=status, service=service)
+        return memories.list(status=status, service=service, tenant_id=getattr(principal, "tenant_id", None))
     except ValueError as exc:
         raise HTTPException(400, str(exc))
 
@@ -460,7 +537,7 @@ def transition_memory(
 ) -> dict[str, Any]:
     _guard_write(principal)
     try:
-        return memories.transition(memory_id, body.status)
+        return memories.transition(memory_id, body.status, tenant_id=getattr(principal, "tenant_id", None))
     except KeyError:
         raise HTTPException(404, "memory not found")
     except ValueError as exc:
@@ -553,6 +630,7 @@ def investigate(
                 "run_id": str(exc),
             },
         )
+    _invalidate_read_caches(run_id=run.get("id"))
     return run
 
 
@@ -609,28 +687,138 @@ def get_run(run_id: str, principal: Principal | None = Depends(current_principal
     return run
 
 
+def _verified_run_replay(run_id: str, principal: Principal | None) -> dict[str, Any]:
+    run = db.get_run(run_id)
+    if not run:
+        raise HTTPException(404, "run not found")
+    _guard_incident(principal, run["incident_id"], not_found="run not found")
+    artifact = replay.build(db, run_id=run_id)
+    if not artifact["verification"]["ok"]:
+        raise HTTPException(500, {"detail": "replay artifact failed self-verification", "problems": artifact["verification"]["problems"][:10]})
+    return artifact
+
+
+@app.get("/api/runs/{run_id}/replay")
+def get_run_replay(run_id: str, principal: Principal | None = Depends(current_principal)) -> dict[str, Any]:
+    """Return a self-verifying snapshot for offline policy and failure replay."""
+    run = db.get_run(run_id)
+    if not run:
+        raise HTTPException(404, "run not found")
+    _guard_incident(principal, run["incident_id"], not_found="run not found")
+    cache_key = f"replay:{run_id}"
+    cached = read_cache.get(cache_key)
+    if cached is not None:
+        return cached
+    artifact = _verified_run_replay(run_id, principal)
+    read_cache.set(cache_key, artifact)
+    return artifact
+
+
+@app.get("/api/runs/{run_id}/handoff")
+def get_run_handoff(run_id: str, principal: Principal | None = Depends(current_principal)) -> dict[str, Any]:
+    artifact = _verified_run_replay(run_id, principal)
+    card = replay.handoff(db, artifact, approval_ttl_seconds=settings.approval_ttl_seconds)
+    card.update(trace_discovery_registry.handoff_fields(run_id, card["incident_id"]))
+    if card.get("trace_discovery_available"):
+        card["next_step"] = "Compare request outcomes for the shortlisted services before attributing the incident."
+    return card
+
+
+@app.get("/api/runs/{run_id}/trace-discovery")
+def get_run_trace_discovery(run_id: str, principal: Principal | None = Depends(current_principal)) -> dict[str, Any]:
+    artifact = _verified_run_replay(run_id, principal)
+    try:
+        response = trace_discovery_registry.resolve(run_id, artifact["incident"]["id"])
+    except (EOFError, OSError, ValueError, KeyError) as exc:
+        raise HTTPException(503, "Recorded trace evidence is unavailable") from exc
+    if response is None:
+        raise HTTPException(404, "Trace discovery is unavailable for this run")
+    return response
+
+
+# Terminal run statuses that close an SSE stream after the timeline is drained.
+# Heartbeats keep proxies alive; the old 80×0.25s hard cap truncated long investigations.
+SSE_TERMINAL_STATUSES = frozenset({"AWAITING_APPROVAL", "ABSTAINED", "FAILED", "COMPLETED"})
+SSE_POLL_INTERVAL_SECONDS = 0.25
+SSE_HEARTBEAT_INTERVAL_SECONDS = 15.0
+SSE_MAX_DURATION_SECONDS = 600.0
+
+
+def _sse_frame(event: str, payload: dict[str, Any]) -> str:
+    return f"event: {event}\ndata: {json.dumps(payload, ensure_ascii=False)}\n\n"
+
+
 @app.get("/api/runs/{run_id}/events")
 async def run_events(
     run_id: str, principal: Principal | None = Depends(current_principal)
 ) -> StreamingResponse:
+    """Stream timeline rows for one run as Server-Sent Events.
+
+    Frames:
+    - ``event: timeline`` — one persisted timeline row (order preserved)
+    - ``event: heartbeat`` — keep-alive while the run is still active
+    - ``event: done`` — terminal status reached and timeline drained; stream closes
+    - ``event: timeout`` — absolute duration cap reached; client should reattach or poll
+    """
+
     run = db.get_run(run_id)
     if not run:
         raise HTTPException(404, "run not found")
-    _guard_incident(principal, run["incident_id"])
+    _guard_incident(principal, run["incident_id"], not_found="run not found")
+    incident_id = run["incident_id"]
 
     async def stream():
         sent = 0
-        for _ in range(80):
-            events = db.list_timeline(run["incident_id"], run_id)[sent:]
+        started = time.monotonic()
+        last_activity = started
+        while True:
+            events = db.list_timeline(incident_id, run_id)[sent:]
             for event in events:
-                yield f"data: {json.dumps(event, ensure_ascii=False)}\n\n"
+                yield _sse_frame("timeline", event)
+                last_activity = time.monotonic()
             sent += len(events)
             current = db.get_run(run_id)
-            if current and current["status"] in {"AWAITING_APPROVAL", "FAILED", "COMPLETED"} and sent >= len(db.list_timeline(run["incident_id"], run_id)):
-                break
-            await asyncio.sleep(0.25)
+            timeline_len = len(db.list_timeline(incident_id, run_id))
+            if (
+                current
+                and current["status"] in SSE_TERMINAL_STATUSES
+                and sent >= timeline_len
+            ):
+                yield _sse_frame(
+                    "done",
+                    {"run_id": run_id, "status": current["status"], "events_sent": sent},
+                )
+                return
+            now = time.monotonic()
+            if now - started >= SSE_MAX_DURATION_SECONDS:
+                status = current["status"] if current else None
+                yield _sse_frame(
+                    "timeout",
+                    {
+                        "run_id": run_id,
+                        "status": status,
+                        "events_sent": sent,
+                        "max_duration_seconds": SSE_MAX_DURATION_SECONDS,
+                    },
+                )
+                return
+            if now - last_activity >= SSE_HEARTBEAT_INTERVAL_SECONDS:
+                yield _sse_frame(
+                    "heartbeat",
+                    {"run_id": run_id, "status": current["status"] if current else None, "ts": utc_now()},
+                )
+                last_activity = now
+            await asyncio.sleep(SSE_POLL_INTERVAL_SECONDS)
 
-    return StreamingResponse(stream(), media_type="text/event-stream")
+    return StreamingResponse(
+        stream(),
+        media_type="text/event-stream",
+        headers={
+            "Cache-Control": "no-cache",
+            "Connection": "keep-alive",
+            "X-Accel-Buffering": "no",
+        },
+    )
 
 
 @app.post("/api/actions/{action_id}/approve")
@@ -644,6 +832,8 @@ def approve_action(
     # Approving is the highest-risk write in the product, so the tenant check comes before
     # the state change, not after.
     _guard_incident(principal, action["incident_id"])
+    if str(action.get("status", "")).upper() not in {"PENDING", "APPROVED"}:
+        raise HTTPException(409, f"action is already terminal ({action.get('status')})")
 
     # Record *who* approved, not just that it was approved: the two-person rule for a
     # high-risk action is only checkable if approvals are rows. The window starts now, so a
@@ -659,12 +849,12 @@ def approve_action(
 
     execution = None
     deferred: str | None = None
-    if settings.action_execution_mode in {"simulate", "simulated"}:
+    if settings.action_execution_mode in {"simulate", "simulated", "sandbox", "canary"}:
         try:
             execution = action_executor.execute_action(
                 db,
                 action_id=action_id,
-                executor=action_executor.SimulatedExecutor(),
+                executor=action_executor.executor_for_mode(settings.action_execution_mode),
                 approval_ttl_seconds=settings.approval_ttl_seconds,
             )
         except action_executor.ActionRefused as exc:
@@ -722,6 +912,7 @@ def approve_action(
             # record a number that describes nothing.
             terminal=not deferred,
         )
+    _invalidate_read_caches(run_id=action.get("run_id"))
     return {
         **action,
         "execution": execution,
@@ -745,13 +936,15 @@ def execute_action_endpoint(
     if not action:
         raise HTTPException(404, "action not found")
     _guard_incident(principal, action["incident_id"])
-    if settings.action_execution_mode not in {"simulate", "simulated"}:
+    if str(action.get("status", "")).upper() not in {"APPROVED", "EXECUTED"}:
+        raise HTTPException(409, f"action is already terminal ({action.get('status')})")
+    if settings.action_execution_mode not in {"simulate", "simulated", "sandbox", "canary"}:
         raise HTTPException(409, "action execution is disabled (SIGNALDESK_ACTION_EXECUTION=off)")
     try:
         execution = action_executor.execute_action(
             db,
             action_id=action_id,
-            executor=action_executor.SimulatedExecutor(),
+            executor=action_executor.executor_for_mode(settings.action_execution_mode),
             approval_ttl_seconds=settings.approval_ttl_seconds,
         )
     except action_executor.ActionRefused as exc:
@@ -783,6 +976,7 @@ def execute_action_endpoint(
                 "simulated": True,
             },
         )
+    _invalidate_read_caches(run_id=action.get("run_id"))
     return execution
 
 
@@ -798,11 +992,18 @@ def rollback_action_endpoint(
         raise HTTPException(404, "action not found")
     _guard_incident(principal, action["incident_id"])
     try:
+        rollback_executor = (
+            action_executor.executor_for_mode(settings.action_execution_mode)
+            if settings.action_execution_mode in {"simulate", "simulated", "sandbox", "canary"}
+            else action_executor.SimulatedExecutor()
+        )
         execution = action_executor.rollback_action(
-            db, action_id=action_id, executor=action_executor.SimulatedExecutor()
+            db, action_id=action_id, executor=rollback_executor
         )
     except action_executor.ActionRefused as exc:
         raise HTTPException(409, str(exc))
+    if execution.get("replayed"):
+        return execution
     db.add_timeline(
         action["incident_id"],
         "action",
@@ -829,6 +1030,7 @@ def rollback_action_endpoint(
             },
             reason=f"action {action_id} was rolled back after execution",
         )
+    _invalidate_read_caches(run_id=action.get("run_id"))
     return execution
 
 
@@ -841,6 +1043,8 @@ def reject_action(
     if not action:
         raise HTTPException(404, "action not found")
     _guard_incident(principal, action["incident_id"])
+    if str(action.get("status", "")).upper() not in {"PENDING", "APPROVED"}:
+        raise HTTPException(409, f"action is already terminal ({action.get('status')})")
     action = db.decide_action(action_id, "REJECTED")
     db.add_timeline(action["incident_id"], "action", f"Rejected: {action['label']}.", {"action_id": action_id}, action.get("run_id"))
     if action.get("run_id"):
@@ -857,6 +1061,7 @@ def reject_action(
                 "reward_basis": basis,
             },
         )
+    _invalidate_read_caches(run_id=action.get("run_id"))
     return action
 
 

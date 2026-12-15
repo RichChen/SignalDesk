@@ -1,0 +1,49 @@
+{
+  "case_id": "12af8c79f223d583",
+  "source_sha256": "c7e4595112787eb811fca63687b69ddef0f5eb2da2c882bcb8bbb6d32feb9643",
+  "file_rows": 773775,
+  "windows": {
+    "reference": {
+      "unix_seconds_start_inclusive_stop_exclusive": [
+        1706043874,
+        1706044234
+      ],
+      "services": {
+        "ts-preserve-service": {
+          "operation": "POST /api/v1/preserveservice/preserve",
+          "candidate_spans": 315,
+          "spans_with_status_code": 0,
+          "captured_trace_ids_on_this_route": 29
+        },
+        "ts-preserve-other-service": {
+          "operation": "POST /api/v1/preserveotherservice/preserveOther",
+          "candidate_spans": 243,
+          "spans_with_status_code": 0,
+          "captured_trace_ids_on_this_route": 22
+        }
+      },
+      "captured_trace_ids_with_both_services": 0
+    },
+    "observed": {
+      "unix_seconds_start_inclusive_stop_exclusive": [
+        1706044595,
+        1706044955
+      ],
+      "services": {
+        "ts-preserve-service": {
+          "operation": "POST /api/v1/preserveservice/preserve",
+          "candidate_spans": 238,
+          "spans_with_status_code": 0,
+          "captured_trace_ids_on_this_route": 22
+        },
+        "ts-preserve-other-service": {
+          "operation": "POST /api/v1/preserveotherservice/preserveOther",
+          "candidate_spans": 164,
+          "spans_with_status_code": 0,
+          "captured_trace_ids_on_this_route": 15
+        }
+      },
+      "captured_trace_ids_with_both_services": 0
+    }
+  }
+}

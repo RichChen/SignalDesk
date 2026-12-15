@@ -1,5 +1,9 @@
 # Hidden memory-consumption ablation
 
+**Historical caveat:** the recorded FastEmbed query used held-out `root_terms`, so this
+selection result is oracle-leaky. The script now removes that leakage; rerun it before
+quoting updated retrieval numbers.
+
 This fixture hides the root-cause detail from the incident summary, generic
 runbook, and telemetry observations. Approved active memory contains the only
 current explanation for eight incidents. Each case also has a superseded

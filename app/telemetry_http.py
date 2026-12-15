@@ -114,8 +114,7 @@ def telemetry_from_settings(settings: Any) -> TelemetryConnector:
     enable flag are present.
     """
 
-    base = DemoTelemetry()
-    connectors: list[TelemetryConnector] = [base]
+    connectors: list[TelemetryConnector] = []
 
     prometheus_url = (getattr(settings, "prometheus_url", "") or "").strip()
     prometheus_enabled = bool(getattr(settings, "prometheus_enabled", False))
@@ -169,6 +168,8 @@ def telemetry_from_settings(settings: Any) -> TelemetryConnector:
             )
         )
 
-    if len(connectors) == 1:
-        return base
+    if getattr(settings, "seed_demo", True):
+        if not connectors:
+            return DemoTelemetry()
+        connectors.insert(0, DemoTelemetry())
     return ReadOnlyTelemetry(connectors)

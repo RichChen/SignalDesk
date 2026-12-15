@@ -1,0 +1,4664 @@
+{
+  "protocol": "rcaeval-metric-windows-v1",
+  "manifest": {
+    "revision": "8b6c06a7a15bcecdbf70b611a13b789c5925dc17",
+    "index_sha256": "ec0008c90d0c97076bc98370ac824c3c5a49be95d00bd6d6044ea8061861d271",
+    "cases": [
+      "00bc37632f473923",
+      "00c500487ae8517a",
+      "01a6bb3ad12c8137",
+      "01b1f54658e41c11",
+      "020944bef5d0368e",
+      "0222e3e095c0cf95",
+      "023c9d44f56764bc",
+      "0535acabb801a304",
+      "056b3c2b51b1f7bf",
+      "0617eb38bc06fb0a",
+      "06766b01013bf529",
+      "08e31d67960b1aea",
+      "0bc9a2e43e448d1f",
+      "0c38e8642b2a8408",
+      "107beb95c80b7d9c",
+      "1289f9ed5ba0a468",
+      "1437fddae56bbadb",
+      "199e785a52a368b7",
+      "22140e1a9132c80c",
+      "22dcd9323838cff2",
+      "2311bb840e380da0",
+      "271f7b68dcf5a50f",
+      "2a2a9fb24bde3fb4",
+      "41ca294fd71bbbd2"
+    ]
+  },
+  "summary": {
+    "direct_rank": {
+      "cases": 24,
+      "correct": 23,
+      "answered": 24,
+      "errors": 0,
+      "top1_rate": 0.9583333333333334,
+      "coverage": 1.0,
+      "wrong_given_answer": 0.041666666666666664,
+      "queries_completed_runs": 24,
+      "status_counts": {
+        "RANKED": 24
+      }
+    },
+    "fixed_one": {
+      "cases": 24,
+      "correct": 22,
+      "answered": 22,
+      "errors": 0,
+      "top1_rate": 0.9166666666666666,
+      "coverage": 0.9166666666666666,
+      "wrong_given_answer": 0.0,
+      "queries_completed_runs": 24,
+      "status_counts": {
+        "AWAITING_APPROVAL": 22,
+        "ABSTAINED": 2
+      }
+    },
+    "fixed_two": {
+      "cases": 24,
+      "correct": 22,
+      "answered": 22,
+      "errors": 0,
+      "top1_rate": 0.9166666666666666,
+      "coverage": 0.9166666666666666,
+      "wrong_given_answer": 0.0,
+      "queries_completed_runs": 48,
+      "status_counts": {
+        "AWAITING_APPROVAL": 22,
+        "ABSTAINED": 2
+      }
+    },
+    "conditional_two": {
+      "cases": 24,
+      "correct": 22,
+      "answered": 22,
+      "errors": 0,
+      "top1_rate": 0.9166666666666666,
+      "coverage": 0.9166666666666666,
+      "wrong_given_answer": 0.0,
+      "queries_completed_runs": 26,
+      "status_counts": {
+        "AWAITING_APPROVAL": 22,
+        "ABSTAINED": 2
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "00bc37632f473923",
+      "arm": "direct_rank",
+      "prediction": "ts-order-service",
+      "status": "RANKED",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "ts-order-service",
+          "score": 395.9463,
+          "windows": {
+            "early": {
+              "metric": "ts-order-service_latency-90",
+              "score": 395.94631820923854,
+              "reference": 0.0473076582063001,
+              "observed": 0.9838723127005797
+            }
+          }
+        },
+        {
+          "service": "ts-inside-payment-service",
+          "score": 275.6981,
+          "windows": {
+            "early": {
+              "metric": "ts-inside-payment-service_latency-90",
+              "score": 275.6980979360582,
+              "reference": 0.045,
+              "observed": 0.8625000000000005
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 71.79,
+      "root_cause_service": "ts-order-service",
+      "dataset": "RE1-TT",
+      "fault": "loss",
+      "correct": true
+    },
+    {
+      "id": "00bc37632f473923",
+      "arm": "fixed_one",
+      "prediction": "ts-order-service",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "ts-order-service",
+          "score": 395.9463,
+          "windows": {
+            "early": {
+              "metric": "ts-order-service_latency-90",
+              "score": 395.94631820923854,
+              "reference": 0.0473076582063001,
+              "observed": 0.9838723127005797
+            }
+          }
+        },
+        {
+          "service": "ts-inside-payment-service",
+          "score": 275.6981,
+          "windows": {
+            "early": {
+              "metric": "ts-inside-payment-service_latency-90",
+              "score": 275.6980979360582,
+              "reference": 0.045,
+              "observed": 0.8625000000000005
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 152.36,
+      "root_cause_service": "ts-order-service",
+      "dataset": "RE1-TT",
+      "fault": "loss",
+      "correct": true
+    },
+    {
+      "id": "00bc37632f473923",
+      "arm": "fixed_two",
+      "prediction": "ts-order-service",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early",
+        "metrics:late"
+      ],
+      "windows": [
+        "early",
+        "late"
+      ],
+      "ranking_top2": [
+        {
+          "service": "ts-order-service",
+          "score": 420.156,
+          "windows": {
+            "early": {
+              "metric": "ts-order-service_latency-90",
+              "score": 395.94631820923854,
+              "reference": 0.0473076582063001,
+              "observed": 0.9838723127005797
+            },
+            "late": {
+              "metric": "ts-order-service_latency-90",
+              "score": 444.36564303360774,
+              "reference": 0.0473076582063001,
+              "observed": 1.0984025561691337
+            }
+          }
+        },
+        {
+          "service": "ts-inside-payment-service",
+          "score": 212.4646,
+          "windows": {
+            "early": {
+              "metric": "ts-inside-payment-service_latency-90",
+              "score": 275.6980979360582,
+              "reference": 0.045,
+              "observed": 0.8625000000000005
+            },
+            "late": {
+              "metric": "ts-inside-payment-service_latency-90",
+              "score": 149.23108053419662,
+              "reference": 0.045,
+              "observed": 0.48750000000000016
+            }
+          }
+        }
+      ],
+      "queries": 2,
+      "elapsed_ms": 211.4,
+      "root_cause_service": "ts-order-service",
+      "dataset": "RE1-TT",
+      "fault": "loss",
+      "correct": true
+    },
+    {
+      "id": "00bc37632f473923",
+      "arm": "conditional_two",
+      "prediction": "ts-order-service",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "ts-order-service",
+          "score": 395.9463,
+          "windows": {
+            "early": {
+              "metric": "ts-order-service_latency-90",
+              "score": 395.94631820923854,
+              "reference": 0.0473076582063001,
+              "observed": 0.9838723127005797
+            }
+          }
+        },
+        {
+          "service": "ts-inside-payment-service",
+          "score": 275.6981,
+          "windows": {
+            "early": {
+              "metric": "ts-inside-payment-service_latency-90",
+              "score": 275.6980979360582,
+              "reference": 0.045,
+              "observed": 0.8625000000000005
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 229.87,
+      "root_cause_service": "ts-order-service",
+      "dataset": "RE1-TT",
+      "fault": "loss",
+      "correct": true
+    },
+    {
+      "id": "00c500487ae8517a",
+      "arm": "direct_rank",
+      "prediction": "ts-order-service",
+      "status": "RANKED",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "ts-order-service",
+          "score": 316.1232,
+          "windows": {
+            "early": {
+              "metric": "ts-order-service_latency-90",
+              "score": 316.1231691125838,
+              "reference": 0.043750000000000004,
+              "observed": 0.9
+            }
+          }
+        },
+        {
+          "service": "ts-inside-payment-service",
+          "score": 303.4043,
+          "windows": {
+            "early": {
+              "metric": "ts-inside-payment-service_latency-90",
+              "score": 303.4042631146812,
+              "reference": 0.02453846153846154,
+              "observed": 0.49166666666666664
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 81.5,
+      "root_cause_service": "ts-order-service",
+      "dataset": "RE1-TT",
+      "fault": "delay",
+      "correct": true
+    },
+    {
+      "id": "00c500487ae8517a",
+      "arm": "fixed_one",
+      "prediction": null,
+      "status": "ABSTAINED",
+      "citations": [],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "ts-order-service",
+          "score": 316.1232,
+          "windows": {
+            "early": {
+              "metric": "ts-order-service_latency-90",
+              "score": 316.1231691125838,
+              "reference": 0.043750000000000004,
+              "observed": 0.9
+            }
+          }
+        },
+        {
+          "service": "ts-inside-payment-service",
+          "score": 303.4043,
+          "windows": {
+            "early": {
+              "metric": "ts-inside-payment-service_latency-90",
+              "score": 303.4042631146812,
+              "reference": 0.02453846153846154,
+              "observed": 0.49166666666666664
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 257.37,
+      "root_cause_service": "ts-order-service",
+      "dataset": "RE1-TT",
+      "fault": "delay",
+      "correct": false
+    },
+    {
+      "id": "00c500487ae8517a",
+      "arm": "fixed_two",
+      "prediction": null,
+      "status": "ABSTAINED",
+      "citations": [],
+      "windows": [
+        "early",
+        "late"
+      ],
+      "ranking_top2": [
+        {
+          "service": "ts-inside-payment-service",
+          "score": 338.586,
+          "windows": {
+            "early": {
+              "metric": "ts-inside-payment-service_latency-90",
+              "score": 303.4042631146812,
+              "reference": 0.02453846153846154,
+              "observed": 0.49166666666666664
+            },
+            "late": {
+              "metric": "ts-inside-payment-service_latency-90",
+              "score": 373.76780530699267,
+              "reference": 0.02453846153846154,
+              "observed": 0.6000000000000001
+            }
+          }
+        },
+        {
+          "service": "ts-order-service",
+          "score": 313.6348,
+          "windows": {
+            "early": {
+              "metric": "ts-order-service_latency-90",
+              "score": 316.1231691125838,
+              "reference": 0.043750000000000004,
+              "observed": 0.9
+            },
+            "late": {
+              "metric": "ts-order-service_latency-90",
+              "score": 311.1463809099835,
+              "reference": 0.043750000000000004,
+              "observed": 0.88651989061593
+            }
+          }
+        }
+      ],
+      "queries": 2,
+      "elapsed_ms": 344.94,
+      "root_cause_service": "ts-order-service",
+      "dataset": "RE1-TT",
+      "fault": "delay",
+      "correct": false
+    },
+    {
+      "id": "00c500487ae8517a",
+      "arm": "conditional_two",
+      "prediction": null,
+      "status": "ABSTAINED",
+      "citations": [],
+      "windows": [
+        "early",
+        "late"
+      ],
+      "ranking_top2": [
+        {
+          "service": "ts-inside-payment-service",
+          "score": 338.586,
+          "windows": {
+            "early": {
+              "metric": "ts-inside-payment-service_latency-90",
+              "score": 303.4042631146812,
+              "reference": 0.02453846153846154,
+              "observed": 0.49166666666666664
+            },
+            "late": {
+              "metric": "ts-inside-payment-service_latency-90",
+              "score": 373.76780530699267,
+              "reference": 0.02453846153846154,
+              "observed": 0.6000000000000001
+            }
+          }
+        },
+        {
+          "service": "ts-order-service",
+          "score": 313.6348,
+          "windows": {
+            "early": {
+              "metric": "ts-order-service_latency-90",
+              "score": 316.1231691125838,
+              "reference": 0.043750000000000004,
+              "observed": 0.9
+            },
+            "late": {
+              "metric": "ts-order-service_latency-90",
+              "score": 311.1463809099835,
+              "reference": 0.043750000000000004,
+              "observed": 0.88651989061593
+            }
+          }
+        }
+      ],
+      "queries": 2,
+      "elapsed_ms": 300.69,
+      "root_cause_service": "ts-order-service",
+      "dataset": "RE1-TT",
+      "fault": "delay",
+      "correct": false
+    },
+    {
+      "id": "01a6bb3ad12c8137",
+      "arm": "direct_rank",
+      "prediction": "payment",
+      "status": "RANKED",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "payment",
+          "score": 482.0924,
+          "windows": {
+            "early": {
+              "metric": "payment_latency-90",
+              "score": 482.09236110333467,
+              "reference": 0.004370116978609626,
+              "observed": 0.10971011760439392
+            }
+          }
+        },
+        {
+          "service": "orders",
+          "score": 468.2169,
+          "windows": {
+            "early": {
+              "metric": "orders_latency-90",
+              "score": 468.2169493977087,
+              "reference": 0.04680270270270272,
+              "observed": 1.8733663844511024
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 8.97,
+      "root_cause_service": "orders",
+      "dataset": "RE1-SS",
+      "fault": "loss",
+      "correct": false
+    },
+    {
+      "id": "01a6bb3ad12c8137",
+      "arm": "fixed_one",
+      "prediction": null,
+      "status": "ABSTAINED",
+      "citations": [],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "payment",
+          "score": 482.0924,
+          "windows": {
+            "early": {
+              "metric": "payment_latency-90",
+              "score": 482.09236110333467,
+              "reference": 0.004370116978609626,
+              "observed": 0.10971011760439392
+            }
+          }
+        },
+        {
+          "service": "orders",
+          "score": 468.2169,
+          "windows": {
+            "early": {
+              "metric": "orders_latency-90",
+              "score": 468.2169493977087,
+              "reference": 0.04680270270270272,
+              "observed": 1.8733663844511024
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 131.57,
+      "root_cause_service": "orders",
+      "dataset": "RE1-SS",
+      "fault": "loss",
+      "correct": false
+    },
+    {
+      "id": "01a6bb3ad12c8137",
+      "arm": "fixed_two",
+      "prediction": null,
+      "status": "ABSTAINED",
+      "citations": [],
+      "windows": [
+        "early",
+        "late"
+      ],
+      "ranking_top2": [
+        {
+          "service": "orders",
+          "score": 494.8516,
+          "windows": {
+            "early": {
+              "metric": "orders_latency-90",
+              "score": 468.2169493977087,
+              "reference": 0.04680270270270272,
+              "observed": 1.8733663844511024
+            },
+            "late": {
+              "metric": "orders_latency-90",
+              "score": 521.4861989411206,
+              "reference": 0.04680270270270272,
+              "observed": 2.0811753428733684
+            }
+          }
+        },
+        {
+          "service": "payment",
+          "score": 491.2058,
+          "windows": {
+            "early": {
+              "metric": "payment_latency-90",
+              "score": 482.09236110333467,
+              "reference": 0.004370116978609626,
+              "observed": 0.10971011760439392
+            },
+            "late": {
+              "metric": "payment_latency-90",
+              "score": 500.31916789586023,
+              "reference": 0.004370116978609626,
+              "observed": 0.11369278149588657
+            }
+          }
+        }
+      ],
+      "queries": 2,
+      "elapsed_ms": 175.37,
+      "root_cause_service": "orders",
+      "dataset": "RE1-SS",
+      "fault": "loss",
+      "correct": false
+    },
+    {
+      "id": "01a6bb3ad12c8137",
+      "arm": "conditional_two",
+      "prediction": null,
+      "status": "ABSTAINED",
+      "citations": [],
+      "windows": [
+        "early",
+        "late"
+      ],
+      "ranking_top2": [
+        {
+          "service": "orders",
+          "score": 494.8516,
+          "windows": {
+            "early": {
+              "metric": "orders_latency-90",
+              "score": 468.2169493977087,
+              "reference": 0.04680270270270272,
+              "observed": 1.8733663844511024
+            },
+            "late": {
+              "metric": "orders_latency-90",
+              "score": 521.4861989411206,
+              "reference": 0.04680270270270272,
+              "observed": 2.0811753428733684
+            }
+          }
+        },
+        {
+          "service": "payment",
+          "score": 491.2058,
+          "windows": {
+            "early": {
+              "metric": "payment_latency-90",
+              "score": 482.09236110333467,
+              "reference": 0.004370116978609626,
+              "observed": 0.10971011760439392
+            },
+            "late": {
+              "metric": "payment_latency-90",
+              "score": 500.31916789586023,
+              "reference": 0.004370116978609626,
+              "observed": 0.11369278149588657
+            }
+          }
+        }
+      ],
+      "queries": 2,
+      "elapsed_ms": 253.91,
+      "root_cause_service": "orders",
+      "dataset": "RE1-SS",
+      "fault": "loss",
+      "correct": false
+    },
+    {
+      "id": "01b1f54658e41c11",
+      "arm": "direct_rank",
+      "prediction": "payment",
+      "status": "RANKED",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "payment",
+          "score": 363.2566,
+          "windows": {
+            "early": {
+              "metric": "payment_latency-90",
+              "score": 363.256582001086,
+              "reference": 0.004279117638207589,
+              "observed": 0.082
+            }
+          }
+        },
+        {
+          "service": "orders",
+          "score": 35.3357,
+          "windows": {
+            "early": {
+              "metric": "orders_latency-90",
+              "score": 35.33565141120825,
+              "reference": 0.02497887323943662,
+              "observed": 0.06911111111111115
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 13.64,
+      "root_cause_service": "payment",
+      "dataset": "RE1-SS",
+      "fault": "cpu",
+      "correct": true
+    },
+    {
+      "id": "01b1f54658e41c11",
+      "arm": "fixed_one",
+      "prediction": "payment",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "payment",
+          "score": 363.2566,
+          "windows": {
+            "early": {
+              "metric": "payment_latency-90",
+              "score": 363.256582001086,
+              "reference": 0.004279117638207589,
+              "observed": 0.082
+            }
+          }
+        },
+        {
+          "service": "orders",
+          "score": 35.3357,
+          "windows": {
+            "early": {
+              "metric": "orders_latency-90",
+              "score": 35.33565141120825,
+              "reference": 0.02497887323943662,
+              "observed": 0.06911111111111115
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 148.03,
+      "root_cause_service": "payment",
+      "dataset": "RE1-SS",
+      "fault": "cpu",
+      "correct": true
+    },
+    {
+      "id": "01b1f54658e41c11",
+      "arm": "fixed_two",
+      "prediction": "payment",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early",
+        "metrics:late"
+      ],
+      "windows": [
+        "early",
+        "late"
+      ],
+      "ranking_top2": [
+        {
+          "service": "payment",
+          "score": 365.2121,
+          "windows": {
+            "early": {
+              "metric": "payment_latency-90",
+              "score": 363.256582001086,
+              "reference": 0.004279117638207589,
+              "observed": 0.082
+            },
+            "late": {
+              "metric": "payment_latency-90",
+              "score": 367.1676653010684,
+              "reference": 0.004279117638207589,
+              "observed": 0.0828367992766727
+            }
+          }
+        },
+        {
+          "service": "orders",
+          "score": 35.8619,
+          "windows": {
+            "early": {
+              "metric": "orders_latency-90",
+              "score": 35.33565141120825,
+              "reference": 0.02497887323943662,
+              "observed": 0.06911111111111115
+            },
+            "late": {
+              "metric": "orders_latency-90",
+              "score": 36.38807742833321,
+              "reference": 0.02497887323943662,
+              "observed": 0.07042553191489363
+            }
+          }
+        }
+      ],
+      "queries": 2,
+      "elapsed_ms": 136.42,
+      "root_cause_service": "payment",
+      "dataset": "RE1-SS",
+      "fault": "cpu",
+      "correct": true
+    },
+    {
+      "id": "01b1f54658e41c11",
+      "arm": "conditional_two",
+      "prediction": "payment",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "payment",
+          "score": 363.2566,
+          "windows": {
+            "early": {
+              "metric": "payment_latency-90",
+              "score": 363.256582001086,
+              "reference": 0.004279117638207589,
+              "observed": 0.082
+            }
+          }
+        },
+        {
+          "service": "orders",
+          "score": 35.3357,
+          "windows": {
+            "early": {
+              "metric": "orders_latency-90",
+              "score": 35.33565141120825,
+              "reference": 0.02497887323943662,
+              "observed": 0.06911111111111115
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 110.6,
+      "root_cause_service": "payment",
+      "dataset": "RE1-SS",
+      "fault": "cpu",
+      "correct": true
+    },
+    {
+      "id": "020944bef5d0368e",
+      "arm": "direct_rank",
+      "prediction": "ts-train-service",
+      "status": "RANKED",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "ts-train-service",
+          "score": 3650.2977,
+          "windows": {
+            "early": {
+              "metric": "ts-train-service_latency-90",
+              "score": 3650.297736525528,
+              "reference": 0.0048974064625569936,
+              "observed": 0.8987469927184213
+            }
+          }
+        },
+        {
+          "service": "ts-travel-service",
+          "score": 876.3161,
+          "windows": {
+            "early": {
+              "metric": "ts-travel-service_latency-90",
+              "score": 876.3161297109535,
+              "reference": 0.09860975609756094,
+              "observed": 4.419275746855346
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 46.26,
+      "root_cause_service": "ts-train-service",
+      "dataset": "RE1-TT",
+      "fault": "delay",
+      "correct": true
+    },
+    {
+      "id": "020944bef5d0368e",
+      "arm": "fixed_one",
+      "prediction": "ts-train-service",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "ts-train-service",
+          "score": 3650.2977,
+          "windows": {
+            "early": {
+              "metric": "ts-train-service_latency-90",
+              "score": 3650.297736525528,
+              "reference": 0.0048974064625569936,
+              "observed": 0.8987469927184213
+            }
+          }
+        },
+        {
+          "service": "ts-travel-service",
+          "score": 876.3161,
+          "windows": {
+            "early": {
+              "metric": "ts-travel-service_latency-90",
+              "score": 876.3161297109535,
+              "reference": 0.09860975609756094,
+              "observed": 4.419275746855346
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 160.95,
+      "root_cause_service": "ts-train-service",
+      "dataset": "RE1-TT",
+      "fault": "delay",
+      "correct": true
+    },
+    {
+      "id": "020944bef5d0368e",
+      "arm": "fixed_two",
+      "prediction": "ts-train-service",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early",
+        "metrics:late"
+      ],
+      "windows": [
+        "early",
+        "late"
+      ],
+      "ranking_top2": [
+        {
+          "service": "ts-train-service",
+          "score": 3652.4513,
+          "windows": {
+            "early": {
+              "metric": "ts-train-service_latency-90",
+              "score": 3650.297736525528,
+              "reference": 0.0048974064625569936,
+              "observed": 0.8987469927184213
+            },
+            "late": {
+              "metric": "ts-train-service_latency-90",
+              "score": 3654.6048818588215,
+              "reference": 0.0048974064625569936,
+              "observed": 0.8998016847879435
+            }
+          }
+        },
+        {
+          "service": "ts-travel-service",
+          "score": 876.7533,
+          "windows": {
+            "early": {
+              "metric": "ts-travel-service_latency-90",
+              "score": 876.3161297109535,
+              "reference": 0.09860975609756094,
+              "observed": 4.419275746855346
+            },
+            "late": {
+              "metric": "ts-travel-service_latency-90",
+              "score": 877.1904726363865,
+              "reference": 0.09860975609756094,
+              "observed": 4.423586683986475
+            }
+          }
+        }
+      ],
+      "queries": 2,
+      "elapsed_ms": 248.92,
+      "root_cause_service": "ts-train-service",
+      "dataset": "RE1-TT",
+      "fault": "delay",
+      "correct": true
+    },
+    {
+      "id": "020944bef5d0368e",
+      "arm": "conditional_two",
+      "prediction": "ts-train-service",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "ts-train-service",
+          "score": 3650.2977,
+          "windows": {
+            "early": {
+              "metric": "ts-train-service_latency-90",
+              "score": 3650.297736525528,
+              "reference": 0.0048974064625569936,
+              "observed": 0.8987469927184213
+            }
+          }
+        },
+        {
+          "service": "ts-travel-service",
+          "score": 876.3161,
+          "windows": {
+            "early": {
+              "metric": "ts-travel-service_latency-90",
+              "score": 876.3161297109535,
+              "reference": 0.09860975609756094,
+              "observed": 4.419275746855346
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 153.08,
+      "root_cause_service": "ts-train-service",
+      "dataset": "RE1-TT",
+      "fault": "delay",
+      "correct": true
+    },
+    {
+      "id": "0222e3e095c0cf95",
+      "arm": "direct_rank",
+      "prediction": "user",
+      "status": "RANKED",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "user",
+          "score": 178.063,
+          "windows": {
+            "early": {
+              "metric": "user_latency-90",
+              "score": 178.06304097930675,
+              "reference": 0.009326003828170329,
+              "observed": 0.09235683391960356
+            }
+          }
+        },
+        {
+          "service": "orders",
+          "score": 93.9289,
+          "windows": {
+            "early": {
+              "metric": "orders_latency-50",
+              "score": 93.92890299435814,
+              "reference": 0.01721875,
+              "observed": 0.09808566492170523
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 9.63,
+      "root_cause_service": "user",
+      "dataset": "RE1-SS",
+      "fault": "cpu",
+      "correct": true
+    },
+    {
+      "id": "0222e3e095c0cf95",
+      "arm": "fixed_one",
+      "prediction": "user",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "user",
+          "score": 178.063,
+          "windows": {
+            "early": {
+              "metric": "user_latency-90",
+              "score": 178.06304097930675,
+              "reference": 0.009326003828170329,
+              "observed": 0.09235683391960356
+            }
+          }
+        },
+        {
+          "service": "orders",
+          "score": 93.9289,
+          "windows": {
+            "early": {
+              "metric": "orders_latency-50",
+              "score": 93.92890299435814,
+              "reference": 0.01721875,
+              "observed": 0.09808566492170523
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 112.97,
+      "root_cause_service": "user",
+      "dataset": "RE1-SS",
+      "fault": "cpu",
+      "correct": true
+    },
+    {
+      "id": "0222e3e095c0cf95",
+      "arm": "fixed_two",
+      "prediction": "user",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early",
+        "metrics:late"
+      ],
+      "windows": [
+        "early",
+        "late"
+      ],
+      "ranking_top2": [
+        {
+          "service": "user",
+          "score": 178.0581,
+          "windows": {
+            "early": {
+              "metric": "user_latency-90",
+              "score": 178.06304097930675,
+              "reference": 0.009326003828170329,
+              "observed": 0.09235683391960356
+            },
+            "late": {
+              "metric": "user_latency-90",
+              "score": 178.05308309706817,
+              "reference": 0.009326003828170329,
+              "observed": 0.0923521905572097
+            }
+          }
+        },
+        {
+          "service": "orders",
+          "score": 89.6479,
+          "windows": {
+            "early": {
+              "metric": "orders_latency-50",
+              "score": 93.92890299435814,
+              "reference": 0.01721875,
+              "observed": 0.09808566492170523
+            },
+            "late": {
+              "metric": "orders_latency-50",
+              "score": 85.36686543946071,
+              "reference": 0.01721875,
+              "observed": 0.09071428571428572
+            }
+          }
+        }
+      ],
+      "queries": 2,
+      "elapsed_ms": 127.57,
+      "root_cause_service": "user",
+      "dataset": "RE1-SS",
+      "fault": "cpu",
+      "correct": true
+    },
+    {
+      "id": "0222e3e095c0cf95",
+      "arm": "conditional_two",
+      "prediction": "user",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "user",
+          "score": 178.063,
+          "windows": {
+            "early": {
+              "metric": "user_latency-90",
+              "score": 178.06304097930675,
+              "reference": 0.009326003828170329,
+              "observed": 0.09235683391960356
+            }
+          }
+        },
+        {
+          "service": "orders",
+          "score": 93.9289,
+          "windows": {
+            "early": {
+              "metric": "orders_latency-50",
+              "score": 93.92890299435814,
+              "reference": 0.01721875,
+              "observed": 0.09808566492170523
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 123.47,
+      "root_cause_service": "user",
+      "dataset": "RE1-SS",
+      "fault": "cpu",
+      "correct": true
+    },
+    {
+      "id": "023c9d44f56764bc",
+      "arm": "direct_rank",
+      "prediction": "ts-auth-service",
+      "status": "RANKED",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "ts-auth-service",
+          "score": 18.2756,
+          "windows": {
+            "early": {
+              "metric": "ts-auth-service_latency-50",
+              "score": 18.27562953998988,
+              "reference": 0.21451277358680418,
+              "observed": 0.41053057267021215
+            }
+          }
+        },
+        {
+          "service": "ts-ui-dashboard",
+          "score": 8.2297,
+          "windows": {
+            "early": {
+              "metric": "ts-ui-dashboard_latency-90",
+              "score": 8.229734276315892,
+              "reference": 0.2812233475479745,
+              "observed": 0.6301470588235297
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 45.6,
+      "root_cause_service": "ts-auth-service",
+      "dataset": "RE1-TT",
+      "fault": "loss",
+      "correct": true
+    },
+    {
+      "id": "023c9d44f56764bc",
+      "arm": "fixed_one",
+      "prediction": "ts-auth-service",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "ts-auth-service",
+          "score": 18.2756,
+          "windows": {
+            "early": {
+              "metric": "ts-auth-service_latency-50",
+              "score": 18.27562953998988,
+              "reference": 0.21451277358680418,
+              "observed": 0.41053057267021215
+            }
+          }
+        },
+        {
+          "service": "ts-ui-dashboard",
+          "score": 8.2297,
+          "windows": {
+            "early": {
+              "metric": "ts-ui-dashboard_latency-90",
+              "score": 8.229734276315892,
+              "reference": 0.2812233475479745,
+              "observed": 0.6301470588235297
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 164.18,
+      "root_cause_service": "ts-auth-service",
+      "dataset": "RE1-TT",
+      "fault": "loss",
+      "correct": true
+    },
+    {
+      "id": "023c9d44f56764bc",
+      "arm": "fixed_two",
+      "prediction": "ts-auth-service",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early",
+        "metrics:late"
+      ],
+      "windows": [
+        "early",
+        "late"
+      ],
+      "ranking_top2": [
+        {
+          "service": "ts-auth-service",
+          "score": 17.7023,
+          "windows": {
+            "early": {
+              "metric": "ts-auth-service_latency-50",
+              "score": 18.27562953998988,
+              "reference": 0.21451277358680418,
+              "observed": 0.41053057267021215
+            },
+            "late": {
+              "metric": "ts-auth-service_latency-50",
+              "score": 17.12892027852326,
+              "reference": 0.21451277358680418,
+              "observed": 0.39823138346146814
+            }
+          }
+        },
+        {
+          "service": "ts-ui-dashboard",
+          "score": 8.2393,
+          "windows": {
+            "early": {
+              "metric": "ts-ui-dashboard_latency-90",
+              "score": 8.229734276315892,
+              "reference": 0.2812233475479745,
+              "observed": 0.6301470588235297
+            },
+            "late": {
+              "metric": "ts-ui-dashboard_latency-90",
+              "score": 8.248864294931321,
+              "reference": 0.2812233475479745,
+              "observed": 0.6309581320450888
+            }
+          }
+        }
+      ],
+      "queries": 2,
+      "elapsed_ms": 196.75,
+      "root_cause_service": "ts-auth-service",
+      "dataset": "RE1-TT",
+      "fault": "loss",
+      "correct": true
+    },
+    {
+      "id": "023c9d44f56764bc",
+      "arm": "conditional_two",
+      "prediction": "ts-auth-service",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "ts-auth-service",
+          "score": 18.2756,
+          "windows": {
+            "early": {
+              "metric": "ts-auth-service_latency-50",
+              "score": 18.27562953998988,
+              "reference": 0.21451277358680418,
+              "observed": 0.41053057267021215
+            }
+          }
+        },
+        {
+          "service": "ts-ui-dashboard",
+          "score": 8.2297,
+          "windows": {
+            "early": {
+              "metric": "ts-ui-dashboard_latency-90",
+              "score": 8.229734276315892,
+              "reference": 0.2812233475479745,
+              "observed": 0.6301470588235297
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 154.85,
+      "root_cause_service": "ts-auth-service",
+      "dataset": "RE1-TT",
+      "fault": "loss",
+      "correct": true
+    },
+    {
+      "id": "0535acabb801a304",
+      "arm": "direct_rank",
+      "prediction": "currencyservice",
+      "status": "RANKED",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "currencyservice",
+          "score": 1514.2516,
+          "windows": {
+            "early": {
+              "metric": "currencyservice_latency-50",
+              "score": 1514.2516176908762,
+              "reference": 0.0004849348534201954,
+              "observed": 0.10030089084176533
+            }
+          }
+        },
+        {
+          "service": "checkoutservice",
+          "score": 685.4477,
+          "windows": {
+            "early": {
+              "metric": "checkoutservice_latency-90",
+              "score": 685.4476565268897,
+              "reference": 0.04777491624060422,
+              "observed": 1.6851351351351347
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 8.76,
+      "root_cause_service": "currencyservice",
+      "dataset": "RE1-OB",
+      "fault": "delay",
+      "correct": true
+    },
+    {
+      "id": "0535acabb801a304",
+      "arm": "fixed_one",
+      "prediction": "currencyservice",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "currencyservice",
+          "score": 1514.2516,
+          "windows": {
+            "early": {
+              "metric": "currencyservice_latency-50",
+              "score": 1514.2516176908762,
+              "reference": 0.0004849348534201954,
+              "observed": 0.10030089084176533
+            }
+          }
+        },
+        {
+          "service": "checkoutservice",
+          "score": 685.4477,
+          "windows": {
+            "early": {
+              "metric": "checkoutservice_latency-90",
+              "score": 685.4476565268897,
+              "reference": 0.04777491624060422,
+              "observed": 1.6851351351351347
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 111.27,
+      "root_cause_service": "currencyservice",
+      "dataset": "RE1-OB",
+      "fault": "delay",
+      "correct": true
+    },
+    {
+      "id": "0535acabb801a304",
+      "arm": "fixed_two",
+      "prediction": "currencyservice",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early",
+        "metrics:late"
+      ],
+      "windows": [
+        "early",
+        "late"
+      ],
+      "ranking_top2": [
+        {
+          "service": "currencyservice",
+          "score": 1513.7737,
+          "windows": {
+            "early": {
+              "metric": "currencyservice_latency-50",
+              "score": 1514.2516176908762,
+              "reference": 0.0004849348534201954,
+              "observed": 0.10030089084176533
+            },
+            "late": {
+              "metric": "currencyservice_latency-50",
+              "score": 1513.2957157006113,
+              "reference": 0.0004849348534201954,
+              "observed": 0.10023787999873585
+            }
+          }
+        },
+        {
+          "service": "checkoutservice",
+          "score": 723.6941,
+          "windows": {
+            "early": {
+              "metric": "checkoutservice_latency-90",
+              "score": 685.4476565268897,
+              "reference": 0.04777491624060422,
+              "observed": 1.6851351351351347
+            },
+            "late": {
+              "metric": "checkoutservice_latency-90",
+              "score": 761.9405201885584,
+              "reference": 0.04777491624060422,
+              "observed": 1.8678571428571435
+            }
+          }
+        }
+      ],
+      "queries": 2,
+      "elapsed_ms": 126.39,
+      "root_cause_service": "currencyservice",
+      "dataset": "RE1-OB",
+      "fault": "delay",
+      "correct": true
+    },
+    {
+      "id": "0535acabb801a304",
+      "arm": "conditional_two",
+      "prediction": "currencyservice",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "currencyservice",
+          "score": 1514.2516,
+          "windows": {
+            "early": {
+              "metric": "currencyservice_latency-50",
+              "score": 1514.2516176908762,
+              "reference": 0.0004849348534201954,
+              "observed": 0.10030089084176533
+            }
+          }
+        },
+        {
+          "service": "checkoutservice",
+          "score": 685.4477,
+          "windows": {
+            "early": {
+              "metric": "checkoutservice_latency-90",
+              "score": 685.4476565268897,
+              "reference": 0.04777491624060422,
+              "observed": 1.6851351351351347
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 105.18,
+      "root_cause_service": "currencyservice",
+      "dataset": "RE1-OB",
+      "fault": "delay",
+      "correct": true
+    },
+    {
+      "id": "056b3c2b51b1f7bf",
+      "arm": "direct_rank",
+      "prediction": "user",
+      "status": "RANKED",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "user",
+          "score": 810.95,
+          "windows": {
+            "early": {
+              "metric": "user_latency-90",
+              "score": 810.9499648088153,
+              "reference": 0.004698036480043823,
+              "observed": 0.19519166238814728
+            }
+          }
+        },
+        {
+          "service": "front-end",
+          "score": 46.3665,
+          "windows": {
+            "early": {
+              "metric": "front-end_latency-90",
+              "score": 46.36650652024699,
+              "reference": 0.06527777777777781,
+              "observed": 0.21661290322580626
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 9.21,
+      "root_cause_service": "user",
+      "dataset": "RE1-SS",
+      "fault": "loss",
+      "correct": true
+    },
+    {
+      "id": "056b3c2b51b1f7bf",
+      "arm": "fixed_one",
+      "prediction": "user",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "user",
+          "score": 810.95,
+          "windows": {
+            "early": {
+              "metric": "user_latency-90",
+              "score": 810.9499648088153,
+              "reference": 0.004698036480043823,
+              "observed": 0.19519166238814728
+            }
+          }
+        },
+        {
+          "service": "front-end",
+          "score": 46.3665,
+          "windows": {
+            "early": {
+              "metric": "front-end_latency-90",
+              "score": 46.36650652024699,
+              "reference": 0.06527777777777781,
+              "observed": 0.21661290322580626
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 111.37,
+      "root_cause_service": "user",
+      "dataset": "RE1-SS",
+      "fault": "loss",
+      "correct": true
+    },
+    {
+      "id": "056b3c2b51b1f7bf",
+      "arm": "fixed_two",
+      "prediction": "user",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early",
+        "metrics:late"
+      ],
+      "windows": [
+        "early",
+        "late"
+      ],
+      "ranking_top2": [
+        {
+          "service": "user",
+          "score": 829.1813,
+          "windows": {
+            "early": {
+              "metric": "user_latency-90",
+              "score": 810.9499648088153,
+              "reference": 0.004698036480043823,
+              "observed": 0.19519166238814728
+            },
+            "late": {
+              "metric": "user_latency-90",
+              "score": 847.412616332966,
+              "reference": 0.004698036480043823,
+              "observed": 0.20375680573912655
+            }
+          }
+        },
+        {
+          "service": "front-end",
+          "score": 49.7316,
+          "windows": {
+            "early": {
+              "metric": "front-end_latency-90",
+              "score": 46.36650652024699,
+              "reference": 0.06527777777777781,
+              "observed": 0.21661290322580626
+            },
+            "late": {
+              "metric": "front-end_latency-90",
+              "score": 53.096711798839536,
+              "reference": 0.06527777777777781,
+              "observed": 0.23857954545454582
+            }
+          }
+        }
+      ],
+      "queries": 2,
+      "elapsed_ms": 126.21,
+      "root_cause_service": "user",
+      "dataset": "RE1-SS",
+      "fault": "loss",
+      "correct": true
+    },
+    {
+      "id": "056b3c2b51b1f7bf",
+      "arm": "conditional_two",
+      "prediction": "user",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "user",
+          "score": 810.95,
+          "windows": {
+            "early": {
+              "metric": "user_latency-90",
+              "score": 810.9499648088153,
+              "reference": 0.004698036480043823,
+              "observed": 0.19519166238814728
+            }
+          }
+        },
+        {
+          "service": "front-end",
+          "score": 46.3665,
+          "windows": {
+            "early": {
+              "metric": "front-end_latency-90",
+              "score": 46.36650652024699,
+              "reference": 0.06527777777777781,
+              "observed": 0.21661290322580626
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 120.06,
+      "root_cause_service": "user",
+      "dataset": "RE1-SS",
+      "fault": "loss",
+      "correct": true
+    },
+    {
+      "id": "0617eb38bc06fb0a",
+      "arm": "direct_rank",
+      "prediction": "ts-route-service",
+      "status": "RANKED",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "ts-route-service",
+          "score": 86.2269,
+          "windows": {
+            "early": {
+              "metric": "ts-route-service_latency-90",
+              "score": 86.22689793900528,
+              "reference": 0.010789598495576173,
+              "observed": 0.11402363476218391
+            }
+          }
+        },
+        {
+          "service": "ts-ui-dashboard",
+          "score": 40.5644,
+          "windows": {
+            "early": {
+              "metric": "ts-ui-dashboard_latency-90",
+              "score": 40.56441890548138,
+              "reference": 0.2471487603305785,
+              "observed": 0.7484210526315789
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 40.05,
+      "root_cause_service": "ts-route-service",
+      "dataset": "RE1-TT",
+      "fault": "mem",
+      "correct": true
+    },
+    {
+      "id": "0617eb38bc06fb0a",
+      "arm": "fixed_one",
+      "prediction": "ts-route-service",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "ts-route-service",
+          "score": 86.2269,
+          "windows": {
+            "early": {
+              "metric": "ts-route-service_latency-90",
+              "score": 86.22689793900528,
+              "reference": 0.010789598495576173,
+              "observed": 0.11402363476218391
+            }
+          }
+        },
+        {
+          "service": "ts-ui-dashboard",
+          "score": 40.5644,
+          "windows": {
+            "early": {
+              "metric": "ts-ui-dashboard_latency-90",
+              "score": 40.56441890548138,
+              "reference": 0.2471487603305785,
+              "observed": 0.7484210526315789
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 141.23,
+      "root_cause_service": "ts-route-service",
+      "dataset": "RE1-TT",
+      "fault": "mem",
+      "correct": true
+    },
+    {
+      "id": "0617eb38bc06fb0a",
+      "arm": "fixed_two",
+      "prediction": "ts-route-service",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early",
+        "metrics:late"
+      ],
+      "windows": [
+        "early",
+        "late"
+      ],
+      "ranking_top2": [
+        {
+          "service": "ts-route-service",
+          "score": 78.0716,
+          "windows": {
+            "early": {
+              "metric": "ts-route-service_latency-90",
+              "score": 86.22689793900528,
+              "reference": 0.010789598495576173,
+              "observed": 0.11402363476218391
+            },
+            "late": {
+              "metric": "ts-route-service_latency-90",
+              "score": 69.91628739123962,
+              "reference": 0.010789598495576173,
+              "observed": 0.09449596762971163
+            }
+          }
+        },
+        {
+          "service": "ts-ui-dashboard",
+          "score": 39.3278,
+          "windows": {
+            "early": {
+              "metric": "ts-ui-dashboard_latency-90",
+              "score": 40.56441890548138,
+              "reference": 0.2471487603305785,
+              "observed": 0.7484210526315789
+            },
+            "late": {
+              "metric": "ts-ui-dashboard_latency-90",
+              "score": 38.09109800081211,
+              "reference": 0.2471487603305785,
+              "observed": 0.7178571428571431
+            }
+          }
+        }
+      ],
+      "queries": 2,
+      "elapsed_ms": 204.82,
+      "root_cause_service": "ts-route-service",
+      "dataset": "RE1-TT",
+      "fault": "mem",
+      "correct": true
+    },
+    {
+      "id": "0617eb38bc06fb0a",
+      "arm": "conditional_two",
+      "prediction": "ts-route-service",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "ts-route-service",
+          "score": 86.2269,
+          "windows": {
+            "early": {
+              "metric": "ts-route-service_latency-90",
+              "score": 86.22689793900528,
+              "reference": 0.010789598495576173,
+              "observed": 0.11402363476218391
+            }
+          }
+        },
+        {
+          "service": "ts-ui-dashboard",
+          "score": 40.5644,
+          "windows": {
+            "early": {
+              "metric": "ts-ui-dashboard_latency-90",
+              "score": 40.56441890548138,
+              "reference": 0.2471487603305785,
+              "observed": 0.7484210526315789
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 156.72,
+      "root_cause_service": "ts-route-service",
+      "dataset": "RE1-TT",
+      "fault": "mem",
+      "correct": true
+    },
+    {
+      "id": "06766b01013bf529",
+      "arm": "direct_rank",
+      "prediction": "currencyservice",
+      "status": "RANKED",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "currencyservice",
+          "score": 175.6626,
+          "windows": {
+            "early": {
+              "metric": "currencyservice_cpu",
+              "score": 175.66259140157567,
+              "reference": 4.937745798828988,
+              "observed": 99.90698736917496
+            }
+          }
+        },
+        {
+          "service": "paymentservice",
+          "score": 1.2863,
+          "windows": {
+            "early": {
+              "metric": "paymentservice_mem",
+              "score": 1.2862635442153092,
+              "reference": 35155968.0,
+              "observed": 37416960.0
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 61.89,
+      "root_cause_service": "currencyservice",
+      "dataset": "RE1-OB",
+      "fault": "cpu",
+      "correct": true
+    },
+    {
+      "id": "06766b01013bf529",
+      "arm": "fixed_one",
+      "prediction": "currencyservice",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "currencyservice",
+          "score": 175.6626,
+          "windows": {
+            "early": {
+              "metric": "currencyservice_cpu",
+              "score": 175.66259140157567,
+              "reference": 4.937745798828988,
+              "observed": 99.90698736917496
+            }
+          }
+        },
+        {
+          "service": "paymentservice",
+          "score": 1.2863,
+          "windows": {
+            "early": {
+              "metric": "paymentservice_mem",
+              "score": 1.2862635442153092,
+              "reference": 35155968.0,
+              "observed": 37416960.0
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 166.23,
+      "root_cause_service": "currencyservice",
+      "dataset": "RE1-OB",
+      "fault": "cpu",
+      "correct": true
+    },
+    {
+      "id": "06766b01013bf529",
+      "arm": "fixed_two",
+      "prediction": "currencyservice",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early",
+        "metrics:late"
+      ],
+      "windows": [
+        "early",
+        "late"
+      ],
+      "ranking_top2": [
+        {
+          "service": "currencyservice",
+          "score": 175.6776,
+          "windows": {
+            "early": {
+              "metric": "currencyservice_cpu",
+              "score": 175.66259140157567,
+              "reference": 4.937745798828988,
+              "observed": 99.90698736917496
+            },
+            "late": {
+              "metric": "currencyservice_cpu",
+              "score": 175.69259154110088,
+              "reference": 4.937745798828988,
+              "observed": 99.92320647692569
+            }
+          }
+        },
+        {
+          "service": "emailservice",
+          "score": 0.8554,
+          "windows": {
+            "early": {
+              "metric": "emailservice_cpu",
+              "score": 0.8869390690929493,
+              "reference": 0.8914223356901969,
+              "observed": 0.9429454543753409
+            },
+            "late": {
+              "metric": "emailservice_cpu",
+              "score": 0.8239437929338856,
+              "reference": 0.8914223356901969,
+              "observed": 0.9392859999626876
+            }
+          }
+        }
+      ],
+      "queries": 2,
+      "elapsed_ms": 240.27,
+      "root_cause_service": "currencyservice",
+      "dataset": "RE1-OB",
+      "fault": "cpu",
+      "correct": true
+    },
+    {
+      "id": "06766b01013bf529",
+      "arm": "conditional_two",
+      "prediction": "currencyservice",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "currencyservice",
+          "score": 175.6626,
+          "windows": {
+            "early": {
+              "metric": "currencyservice_cpu",
+              "score": 175.66259140157567,
+              "reference": 4.937745798828988,
+              "observed": 99.90698736917496
+            }
+          }
+        },
+        {
+          "service": "paymentservice",
+          "score": 1.2863,
+          "windows": {
+            "early": {
+              "metric": "paymentservice_mem",
+              "score": 1.2862635442153092,
+              "reference": 35155968.0,
+              "observed": 37416960.0
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 157.93,
+      "root_cause_service": "currencyservice",
+      "dataset": "RE1-OB",
+      "fault": "cpu",
+      "correct": true
+    },
+    {
+      "id": "08e31d67960b1aea",
+      "arm": "direct_rank",
+      "prediction": "catalogue",
+      "status": "RANKED",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "catalogue",
+          "score": 2153.0593,
+          "windows": {
+            "early": {
+              "metric": "catalogue_latency-90",
+              "score": 2153.059335515866,
+              "reference": 0.004631358230713175,
+              "observed": 0.5032108119684755
+            }
+          }
+        },
+        {
+          "service": "front-end",
+          "score": 43.7747,
+          "windows": {
+            "early": {
+              "metric": "front-end_latency-90",
+              "score": 43.77474151737268,
+              "reference": 0.06576414911487274,
+              "observed": 0.20970458054554814
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 10.33,
+      "root_cause_service": "catalogue",
+      "dataset": "RE1-SS",
+      "fault": "mem",
+      "correct": true
+    },
+    {
+      "id": "08e31d67960b1aea",
+      "arm": "fixed_one",
+      "prediction": "catalogue",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "catalogue",
+          "score": 2153.0593,
+          "windows": {
+            "early": {
+              "metric": "catalogue_latency-90",
+              "score": 2153.059335515866,
+              "reference": 0.004631358230713175,
+              "observed": 0.5032108119684755
+            }
+          }
+        },
+        {
+          "service": "front-end",
+          "score": 43.7747,
+          "windows": {
+            "early": {
+              "metric": "front-end_latency-90",
+              "score": 43.77474151737268,
+              "reference": 0.06576414911487274,
+              "observed": 0.20970458054554814
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 127.19,
+      "root_cause_service": "catalogue",
+      "dataset": "RE1-SS",
+      "fault": "mem",
+      "correct": true
+    },
+    {
+      "id": "08e31d67960b1aea",
+      "arm": "fixed_two",
+      "prediction": "catalogue",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early",
+        "metrics:late"
+      ],
+      "windows": [
+        "early",
+        "late"
+      ],
+      "ranking_top2": [
+        {
+          "service": "catalogue",
+          "score": 2293.5762,
+          "windows": {
+            "early": {
+              "metric": "catalogue_latency-90",
+              "score": 2153.059335515866,
+              "reference": 0.004631358230713175,
+              "observed": 0.5032108119684755
+            },
+            "late": {
+              "metric": "catalogue_latency-90",
+              "score": 2434.093116428435,
+              "reference": 0.004631358230713175,
+              "observed": 0.5682892176853689
+            }
+          }
+        },
+        {
+          "service": "front-end",
+          "score": 46.1182,
+          "windows": {
+            "early": {
+              "metric": "front-end_latency-90",
+              "score": 43.77474151737268,
+              "reference": 0.06576414911487274,
+              "observed": 0.20970458054554814
+            },
+            "late": {
+              "metric": "front-end_latency-90",
+              "score": 48.46170203663651,
+              "reference": 0.06576414911487274,
+              "observed": 0.22511627906976753
+            }
+          }
+        }
+      ],
+      "queries": 2,
+      "elapsed_ms": 136.83,
+      "root_cause_service": "catalogue",
+      "dataset": "RE1-SS",
+      "fault": "mem",
+      "correct": true
+    },
+    {
+      "id": "08e31d67960b1aea",
+      "arm": "conditional_two",
+      "prediction": "catalogue",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "catalogue",
+          "score": 2153.0593,
+          "windows": {
+            "early": {
+              "metric": "catalogue_latency-90",
+              "score": 2153.059335515866,
+              "reference": 0.004631358230713175,
+              "observed": 0.5032108119684755
+            }
+          }
+        },
+        {
+          "service": "front-end",
+          "score": 43.7747,
+          "windows": {
+            "early": {
+              "metric": "front-end_latency-90",
+              "score": 43.77474151737268,
+              "reference": 0.06576414911487274,
+              "observed": 0.20970458054554814
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 109.16,
+      "root_cause_service": "catalogue",
+      "dataset": "RE1-SS",
+      "fault": "mem",
+      "correct": true
+    },
+    {
+      "id": "0bc9a2e43e448d1f",
+      "arm": "direct_rank",
+      "prediction": "ts-travel-service",
+      "status": "RANKED",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "ts-travel-service",
+          "score": 118.3801,
+          "windows": {
+            "early": {
+              "metric": "ts-travel-service_latency-90",
+              "score": 118.38008116705215,
+              "reference": 0.23417861758208727,
+              "observed": 1.6202828054298652
+            }
+          }
+        },
+        {
+          "service": "ts-admin-travel-service",
+          "score": 62.1638,
+          "windows": {
+            "early": {
+              "metric": "ts-admin-travel-service_latency-90",
+              "score": 62.16383003812743,
+              "reference": 0.4681818181818182,
+              "observed": 1.9233805668016195
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 46.98,
+      "root_cause_service": "ts-travel-service",
+      "dataset": "RE1-TT",
+      "fault": "mem",
+      "correct": true
+    },
+    {
+      "id": "0bc9a2e43e448d1f",
+      "arm": "fixed_one",
+      "prediction": "ts-travel-service",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "ts-travel-service",
+          "score": 118.3801,
+          "windows": {
+            "early": {
+              "metric": "ts-travel-service_latency-90",
+              "score": 118.38008116705215,
+              "reference": 0.23417861758208727,
+              "observed": 1.6202828054298652
+            }
+          }
+        },
+        {
+          "service": "ts-admin-travel-service",
+          "score": 62.1638,
+          "windows": {
+            "early": {
+              "metric": "ts-admin-travel-service_latency-90",
+              "score": 62.16383003812743,
+              "reference": 0.4681818181818182,
+              "observed": 1.9233805668016195
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 159.48,
+      "root_cause_service": "ts-travel-service",
+      "dataset": "RE1-TT",
+      "fault": "mem",
+      "correct": true
+    },
+    {
+      "id": "0bc9a2e43e448d1f",
+      "arm": "fixed_two",
+      "prediction": "ts-travel-service",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early",
+        "metrics:late"
+      ],
+      "windows": [
+        "early",
+        "late"
+      ],
+      "ranking_top2": [
+        {
+          "service": "ts-travel-service",
+          "score": 117.8513,
+          "windows": {
+            "early": {
+              "metric": "ts-travel-service_latency-90",
+              "score": 118.38008116705215,
+              "reference": 0.23417861758208727,
+              "observed": 1.6202828054298652
+            },
+            "late": {
+              "metric": "ts-travel-service_latency-90",
+              "score": 117.32255849236874,
+              "reference": 0.23417861758208727,
+              "observed": 1.6079003455289116
+            }
+          }
+        },
+        {
+          "service": "ts-admin-travel-service",
+          "score": 63.4555,
+          "windows": {
+            "early": {
+              "metric": "ts-admin-travel-service_latency-90",
+              "score": 62.16383003812743,
+              "reference": 0.4681818181818182,
+              "observed": 1.9233805668016195
+            },
+            "late": {
+              "metric": "ts-admin-travel-service_latency-90",
+              "score": 64.74716828478965,
+              "reference": 0.4681818181818182,
+              "observed": 1.983854166666667
+            }
+          }
+        }
+      ],
+      "queries": 2,
+      "elapsed_ms": 310.58,
+      "root_cause_service": "ts-travel-service",
+      "dataset": "RE1-TT",
+      "fault": "mem",
+      "correct": true
+    },
+    {
+      "id": "0bc9a2e43e448d1f",
+      "arm": "conditional_two",
+      "prediction": "ts-travel-service",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "ts-travel-service",
+          "score": 118.3801,
+          "windows": {
+            "early": {
+              "metric": "ts-travel-service_latency-90",
+              "score": 118.38008116705215,
+              "reference": 0.23417861758208727,
+              "observed": 1.6202828054298652
+            }
+          }
+        },
+        {
+          "service": "ts-admin-travel-service",
+          "score": 62.1638,
+          "windows": {
+            "early": {
+              "metric": "ts-admin-travel-service_latency-90",
+              "score": 62.16383003812743,
+              "reference": 0.4681818181818182,
+              "observed": 1.9233805668016195
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 304.52,
+      "root_cause_service": "ts-travel-service",
+      "dataset": "RE1-TT",
+      "fault": "mem",
+      "correct": true
+    },
+    {
+      "id": "0c38e8642b2a8408",
+      "arm": "direct_rank",
+      "prediction": "user",
+      "status": "RANKED",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "user",
+          "score": 1932.4541,
+          "windows": {
+            "early": {
+              "metric": "user_latency-90",
+              "score": 1932.454136470198,
+              "reference": 0.008983870460093676,
+              "observed": 0.877029752066116
+            }
+          }
+        },
+        {
+          "service": "orders",
+          "score": 385.4494,
+          "windows": {
+            "early": {
+              "metric": "orders_latency-90",
+              "score": 385.44942861273876,
+              "reference": 0.02375107296137339,
+              "observed": 0.4814929480564155
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 10.51,
+      "root_cause_service": "user",
+      "dataset": "RE1-SS",
+      "fault": "mem",
+      "correct": true
+    },
+    {
+      "id": "0c38e8642b2a8408",
+      "arm": "fixed_one",
+      "prediction": "user",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "user",
+          "score": 1932.4541,
+          "windows": {
+            "early": {
+              "metric": "user_latency-90",
+              "score": 1932.454136470198,
+              "reference": 0.008983870460093676,
+              "observed": 0.877029752066116
+            }
+          }
+        },
+        {
+          "service": "orders",
+          "score": 385.4494,
+          "windows": {
+            "early": {
+              "metric": "orders_latency-90",
+              "score": 385.44942861273876,
+              "reference": 0.02375107296137339,
+              "observed": 0.4814929480564155
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 125.3,
+      "root_cause_service": "user",
+      "dataset": "RE1-SS",
+      "fault": "mem",
+      "correct": true
+    },
+    {
+      "id": "0c38e8642b2a8408",
+      "arm": "fixed_two",
+      "prediction": "user",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early",
+        "metrics:late"
+      ],
+      "windows": [
+        "early",
+        "late"
+      ],
+      "ranking_top2": [
+        {
+          "service": "user",
+          "score": 1850.1512,
+          "windows": {
+            "early": {
+              "metric": "user_latency-90",
+              "score": 1932.454136470198,
+              "reference": 0.008983870460093676,
+              "observed": 0.877029752066116
+            },
+            "late": {
+              "metric": "user_latency-90",
+              "score": 1767.8483248568002,
+              "reference": 0.008983870460093676,
+              "observed": 0.8030898876404485
+            }
+          }
+        },
+        {
+          "service": "orders",
+          "score": 378.0964,
+          "windows": {
+            "early": {
+              "metric": "orders_latency-90",
+              "score": 385.44942861273876,
+              "reference": 0.02375107296137339,
+              "observed": 0.4814929480564155
+            },
+            "late": {
+              "metric": "orders_latency-90",
+              "score": 370.7434226092202,
+              "reference": 0.02375107296137339,
+              "observed": 0.4640287769784173
+            }
+          }
+        }
+      ],
+      "queries": 2,
+      "elapsed_ms": 129.32,
+      "root_cause_service": "user",
+      "dataset": "RE1-SS",
+      "fault": "mem",
+      "correct": true
+    },
+    {
+      "id": "0c38e8642b2a8408",
+      "arm": "conditional_two",
+      "prediction": "user",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "user",
+          "score": 1932.4541,
+          "windows": {
+            "early": {
+              "metric": "user_latency-90",
+              "score": 1932.454136470198,
+              "reference": 0.008983870460093676,
+              "observed": 0.877029752066116
+            }
+          }
+        },
+        {
+          "service": "orders",
+          "score": 385.4494,
+          "windows": {
+            "early": {
+              "metric": "orders_latency-90",
+              "score": 385.44942861273876,
+              "reference": 0.02375107296137339,
+              "observed": 0.4814929480564155
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 110.35,
+      "root_cause_service": "user",
+      "dataset": "RE1-SS",
+      "fault": "mem",
+      "correct": true
+    },
+    {
+      "id": "107beb95c80b7d9c",
+      "arm": "direct_rank",
+      "prediction": "payment",
+      "status": "RANKED",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "payment",
+          "score": 972.1122,
+          "windows": {
+            "early": {
+              "metric": "payment_latency-90",
+              "score": 972.1122276585648,
+              "reference": 0.0042812485051423104,
+              "observed": 0.21237394957983194
+            }
+          }
+        },
+        {
+          "service": "orders",
+          "score": 179.0187,
+          "windows": {
+            "early": {
+              "metric": "orders_latency-90",
+              "score": 179.01873592100316,
+              "reference": 0.023490384615384614,
+              "observed": 0.23375133262260128
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 9.35,
+      "root_cause_service": "payment",
+      "dataset": "RE1-SS",
+      "fault": "delay",
+      "correct": true
+    },
+    {
+      "id": "107beb95c80b7d9c",
+      "arm": "fixed_one",
+      "prediction": "payment",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "payment",
+          "score": 972.1122,
+          "windows": {
+            "early": {
+              "metric": "payment_latency-90",
+              "score": 972.1122276585648,
+              "reference": 0.0042812485051423104,
+              "observed": 0.21237394957983194
+            }
+          }
+        },
+        {
+          "service": "orders",
+          "score": 179.0187,
+          "windows": {
+            "early": {
+              "metric": "orders_latency-90",
+              "score": 179.01873592100316,
+              "reference": 0.023490384615384614,
+              "observed": 0.23375133262260128
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 108.52,
+      "root_cause_service": "payment",
+      "dataset": "RE1-SS",
+      "fault": "delay",
+      "correct": true
+    },
+    {
+      "id": "107beb95c80b7d9c",
+      "arm": "fixed_two",
+      "prediction": "payment",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early",
+        "metrics:late"
+      ],
+      "windows": [
+        "early",
+        "late"
+      ],
+      "ranking_top2": [
+        {
+          "service": "payment",
+          "score": 972.4067,
+          "windows": {
+            "early": {
+              "metric": "payment_latency-90",
+              "score": 972.1122276585648,
+              "reference": 0.0042812485051423104,
+              "observed": 0.21237394957983194
+            },
+            "late": {
+              "metric": "payment_latency-90",
+              "score": 972.701076542327,
+              "reference": 0.0042812485051423104,
+              "observed": 0.2125
+            }
+          }
+        },
+        {
+          "service": "orders",
+          "score": 178.2915,
+          "windows": {
+            "early": {
+              "metric": "orders_latency-90",
+              "score": 179.01873592100316,
+              "reference": 0.023490384615384614,
+              "observed": 0.23375133262260128
+            },
+            "late": {
+              "metric": "orders_latency-50",
+              "score": 177.56430162194496,
+              "reference": 0.015864110500985858,
+              "observed": 0.15670909559903173
+            }
+          }
+        }
+      ],
+      "queries": 2,
+      "elapsed_ms": 133.99,
+      "root_cause_service": "payment",
+      "dataset": "RE1-SS",
+      "fault": "delay",
+      "correct": true
+    },
+    {
+      "id": "107beb95c80b7d9c",
+      "arm": "conditional_two",
+      "prediction": "payment",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "payment",
+          "score": 972.1122,
+          "windows": {
+            "early": {
+              "metric": "payment_latency-90",
+              "score": 972.1122276585648,
+              "reference": 0.0042812485051423104,
+              "observed": 0.21237394957983194
+            }
+          }
+        },
+        {
+          "service": "orders",
+          "score": 179.0187,
+          "windows": {
+            "early": {
+              "metric": "orders_latency-90",
+              "score": 179.01873592100316,
+              "reference": 0.023490384615384614,
+              "observed": 0.23375133262260128
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 107.59,
+      "root_cause_service": "payment",
+      "dataset": "RE1-SS",
+      "fault": "delay",
+      "correct": true
+    },
+    {
+      "id": "1289f9ed5ba0a468",
+      "arm": "direct_rank",
+      "prediction": "cartservice",
+      "status": "RANKED",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "cartservice",
+          "score": 686.2215,
+          "windows": {
+            "early": {
+              "metric": "cartservice_latency-90",
+              "score": 686.2214826699636,
+              "reference": 0.0046405927835051555,
+              "observed": 0.16386431580172722
+            }
+          }
+        },
+        {
+          "service": "recommendationservice",
+          "score": 10.3459,
+          "windows": {
+            "early": {
+              "metric": "recommendationservice_latency-90",
+              "score": 10.345886893297983,
+              "reference": 0.24800677895970752,
+              "observed": 0.3762992831541219
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 8.69,
+      "root_cause_service": "cartservice",
+      "dataset": "RE1-OB",
+      "fault": "loss",
+      "correct": true
+    },
+    {
+      "id": "1289f9ed5ba0a468",
+      "arm": "fixed_one",
+      "prediction": "cartservice",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "cartservice",
+          "score": 686.2215,
+          "windows": {
+            "early": {
+              "metric": "cartservice_latency-90",
+              "score": 686.2214826699636,
+              "reference": 0.0046405927835051555,
+              "observed": 0.16386431580172722
+            }
+          }
+        },
+        {
+          "service": "recommendationservice",
+          "score": 10.3459,
+          "windows": {
+            "early": {
+              "metric": "recommendationservice_latency-90",
+              "score": 10.345886893297983,
+              "reference": 0.24800677895970752,
+              "observed": 0.3762992831541219
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 132.66,
+      "root_cause_service": "cartservice",
+      "dataset": "RE1-OB",
+      "fault": "loss",
+      "correct": true
+    },
+    {
+      "id": "1289f9ed5ba0a468",
+      "arm": "fixed_two",
+      "prediction": "cartservice",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early",
+        "metrics:late"
+      ],
+      "windows": [
+        "early",
+        "late"
+      ],
+      "ranking_top2": [
+        {
+          "service": "cartservice",
+          "score": 686.8187,
+          "windows": {
+            "early": {
+              "metric": "cartservice_latency-90",
+              "score": 686.2214826699636,
+              "reference": 0.0046405927835051555,
+              "observed": 0.16386431580172722
+            },
+            "late": {
+              "metric": "cartservice_latency-90",
+              "score": 687.4158814264202,
+              "reference": 0.0046405927835051555,
+              "observed": 0.16414145171421923
+            }
+          }
+        },
+        {
+          "service": "recommendationservice",
+          "score": 11.4182,
+          "windows": {
+            "early": {
+              "metric": "recommendationservice_latency-90",
+              "score": 10.345886893297983,
+              "reference": 0.24800677895970752,
+              "observed": 0.3762992831541219
+            },
+            "late": {
+              "metric": "recommendationservice_latency-90",
+              "score": 12.490580561292035,
+              "reference": 0.24800677895970752,
+              "observed": 0.4028942115768462
+            }
+          }
+        }
+      ],
+      "queries": 2,
+      "elapsed_ms": 122.49,
+      "root_cause_service": "cartservice",
+      "dataset": "RE1-OB",
+      "fault": "loss",
+      "correct": true
+    },
+    {
+      "id": "1289f9ed5ba0a468",
+      "arm": "conditional_two",
+      "prediction": "cartservice",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "cartservice",
+          "score": 686.2215,
+          "windows": {
+            "early": {
+              "metric": "cartservice_latency-90",
+              "score": 686.2214826699636,
+              "reference": 0.0046405927835051555,
+              "observed": 0.16386431580172722
+            }
+          }
+        },
+        {
+          "service": "recommendationservice",
+          "score": 10.3459,
+          "windows": {
+            "early": {
+              "metric": "recommendationservice_latency-90",
+              "score": 10.345886893297983,
+              "reference": 0.24800677895970752,
+              "observed": 0.3762992831541219
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 153.49,
+      "root_cause_service": "cartservice",
+      "dataset": "RE1-OB",
+      "fault": "loss",
+      "correct": true
+    },
+    {
+      "id": "1437fddae56bbadb",
+      "arm": "direct_rank",
+      "prediction": "ts-route-service",
+      "status": "RANKED",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "ts-route-service",
+          "score": 256.8784,
+          "windows": {
+            "early": {
+              "metric": "ts-route-service_cpu",
+              "score": 256.87836179123644,
+              "reference": 5.054867967564352,
+              "observed": 69.97917809651074
+            }
+          }
+        },
+        {
+          "service": "ts-travel-service",
+          "score": 26.0433,
+          "windows": {
+            "early": {
+              "metric": "ts-travel-service_latency-90",
+              "score": 26.04333005953874,
+              "reference": 0.09798423793859648,
+              "observed": 0.22557603040195878
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 44.17,
+      "root_cause_service": "ts-route-service",
+      "dataset": "RE1-TT",
+      "fault": "cpu",
+      "correct": true
+    },
+    {
+      "id": "1437fddae56bbadb",
+      "arm": "fixed_one",
+      "prediction": "ts-route-service",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "ts-route-service",
+          "score": 256.8784,
+          "windows": {
+            "early": {
+              "metric": "ts-route-service_cpu",
+              "score": 256.87836179123644,
+              "reference": 5.054867967564352,
+              "observed": 69.97917809651074
+            }
+          }
+        },
+        {
+          "service": "ts-travel-service",
+          "score": 26.0433,
+          "windows": {
+            "early": {
+              "metric": "ts-travel-service_latency-90",
+              "score": 26.04333005953874,
+              "reference": 0.09798423793859648,
+              "observed": 0.22557603040195878
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 148.33,
+      "root_cause_service": "ts-route-service",
+      "dataset": "RE1-TT",
+      "fault": "cpu",
+      "correct": true
+    },
+    {
+      "id": "1437fddae56bbadb",
+      "arm": "fixed_two",
+      "prediction": "ts-route-service",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early",
+        "metrics:late"
+      ],
+      "windows": [
+        "early",
+        "late"
+      ],
+      "ranking_top2": [
+        {
+          "service": "ts-route-service",
+          "score": 256.8929,
+          "windows": {
+            "early": {
+              "metric": "ts-route-service_cpu",
+              "score": 256.87836179123644,
+              "reference": 5.054867967564352,
+              "observed": 69.97917809651074
+            },
+            "late": {
+              "metric": "ts-route-service_cpu",
+              "score": 256.90740260748737,
+              "reference": 5.054867967564352,
+              "observed": 69.98651797110168
+            }
+          }
+        },
+        {
+          "service": "ts-travel-service",
+          "score": 26.5793,
+          "windows": {
+            "early": {
+              "metric": "ts-travel-service_latency-90",
+              "score": 26.04333005953874,
+              "reference": 0.09798423793859648,
+              "observed": 0.22557603040195878
+            },
+            "late": {
+              "metric": "ts-travel-service_latency-90",
+              "score": 27.11529515883743,
+              "reference": 0.09798423793859648,
+              "observed": 0.2308278145695365
+            }
+          }
+        }
+      ],
+      "queries": 2,
+      "elapsed_ms": 207.46,
+      "root_cause_service": "ts-route-service",
+      "dataset": "RE1-TT",
+      "fault": "cpu",
+      "correct": true
+    },
+    {
+      "id": "1437fddae56bbadb",
+      "arm": "conditional_two",
+      "prediction": "ts-route-service",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "ts-route-service",
+          "score": 256.8784,
+          "windows": {
+            "early": {
+              "metric": "ts-route-service_cpu",
+              "score": 256.87836179123644,
+              "reference": 5.054867967564352,
+              "observed": 69.97917809651074
+            }
+          }
+        },
+        {
+          "service": "ts-travel-service",
+          "score": 26.0433,
+          "windows": {
+            "early": {
+              "metric": "ts-travel-service_latency-90",
+              "score": 26.04333005953874,
+              "reference": 0.09798423793859648,
+              "observed": 0.22557603040195878
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 144.25,
+      "root_cause_service": "ts-route-service",
+      "dataset": "RE1-TT",
+      "fault": "cpu",
+      "correct": true
+    },
+    {
+      "id": "199e785a52a368b7",
+      "arm": "direct_rank",
+      "prediction": "currencyservice",
+      "status": "RANKED",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "currencyservice",
+          "score": 14.2096,
+          "windows": {
+            "early": {
+              "metric": "currencyservice_latency-90",
+              "score": 14.209634661406932,
+              "reference": 0.004344589357996049,
+              "observed": 0.007431340734544066
+            }
+          }
+        },
+        {
+          "service": "recommendationservice",
+          "score": 9.9207,
+          "windows": {
+            "early": {
+              "metric": "recommendationservice_latency-90",
+              "score": 9.920735754478239,
+              "reference": 0.2415472930404469,
+              "observed": 0.3613636363636366
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 9.1,
+      "root_cause_service": "currencyservice",
+      "dataset": "RE1-OB",
+      "fault": "loss",
+      "correct": true
+    },
+    {
+      "id": "199e785a52a368b7",
+      "arm": "fixed_one",
+      "prediction": "currencyservice",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "currencyservice",
+          "score": 14.2096,
+          "windows": {
+            "early": {
+              "metric": "currencyservice_latency-90",
+              "score": 14.209634661406932,
+              "reference": 0.004344589357996049,
+              "observed": 0.007431340734544066
+            }
+          }
+        },
+        {
+          "service": "recommendationservice",
+          "score": 9.9207,
+          "windows": {
+            "early": {
+              "metric": "recommendationservice_latency-90",
+              "score": 9.920735754478239,
+              "reference": 0.2415472930404469,
+              "observed": 0.3613636363636366
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 104.44,
+      "root_cause_service": "currencyservice",
+      "dataset": "RE1-OB",
+      "fault": "loss",
+      "correct": true
+    },
+    {
+      "id": "199e785a52a368b7",
+      "arm": "fixed_two",
+      "prediction": "currencyservice",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early",
+        "metrics:late"
+      ],
+      "windows": [
+        "early",
+        "late"
+      ],
+      "ranking_top2": [
+        {
+          "service": "currencyservice",
+          "score": 18.2063,
+          "windows": {
+            "early": {
+              "metric": "currencyservice_latency-90",
+              "score": 14.209634661406932,
+              "reference": 0.004344589357996049,
+              "observed": 0.007431340734544066
+            },
+            "late": {
+              "metric": "currencyservice_latency-90",
+              "score": 22.202907433727304,
+              "reference": 0.004344589357996049,
+              "observed": 0.0091677151256532
+            }
+          }
+        },
+        {
+          "service": "recommendationservice",
+          "score": 10.7879,
+          "windows": {
+            "early": {
+              "metric": "recommendationservice_latency-90",
+              "score": 9.920735754478239,
+              "reference": 0.2415472930404469,
+              "observed": 0.3613636363636366
+            },
+            "late": {
+              "metric": "recommendationservice_latency-90",
+              "score": 11.655012147307147,
+              "reference": 0.2415472930404469,
+              "observed": 0.3823091247672253
+            }
+          }
+        }
+      ],
+      "queries": 2,
+      "elapsed_ms": 126.0,
+      "root_cause_service": "currencyservice",
+      "dataset": "RE1-OB",
+      "fault": "loss",
+      "correct": true
+    },
+    {
+      "id": "199e785a52a368b7",
+      "arm": "conditional_two",
+      "prediction": "currencyservice",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "currencyservice",
+          "score": 14.2096,
+          "windows": {
+            "early": {
+              "metric": "currencyservice_latency-90",
+              "score": 14.209634661406932,
+              "reference": 0.004344589357996049,
+              "observed": 0.007431340734544066
+            }
+          }
+        },
+        {
+          "service": "recommendationservice",
+          "score": 9.9207,
+          "windows": {
+            "early": {
+              "metric": "recommendationservice_latency-90",
+              "score": 9.920735754478239,
+              "reference": 0.2415472930404469,
+              "observed": 0.3613636363636366
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 112.14,
+      "root_cause_service": "currencyservice",
+      "dataset": "RE1-OB",
+      "fault": "loss",
+      "correct": true
+    },
+    {
+      "id": "22140e1a9132c80c",
+      "arm": "direct_rank",
+      "prediction": "adservice",
+      "status": "RANKED",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "adservice",
+          "score": 1190.7867,
+          "windows": {
+            "early": {
+              "metric": "adservice_cpu",
+              "score": 1190.7867021263635,
+              "reference": 1.6517654121898429,
+              "observed": 99.99677980558667
+            }
+          }
+        },
+        {
+          "service": "cartservice",
+          "score": 4.9458,
+          "windows": {
+            "early": {
+              "metric": "cartservice_latency",
+              "score": 4.945834761283816,
+              "reference": 0.004929565893451849,
+              "observed": 0.006148606811145513
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 44.4,
+      "root_cause_service": "adservice",
+      "dataset": "RE1-OB",
+      "fault": "cpu",
+      "correct": true
+    },
+    {
+      "id": "22140e1a9132c80c",
+      "arm": "fixed_one",
+      "prediction": "adservice",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "adservice",
+          "score": 1190.7867,
+          "windows": {
+            "early": {
+              "metric": "adservice_cpu",
+              "score": 1190.7867021263635,
+              "reference": 1.6517654121898429,
+              "observed": 99.99677980558667
+            }
+          }
+        },
+        {
+          "service": "cartservice",
+          "score": 4.9458,
+          "windows": {
+            "early": {
+              "metric": "cartservice_latency",
+              "score": 4.945834761283816,
+              "reference": 0.004929565893451849,
+              "observed": 0.006148606811145513
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 144.04,
+      "root_cause_service": "adservice",
+      "dataset": "RE1-OB",
+      "fault": "cpu",
+      "correct": true
+    },
+    {
+      "id": "22140e1a9132c80c",
+      "arm": "fixed_two",
+      "prediction": "adservice",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early",
+        "metrics:late"
+      ],
+      "windows": [
+        "early",
+        "late"
+      ],
+      "ranking_top2": [
+        {
+          "service": "adservice",
+          "score": 1190.8024,
+          "windows": {
+            "early": {
+              "metric": "adservice_cpu",
+              "score": 1190.7867021263635,
+              "reference": 1.6517654121898429,
+              "observed": 99.99677980558667
+            },
+            "late": {
+              "metric": "adservice_cpu",
+              "score": 1190.8181368993219,
+              "reference": 1.6517654121898429,
+              "observed": 99.9993759491223
+            }
+          }
+        },
+        {
+          "service": "cartservice",
+          "score": 5.2968,
+          "windows": {
+            "early": {
+              "metric": "cartservice_latency",
+              "score": 4.945834761283816,
+              "reference": 0.004929565893451849,
+              "observed": 0.006148606811145513
+            },
+            "late": {
+              "metric": "cartservice_latency",
+              "score": 5.64778221148806,
+              "reference": 0.004929565893451849,
+              "observed": 0.0063216216216216295
+            }
+          }
+        }
+      ],
+      "queries": 2,
+      "elapsed_ms": 198.65,
+      "root_cause_service": "adservice",
+      "dataset": "RE1-OB",
+      "fault": "cpu",
+      "correct": true
+    },
+    {
+      "id": "22140e1a9132c80c",
+      "arm": "conditional_two",
+      "prediction": "adservice",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "adservice",
+          "score": 1190.7867,
+          "windows": {
+            "early": {
+              "metric": "adservice_cpu",
+              "score": 1190.7867021263635,
+              "reference": 1.6517654121898429,
+              "observed": 99.99677980558667
+            }
+          }
+        },
+        {
+          "service": "cartservice",
+          "score": 4.9458,
+          "windows": {
+            "early": {
+              "metric": "cartservice_latency",
+              "score": 4.945834761283816,
+              "reference": 0.004929565893451849,
+              "observed": 0.006148606811145513
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 153.34,
+      "root_cause_service": "adservice",
+      "dataset": "RE1-OB",
+      "fault": "cpu",
+      "correct": true
+    },
+    {
+      "id": "22dcd9323838cff2",
+      "arm": "direct_rank",
+      "prediction": "catalogue",
+      "status": "RANKED",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "catalogue",
+          "score": 1181.9926,
+          "windows": {
+            "early": {
+              "metric": "catalogue_latency-90",
+              "score": 1181.9925799969078,
+              "reference": 0.004628980322003578,
+              "observed": 0.27819999999999995
+            }
+          }
+        },
+        {
+          "service": "front-end",
+          "score": 23.9694,
+          "windows": {
+            "early": {
+              "metric": "front-end_latency-90",
+              "score": 23.969397364038944,
+              "reference": 0.0759506289876008,
+              "observed": 0.1669751693002257
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 9.59,
+      "root_cause_service": "catalogue",
+      "dataset": "RE1-SS",
+      "fault": "delay",
+      "correct": true
+    },
+    {
+      "id": "22dcd9323838cff2",
+      "arm": "fixed_one",
+      "prediction": "catalogue",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "catalogue",
+          "score": 1181.9926,
+          "windows": {
+            "early": {
+              "metric": "catalogue_latency-90",
+              "score": 1181.9925799969078,
+              "reference": 0.004628980322003578,
+              "observed": 0.27819999999999995
+            }
+          }
+        },
+        {
+          "service": "front-end",
+          "score": 23.9694,
+          "windows": {
+            "early": {
+              "metric": "front-end_latency-90",
+              "score": 23.969397364038944,
+              "reference": 0.0759506289876008,
+              "observed": 0.1669751693002257
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 116.21,
+      "root_cause_service": "catalogue",
+      "dataset": "RE1-SS",
+      "fault": "delay",
+      "correct": true
+    },
+    {
+      "id": "22dcd9323838cff2",
+      "arm": "fixed_two",
+      "prediction": "catalogue",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early",
+        "metrics:late"
+      ],
+      "windows": [
+        "early",
+        "late"
+      ],
+      "ranking_top2": [
+        {
+          "service": "catalogue",
+          "score": 1238.6279,
+          "windows": {
+            "early": {
+              "metric": "catalogue_latency-90",
+              "score": 1181.9925799969078,
+              "reference": 0.004628980322003578,
+              "observed": 0.27819999999999995
+            },
+            "late": {
+              "metric": "catalogue_latency-90",
+              "score": 1295.2632795685442,
+              "reference": 0.004628980322003578,
+              "observed": 0.30441639196883413
+            }
+          }
+        },
+        {
+          "service": "front-end",
+          "score": 23.9157,
+          "windows": {
+            "early": {
+              "metric": "front-end_latency-90",
+              "score": 23.969397364038944,
+              "reference": 0.0759506289876008,
+              "observed": 0.1669751693002257
+            },
+            "late": {
+              "metric": "front-end_latency-90",
+              "score": 23.861910787631682,
+              "reference": 0.0759506289876008,
+              "observed": 0.16656698564593295
+            }
+          }
+        }
+      ],
+      "queries": 2,
+      "elapsed_ms": 137.27,
+      "root_cause_service": "catalogue",
+      "dataset": "RE1-SS",
+      "fault": "delay",
+      "correct": true
+    },
+    {
+      "id": "22dcd9323838cff2",
+      "arm": "conditional_two",
+      "prediction": "catalogue",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "catalogue",
+          "score": 1181.9926,
+          "windows": {
+            "early": {
+              "metric": "catalogue_latency-90",
+              "score": 1181.9925799969078,
+              "reference": 0.004628980322003578,
+              "observed": 0.27819999999999995
+            }
+          }
+        },
+        {
+          "service": "front-end",
+          "score": 23.9694,
+          "windows": {
+            "early": {
+              "metric": "front-end_latency-90",
+              "score": 23.969397364038944,
+              "reference": 0.0759506289876008,
+              "observed": 0.1669751693002257
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 112.81,
+      "root_cause_service": "catalogue",
+      "dataset": "RE1-SS",
+      "fault": "delay",
+      "correct": true
+    },
+    {
+      "id": "2311bb840e380da0",
+      "arm": "direct_rank",
+      "prediction": "cartservice",
+      "status": "RANKED",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "cartservice",
+          "score": 160.1194,
+          "windows": {
+            "early": {
+              "metric": "cartservice_mem",
+              "score": 160.11943500804577,
+              "reference": 57272320.0,
+              "observed": 515792896.0
+            }
+          }
+        },
+        {
+          "service": "recommendationservice",
+          "score": 9.866,
+          "windows": {
+            "early": {
+              "metric": "recommendationservice_latency",
+              "score": 9.865988191074688,
+              "reference": 0.2271638655462185,
+              "observed": 0.39206349206349206
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 47.14,
+      "root_cause_service": "cartservice",
+      "dataset": "RE1-OB",
+      "fault": "mem",
+      "correct": true
+    },
+    {
+      "id": "2311bb840e380da0",
+      "arm": "fixed_one",
+      "prediction": "cartservice",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "cartservice",
+          "score": 160.1194,
+          "windows": {
+            "early": {
+              "metric": "cartservice_mem",
+              "score": 160.11943500804577,
+              "reference": 57272320.0,
+              "observed": 515792896.0
+            }
+          }
+        },
+        {
+          "service": "recommendationservice",
+          "score": 9.866,
+          "windows": {
+            "early": {
+              "metric": "recommendationservice_latency",
+              "score": 9.865988191074688,
+              "reference": 0.2271638655462185,
+              "observed": 0.39206349206349206
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 143.64,
+      "root_cause_service": "cartservice",
+      "dataset": "RE1-OB",
+      "fault": "mem",
+      "correct": true
+    },
+    {
+      "id": "2311bb840e380da0",
+      "arm": "fixed_two",
+      "prediction": "cartservice",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early",
+        "metrics:late"
+      ],
+      "windows": [
+        "early",
+        "late"
+      ],
+      "ranking_top2": [
+        {
+          "service": "cartservice",
+          "score": 146.1398,
+          "windows": {
+            "early": {
+              "metric": "cartservice_mem",
+              "score": 160.11943500804577,
+              "reference": 57272320.0,
+              "observed": 515792896.0
+            },
+            "late": {
+              "metric": "cartservice_mem",
+              "score": 132.1602002503129,
+              "reference": 57272320.0,
+              "observed": 435728384.0
+            }
+          }
+        },
+        {
+          "service": "recommendationservice",
+          "score": 10.1686,
+          "windows": {
+            "early": {
+              "metric": "recommendationservice_latency",
+              "score": 9.865988191074688,
+              "reference": 0.2271638655462185,
+              "observed": 0.39206349206349206
+            },
+            "late": {
+              "metric": "recommendationservice_latency",
+              "score": 10.471230849674166,
+              "reference": 0.2271638655462185,
+              "observed": 0.40217948717948704
+            }
+          }
+        }
+      ],
+      "queries": 2,
+      "elapsed_ms": 215.65,
+      "root_cause_service": "cartservice",
+      "dataset": "RE1-OB",
+      "fault": "mem",
+      "correct": true
+    },
+    {
+      "id": "2311bb840e380da0",
+      "arm": "conditional_two",
+      "prediction": "cartservice",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "cartservice",
+          "score": 160.1194,
+          "windows": {
+            "early": {
+              "metric": "cartservice_mem",
+              "score": 160.11943500804577,
+              "reference": 57272320.0,
+              "observed": 515792896.0
+            }
+          }
+        },
+        {
+          "service": "recommendationservice",
+          "score": 9.866,
+          "windows": {
+            "early": {
+              "metric": "recommendationservice_latency",
+              "score": 9.865988191074688,
+              "reference": 0.2271638655462185,
+              "observed": 0.39206349206349206
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 162.06,
+      "root_cause_service": "cartservice",
+      "dataset": "RE1-OB",
+      "fault": "mem",
+      "correct": true
+    },
+    {
+      "id": "271f7b68dcf5a50f",
+      "arm": "direct_rank",
+      "prediction": "ts-travel-service",
+      "status": "RANKED",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "ts-travel-service",
+          "score": 100.1711,
+          "windows": {
+            "early": {
+              "metric": "ts-travel-service_cpu",
+              "score": 100.17108761669584,
+              "reference": 4.915652291918024,
+              "observed": 39.98227382583169
+            }
+          }
+        },
+        {
+          "service": "ts-seat-service",
+          "score": 28.1812,
+          "windows": {
+            "early": {
+              "metric": "ts-seat-service_latency-90",
+              "score": 28.181182090131035,
+              "reference": 0.09555076452028932,
+              "observed": 0.2301874392101646
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 47.96,
+      "root_cause_service": "ts-travel-service",
+      "dataset": "RE1-TT",
+      "fault": "cpu",
+      "correct": true
+    },
+    {
+      "id": "271f7b68dcf5a50f",
+      "arm": "fixed_one",
+      "prediction": "ts-travel-service",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "ts-travel-service",
+          "score": 100.1711,
+          "windows": {
+            "early": {
+              "metric": "ts-travel-service_cpu",
+              "score": 100.17108761669584,
+              "reference": 4.915652291918024,
+              "observed": 39.98227382583169
+            }
+          }
+        },
+        {
+          "service": "ts-seat-service",
+          "score": 28.1812,
+          "windows": {
+            "early": {
+              "metric": "ts-seat-service_latency-90",
+              "score": 28.181182090131035,
+              "reference": 0.09555076452028932,
+              "observed": 0.2301874392101646
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 151.83,
+      "root_cause_service": "ts-travel-service",
+      "dataset": "RE1-TT",
+      "fault": "cpu",
+      "correct": true
+    },
+    {
+      "id": "271f7b68dcf5a50f",
+      "arm": "fixed_two",
+      "prediction": "ts-travel-service",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early",
+        "metrics:late"
+      ],
+      "windows": [
+        "early",
+        "late"
+      ],
+      "ranking_top2": [
+        {
+          "service": "ts-travel-service",
+          "score": 100.1616,
+          "windows": {
+            "early": {
+              "metric": "ts-travel-service_cpu",
+              "score": 100.17108761669584,
+              "reference": 4.915652291918024,
+              "observed": 39.98227382583169
+            },
+            "late": {
+              "metric": "ts-travel-service_cpu",
+              "score": 100.15216933240796,
+              "reference": 4.915652291918024,
+              "observed": 39.97565115325243
+            }
+          }
+        },
+        {
+          "service": "ts-seat-service",
+          "score": 28.2924,
+          "windows": {
+            "early": {
+              "metric": "ts-seat-service_latency-90",
+              "score": 28.181182090131035,
+              "reference": 0.09555076452028932,
+              "observed": 0.2301874392101646
+            },
+            "late": {
+              "metric": "ts-seat-service_latency-90",
+              "score": 28.40361062604031,
+              "reference": 0.09555076452028932,
+              "observed": 0.2312501000430276
+            }
+          }
+        }
+      ],
+      "queries": 2,
+      "elapsed_ms": 210.65,
+      "root_cause_service": "ts-travel-service",
+      "dataset": "RE1-TT",
+      "fault": "cpu",
+      "correct": true
+    },
+    {
+      "id": "271f7b68dcf5a50f",
+      "arm": "conditional_two",
+      "prediction": "ts-travel-service",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "ts-travel-service",
+          "score": 100.1711,
+          "windows": {
+            "early": {
+              "metric": "ts-travel-service_cpu",
+              "score": 100.17108761669584,
+              "reference": 4.915652291918024,
+              "observed": 39.98227382583169
+            }
+          }
+        },
+        {
+          "service": "ts-seat-service",
+          "score": 28.1812,
+          "windows": {
+            "early": {
+              "metric": "ts-seat-service_latency-90",
+              "score": 28.181182090131035,
+              "reference": 0.09555076452028932,
+              "observed": 0.2301874392101646
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 154.42,
+      "root_cause_service": "ts-travel-service",
+      "dataset": "RE1-TT",
+      "fault": "cpu",
+      "correct": true
+    },
+    {
+      "id": "2a2a9fb24bde3fb4",
+      "arm": "direct_rank",
+      "prediction": "adservice",
+      "status": "RANKED",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "adservice",
+          "score": 978.8142,
+          "windows": {
+            "early": {
+              "metric": "adservice_latency-90",
+              "score": 978.8142292490118,
+              "reference": 0.0044,
+              "observed": 0.2197391304347826
+            }
+          }
+        },
+        {
+          "service": "checkoutservice",
+          "score": 80.2841,
+          "windows": {
+            "early": {
+              "metric": "checkoutservice_latency-90",
+              "score": 80.28405353751538,
+              "reference": 0.0481415929203539,
+              "observed": 0.24139170409030214
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 8.55,
+      "root_cause_service": "adservice",
+      "dataset": "RE1-OB",
+      "fault": "delay",
+      "correct": true
+    },
+    {
+      "id": "2a2a9fb24bde3fb4",
+      "arm": "fixed_one",
+      "prediction": "adservice",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "adservice",
+          "score": 978.8142,
+          "windows": {
+            "early": {
+              "metric": "adservice_latency-90",
+              "score": 978.8142292490118,
+              "reference": 0.0044,
+              "observed": 0.2197391304347826
+            }
+          }
+        },
+        {
+          "service": "checkoutservice",
+          "score": 80.2841,
+          "windows": {
+            "early": {
+              "metric": "checkoutservice_latency-90",
+              "score": 80.28405353751538,
+              "reference": 0.0481415929203539,
+              "observed": 0.24139170409030214
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 119.85,
+      "root_cause_service": "adservice",
+      "dataset": "RE1-OB",
+      "fault": "delay",
+      "correct": true
+    },
+    {
+      "id": "2a2a9fb24bde3fb4",
+      "arm": "fixed_two",
+      "prediction": "adservice",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early",
+        "metrics:late"
+      ],
+      "windows": [
+        "early",
+        "late"
+      ],
+      "ranking_top2": [
+        {
+          "service": "adservice",
+          "score": 979.6704,
+          "windows": {
+            "early": {
+              "metric": "adservice_latency-90",
+              "score": 978.8142292490118,
+              "reference": 0.0044,
+              "observed": 0.2197391304347826
+            },
+            "late": {
+              "metric": "adservice_latency-90",
+              "score": 980.5265083753453,
+              "reference": 0.0044,
+              "observed": 0.220115831842576
+            }
+          }
+        },
+        {
+          "service": "checkoutservice",
+          "score": 79.8561,
+          "windows": {
+            "early": {
+              "metric": "checkoutservice_latency-90",
+              "score": 80.28405353751538,
+              "reference": 0.0481415929203539,
+              "observed": 0.24139170409030214
+            },
+            "late": {
+              "metric": "checkoutservice_latency-90",
+              "score": 79.42818103177115,
+              "reference": 0.0481415929203539,
+              "observed": 0.239331550802139
+            }
+          }
+        }
+      ],
+      "queries": 2,
+      "elapsed_ms": 127.64,
+      "root_cause_service": "adservice",
+      "dataset": "RE1-OB",
+      "fault": "delay",
+      "correct": true
+    },
+    {
+      "id": "2a2a9fb24bde3fb4",
+      "arm": "conditional_two",
+      "prediction": "adservice",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "adservice",
+          "score": 978.8142,
+          "windows": {
+            "early": {
+              "metric": "adservice_latency-90",
+              "score": 978.8142292490118,
+              "reference": 0.0044,
+              "observed": 0.2197391304347826
+            }
+          }
+        },
+        {
+          "service": "checkoutservice",
+          "score": 80.2841,
+          "windows": {
+            "early": {
+              "metric": "checkoutservice_latency-90",
+              "score": 80.28405353751538,
+              "reference": 0.0481415929203539,
+              "observed": 0.24139170409030214
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 101.94,
+      "root_cause_service": "adservice",
+      "dataset": "RE1-OB",
+      "fault": "delay",
+      "correct": true
+    },
+    {
+      "id": "41ca294fd71bbbd2",
+      "arm": "direct_rank",
+      "prediction": "productcatalogservice",
+      "status": "RANKED",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "productcatalogservice",
+          "score": 1060.135,
+          "windows": {
+            "early": {
+              "metric": "productcatalogservice_mem",
+              "score": 1060.1350210970463,
+              "reference": 9707520.0,
+              "observed": 524271616.0
+            }
+          }
+        },
+        {
+          "service": "recommendationservice",
+          "score": 139.1997,
+          "windows": {
+            "early": {
+              "metric": "recommendationservice_latency",
+              "score": 139.1997122480841,
+              "reference": 0.028604631589072733,
+              "observed": 0.9984725274725278
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 46.09,
+      "root_cause_service": "productcatalogservice",
+      "dataset": "RE1-OB",
+      "fault": "mem",
+      "correct": true
+    },
+    {
+      "id": "41ca294fd71bbbd2",
+      "arm": "fixed_one",
+      "prediction": "productcatalogservice",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "productcatalogservice",
+          "score": 1060.135,
+          "windows": {
+            "early": {
+              "metric": "productcatalogservice_mem",
+              "score": 1060.1350210970463,
+              "reference": 9707520.0,
+              "observed": 524271616.0
+            }
+          }
+        },
+        {
+          "service": "recommendationservice",
+          "score": 139.1997,
+          "windows": {
+            "early": {
+              "metric": "recommendationservice_latency",
+              "score": 139.1997122480841,
+              "reference": 0.028604631589072733,
+              "observed": 0.9984725274725278
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 149.24,
+      "root_cause_service": "productcatalogservice",
+      "dataset": "RE1-OB",
+      "fault": "mem",
+      "correct": true
+    },
+    {
+      "id": "41ca294fd71bbbd2",
+      "arm": "fixed_two",
+      "prediction": "productcatalogservice",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early",
+        "metrics:late"
+      ],
+      "windows": [
+        "early",
+        "late"
+      ],
+      "ranking_top2": [
+        {
+          "service": "productcatalogservice",
+          "score": 1060.1519,
+          "windows": {
+            "early": {
+              "metric": "productcatalogservice_mem",
+              "score": 1060.1350210970463,
+              "reference": 9707520.0,
+              "observed": 524271616.0
+            },
+            "late": {
+              "metric": "productcatalogservice_mem",
+              "score": 1060.168776371308,
+              "reference": 9707520.0,
+              "observed": 524288000.0
+            }
+          }
+        },
+        {
+          "service": "recommendationservice",
+          "score": 101.5133,
+          "windows": {
+            "early": {
+              "metric": "recommendationservice_latency",
+              "score": 139.1997122480841,
+              "reference": 0.028604631589072733,
+              "observed": 0.9984725274725278
+            },
+            "late": {
+              "metric": "recommendationservice_latency",
+              "score": 63.82694327124727,
+              "reference": 0.028604631589072733,
+              "observed": 0.4733160621761662
+            }
+          }
+        }
+      ],
+      "queries": 2,
+      "elapsed_ms": 239.0,
+      "root_cause_service": "productcatalogservice",
+      "dataset": "RE1-OB",
+      "fault": "mem",
+      "correct": true
+    },
+    {
+      "id": "41ca294fd71bbbd2",
+      "arm": "conditional_two",
+      "prediction": "productcatalogservice",
+      "status": "AWAITING_APPROVAL",
+      "citations": [
+        "metrics:early"
+      ],
+      "windows": [
+        "early"
+      ],
+      "ranking_top2": [
+        {
+          "service": "productcatalogservice",
+          "score": 1060.135,
+          "windows": {
+            "early": {
+              "metric": "productcatalogservice_mem",
+              "score": 1060.1350210970463,
+              "reference": 9707520.0,
+              "observed": 524271616.0
+            }
+          }
+        },
+        {
+          "service": "recommendationservice",
+          "score": 139.1997,
+          "windows": {
+            "early": {
+              "metric": "recommendationservice_latency",
+              "score": 139.1997122480841,
+              "reference": 0.028604631589072733,
+              "observed": 0.9984725274725278
+            }
+          }
+        }
+      ],
+      "queries": 1,
+      "elapsed_ms": 157.42,
+      "root_cause_service": "productcatalogservice",
+      "dataset": "RE1-OB",
+      "fault": "mem",
+      "correct": true
+    }
+  ]
+}

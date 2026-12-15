@@ -1,0 +1,38 @@
+{
+  "corpus": {
+    "documents": 11,
+    "tickets": 12,
+    "chunk_count": 162
+  },
+  "arms": {
+    "lexical": {
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "p50_ms": 0.8701500482857227,
+      "p95_ms": 2.0537003874778748
+    },
+    "a0_rrf": {
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "p50_ms": 3.5288003273308277,
+      "p95_ms": 6.892000325024128
+    },
+    "chunk_rrf": {
+      "recall_at_5": 0.9166666666666666,
+      "mrr": 0.9166666666666666,
+      "p50_ms": 4.763200180605054,
+      "p95_ms": 11.030900292098522
+    },
+    "chunk_rrf_rerank": {
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "p50_ms": 6.37714983895421,
+      "p95_ms": 15.885300002992153
+    }
+  },
+  "notes": [
+    "Default G-01 path remains whole-document A0-RRF without chunking or rerank.",
+    "chunk_rrf_rerank uses Markdown slices + RRF + LexicalOverlapReranker (offline).",
+    "Cross-encoder/API rerankers are opt-in via CrossEncoderReranker and are not required here."
+  ]
+}

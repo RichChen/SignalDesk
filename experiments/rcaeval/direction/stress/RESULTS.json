@@ -1,0 +1,1264 @@
+{
+  "manifest": {
+    "revision": "8b6c06a7a15bcecdbf70b611a13b789c5925dc17",
+    "index_sha256": "ec0008c90d0c97076bc98370ac824c3c5a49be95d00bd6d6044ea8061861d271",
+    "cases": [
+      "05a88e4ecc629ce9",
+      "067479e845c46ba1",
+      "09ed68f26838784d",
+      "128dbe16a8853315",
+      "1890740057e6b1c4",
+      "18ffbdfc64e10b5c",
+      "1d8464479e5957a6",
+      "2164efc068e5cbee",
+      "23da5ee7f1fc54c6",
+      "37a9e3b5f7f3a1c2",
+      "3876e8b4a35ca650",
+      "3b4b4fd5bdc105b2",
+      "45adafb4c5a3cf55",
+      "4827b025e719a885",
+      "491125f2dda5ff90",
+      "4b8ae102333110a0",
+      "4b9e07ddd0b3cff5",
+      "4c8e18cc6f9b1848",
+      "51d08f88f0803eee",
+      "5b442de8c1809586",
+      "5c4cb64a684c5b3e",
+      "5c66ced727771d04",
+      "7677268c5a87ebbc",
+      "7822557ea8a6030d"
+    ]
+  },
+  "manifest_sha256": "e2aca8cbf556b65217f09596056e0aab408d2c14751576509f204b690f3dd3c7",
+  "protocol_sha256": "be7898422db5a85952bfba8503babf36c73f43408b000dd73280ebf568e92d27",
+  "outcome_rule_sha256": "b521a545b128fa573fd7fec7dcc6e02415a889a1227018d80f472db070b0c2cf",
+  "predictions_sha256": "c23069205d1eddc713d2b53385c02f74d281e2b6bd6cba52fbfd13d1df1c52c3",
+  "summary": {
+    "current": {
+      "correct": 20,
+      "wrong": 1,
+      "abstained": 3,
+      "answered": 21,
+      "coverage": 0.875,
+      "queries": 24
+    },
+    "matched_budget": {
+      "correct": 20,
+      "wrong": 1,
+      "abstained": 3,
+      "answered": 21,
+      "coverage": 0.875,
+      "queries": 24
+    },
+    "direction_v2": {
+      "correct": 20,
+      "wrong": 1,
+      "abstained": 3,
+      "answered": 21,
+      "coverage": 0.875,
+      "queries": 24
+    }
+  },
+  "paired_transitions": {
+    "correct -> correct": 20,
+    "correct -> wrong": 0,
+    "correct -> abstained": 0,
+    "wrong -> correct": 0,
+    "wrong -> wrong": 1,
+    "wrong -> abstained": 0,
+    "abstained -> correct": 0,
+    "abstained -> wrong": 0,
+    "abstained -> abstained": 3
+  },
+  "corrected": 0,
+  "introduced_wrong": 0,
+  "wrong_to_abstained": 0,
+  "correct_to_abstained": 0,
+  "signal_coverage": {
+    "triggered_cases": 0,
+    "by_candidate_rank": {
+      "1": {
+        "error": {
+          "missing": 0,
+          "insufficient": 0,
+          "usable": 0,
+          "rose": 0
+        },
+        "workload": {
+          "missing": 0,
+          "insufficient": 0,
+          "usable": 0,
+          "rose": 0
+        }
+      },
+      "2": {
+        "error": {
+          "missing": 0,
+          "insufficient": 0,
+          "usable": 0,
+          "rose": 0
+        },
+        "workload": {
+          "missing": 0,
+          "insufficient": 0,
+          "usable": 0,
+          "rose": 0
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "05a88e4ecc629ce9",
+      "observations_sha256": "619922d68aa93660a85fbde32df6d2ac8ebb5677984598709004fad1b4b6fba6",
+      "current": {
+        "prediction": "ts-travel-service",
+        "top2": [
+          {
+            "service": "ts-travel-service",
+            "metric": "ts-travel-service_diskio",
+            "score": 774322.2458828625,
+            "reference": 49964.929401360125,
+            "observed": 16898552106.885918
+          },
+          {
+            "service": "ts-admin-travel-service",
+            "metric": "ts-admin-travel-service_latency-90",
+            "score": 15.106382978723403,
+            "reference": 0.235,
+            "observed": 0.4125
+          }
+        ],
+        "rankable_services": 68,
+        "queries": 1
+      },
+      "matched_budget": {
+        "prediction": "ts-travel-service",
+        "queries": 1
+      },
+      "direction_v2": {
+        "prediction": "ts-travel-service",
+        "queries": 1
+      },
+      "outcome_check": {
+        "triggered": false,
+        "decision": null,
+        "readings": []
+      },
+      "raw_sha256": "de89e2f9e9e11f0e3ae5ef9d89f0f63a5593fec867078bea3c50200e8e60501c",
+      "raw_bytes": 855033,
+      "csv_gz_sha256": "619922d68aa93660a85fbde32df6d2ac8ebb5677984598709004fad1b4b6fba6",
+      "csv_gz_bytes": 668908,
+      "rows": 1441,
+      "columns": 367,
+      "dataset": "RE2-TT",
+      "fault": "disk",
+      "case": "re2tt_ts-travel-service_disk_3",
+      "root_cause_service": "ts-travel-service"
+    },
+    {
+      "id": "067479e845c46ba1",
+      "observations_sha256": "805c971ccd418108dbc3a0c4970b236bc46f4f84faa05757fb93859ef364ea20",
+      "current": {
+        "prediction": null,
+        "top2": [
+          {
+            "service": "ts-contacts-service",
+            "metric": "ts-contacts-service_latency-50",
+            "score": 10.074984559820516,
+            "reference": 0.017947075354552675,
+            "observed": 0.00890625
+          },
+          {
+            "service": "ts-auth-service",
+            "metric": "ts-auth-service_latency-50",
+            "score": 8.986558414762321,
+            "reference": 0.275,
+            "observed": 0.7925656238763035
+          }
+        ],
+        "rankable_services": 68,
+        "queries": 1
+      },
+      "matched_budget": {
+        "prediction": null,
+        "queries": 1
+      },
+      "direction_v2": {
+        "prediction": null,
+        "queries": 1
+      },
+      "outcome_check": {
+        "triggered": false,
+        "decision": null,
+        "readings": []
+      },
+      "raw_sha256": "f81f88234e29af3d1ca416f6f850b194ebafb4fc1c3ae6f8124e2ce2d075b265",
+      "raw_bytes": 1030163,
+      "csv_gz_sha256": "805c971ccd418108dbc3a0c4970b236bc46f4f84faa05757fb93859ef364ea20",
+      "csv_gz_bytes": 858257,
+      "rows": 1441,
+      "columns": 360,
+      "dataset": "RE2-TT",
+      "fault": "delay",
+      "case": "re2tt_ts-auth-service_delay_3",
+      "root_cause_service": "ts-auth-service"
+    },
+    {
+      "id": "09ed68f26838784d",
+      "observations_sha256": "d0208ceb37719992de094b966fff6cbab863d23cb8f2f095e9b9889c8975d3f2",
+      "current": {
+        "prediction": "ts-train-service",
+        "top2": [
+          {
+            "service": "ts-train-service",
+            "metric": "ts-train-service_latency-90",
+            "score": 398.04881385045974,
+            "reference": 0.009204314504077538,
+            "observed": 0.1923926380368099
+          },
+          {
+            "service": "ts-admin-travel-service",
+            "metric": "ts-admin-travel-service_latency-90",
+            "score": 97.02127659574461,
+            "reference": 0.235,
+            "observed": 1.3749999999999991
+          }
+        ],
+        "rankable_services": 68,
+        "queries": 1
+      },
+      "matched_budget": {
+        "prediction": "ts-train-service",
+        "queries": 1
+      },
+      "direction_v2": {
+        "prediction": "ts-train-service",
+        "queries": 1
+      },
+      "outcome_check": {
+        "triggered": false,
+        "decision": null,
+        "readings": []
+      },
+      "raw_sha256": "a2edeaae64b0d7b148597b140385c070d96b5fa3dd3be6ae8bf7f4d8eb83b3de",
+      "raw_bytes": 938243,
+      "csv_gz_sha256": "d0208ceb37719992de094b966fff6cbab863d23cb8f2f095e9b9889c8975d3f2",
+      "csv_gz_bytes": 750194,
+      "rows": 1441,
+      "columns": 362,
+      "dataset": "RE2-TT",
+      "fault": "loss",
+      "case": "re2tt_ts-train-service_loss_2",
+      "root_cause_service": "ts-train-service"
+    },
+    {
+      "id": "128dbe16a8853315",
+      "observations_sha256": "19740499b217840a9dfb9f421f9c35efad61f1b15dde4aad4fc0f710e9672aca",
+      "current": {
+        "prediction": "ts-auth-service",
+        "top2": [
+          {
+            "service": "ts-auth-service",
+            "metric": "ts-auth-service_diskio",
+            "score": 838.8298045926739,
+            "reference": 61037.5337617584,
+            "observed": 21739907.023285873
+          },
+          {
+            "service": "ts-order-other-service",
+            "metric": "ts-order-other-service_diskio",
+            "score": 55.3052497598283,
+            "reference": 44664.10331990523,
+            "observed": 945637.1411176486
+          }
+        ],
+        "rankable_services": 68,
+        "queries": 1
+      },
+      "matched_budget": {
+        "prediction": "ts-auth-service",
+        "queries": 1
+      },
+      "direction_v2": {
+        "prediction": "ts-auth-service",
+        "queries": 1
+      },
+      "outcome_check": {
+        "triggered": false,
+        "decision": null,
+        "readings": []
+      },
+      "raw_sha256": "67b85590eca77297d657a3ff928eacaf1430fad8a4a97f24a6ddecfc0a15e4ad",
+      "raw_bytes": 1017582,
+      "csv_gz_sha256": "19740499b217840a9dfb9f421f9c35efad61f1b15dde4aad4fc0f710e9672aca",
+      "csv_gz_bytes": 837336,
+      "rows": 1441,
+      "columns": 360,
+      "dataset": "RE2-TT",
+      "fault": "mem",
+      "case": "re2tt_ts-auth-service_mem_3",
+      "root_cause_service": "ts-auth-service"
+    },
+    {
+      "id": "1890740057e6b1c4",
+      "observations_sha256": "163154c34d947f2f0b77e6c9f505cb8ba0351cc6da49affe7a4f991e5033e606",
+      "current": {
+        "prediction": "ts-order-service",
+        "top2": [
+          {
+            "service": "ts-order-service",
+            "metric": "ts-order-service_diskio",
+            "score": 954.2260956723692,
+            "reference": 58137.430583893685,
+            "observed": 27202996.1778211
+          },
+          {
+            "service": "ts-admin-travel-service",
+            "metric": "ts-admin-travel-service_diskio",
+            "score": 52.39565693223652,
+            "reference": 44530.20955072976,
+            "observed": 1073574.4025181825
+          }
+        ],
+        "rankable_services": 68,
+        "queries": 1
+      },
+      "matched_budget": {
+        "prediction": "ts-order-service",
+        "queries": 1
+      },
+      "direction_v2": {
+        "prediction": "ts-order-service",
+        "queries": 1
+      },
+      "outcome_check": {
+        "triggered": false,
+        "decision": null,
+        "readings": []
+      },
+      "raw_sha256": "c13078857bcf86682603c6443ddff1a3e0cea637166d314fd7aa01066656544c",
+      "raw_bytes": 1022530,
+      "csv_gz_sha256": "163154c34d947f2f0b77e6c9f505cb8ba0351cc6da49affe7a4f991e5033e606",
+      "csv_gz_bytes": 837954,
+      "rows": 1441,
+      "columns": 362,
+      "dataset": "RE2-TT",
+      "fault": "mem",
+      "case": "re2tt_ts-order-service_mem_1",
+      "root_cause_service": "ts-order-service"
+    },
+    {
+      "id": "18ffbdfc64e10b5c",
+      "observations_sha256": "87c19994528ffd3950fbbc53684934c656332f92c754e7f2a786a173fb4bf137",
+      "current": {
+        "prediction": "ts-train-service",
+        "top2": [
+          {
+            "service": "ts-train-service",
+            "metric": "ts-train-service_latency-90",
+            "score": 179.58815373335483,
+            "reference": 0.00953576537911302,
+            "observed": 0.09516129032258061
+          },
+          {
+            "service": "ts-admin-travel-service",
+            "metric": "ts-admin-travel-service_latency-90",
+            "score": 128.93617021276592,
+            "reference": 0.23500000000000004,
+            "observed": 1.75
+          }
+        ],
+        "rankable_services": 68,
+        "queries": 1
+      },
+      "matched_budget": {
+        "prediction": "ts-train-service",
+        "queries": 1
+      },
+      "direction_v2": {
+        "prediction": "ts-train-service",
+        "queries": 1
+      },
+      "outcome_check": {
+        "triggered": false,
+        "decision": null,
+        "readings": []
+      },
+      "raw_sha256": "1a95a22d082afb237d7cb30a2d6903345cb45e9a367c34c5b9310a81602227bf",
+      "raw_bytes": 935385,
+      "csv_gz_sha256": "87c19994528ffd3950fbbc53684934c656332f92c754e7f2a786a173fb4bf137",
+      "csv_gz_bytes": 741254,
+      "rows": 1441,
+      "columns": 377,
+      "dataset": "RE2-TT",
+      "fault": "socket",
+      "case": "re2tt_ts-train-service_socket_1",
+      "root_cause_service": "ts-train-service"
+    },
+    {
+      "id": "1d8464479e5957a6",
+      "observations_sha256": "6452df2c7b73cb13d7c03797ddbf3262d8920740c1af33dfce3e34a4cfc54545",
+      "current": {
+        "prediction": "ts-auth-service",
+        "top2": [
+          {
+            "service": "ts-auth-service",
+            "metric": "ts-auth-service_latency-50",
+            "score": 80.22195915880302,
+            "reference": 0.22236842105263158,
+            "observed": 1.6647727272727273
+          },
+          {
+            "service": "ts-ui-dashboard",
+            "metric": "ts-ui-dashboard_latency-90",
+            "score": 21.824732543019614,
+            "reference": 0.5814814814814816,
+            "observed": 1.9572680015402386
+          }
+        ],
+        "rankable_services": 68,
+        "queries": 1
+      },
+      "matched_budget": {
+        "prediction": "ts-auth-service",
+        "queries": 1
+      },
+      "direction_v2": {
+        "prediction": "ts-auth-service",
+        "queries": 1
+      },
+      "outcome_check": {
+        "triggered": false,
+        "decision": null,
+        "readings": []
+      },
+      "raw_sha256": "bc24cdc910a3f72df6cb6371b0188f265ab42fb4eef4f8a9f3744a8d3bfa7cc8",
+      "raw_bytes": 936821,
+      "csv_gz_sha256": "6452df2c7b73cb13d7c03797ddbf3262d8920740c1af33dfce3e34a4cfc54545",
+      "csv_gz_bytes": 753304,
+      "rows": 1441,
+      "columns": 363,
+      "dataset": "RE2-TT",
+      "fault": "socket",
+      "case": "re2tt_ts-auth-service_socket_1",
+      "root_cause_service": "ts-auth-service"
+    },
+    {
+      "id": "2164efc068e5cbee",
+      "observations_sha256": "76ba9a906660007e17aeed87315a677cc828b4c601399bb64a7a595a30178a4a",
+      "current": {
+        "prediction": "ts-route-service",
+        "top2": [
+          {
+            "service": "ts-route-service",
+            "metric": "ts-route-service_latency-90",
+            "score": 493.92739705586126,
+            "reference": 0.004909304952884689,
+            "observed": 0.1261513157894738
+          },
+          {
+            "service": "ts-admin-travel-service",
+            "metric": "ts-admin-travel-service_latency-90",
+            "score": 57.4468085106383,
+            "reference": 0.235,
+            "observed": 0.91
+          }
+        ],
+        "rankable_services": 68,
+        "queries": 1
+      },
+      "matched_budget": {
+        "prediction": "ts-route-service",
+        "queries": 1
+      },
+      "direction_v2": {
+        "prediction": "ts-route-service",
+        "queries": 1
+      },
+      "outcome_check": {
+        "triggered": false,
+        "decision": null,
+        "readings": []
+      },
+      "raw_sha256": "ef731bf26b756ac864c095c9eef91485dd64ea666600bca65bf6a22a083485a6",
+      "raw_bytes": 926564,
+      "csv_gz_sha256": "76ba9a906660007e17aeed87315a677cc828b4c601399bb64a7a595a30178a4a",
+      "csv_gz_bytes": 734750,
+      "rows": 1441,
+      "columns": 364,
+      "dataset": "RE2-TT",
+      "fault": "loss",
+      "case": "re2tt_ts-route-service_loss_2",
+      "root_cause_service": "ts-route-service"
+    },
+    {
+      "id": "23da5ee7f1fc54c6",
+      "observations_sha256": "95d11c6759e825783ff851fb581927ef41bdf876b6ceac41b1d368d019b2ad19",
+      "current": {
+        "prediction": null,
+        "top2": [
+          {
+            "service": "ts-order-service",
+            "metric": "ts-order-service_latency-90",
+            "score": 167.32751388086666,
+            "reference": 0.043500000000000004,
+            "observed": 0.8807692307692309
+          },
+          {
+            "service": "ts-inside-payment-service",
+            "metric": "ts-inside-payment-service_latency-50",
+            "score": 137.59611493322564,
+            "reference": 0.019,
+            "observed": 0.325
+          }
+        ],
+        "rankable_services": 68,
+        "queries": 1
+      },
+      "matched_budget": {
+        "prediction": null,
+        "queries": 1
+      },
+      "direction_v2": {
+        "prediction": null,
+        "queries": 1
+      },
+      "outcome_check": {
+        "triggered": false,
+        "decision": null,
+        "readings": []
+      },
+      "raw_sha256": "be0b6f65d3989208b9aae0d3ca3e0ad5acb8955fd8ba27e104f80f46f7b11625",
+      "raw_bytes": 859395,
+      "csv_gz_sha256": "95d11c6759e825783ff851fb581927ef41bdf876b6ceac41b1d368d019b2ad19",
+      "csv_gz_bytes": 689946,
+      "rows": 1441,
+      "columns": 346,
+      "dataset": "RE2-TT",
+      "fault": "delay",
+      "case": "re2tt_ts-order-service_delay_2",
+      "root_cause_service": "ts-order-service"
+    },
+    {
+      "id": "37a9e3b5f7f3a1c2",
+      "observations_sha256": "3988436d42f67cdee9e888e61965fccf27047fffc9b3204423b5c8b5e0cc2729",
+      "current": {
+        "prediction": "ts-admin-travel-service",
+        "top2": [
+          {
+            "service": "ts-admin-travel-service",
+            "metric": "ts-admin-travel-service_latency-90",
+            "score": 57.20364741641338,
+            "reference": 0.235,
+            "observed": 0.9071428571428573
+          },
+          {
+            "service": "ts-seat-service",
+            "metric": "ts-seat-service_latency-90",
+            "score": 33.28939571802822,
+            "reference": 0.0754945054945055,
+            "observed": 0.2564102564102564
+          }
+        ],
+        "rankable_services": 68,
+        "queries": 1
+      },
+      "matched_budget": {
+        "prediction": "ts-admin-travel-service",
+        "queries": 1
+      },
+      "direction_v2": {
+        "prediction": "ts-admin-travel-service",
+        "queries": 1
+      },
+      "outcome_check": {
+        "triggered": false,
+        "decision": null,
+        "readings": []
+      },
+      "raw_sha256": "7f1b6b071d77f505a229544628aeec1a0ad09a73fb88b6ec4bd549f94f30f352",
+      "raw_bytes": 934320,
+      "csv_gz_sha256": "3988436d42f67cdee9e888e61965fccf27047fffc9b3204423b5c8b5e0cc2729",
+      "csv_gz_bytes": 747282,
+      "rows": 1441,
+      "columns": 362,
+      "dataset": "RE2-TT",
+      "fault": "loss",
+      "case": "re2tt_ts-travel-service_loss_3",
+      "root_cause_service": "ts-travel-service"
+    },
+    {
+      "id": "3876e8b4a35ca650",
+      "observations_sha256": "f1a43ca2c2184f958fa5b490469f91eea80e347c07b8d1240eb36b88d5030eae",
+      "current": {
+        "prediction": "ts-train-service",
+        "top2": [
+          {
+            "service": "ts-train-service",
+            "metric": "ts-train-service_diskio",
+            "score": 710960.7870842365,
+            "reference": 49404.45677411573,
+            "observed": 15488627347.866016
+          },
+          {
+            "service": "ts-admin-travel-service",
+            "metric": "ts-admin-travel-service_latency-90",
+            "score": 53.191489361702125,
+            "reference": 0.235,
+            "observed": 0.86
+          }
+        ],
+        "rankable_services": 68,
+        "queries": 1
+      },
+      "matched_budget": {
+        "prediction": "ts-train-service",
+        "queries": 1
+      },
+      "direction_v2": {
+        "prediction": "ts-train-service",
+        "queries": 1
+      },
+      "outcome_check": {
+        "triggered": false,
+        "decision": null,
+        "readings": []
+      },
+      "raw_sha256": "001bc44ad487c9dbe73a8b238c69d1bda12e3e5f72dc0bf471b0360166a24e1c",
+      "raw_bytes": 941666,
+      "csv_gz_sha256": "f1a43ca2c2184f958fa5b490469f91eea80e347c07b8d1240eb36b88d5030eae",
+      "csv_gz_bytes": 749085,
+      "rows": 1441,
+      "columns": 366,
+      "dataset": "RE2-TT",
+      "fault": "disk",
+      "case": "re2tt_ts-train-service_disk_2",
+      "root_cause_service": "ts-train-service"
+    },
+    {
+      "id": "3b4b4fd5bdc105b2",
+      "observations_sha256": "a1062d180b65190b7f8ae883a98f04e99731d80fd439455d74584f84239ecaf2",
+      "current": {
+        "prediction": "ts-train-service",
+        "top2": [
+          {
+            "service": "ts-train-service",
+            "metric": "ts-train-service_latency-90",
+            "score": 179.1312406696782,
+            "reference": 0.009271703103459825,
+            "observed": 0.09231428710564304
+          },
+          {
+            "service": "ts-admin-travel-service",
+            "metric": "ts-admin-travel-service_latency-90",
+            "score": 116.17021276595743,
+            "reference": 0.235,
+            "observed": 1.5999999999999999
+          }
+        ],
+        "rankable_services": 68,
+        "queries": 1
+      },
+      "matched_budget": {
+        "prediction": "ts-train-service",
+        "queries": 1
+      },
+      "direction_v2": {
+        "prediction": "ts-train-service",
+        "queries": 1
+      },
+      "outcome_check": {
+        "triggered": false,
+        "decision": null,
+        "readings": []
+      },
+      "raw_sha256": "213c8ee19707a63491e60c3d871e4a2a05cb3c97d82134159ab3e3aa9c38dcf3",
+      "raw_bytes": 950022,
+      "csv_gz_sha256": "a1062d180b65190b7f8ae883a98f04e99731d80fd439455d74584f84239ecaf2",
+      "csv_gz_bytes": 755926,
+      "rows": 1441,
+      "columns": 371,
+      "dataset": "RE2-TT",
+      "fault": "socket",
+      "case": "re2tt_ts-train-service_socket_2",
+      "root_cause_service": "ts-train-service"
+    },
+    {
+      "id": "45adafb4c5a3cf55",
+      "observations_sha256": "7472c9237b67274cdbf6eabc83b128c8d6ad216d89ff5732714efc9d3b502e92",
+      "current": {
+        "prediction": "ts-train-service",
+        "top2": [
+          {
+            "service": "ts-train-service",
+            "metric": "ts-train-service_diskio",
+            "score": 774.4395239517122,
+            "reference": 63707.592106542244,
+            "observed": 24278631.527269844
+          },
+          {
+            "service": "ts-config-service",
+            "metric": "ts-config-service_diskio",
+            "score": 73.13001931287626,
+            "reference": 45318.50745442979,
+            "observed": 1092863.2954473835
+          }
+        ],
+        "rankable_services": 68,
+        "queries": 1
+      },
+      "matched_budget": {
+        "prediction": "ts-train-service",
+        "queries": 1
+      },
+      "direction_v2": {
+        "prediction": "ts-train-service",
+        "queries": 1
+      },
+      "outcome_check": {
+        "triggered": false,
+        "decision": null,
+        "readings": []
+      },
+      "raw_sha256": "5a04403c67e194dafb259cf757fd8caa5e13ff48a09419c0c0aec0580ea299af",
+      "raw_bytes": 1035347,
+      "csv_gz_sha256": "7472c9237b67274cdbf6eabc83b128c8d6ad216d89ff5732714efc9d3b502e92",
+      "csv_gz_bytes": 852708,
+      "rows": 1441,
+      "columns": 366,
+      "dataset": "RE2-TT",
+      "fault": "mem",
+      "case": "re2tt_ts-train-service_mem_2",
+      "root_cause_service": "ts-train-service"
+    },
+    {
+      "id": "4827b025e719a885",
+      "observations_sha256": "20042f071428a34b2c7d1215432f9156a5feeb8dde865b11a4064153d7a4823f",
+      "current": {
+        "prediction": "ts-order-service",
+        "top2": [
+          {
+            "service": "ts-order-service",
+            "metric": "ts-order-service_diskio",
+            "score": 944.5442469414559,
+            "reference": 56729.80616288443,
+            "observed": 26881414.124245774
+          },
+          {
+            "service": "ts-security-service",
+            "metric": "ts-security-service_latency-90",
+            "score": 153.68421052631578,
+            "reference": 0.0475,
+            "observed": 0.41250000000000003
+          }
+        ],
+        "rankable_services": 68,
+        "queries": 1
+      },
+      "matched_budget": {
+        "prediction": "ts-order-service",
+        "queries": 1
+      },
+      "direction_v2": {
+        "prediction": "ts-order-service",
+        "queries": 1
+      },
+      "outcome_check": {
+        "triggered": false,
+        "decision": null,
+        "readings": []
+      },
+      "raw_sha256": "8ac23c54d69773a7f5b37d55b7a85e501f1c9fc8fbd5bd7f51e3ca3fe52b973e",
+      "raw_bytes": 947971,
+      "csv_gz_sha256": "20042f071428a34b2c7d1215432f9156a5feeb8dde865b11a4064153d7a4823f",
+      "csv_gz_bytes": 763369,
+      "rows": 1441,
+      "columns": 360,
+      "dataset": "RE2-TT",
+      "fault": "mem",
+      "case": "re2tt_ts-order-service_mem_3",
+      "root_cause_service": "ts-order-service"
+    },
+    {
+      "id": "491125f2dda5ff90",
+      "observations_sha256": "a11ae206a463fc24c76a9fc975cbdb0484e306756967caeedc49d4b533a5944a",
+      "current": {
+        "prediction": "ts-train-service",
+        "top2": [
+          {
+            "service": "ts-train-service",
+            "metric": "ts-train-service_latency-90",
+            "score": 402.1486971073392,
+            "reference": 0.009213250517598344,
+            "observed": 0.19446808510638297
+          },
+          {
+            "service": "ts-admin-travel-service",
+            "metric": "ts-admin-travel-service_latency-90",
+            "score": 162.1276595744681,
+            "reference": 0.235,
+            "observed": 2.14
+          }
+        ],
+        "rankable_services": 68,
+        "queries": 1
+      },
+      "matched_budget": {
+        "prediction": "ts-train-service",
+        "queries": 1
+      },
+      "direction_v2": {
+        "prediction": "ts-train-service",
+        "queries": 1
+      },
+      "outcome_check": {
+        "triggered": false,
+        "decision": null,
+        "readings": []
+      },
+      "raw_sha256": "6b346b31f92385884f40dae0fbe4fdcb3ffd941062f61c54166496cb2942ef55",
+      "raw_bytes": 941584,
+      "csv_gz_sha256": "a11ae206a463fc24c76a9fc975cbdb0484e306756967caeedc49d4b533a5944a",
+      "csv_gz_bytes": 755584,
+      "rows": 1441,
+      "columns": 364,
+      "dataset": "RE2-TT",
+      "fault": "loss",
+      "case": "re2tt_ts-train-service_loss_3",
+      "root_cause_service": "ts-train-service"
+    },
+    {
+      "id": "4b8ae102333110a0",
+      "observations_sha256": "ccc091380db9887662b4d3165d92e049c7d66ff42aa03c9fe6ab18d23f27482c",
+      "current": {
+        "prediction": null,
+        "top2": [
+          {
+            "service": "ts-seat-service",
+            "metric": "ts-seat-service_latency-90",
+            "score": 56.45365843620191,
+            "reference": 0.08880508563074352,
+            "observed": 0.33947368421052637
+          },
+          {
+            "service": "ts-admin-travel-service",
+            "metric": "ts-admin-travel-service_latency-90",
+            "score": 53.75886524822693,
+            "reference": 0.235,
+            "observed": 0.8666666666666665
+          }
+        ],
+        "rankable_services": 68,
+        "queries": 1
+      },
+      "matched_budget": {
+        "prediction": null,
+        "queries": 1
+      },
+      "direction_v2": {
+        "prediction": null,
+        "queries": 1
+      },
+      "outcome_check": {
+        "triggered": false,
+        "decision": null,
+        "readings": []
+      },
+      "raw_sha256": "a915aa24245aae98a6ff405b8cef13b6808c1aade3c280f57f5d801d459e613e",
+      "raw_bytes": 941849,
+      "csv_gz_sha256": "ccc091380db9887662b4d3165d92e049c7d66ff42aa03c9fe6ab18d23f27482c",
+      "csv_gz_bytes": 749197,
+      "rows": 1441,
+      "columns": 369,
+      "dataset": "RE2-TT",
+      "fault": "loss",
+      "case": "re2tt_ts-travel-service_loss_2",
+      "root_cause_service": "ts-travel-service"
+    },
+    {
+      "id": "4b9e07ddd0b3cff5",
+      "observations_sha256": "9b46fb86b21b36c407dfa8132f60090897ab899c37e5ad2e8bfd321eb6730db3",
+      "current": {
+        "prediction": "ts-train-service",
+        "top2": [
+          {
+            "service": "ts-train-service",
+            "metric": "ts-train-service_latency-90",
+            "score": 1913.694567681925,
+            "reference": 0.009319923371647509,
+            "observed": 0.90109425974833
+          },
+          {
+            "service": "ts-admin-travel-service",
+            "metric": "ts-admin-travel-service_latency-50",
+            "score": 837.1428571428572,
+            "reference": 0.175,
+            "observed": 7.5
+          }
+        ],
+        "rankable_services": 68,
+        "queries": 1
+      },
+      "matched_budget": {
+        "prediction": "ts-train-service",
+        "queries": 1
+      },
+      "direction_v2": {
+        "prediction": "ts-train-service",
+        "queries": 1
+      },
+      "outcome_check": {
+        "triggered": false,
+        "decision": null,
+        "readings": []
+      },
+      "raw_sha256": "fbc45b0c670d3618a305199fdc40e19b83708aa80ab62b9a4250a8c8d02a45ac",
+      "raw_bytes": 935281,
+      "csv_gz_sha256": "9b46fb86b21b36c407dfa8132f60090897ab899c37e5ad2e8bfd321eb6730db3",
+      "csv_gz_bytes": 750137,
+      "rows": 1441,
+      "columns": 359,
+      "dataset": "RE2-TT",
+      "fault": "delay",
+      "case": "re2tt_ts-train-service_delay_3",
+      "root_cause_service": "ts-train-service"
+    },
+    {
+      "id": "4c8e18cc6f9b1848",
+      "observations_sha256": "d26b61761e5280a4860b77d84018c04ef0623d2f3a760a274f1acd2250d2da0e",
+      "current": {
+        "prediction": "ts-route-service",
+        "top2": [
+          {
+            "service": "ts-route-service",
+            "metric": "ts-route-service_latency-90",
+            "score": 105.4254198704528,
+            "reference": 0.009529723991507436,
+            "observed": 0.08135549872122765
+          },
+          {
+            "service": "ts-contacts-service",
+            "metric": "ts-contacts-service_latency-50",
+            "score": 9.797198862544121,
+            "reference": 0.017560536979293,
+            "observed": 0.008958333333333332
+          }
+        ],
+        "rankable_services": 68,
+        "queries": 1
+      },
+      "matched_budget": {
+        "prediction": "ts-route-service",
+        "queries": 1
+      },
+      "direction_v2": {
+        "prediction": "ts-route-service",
+        "queries": 1
+      },
+      "outcome_check": {
+        "triggered": false,
+        "decision": null,
+        "readings": []
+      },
+      "raw_sha256": "bcbd4f46ae4607cb95182ada51e0db2778c45e5a62135b653b36f3462ab8dba3",
+      "raw_bytes": 1017491,
+      "csv_gz_sha256": "d26b61761e5280a4860b77d84018c04ef0623d2f3a760a274f1acd2250d2da0e",
+      "csv_gz_bytes": 832549,
+      "rows": 1441,
+      "columns": 362,
+      "dataset": "RE2-TT",
+      "fault": "socket",
+      "case": "re2tt_ts-route-service_socket_2",
+      "root_cause_service": "ts-route-service"
+    },
+    {
+      "id": "51d08f88f0803eee",
+      "observations_sha256": "4b6af5c45eb1b89c54ed9c9d346b277f4beaa5178eb8b00026c235f56483dd7d",
+      "current": {
+        "prediction": "ts-auth-service",
+        "top2": [
+          {
+            "service": "ts-auth-service",
+            "metric": "ts-auth-service_diskio",
+            "score": 385482.7586537139,
+            "reference": 58744.35366997386,
+            "observed": 11235981816.610493
+          },
+          {
+            "service": "ts-contacts-service",
+            "metric": "ts-contacts-service_latency-50",
+            "score": 9.795918367346939,
+            "reference": 0.0175,
+            "observed": 0.008928571428571428
+          }
+        ],
+        "rankable_services": 68,
+        "queries": 1
+      },
+      "matched_budget": {
+        "prediction": "ts-auth-service",
+        "queries": 1
+      },
+      "direction_v2": {
+        "prediction": "ts-auth-service",
+        "queries": 1
+      },
+      "outcome_check": {
+        "triggered": false,
+        "decision": null,
+        "readings": []
+      },
+      "raw_sha256": "04da10f55530c07286e87d541e20a0880a1f2ef4ea53f78ea5b776877c986939",
+      "raw_bytes": 982256,
+      "csv_gz_sha256": "4b6af5c45eb1b89c54ed9c9d346b277f4beaa5178eb8b00026c235f56483dd7d",
+      "csv_gz_bytes": 798288,
+      "rows": 1441,
+      "columns": 361,
+      "dataset": "RE2-TT",
+      "fault": "disk",
+      "case": "re2tt_ts-auth-service_disk_2",
+      "root_cause_service": "ts-auth-service"
+    },
+    {
+      "id": "5b442de8c1809586",
+      "observations_sha256": "da75069351ad4396a78075c0d952143c4044d99ae7d1517b7d9d97f266bc0052",
+      "current": {
+        "prediction": "ts-train-service",
+        "top2": [
+          {
+            "service": "ts-train-service",
+            "metric": "ts-train-service_latency-90",
+            "score": 404.115715379033,
+            "reference": 0.009238817891373803,
+            "observed": 0.19591639296283048
+          },
+          {
+            "service": "ts-admin-travel-service",
+            "metric": "ts-admin-travel-service_latency-90",
+            "score": 97.02127659574461,
+            "reference": 0.235,
+            "observed": 1.3749999999999991
+          }
+        ],
+        "rankable_services": 68,
+        "queries": 1
+      },
+      "matched_budget": {
+        "prediction": "ts-train-service",
+        "queries": 1
+      },
+      "direction_v2": {
+        "prediction": "ts-train-service",
+        "queries": 1
+      },
+      "outcome_check": {
+        "triggered": false,
+        "decision": null,
+        "readings": []
+      },
+      "raw_sha256": "10d78809a7945af553fa49cf119f9decaeccd1989200d03c54ceb973fe101f24",
+      "raw_bytes": 926818,
+      "csv_gz_sha256": "da75069351ad4396a78075c0d952143c4044d99ae7d1517b7d9d97f266bc0052",
+      "csv_gz_bytes": 732681,
+      "rows": 1441,
+      "columns": 370,
+      "dataset": "RE2-TT",
+      "fault": "loss",
+      "case": "re2tt_ts-train-service_loss_1",
+      "root_cause_service": "ts-train-service"
+    },
+    {
+      "id": "5c4cb64a684c5b3e",
+      "observations_sha256": "a35dd2fae83a05d69bdc2c48e4b5d697b683e00470ff09b68c2aa73c14c969cd",
+      "current": {
+        "prediction": "ts-travel-service",
+        "top2": [
+          {
+            "service": "ts-travel-service",
+            "metric": "ts-travel-service_diskio",
+            "score": 1259.7203512812625,
+            "reference": 50327.138688373525,
+            "observed": 26138464.207908385
+          },
+          {
+            "service": "ts-admin-travel-service",
+            "metric": "ts-admin-travel-service_latency-90",
+            "score": 80.35460992907798,
+            "reference": 0.235,
+            "observed": 1.1791666666666663
+          }
+        ],
+        "rankable_services": 68,
+        "queries": 1
+      },
+      "matched_budget": {
+        "prediction": "ts-travel-service",
+        "queries": 1
+      },
+      "direction_v2": {
+        "prediction": "ts-travel-service",
+        "queries": 1
+      },
+      "outcome_check": {
+        "triggered": false,
+        "decision": null,
+        "readings": []
+      },
+      "raw_sha256": "30c6a0a1d15aeb77b8b2fae867f371ccb0726ef1d1cd91a17d019387b401a54c",
+      "raw_bytes": 931939,
+      "csv_gz_sha256": "a35dd2fae83a05d69bdc2c48e4b5d697b683e00470ff09b68c2aa73c14c969cd",
+      "csv_gz_bytes": 742238,
+      "rows": 1441,
+      "columns": 360,
+      "dataset": "RE2-TT",
+      "fault": "mem",
+      "case": "re2tt_ts-travel-service_mem_1",
+      "root_cause_service": "ts-travel-service"
+    },
+    {
+      "id": "5c66ced727771d04",
+      "observations_sha256": "236ce0b70490e2ac0b282e1127f52558b4ac0cec43605e83dfe77b33e6e191a3",
+      "current": {
+        "prediction": "ts-train-service",
+        "top2": [
+          {
+            "service": "ts-train-service",
+            "metric": "ts-train-service_diskio",
+            "score": 769928.2312810932,
+            "reference": 47034.506516621695,
+            "observed": 15775635978.0753
+          },
+          {
+            "service": "ts-admin-travel-service",
+            "metric": "ts-admin-travel-service_latency-90",
+            "score": 46.66666666666669,
+            "reference": 0.235,
+            "observed": 0.7833333333333337
+          }
+        ],
+        "rankable_services": 68,
+        "queries": 1
+      },
+      "matched_budget": {
+        "prediction": "ts-train-service",
+        "queries": 1
+      },
+      "direction_v2": {
+        "prediction": "ts-train-service",
+        "queries": 1
+      },
+      "outcome_check": {
+        "triggered": false,
+        "decision": null,
+        "readings": []
+      },
+      "raw_sha256": "ebd11f75d1a0ee4c35d3132bd6df150d082978687c538cb0ac4569e96e33e1ec",
+      "raw_bytes": 944841,
+      "csv_gz_sha256": "236ce0b70490e2ac0b282e1127f52558b4ac0cec43605e83dfe77b33e6e191a3",
+      "csv_gz_bytes": 761702,
+      "rows": 1441,
+      "columns": 357,
+      "dataset": "RE2-TT",
+      "fault": "disk",
+      "case": "re2tt_ts-train-service_disk_1",
+      "root_cause_service": "ts-train-service"
+    },
+    {
+      "id": "7677268c5a87ebbc",
+      "observations_sha256": "c16daadd2120e70368d39bca4f22816ce8347c695f7cf5766316538cb42c32c0",
+      "current": {
+        "prediction": "ts-travel-service",
+        "top2": [
+          {
+            "service": "ts-travel-service",
+            "metric": "ts-travel-service_cpu",
+            "score": 58.789177201556676,
+            "reference": 3.2551300604846034,
+            "observed": 39.989856476182005
+          },
+          {
+            "service": "ts-admin-travel-service",
+            "metric": "ts-admin-travel-service_latency-90",
+            "score": 19.26499032882012,
+            "reference": 0.235,
+            "observed": 0.46136363636363636
+          }
+        ],
+        "rankable_services": 68,
+        "queries": 1
+      },
+      "matched_budget": {
+        "prediction": "ts-travel-service",
+        "queries": 1
+      },
+      "direction_v2": {
+        "prediction": "ts-travel-service",
+        "queries": 1
+      },
+      "outcome_check": {
+        "triggered": false,
+        "decision": null,
+        "readings": []
+      },
+      "raw_sha256": "7f99d3c7534f1063658932d17011833fa5e1e9b46bf99ea71ac9149755211569",
+      "raw_bytes": 923157,
+      "csv_gz_sha256": "c16daadd2120e70368d39bca4f22816ce8347c695f7cf5766316538cb42c32c0",
+      "csv_gz_bytes": 735308,
+      "rows": 1441,
+      "columns": 364,
+      "dataset": "RE2-TT",
+      "fault": "cpu",
+      "case": "re2tt_ts-travel-service_cpu_2",
+      "root_cause_service": "ts-travel-service"
+    },
+    {
+      "id": "7822557ea8a6030d",
+      "observations_sha256": "be13dc19eb21caebdd2ca0da51ef644cb5b625b06348d09fa8eca51b6dd73f69",
+      "current": {
+        "prediction": "ts-route-service",
+        "top2": [
+          {
+            "service": "ts-route-service",
+            "metric": "ts-route-service_diskio",
+            "score": 697106.8679206505,
+            "reference": 56319.59217535393,
+            "observed": 18122466308.607925
+          },
+          {
+            "service": "ts-seat-service",
+            "metric": "ts-seat-service_latency-90",
+            "score": 15.93442622426775,
+            "reference": 0.04936,
+            "observed": 0.08868616392149281
+          }
+        ],
+        "rankable_services": 68,
+        "queries": 1
+      },
+      "matched_budget": {
+        "prediction": "ts-route-service",
+        "queries": 1
+      },
+      "direction_v2": {
+        "prediction": "ts-route-service",
+        "queries": 1
+      },
+      "outcome_check": {
+        "triggered": false,
+        "decision": null,
+        "readings": []
+      },
+      "raw_sha256": "535542c80c6fa3c744cb7cc5fb671f37b613900f22b13b184c63f08caff21f17",
+      "raw_bytes": 926201,
+      "csv_gz_sha256": "be13dc19eb21caebdd2ca0da51ef644cb5b625b06348d09fa8eca51b6dd73f69",
+      "csv_gz_bytes": 738765,
+      "rows": 1441,
+      "columns": 362,
+      "dataset": "RE2-TT",
+      "fault": "disk",
+      "case": "re2tt_ts-route-service_disk_2",
+      "root_cause_service": "ts-route-service"
+    }
+  ]
+}

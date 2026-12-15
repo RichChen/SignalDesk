@@ -1,5 +1,10 @@
 # Temporal spike
 
+The first recorded output predates two reproducibility fixes: the activity attempt counter
+was reset between runs, and duplicate approval signals are now idempotent state transitions
+whose safety is asserted from the returned transition count. Regenerate this report before
+using the JSON values as current evidence.
+
 This experiment uses the pinned `temporalio==1.35.0` SDK with `temporalio/temporal:1.4.1` and a local dev server on `127.0.0.1:7233`.
 
 Run:

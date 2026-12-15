@@ -18,5 +18,7 @@
 
 ## Suggested interview story
 
-Start with the safety boundary: an incident agent should be useful before it is autonomous. SignalDesk therefore makes every claim traceable to an observation or a cited knowledge chunk, keeps telemetry connectors read-only, and requires an approval before proposing a mutation. From there, explain how the worker can be replayed because the timeline and evidence are persisted, how RAG grounds the investigation in versioned runbooks and postmortems, and how the same seams can move from SQLite/demo adapters to Postgres, Prometheus/Loki, and a queue without changing the product contract.
+Start with the engineer who receives an email-service alert at shift change. In the recorded checkout incident, the metric shortlist points to email and shipping. Open the run, request the linked-service check, and show the captured calls from checkout to email. Checkout ranked fourth on metrics and appears in 142 distinct traced requests in the alert window. The incoming engineer can inspect a parent and child span from one of those requests and copy the finding into the handoff.
+
+Explain when you would spend that extra query. In a locked set of 16 other incidents, the first two metric candidates already covered the injected service in 15. The trace check added 16 logical queries and covered the same 15 incidents. This motivated an operator-triggered check. The investigation stores its timeline and hash-chained evidence, and the action executor separately enforces approval before remediation. [Desk walkthrough](candidate-discovery.md) · [Recorded evaluation](../experiments/rcaeval/candidate_discovery/RESULTS.md)
 

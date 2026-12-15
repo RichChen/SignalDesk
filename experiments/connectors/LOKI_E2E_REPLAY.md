@@ -16,15 +16,15 @@ The replay is covered by the connector test suite. Running
 |---|---:|
 | Mock Loki requests | 1 |
 | Log streams in the mock response | 2 |
-| Evidence records | 8 |
+| Evidence records (two log streams, runbook and synthesis) | 4 |
 | Loki evidence records (one per stream) | 2 |
 | Connector/access provenance present | true |
 | Evidence chain valid | true |
-| Evidence records checked | 8 |
-| GET review evidence records | 8 |
+| Evidence records checked | 4 |
+| GET review evidence records | 4 |
 | Review status before approval | abstain |
 | Investigation run status | AWAITING_APPROVAL |
-| Pending actions | 1 |
+| Pending action | `schedule_followup` |
 | Approval events | 1 |
 | External network requests | 0 |
 

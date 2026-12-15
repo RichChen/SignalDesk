@@ -14,6 +14,7 @@ without it:
 """
 
 import sys
+import threading
 from pathlib import Path
 
 import pytest
@@ -167,6 +168,47 @@ def test_rollback_undoes_an_executed_action_once(db: Database):
     assert rolled["result"]["rollback"]["applied"] is True
     assert again["replayed"] is True
     assert db.get_action("act-1")["status"] == "ROLLED_BACK"
+
+
+def test_concurrent_rollback_claims_the_side_effect_once(db: Database):
+    _action(db, status="APPROVED")
+    ax.record_approval(db, action_id="act-1", approver="alice")
+    ax.execute_action(db, action_id="act-1", executor=ax.SimulatedExecutor())
+
+    entered = threading.Event()
+    release = threading.Event()
+
+    class BlockingRollback:
+        name = "blocking"
+        stage = "simulate"
+        calls = 0
+
+        def execute(self, action, spec):  # pragma: no cover - execution already happened
+            raise AssertionError
+
+        def rollback(self, execution):
+            type(self).calls += 1
+            entered.set()
+            assert release.wait(2)
+            return ax.ExecutionResult(ok=True, before={}, after={}, detail="rolled back")
+
+    executor = BlockingRollback()
+    first_result = {}
+
+    def first():
+        first_result["value"] = ax.rollback_action(db, action_id="act-1", executor=executor)
+
+    thread = threading.Thread(target=first)
+    thread.start()
+    assert entered.wait(2)
+    with pytest.raises(ax.ActionRefused, match="already in progress"):
+        ax.rollback_action(db, action_id="act-1", executor=executor)
+    release.set()
+    thread.join(timeout=2)
+
+    assert not thread.is_alive()
+    assert first_result["value"]["state"] == "ROLLED_BACK"
+    assert executor.calls == 1
 
 
 def test_rollback_of_something_that_never_ran_is_refused(db: Database):

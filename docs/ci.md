@@ -56,6 +56,16 @@ It runs three steps in order:
 2. `pytest -q`
 3. `node --check frontend/app.js`
 
+By default the pytest step points `SIGNALDESK_DB_PATH` at a temporary SQLite
+database, so old idempotency keys or background-demo rows cannot contaminate a
+new local check. To intentionally test a persistent SQLite file or a Postgres
+server, pass it explicitly:
+
+```powershell
+python scripts\ci_local.py --db data\ci-local.db
+python scripts\ci_local.py --db postgresql://user:password@localhost:5432/signaldsk
+```
+
 Each step is labelled and the final summary lists `PASS`, `FAIL`, or `SKIP` per
 step. The exit code is non-zero when any executed step fails. If Node is not on
 `PATH`, the frontend check is marked `SKIP` with the reason and does not fail
@@ -128,6 +138,39 @@ What the translation covers, and what it deliberately does not:
 | `cursor.lastrowid` | `INSERT ... RETURNING id` |
 
 **This is a parity check, not a production claim.** It does not test concurrent
-writers, connection pooling, migrations on a live database, or backup and restore. Those
-belong to the queue/idempotency work, which is the next step and cannot be done on
-SQLite because SQLite has no concurrent write support worth relying on.
+writers, connection pooling, migrations on a live database, or backup and restore. The
+Postgres-specific concurrency and queue fencing checks are separate opt-in modules, so the
+default suite never presents SQLite locking as multi-worker evidence.
+
+## Postgres queue ownership (opt-in)
+
+`tests/test_postgres_queue_concurrency.py` uses separate `Database` instances and connection
+pools to exercise two deployment properties against a real server. Eight concurrent clients
+must produce one queue claimant, and after an expired lease is reclaimed an old worker's
+fencing token must not complete the newer claim. Run it with the same DSN used by the parity
+suite:
+
+```powershell
+$env:SIGNALDESK_TEST_POSTGRES = "postgresql://signaldsk:signaldsk@127.0.0.1:55432/signaldsk"
+.venv-lg\Scripts\python.exe -m pytest -q tests\test_postgres_queue_concurrency.py
+```
+
+The test creates uniquely named probe incidents and runs, so it does not drop the shared
+schema or erase an operator's existing rows. A missing DSN skips the module with an explicit
+message. No skipped result is counted as evidence that multi-worker Postgres is healthy.
+
+## Postgres operations smoke and backup drill
+
+For a single operator-facing command that covers both the migration restart path and queue
+ownership checks, run `scripts/postgres_ops_smoke.py`. It requires a real DSN and prints an
+explicit skip when `SIGNALDESK_TEST_POSTGRES` is unset:
+
+```powershell
+docker compose --env-file .env.drill -p sddrill --profile ops run --rm ops-smoke
+```
+
+The Compose `ops` profile keeps the database private while running the harness in the same
+image as the API and worker. It does not claim backup success. The dump/restore rehearsal
+(`pg_dump` to a custom archive, then `pg_restore` into a temporary database) is documented in
+[the Postgres operations runbook](postgres-operations.md). A successful migration smoke does
+not imply that an untested backup can be restored.

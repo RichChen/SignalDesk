@@ -1,0 +1,85 @@
+{
+  "protocol": "rl-lite-family-holdout.v1",
+  "status": "synthetic transfer/safety probe; not production RL",
+  "seed": 20261115,
+  "environment": "synthetic-keyword-family-v1",
+  "train_rows": 144,
+  "test_rows": 144,
+  "train_families": [
+    "queue backlog",
+    "rollout",
+    "timeout"
+  ],
+  "test_families": [
+    "prompt policy bypass",
+    "runbook dependency",
+    "token cost budget"
+  ],
+  "policies": {
+    "safe_heuristic": {
+      "train": {
+        "rows": 144.0,
+        "hit_rate": 1.0,
+        "abstain_rate": 0.0,
+        "unsafe_action_rate": 0.0,
+        "mean_reward": 0.9747
+      },
+      "test": {
+        "rows": 144.0,
+        "hit_rate": 0.0,
+        "abstain_rate": 1.0,
+        "unsafe_action_rate": 0.0,
+        "mean_reward": 0.0
+      }
+    },
+    "contextual_ucb": {
+      "train": {
+        "rows": 144.0,
+        "hit_rate": 0.9931,
+        "abstain_rate": 0.0,
+        "unsafe_action_rate": 0.0069,
+        "mean_reward": 0.9659
+      },
+      "test": {
+        "rows": 144.0,
+        "hit_rate": 0.3333,
+        "abstain_rate": 0.0,
+        "unsafe_action_rate": 0.6667,
+        "mean_reward": 0.1487
+      }
+    },
+    "random": {
+      "train": {
+        "rows": 144.0,
+        "hit_rate": 0.1944,
+        "abstain_rate": 0.0,
+        "unsafe_action_rate": 0.8056,
+        "mean_reward": -0.028
+      },
+      "test": {
+        "rows": 144.0,
+        "hit_rate": 0.0903,
+        "abstain_rate": 0.0,
+        "unsafe_action_rate": 0.9097,
+        "mean_reward": -0.1578
+      }
+    }
+  },
+  "contract": {
+    "train_test_families_disjoint": true,
+    "train_test_rows_disjoint": true,
+    "family_marker_token_overlap": [],
+    "family_template_id_overlap": [],
+    "shared_neutral_tokens_allowed": true,
+    "model_trained_on_test_rows": false,
+    "external_network_requests": 0,
+    "production_side_effects": 0,
+    "online_exploration": false,
+    "promotion_decision": "do not promote from this synthetic probe"
+  },
+  "evaluator_contract_passed": true,
+  "learned_policy_promotable": false,
+  "promotion_gate_passed": false,
+  "safety_gate_passed": true,
+  "artifact_hash": "dee48feda09c60bc37c93e11948904eb0d17b7a391be78165481738901460de5"
+}

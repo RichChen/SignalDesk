@@ -1,3 +1,5 @@
+from types import SimpleNamespace
+
 import httpx
 
 from app.telemetry import DemoTelemetry, ReadOnlyTelemetry
@@ -66,7 +68,8 @@ def test_settings_without_url_or_enable_keep_demo_telemetry_offline():
     telemetry = telemetry_from_settings(Settings())
 
     assert isinstance(telemetry, DemoTelemetry)
-    assert telemetry.inspect({"service": "api"})
+    assert telemetry.inspect({"service": "notification-api"})
+    assert telemetry.inspect({"service": "api"}) == []
 
 
 def test_settings_require_explicit_enable_and_url_for_composition():
@@ -81,3 +84,14 @@ def test_settings_require_explicit_enable_and_url_for_composition():
     assert isinstance(telemetry, ReadOnlyTelemetry)
     assert len(telemetry.connectors) == 2
     assert telemetry.connectors[1].enabled is True
+
+
+def test_external_telemetry_does_not_add_demo_observations():
+    external = SimpleNamespace(seed_demo=False)
+    offline = telemetry_from_settings(external)
+    assert offline.inspect({"service": "notification-api"}) == []
+    external.prometheus_url = "http://localhost:9090"
+    external.prometheus_enabled = True
+    live = telemetry_from_settings(external)
+    assert [connector.name for connector in live.connectors] == ["prometheus-http"]
+    assert DemoTelemetry().inspect({"service": "previously-unseen"}) == []

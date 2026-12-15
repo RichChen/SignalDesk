@@ -8,6 +8,20 @@ GET /api/incidents/{incident_id}/postmortem?format=md
 GET /api/incidents/{incident_id}/postmortem            # JSON, with per-finding verification state
 ```
 
+For an archived review artifact, use the dependency-free CLI. It reads the same database rows,
+runs the same self-verification, and writes atomically so a partial file is never presented as a
+finished report:
+
+```powershell
+python scripts/export_postmortem.py --db .\\data\\signaldsk.db `
+  --incident inc-123 --run run-456 --format md --output .\\archives\\inc-123.md
+```
+
+Existing files are protected by default; pass `--force` only when replacing an intentional
+export. Omitting `--output` prints the verified JSON/Markdown to stdout, which is useful for a
+ticketing or object-storage wrapper. The exporter does not call a model and does not change the
+database.
+
 ## What it does, and what it deliberately does not
 
 | | |
@@ -80,8 +94,8 @@ The exemption is explicit and labelled, not an oversight.
   reads well. A cited report can still be a bad postmortem.
 - **No incident-recovery outcome.** The report cannot say whether the incident was actually
   resolved, because nothing records that. It records what was observed and what was approved.
-- **No export or storage.** Reports are generated on request; there is no archive, so a postmortem
-  cannot be attached to a review workflow.
+- **No built-in retention policy.** The CLI can archive a verified report, but choosing how long
+  to retain incident data and exports remains a deployment policy rather than an automatic purge.
 - **Section ordering is fixed.** A real postmortem often leads with impact and duration; this one
   leads with evidence because that is what it can substantiate.
 

@@ -106,7 +106,9 @@ def select_fastembed(case: HiddenCase) -> dict[str, Any] | None:
     if not active:
         return None
     provider = FastEmbedProvider(model_name="BAAI/bge-small-en-v1.5")
-    query = provider.embed(f"{case.service} {case.summary} {' '.join(case.root_terms)}")
+    # Root terms are held-out labels, not query features. Including them leaks the answer
+    # into retrieval and makes the FastEmbed arm an oracle rather than a product path.
+    query = provider.embed(f"{case.service} {case.summary}")
     vectors = [provider.embed(f"{item['service']} {item['body']}") for item in active]
     index = max(range(len(active)), key=lambda idx: _cosine(query, vectors[idx]))
     return {**active[index], "similarity": round(_cosine(query, vectors[index]), 6)}

@@ -49,12 +49,13 @@ class ObservationDecisionLogger:
         reward: float = 0.0,
         done: bool = False,
         outcome: dict[str, Any] | None = None,
+        decision_id: str | None = None,
     ) -> dict[str, Any]:
         names = candidate_names(candidates)
         if chosen_action not in names:
             raise ValueError("chosen_action must be one of candidates")
         decision = {
-            "id": f"decision-{uuid.uuid4().hex[:12]}",
+            "id": decision_id or f"decision-{uuid.uuid4().hex[:12]}",
             "incident_id": incident_id,
             "run_id": run_id,
             "state_hash": state_hash(state),
@@ -71,8 +72,7 @@ class ObservationDecisionLogger:
             "outcome": outcome or {},
             "created_at": utc_now(),
         }
-        self.db.add_policy_decision(decision)
-        return decision
+        return self.db.add_policy_decision(decision, reuse_existing=decision_id is not None)
 
     def record_timed(
         self,

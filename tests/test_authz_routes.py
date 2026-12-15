@@ -33,6 +33,7 @@ from app.tenancy import Forbidden, Principal, authenticate, create_tenant, issue
 OPEN_ROUTES = {
     "/": "serves the static dashboard shell, which contains no tenant data",
     "/api/health": "liveness probe; must answer before any credential is available",
+    "/api/ready": "readiness probe checks store reachability before credentials exist",
     "/api/demo": "offline demo payload; contains no tenant data and is disabled in prod",
     "/docs": "interactive API reference; reveals only the shape of the API",
     "/redoc": "alternative API reference; same content as /docs",

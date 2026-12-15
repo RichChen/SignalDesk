@@ -18,16 +18,16 @@ The replay is covered by the connector test suite. Running
 | Request method / target | `GET /repos/acme/notification-api/compare/v2026.11.07.2...v2026.11.07.3` |
 | Commits in the mock compare response | 2 |
 | Files in the mock compare response | 2 |
-| Evidence records | 7 |
+| Evidence records (GitHub compare, runbook and synthesis) | 3 |
 | GitHub evidence records (one aggregated deploy diff) | 1 |
 | Connector/access provenance present | true |
 | Review provenance for the GitHub record | true |
 | Evidence chain valid | true |
-| Evidence records checked | 7 |
-| GET review evidence records | 7 |
+| Evidence records checked | 3 |
+| GET review evidence records | 3 |
 | Review status before approval | abstain |
 | Investigation run status | AWAITING_APPROVAL |
-| Pending actions | 1 |
+| Pending action | `schedule_followup` |
 | Approval events | 1 |
 | External network requests | 0 |
 | Token leaked into evidence/review | false |

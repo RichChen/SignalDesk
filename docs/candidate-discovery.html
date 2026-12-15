@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>调用链候选发现</title><style>
+* { box-sizing: border-box; }
+html { color-scheme: light; }
+body { margin: 0; color: #182e36; background: #f2f6f5;
+       font: 16px/1.65 system-ui, 'Microsoft YaHei', sans-serif; }
+main { width: min(64rem, 100%); padding: clamp(1.1rem, 4vw, 3rem); margin: auto; }
+h1, h2, h3 { line-height: 1.25; margin: 0; }
+h1 { font-size: clamp(1.8rem, 5vw, 2.65rem); }
+h2 { font-size: 1.35rem; }
+h3 { font-size: 1rem; margin-top: 1.5rem; margin-bottom: .4rem; }
+header p { max-width: 40rem; color: #43585f; }
+nav { display: flex; flex-wrap: wrap; gap: .45rem 1rem; margin: 1.25rem 0; }
+a { color: #135854; text-underline-offset: .2em; }
+article { margin: 1rem 0 1.5rem; padding: clamp(1rem, 3vw, 1.75rem);
+          border: 1px solid #b9ceca; border-radius: .75rem; background: white; }
+article:target { outline: .18rem solid #34736b; }
+code { overflow-wrap: anywhere; }
+.verdict { margin: .85rem 0 1rem; border-left: .25rem solid #2c766d;
+           padding: .7rem .9rem; background: #eaf5f2; }
+.fallback { border-color: #a06a23; background: #fbf2e4; }
+.verdict p { margin: .35rem 0 0; }
+.data { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { border-bottom: 1px solid #d4e1de; text-align: left; padding: .5rem .55rem; }
+th { background: #f2f6f5; }
+td:first-child { overflow-wrap: anywhere; min-width: 8rem; }
+.meta, small { color: #43585f; }
+details { margin-top: .75rem; }
+summary { cursor: pointer; }
+@page { size: A4; margin: 14mm; }
+@media print {
+    body, article { background: white; color: black; }
+    main, article { padding: 0; margin: 0; width: 100%; }
+    article { border: 0; }
+    article + article { break-before: page; }
+    h2, h3 { break-after: avoid; }
+    tr { break-inside: avoid; }
+    nav { display: none; }
+}
+</style></head><body><main><header><h1>调用链候选发现</h1><p>从指标告警服务出发，沿观测窗已采集的直接父子 span 补充调查候选。候选用于安排核查顺序，故障归因仍待确认。</p></header><nav aria-label="跳转到证据"><a href="#e-507c8a23482285a8"><code>507c8a23482285a8</code></a><a href="#e-19f2adaa5f6bed93"><code>19f2adaa5f6bed93</code></a></nav><article id="e-507c8a23482285a8"><h2>证据 <code>507c8a23482285a8</code></h2><p>指标告警服务 <code>emailservice</code> · 指标前两名 <code>emailservice</code>、<code>shippingservice</code></p><p class="meta">首选服务的指标 <code>emailservice_latency-90</code> · 参考中位数 0.0046 · 观测中位数 0.2192</p><div class="verdict"><strong>新增调查候选</strong><p><code>checkoutservice</code>。观测窗中与告警服务有直接跨服务父子 span 配对，且位于指标前两名之外。按单条调用边的观测窗去重 trace 数排序，同数时依次比较参考窗去重 trace 数与服务名。用下方调用边核对同一请求的状态、耗时和两端日志。</p></div><h3>调用链证据窗口</h3><p class="meta">参考窗 [1705668201, 1705668561) · 观测窗 [1705668922, 1705669282)（Unix 秒，左闭右开）</p><h3>直接调用证据</h3><p>用于排序的调用边在参考窗覆盖 163 条去重 trace，在观测窗覆盖 142 条。各方向的 trace 可重叠。</p><div class="data" tabindex="0" role="region" aria-label="调用边计数"><table><thead><tr><th scope="col">父服务 → 子服务</th><th scope="col">相对告警服务</th><th scope="col">窗口</th><th scope="col">去重 trace 数</th><th scope="col">父子 span 配对数</th></tr></thead><tbody><tr><td>checkoutservice → emailservice</td><td>上游调用告警服务</td><td>参考窗</td><td>163</td><td>163</td></tr><tr><td>checkoutservice → emailservice</td><td>上游调用告警服务</td><td>观测窗</td><td>142</td><td>142</td></tr></tbody></table></div><details><summary>查看父子 span 样本</summary><ul><li>checkoutservice → emailservice（参考窗） · trace <code>01c2a7dd37841623db6cef295b371c21</code> · 父 span <code>1a87d5412b71e4cd</code> · 子 span <code>3dcb6193aa8549b6</code></li><li>checkoutservice → emailservice（观测窗） · trace <code>02d948b9fd1e3e80cdbe78ea22f47ba5</code> · 父 span <code>9ebbe981a70339bb</code> · 子 span <code>0e82e0ff5fbbe2c1</code></li></ul></details></article>
+<article id="e-19f2adaa5f6bed93"><h2>证据 <code>19f2adaa5f6bed93</code></h2><p>指标告警服务 <code>emailservice</code> · 指标前两名 <code>emailservice</code>、<code>checkoutservice</code></p><p class="meta">首选服务的指标 <code>emailservice_cpu</code> · 参考中位数 0.3024 · 观测中位数 19.88</p><div class="verdict fallback"><strong>未新增调查候选</strong><p>观测窗未采集到告警服务与指标前两名之外的服务之间的直接父子 span 配对。保留现有指标候选，按告警服务补查同一批请求的父子 span、采样覆盖和两端日志。</p></div><h3>调用链证据窗口</h3><p class="meta">参考窗 [1705602244, 1705602604) · 观测窗 [1705602965, 1705603325)（Unix 秒，左闭右开）</p><p class="meta">本次没有可展示的新增候选调用边。</p></article></main></body></html>

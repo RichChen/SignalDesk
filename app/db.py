@@ -16,21 +16,14 @@ def utc_now() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
 
-# SQLSTATE and sqlite code for a unique-constraint violation. Both engines report the same
-# condition differently, and the caller only needs to know "somebody else won".
-_UNIQUE_SQLSTATES = {"23505"}
-_SQLITE_UNIQUE = 2067
-
-
-def _is_unique_violation(exc: BaseException) -> bool:
-    if str(getattr(exc, "sqlstate", "")) in _UNIQUE_SQLSTATES:
-        return True
-    if str(getattr(exc, "pgcode", "")) in _UNIQUE_SQLSTATES:
-        return True
-    if getattr(exc, "sqlite_errorcode", None) == _SQLITE_UNIQUE:
-        return True
-    # sqlite3.IntegrityError covers it without the extended code (older Pythons).
-    return isinstance(exc, sqlite3.IntegrityError) and "unique" in str(exc).lower()
+def insert_queue_entry(conn: Any, run_id: str, incident_id: str, available_at: str | None = None) -> None:
+    """Append to the durable queue in the caller's transaction."""
+    now = utc_now()
+    conn.execute(
+        """INSERT INTO run_queue (run_id,incident_id,state,attempts,available_at,enqueued_at)
+        VALUES (?,?,?,?,?,?) ON CONFLICT (run_id) DO NOTHING""",
+        (run_id, incident_id, "pending", 0, available_at or now, now),
+    )
 
 
 DEFAULT_TENANT_ID = "ten-default"
@@ -51,6 +44,7 @@ CREATE TABLE IF NOT EXISTS incidents (
 CREATE TABLE IF NOT EXISTS runs (
     id TEXT PRIMARY KEY,
     incident_id TEXT NOT NULL REFERENCES incidents(id),
+    version INTEGER NOT NULL DEFAULT 1,
     status TEXT NOT NULL,
     current_step TEXT NOT NULL,
     started_at TEXT NOT NULL,
@@ -67,6 +61,10 @@ CREATE TABLE IF NOT EXISTS timeline (
     message TEXT NOT NULL,
     metadata_json TEXT NOT NULL,
     created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS run_incident_context (
+    run_id TEXT PRIMARY KEY REFERENCES runs(id) ON DELETE CASCADE,
+    incident_json TEXT NOT NULL
 );
 CREATE TABLE IF NOT EXISTS evidence (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -107,7 +105,32 @@ CREATE TABLE IF NOT EXISTS action_executions (
     started_at TEXT NOT NULL,
     finished_at TEXT,
     result_json TEXT NOT NULL DEFAULT '{}',
-    rolled_back_at TEXT
+    rolled_back_at TEXT,
+    attempt INTEGER NOT NULL DEFAULT 1,
+    execution_token TEXT,
+    stage TEXT NOT NULL DEFAULT 'simulate',
+    run_id TEXT,
+    run_version INTEGER,
+    lease_token TEXT,
+    idempotency_key TEXT
+);
+CREATE TABLE IF NOT EXISTS action_execution_attempts (
+    id TEXT PRIMARY KEY,
+    action_id TEXT NOT NULL,
+    attempt INTEGER NOT NULL,
+    state TEXT NOT NULL,
+    executor TEXT NOT NULL,
+    stage TEXT NOT NULL,
+    run_id TEXT,
+    run_version INTEGER,
+    lease_token TEXT,
+    idempotency_key TEXT NOT NULL,
+    execution_token TEXT,
+    started_at TEXT NOT NULL,
+    finished_at TEXT,
+    result_json TEXT NOT NULL DEFAULT '{}',
+    UNIQUE (action_id, attempt),
+    UNIQUE (action_id, idempotency_key)
 );
 CREATE TABLE IF NOT EXISTS runbooks (
     id TEXT PRIMARY KEY,
@@ -130,7 +153,8 @@ CREATE TABLE IF NOT EXISTS memories (
     supersedes_id TEXT,
     created_at TEXT NOT NULL,
     updated_at TEXT NOT NULL,
-    tombstoned_at TEXT
+    tombstoned_at TEXT,
+    tenant_id TEXT NOT NULL DEFAULT 'ten-default'
 );
 CREATE TABLE IF NOT EXISTS policy_decisions (
     id TEXT PRIMARY KEY,
@@ -158,7 +182,8 @@ CREATE TABLE IF NOT EXISTS idempotency_keys (
     response_json TEXT,
     claimed_at TEXT NOT NULL,
     claim_expires_at TEXT NOT NULL,
-    completed_at TEXT
+    completed_at TEXT,
+    claim_token TEXT
 );
 CREATE UNIQUE INDEX IF NOT EXISTS runs_one_active_per_incident
     ON runs (incident_id)
@@ -174,7 +199,8 @@ CREATE TABLE IF NOT EXISTS run_queue (
     claimed_at TEXT,
     lease_expires_at TEXT,
     completed_at TEXT,
-    last_error TEXT
+    last_error TEXT,
+    lease_token TEXT
 );
 CREATE INDEX IF NOT EXISTS run_queue_claimable
     ON run_queue (state, available_at);
@@ -291,6 +317,15 @@ class Database:
                         f"ALTER TABLE {table} ADD COLUMN tenant_id TEXT NOT NULL DEFAULT 'ten-default'"
                     )
                 )
+        idem_columns = self.dialect.table_columns(conn, "idempotency_keys")
+        if "claim_token" not in idem_columns:
+            conn.execute(self._sql("ALTER TABLE idempotency_keys ADD COLUMN claim_token TEXT"))
+        queue_columns = self.dialect.table_columns(conn, "run_queue")
+        if "lease_token" not in queue_columns:
+            conn.execute(self._sql("ALTER TABLE run_queue ADD COLUMN lease_token TEXT"))
+        run_columns = self.dialect.table_columns(conn, "runs")
+        if "version" not in run_columns:
+            conn.execute(self._sql("ALTER TABLE runs ADD COLUMN version INTEGER NOT NULL DEFAULT 1"))
         # ``kind`` makes an action machine-readable. Before it, only a free-text label existed,
         # so "is this action allowed to run" could not be answered by anything but a string
         # comparison. ``unknown`` is deliberately not executable.
@@ -299,6 +334,39 @@ class Database:
             conn.execute(
                 self._sql("ALTER TABLE actions ADD COLUMN kind TEXT NOT NULL DEFAULT 'unknown'")
             )
+        execution_columns = self.dialect.table_columns(conn, "action_executions")
+        for name, definition in (
+            ("attempt", "INTEGER NOT NULL DEFAULT 1"),
+            ("execution_token", "TEXT"),
+            ("stage", "TEXT NOT NULL DEFAULT 'simulate'"),
+            ("run_id", "TEXT"),
+            ("run_version", "INTEGER"),
+            ("lease_token", "TEXT"),
+            ("idempotency_key", "TEXT"),
+        ):
+            if name not in execution_columns:
+                conn.execute(self._sql(f"ALTER TABLE action_executions ADD COLUMN {name} {definition}"))
+        conn.execute(self._sql("""CREATE TABLE IF NOT EXISTS action_execution_attempts (
+            id TEXT PRIMARY KEY,
+            action_id TEXT NOT NULL,
+            attempt INTEGER NOT NULL,
+            state TEXT NOT NULL,
+            executor TEXT NOT NULL,
+            stage TEXT NOT NULL,
+            run_id TEXT,
+            run_version INTEGER,
+            lease_token TEXT,
+            idempotency_key TEXT NOT NULL,
+            execution_token TEXT,
+            started_at TEXT NOT NULL,
+            finished_at TEXT,
+            result_json TEXT NOT NULL DEFAULT '{}',
+            UNIQUE (action_id, attempt),
+            UNIQUE (action_id, idempotency_key)
+        )"""))
+        attempt_columns = self.dialect.table_columns(conn, "action_execution_attempts")
+        if "execution_token" not in attempt_columns:
+            conn.execute(self._sql("ALTER TABLE action_execution_attempts ADD COLUMN execution_token TEXT"))
     @staticmethod
     def _json(value: Any) -> str:
         return json.dumps(value, ensure_ascii=False, sort_keys=True)
@@ -354,47 +422,71 @@ class Database:
                 VALUES (?,?,?,?,?)""",
                 (run["id"], run["incident_id"], run["status"], run["current_step"], run["started_at"]),
             )
+            self._capture_run_incident(conn, run)
 
-    def create_run_if_idle(self, run: dict[str, Any]) -> bool:
+    def _capture_run_incident(self, conn: Any, run: dict[str, Any]) -> None:
+        """Save the input before the incident transitions to investigating."""
+        row = conn.execute("SELECT * FROM incidents WHERE id = ?", (run["incident_id"],)).fetchone()
+        context = self._decode_incident(dict(row))
+        conn.execute(
+            "INSERT INTO run_incident_context (run_id, incident_json) VALUES (?, ?)",
+            (run["id"], self._json(context)),
+        )
+
+    def create_run_if_idle(self, run: dict[str, Any], *, dispatch: str | None = None) -> bool:
         """Create a run only when the incident has no active one.
 
-        Two concurrent ``investigate`` calls used to start two FSM walks over the same
-        incident, each appending to the same hash chain. The partial unique index on
-        ``runs(incident_id)`` is the real arbiter; the ``WHERE NOT EXISTS`` guard only
-        avoids a pointless exception in the common case. Both are needed: without the
-        guard, correct callers would pay for an exception; without the index, two workers
-        can interleave the check and both insert.
+        The partial unique index on runs(incident_id) arbitrates concurrent starts.
+        With a dispatch mode, publish the incident update and its work atomically.
         """
 
         statement = """INSERT INTO runs (id,incident_id,status,current_step,started_at)
-                SELECT ?,?,?,?,?
-                WHERE NOT EXISTS (
-                    SELECT 1 FROM runs
-                    WHERE incident_id = ? AND status IN ('QUEUED','RUNNING')
-                )"""
+                VALUES (?,?,?,?,?)
+                ON CONFLICT (incident_id) WHERE status IN ('QUEUED', 'RUNNING') DO NOTHING"""
         params = (
             run["id"],
             run["incident_id"],
             run["status"],
             run["current_step"],
             run["started_at"],
-            run["incident_id"],
         )
-        try:
-            with self._lock, self.connect() as conn:
-                cursor = conn.execute(statement, params)
-                return cursor.rowcount == 1
-        except Exception as exc:
-            # Postgres raises here when the index wins the race the guard did not see.
-            # Any other failure is a real error and must propagate.
-            if _is_unique_violation(exc):
+        # Let the unique index resolve a concurrent start without catching unrelated
+        # constraint failures in the incident, snapshot or queue writes below.
+        with self._lock, self.connect() as conn:
+            if conn.execute(statement, params).rowcount != 1:
                 return False
-            raise
+            self._capture_run_incident(conn, run)
+            if dispatch is not None:
+                conn.execute(
+                    "UPDATE incidents SET status = 'INVESTIGATING', updated_at = ? WHERE id = ?",
+                    (utc_now(), run["incident_id"]),
+                )
+                if dispatch != "thread":
+                    insert_queue_entry(conn, run["id"], run["incident_id"])
+            return True
 
     def update_run(self, run_id: str, **fields: Any) -> None:
         assignments = ", ".join(f"{key} = ?" for key in fields)
         with self._lock, self.connect() as conn:
             conn.execute(f"UPDATE runs SET {assignments} WHERE id = ?", (*fields.values(), run_id))
+
+    def queue_lease_matches(self, run_id: str, worker_id: str, lease_token: str) -> bool:
+        """Return whether a worker still owns the processing lease for a run."""
+
+        with self._lock, self.connect() as conn:
+            row = conn.execute(
+                """SELECT state, worker_id, lease_token FROM run_queue
+                WHERE run_id = ?""",
+                (run_id,),
+            ).fetchone()
+        if not row:
+            return False
+        record = dict(row)
+        return (
+            record.get("state") == "processing"
+            and record.get("worker_id") == worker_id
+            and record.get("lease_token") == lease_token
+        )
 
     def get_run(self, run_id: str) -> dict[str, Any] | None:
         with self._lock, self.connect() as conn:
@@ -426,23 +518,25 @@ class Database:
         query += " ORDER BY id"
         with self._lock, self.connect() as conn:
             rows = conn.execute(query, params).fetchall()
-        result = []
-        for row in rows:
-            item = dict(row)
-            item["metadata"] = json.loads(item.pop("metadata_json"))
-            result.append(item)
-        return result
+        return self._rows_with_metadata(rows)
 
-    def add_policy_decision(self, decision: dict[str, Any]) -> dict[str, Any]:
+    @staticmethod
+    def _rows_with_metadata(rows: Iterable[Any]) -> list[dict[str, Any]]:
+        items = [dict(row) for row in rows]
+        for item in items:
+            item["metadata"] = json.loads(item.pop("metadata_json"))
+        return items
+
+    def add_policy_decision(self, decision: dict[str, Any], *, reuse_existing: bool = False) -> dict[str, Any]:
         """Persist one read-only observation-selection decision for replay."""
         with self._lock, self.connect() as conn:
-            conn.execute(
+            cursor = conn.execute(
                 """INSERT INTO policy_decisions
                 (id, incident_id, run_id, state_hash, state_json,
                  candidate_actions_json, chosen_action, observation_ids_json,
                  policy_name, policy_version, latency_ms, token_cost, reward,
                  done, outcome_json, created_at)
-                VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""" + (" ON CONFLICT (id) DO NOTHING" if reuse_existing else ""),
                 (
                     decision["id"], decision["incident_id"], decision.get("run_id"),
                     decision["state_hash"], self._json(decision["state_json"]),
@@ -454,6 +548,9 @@ class Database:
                     decision["created_at"],
                 ),
             )
+            if cursor.rowcount == 0:
+                prior = conn.execute("SELECT * FROM policy_decisions WHERE id = ?", (decision["id"],)).fetchone()
+                return self._decode_policy_decision(prior)
         return dict(decision)
 
     def update_policy_decision(self, decision_id: str, **fields: Any) -> dict[str, Any] | None:
@@ -527,13 +624,23 @@ class Database:
         query += " ORDER BY id"
         with self._lock, self.connect() as conn:
             rows = conn.execute(query, params).fetchall()
-        items = [dict(row) for row in rows]
-        for item in items:
-            item["metadata"] = json.loads(item.pop("metadata_json", "{}"))
-        return items
+        return self._rows_with_metadata(rows)
+
+    def evidence_chain_head(self, incident_id: str) -> str:
+        """Return the current incident chain head for a resumable investigation."""
+
+        with self._lock, self.connect() as conn:
+            row = conn.execute(
+                "SELECT hash FROM evidence WHERE incident_id = ? ORDER BY id DESC LIMIT 1",
+                (incident_id,),
+            ).fetchone()
+        return str(dict(row)["hash"]) if row else "GENESIS"
 
     def verify_evidence_chain(self, incident_id: str) -> dict[str, Any]:
-        chain = self.list_evidence(incident_id)
+        return self._verify_chain_rows(self.list_evidence(incident_id))
+
+    @staticmethod
+    def _verify_chain_rows(chain: list[dict[str, Any]]) -> dict[str, Any]:
         expected = "GENESIS"
         for item in chain:
             if item["previous_hash"] != expected:
@@ -557,6 +664,56 @@ class Database:
             expected = item["hash"]
         return {"valid": True, "checked": len(chain), "head": expected}
 
+    def read_run_replay(self, run_id: str) -> dict[str, Any]:
+        """Read one consistent revision, including the chain prefix that anchors its evidence."""
+        with self._lock, self.connect() as conn:
+            if self.dialect.name == "postgres":
+                conn.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+            else:
+                conn.execute("BEGIN")
+            run = conn.execute("SELECT * FROM runs WHERE id = ?", (run_id,)).fetchone()
+            if run is None:
+                raise KeyError(run_id)
+            incident_id = run["incident_id"]
+            context = conn.execute(
+                "SELECT incident_json FROM run_incident_context WHERE run_id = ?", (run_id,)
+            ).fetchone()
+            chain = self._rows_with_metadata(conn.execute(
+                """SELECT * FROM evidence WHERE incident_id = ? AND id <=
+                   (SELECT MAX(id) FROM evidence WHERE incident_id = ? AND run_id = ?)
+                   ORDER BY id""", (incident_id, incident_id, run_id),
+            ).fetchall())
+            timeline = self._rows_with_metadata(conn.execute(
+                "SELECT * FROM timeline WHERE incident_id = ? AND run_id = ? ORDER BY id",
+                (incident_id, run_id),
+            ).fetchall())
+            actions = conn.execute(
+                "SELECT * FROM actions WHERE incident_id = ? AND run_id = ? ORDER BY created_at, id",
+                (incident_id, run_id),
+            ).fetchall()
+            decisions = [self._decode_policy_decision(row) for row in conn.execute(
+                "SELECT * FROM policy_decisions WHERE run_id = ? ORDER BY created_at, id", (run_id,)
+            ).fetchall()]
+
+        if context is not None:
+            incident = json.loads(context["incident_json"])
+            source = "run_creation"
+        else:
+            # Older runs predate snapshots. Only return fields observed by this run.
+            state = decisions[0]["state_json"] if decisions else {}
+            incident = {"id": incident_id, **{key: state[key] for key in ("service", "severity", "summary") if key in state}}
+            source = "legacy_decision" if decisions else "legacy_id_only"
+        return {
+            "run": dict(run),
+            "incident": incident,
+            "incident_context_source": source,
+            "timeline": timeline,
+            "evidence": [row for row in chain if row["run_id"] == run_id],
+            "actions": [dict(row) for row in actions],
+            "policy_decisions": decisions,
+            "evidence_chain": self._verify_chain_rows(chain),
+        }
+
     def add_action(self, action: dict[str, Any]) -> None:
         with self._lock, self.connect() as conn:
             conn.execute(
@@ -564,6 +721,65 @@ class Database:
                 VALUES (?,?,?,?,?,?,?,?,?,?)""",
                 (action["id"], action["incident_id"], action.get("run_id"), action["label"], action["description"], action["risk"], action.get("status", "PENDING"), action["created_at"], action.get("decided_at"), action.get("kind", "unknown")),
             )
+
+    def publish_approval_proposal(
+        self, action: dict[str, Any], *, diagnosis: str, confidence: float,
+        decision_id: str, outcome: dict[str, Any], lease: tuple[str, str] | None,
+    ) -> None:
+        """Commit the single policy-gate intent and its handoff as one checkpoint."""
+        run_id, incident_id, now = action["run_id"], action["incident_id"], action["created_at"]
+        with self._lock, self.connect() as conn:
+            if lease is not None:
+                # Lock the same queue row that renewal and recovery update. The token
+                # remains ours until every write below commits or all of them roll back.
+                locked = conn.execute(
+                    """UPDATE run_queue SET state = state WHERE run_id = ? AND state = 'processing'
+                    AND worker_id = ? AND lease_token = ?""", (run_id, *lease),
+                )
+                if locked.rowcount != 1:
+                    return
+            transitioned = conn.execute(
+                """UPDATE runs SET status = 'AWAITING_APPROVAL', diagnosis = ?, confidence = ?
+                WHERE id = ? AND incident_id = ? AND status = 'RUNNING' AND current_step = 'policy_gate'""",
+                (diagnosis, confidence, run_id, incident_id),
+            )
+            if transitioned.rowcount != 1:
+                return
+
+            # A pre-upgrade worker could already have inserted a random-ID action but
+            # not reached AWAITING_APPROVAL. Preserve that ID and all its approvals.
+            legacy_label = "Pause the latest rollout" if action["kind"] == "pause_rollout" else action["label"]
+            prior = conn.execute(
+                """SELECT id FROM actions WHERE run_id = ? AND incident_id = ?
+                AND (kind = ? OR (kind = 'unknown' AND label IN (?, ?)))
+                ORDER BY created_at, id LIMIT 1""",
+                (run_id, incident_id, action["kind"], action["label"], legacy_label),
+            ).fetchone()
+            action_id = prior["id"] if prior else action["id"]
+            if prior is None:
+                conn.execute(
+                    """INSERT INTO actions (id,incident_id,run_id,label,description,risk,status,created_at,kind)
+                    VALUES (?,?,?,?,?,?,'PENDING',?,?)""",
+                    (action_id, incident_id, run_id, action["label"], action["description"],
+                     action["risk"], now, action["kind"]),
+                )
+            metadata = self._json({"action_id": action_id})
+            conn.execute(
+                """INSERT INTO timeline (incident_id,run_id,kind,message,metadata_json,created_at)
+                SELECT ?,?,'approval',?,?,? WHERE NOT EXISTS (
+                    SELECT 1 FROM timeline WHERE run_id = ? AND kind = 'approval' AND metadata_json = ?
+                )""",
+                (incident_id, run_id, "Action is waiting for human approval.", metadata, now, run_id, metadata),
+            )
+            conn.execute("UPDATE incidents SET status = 'AWAITING_APPROVAL', updated_at = ? WHERE id = ?",
+                         (now, incident_id))
+            conn.execute("UPDATE policy_decisions SET outcome_json = ? WHERE id = ? AND run_id = ? AND done = 0",
+                         (self._json(outcome), decision_id, run_id))
+            if lease is not None:
+                conn.execute(
+                    """UPDATE run_queue SET state = 'done', worker_id = NULL, lease_token = NULL,
+                    lease_expires_at = NULL, completed_at = ? WHERE run_id = ?""", (now, run_id),
+                )
 
     def list_actions(self, incident_id: str) -> list[dict[str, Any]]:
         with self._lock, self.connect() as conn:
@@ -623,19 +839,27 @@ class Database:
         with self._lock, self.connect() as conn:
             conn.execute(
                 """INSERT INTO memories
-                (id,content,service,status,source_event,effective_at,confidence,supersedes_id,created_at,updated_at,tombstoned_at)
-                VALUES (?,?,?,?,?,?,?,?,?,?,?)""",
-                (memory["id"], memory["content"], memory.get("service"), memory["status"], memory["source_event"], memory["effective_at"], memory["confidence"], memory.get("supersedes_id"), memory["created_at"], memory["updated_at"], memory.get("tombstoned_at")),
+                (id,content,service,status,source_event,effective_at,confidence,supersedes_id,created_at,updated_at,tombstoned_at,tenant_id)
+                VALUES (?,?,?,?,?,?,?,?,?,?,?,?)""",
+                (memory["id"], memory["content"], memory.get("service"), memory["status"], memory["source_event"], memory["effective_at"], memory["confidence"], memory.get("supersedes_id"), memory["created_at"], memory["updated_at"], memory.get("tombstoned_at"), memory.get("tenant_id", DEFAULT_TENANT_ID)),
             )
 
-    def get_memory(self, memory_id: str) -> dict[str, Any] | None:
+    def get_memory(self, memory_id: str, tenant_id: str | None = None) -> dict[str, Any] | None:
         with self._lock, self.connect() as conn:
-            row = conn.execute("SELECT * FROM memories WHERE id = ?", (memory_id,)).fetchone()
+            query = "SELECT * FROM memories WHERE id = ?"
+            params: list[Any] = [memory_id]
+            if tenant_id is not None:
+                query += " AND tenant_id = ?"
+                params.append(tenant_id)
+            row = conn.execute(query, params).fetchone()
         return self._row(row)
 
-    def list_memories(self, status: str | None = None, service: str | None = None) -> list[dict[str, Any]]:
+    def list_memories(self, status: str | None = None, service: str | None = None, tenant_id: str | None = None) -> list[dict[str, Any]]:
         query = "SELECT * FROM memories WHERE 1 = 1"
         params: list[Any] = []
+        if tenant_id is not None:
+            query += " AND tenant_id = ?"
+            params.append(tenant_id)
         if status:
             query += " AND status = ?"
             params.append(status)
@@ -647,12 +871,22 @@ class Database:
             rows = conn.execute(query, params).fetchall()
         return [dict(row) for row in rows]
 
-    def update_memory_status(self, memory_id: str, status: str) -> dict[str, Any]:
+    def update_memory_status(self, memory_id: str, status: str, tenant_id: str | None = None) -> dict[str, Any]:
         now = utc_now()
         tombstoned_at = now if status == "tombstone" else None
         with self._lock, self.connect() as conn:
-            conn.execute("UPDATE memories SET status = ?, updated_at = ?, tombstoned_at = ? WHERE id = ?", (status, now, tombstoned_at, memory_id))
-            row = conn.execute("SELECT * FROM memories WHERE id = ?", (memory_id,)).fetchone()
+            query = "UPDATE memories SET status = ?, updated_at = ?, tombstoned_at = ? WHERE id = ?"
+            params: list[Any] = [status, now, tombstoned_at, memory_id]
+            if tenant_id is not None:
+                query += " AND tenant_id = ?"
+                params.append(tenant_id)
+            conn.execute(query, params)
+            select = "SELECT * FROM memories WHERE id = ?"
+            select_params: list[Any] = [memory_id]
+            if tenant_id is not None:
+                select += " AND tenant_id = ?"
+                select_params.append(tenant_id)
+            row = conn.execute(select, select_params).fetchone()
         if not row:
             raise KeyError(memory_id)
         return dict(row)

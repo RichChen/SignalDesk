@@ -1,0 +1,1113 @@
+{
+  "protocol": "omit-zero-median-and-zero-mad-v1",
+  "manifest": {
+    "revision": "8b6c06a7a15bcecdbf70b611a13b789c5925dc17",
+    "index_sha256": "ec0008c90d0c97076bc98370ac824c3c5a49be95d00bd6d6044ea8061861d271",
+    "cases": [
+      "1075795b0fc85ed6",
+      "118a6c51e8a229d3",
+      "1287a418a03033dc",
+      "12af8c79f223d583",
+      "16f08530c0005f9d",
+      "1a16e7adf267974f",
+      "1ab0dfaf42b4e951",
+      "214791db3db63452",
+      "23b152d0e612821d",
+      "29c6ee5161f3599d",
+      "2a34063ff2820188",
+      "36986f85d831e9b9",
+      "393c42e2892d00a4",
+      "3c2936fe4f6db1f0",
+      "54c4dc8d8e00f45d",
+      "577ff0c4c0212c75"
+    ]
+  },
+  "predictions_sha256": "ff63370ee26889b128c093ed62a1592fbfa8251b5db7de14d4893ffd3eefe8f2",
+  "summary": {
+    "original": {
+      "correct": 10,
+      "wrong": 3,
+      "abstained": 3,
+      "answered": 13,
+      "queries": 16
+    },
+    "with_scale_check": {
+      "correct": 11,
+      "wrong": 2,
+      "abstained": 3,
+      "answered": 13,
+      "queries": 16
+    }
+  },
+  "paired_transitions": {
+    "correct -> correct": 10,
+    "wrong -> correct": 1,
+    "wrong -> wrong": 2,
+    "abstained -> abstained": 3
+  },
+  "prediction_changes": 1,
+  "rows": [
+    {
+      "id": "1075795b0fc85ed6",
+      "original": {
+        "prediction": "ts-train-service",
+        "top2": [
+          {
+            "service": "ts-train-service",
+            "metric": "ts-train-service_latency-90",
+            "score": 1919.4444138281583,
+            "reference": 0.009327370304114489,
+            "observed": 0.9044958116010747
+          },
+          {
+            "service": "ts-admin-travel-service",
+            "metric": "ts-admin-travel-service_latency-50",
+            "score": 837.1428571428572,
+            "reference": 0.175,
+            "observed": 7.5
+          }
+        ],
+        "rankable_services": 68,
+        "queries": 1
+      },
+      "with_scale_check": {
+        "prediction": "ts-train-service",
+        "top2": [
+          {
+            "service": "ts-train-service",
+            "metric": "ts-train-service_latency-90",
+            "score": 1919.4444138281583,
+            "reference": 0.009327370304114489,
+            "observed": 0.9044958116010747
+          },
+          {
+            "service": "ts-admin-travel-service",
+            "metric": "ts-admin-travel-service_latency-50",
+            "score": 837.1428571428572,
+            "reference": 0.175,
+            "observed": 7.5
+          }
+        ],
+        "rankable_services": 68,
+        "queries": 1
+      },
+      "omitted_metrics": [
+        "ts-admin-travel-service_error",
+        "ts-avatar-service_diskio",
+        "ts-food-mysql_diskio",
+        "ts-food-service_error",
+        "ts-ticket-office-service_diskio",
+        "ts-ui-dashboard_diskio",
+        "ts-ui-dashboard_error",
+        "ts-voucher-mysql_diskio",
+        "ts-voucher-service_diskio"
+      ],
+      "total_metrics": 358,
+      "case": "re2tt_ts-train-service_delay_2",
+      "dataset": "RE2-TT",
+      "fault": "delay",
+      "root_cause_service": "ts-train-service",
+      "raw_sha256": "4e68956051f1fd8fdee87acc5dc70f370c174600c932a7e90502003026b1ec5b"
+    },
+    {
+      "id": "118a6c51e8a229d3",
+      "original": {
+        "prediction": "ts-payment-service",
+        "top2": [
+          {
+            "service": "ts-payment-service",
+            "metric": "ts-payment-service_workload",
+            "score": 133000000.0,
+            "reference": 0.0,
+            "observed": 0.133
+          },
+          {
+            "service": "ts-travel-service",
+            "metric": "ts-travel-service_cpu",
+            "score": 74.5674626953726,
+            "reference": 3.1148475316793585,
+            "observed": 39.991493238905704
+          }
+        ],
+        "rankable_services": 68,
+        "queries": 1
+      },
+      "with_scale_check": {
+        "prediction": "ts-travel-service",
+        "top2": [
+          {
+            "service": "ts-travel-service",
+            "metric": "ts-travel-service_cpu",
+            "score": 74.5674626953726,
+            "reference": 3.1148475316793585,
+            "observed": 39.991493238905704
+          },
+          {
+            "service": "ts-food-service",
+            "metric": "ts-food-service_latency-90",
+            "score": 51.0624465355004,
+            "reference": 0.04744318181818183,
+            "observed": 0.16857142857142854
+          }
+        ],
+        "rankable_services": 68,
+        "queries": 1
+      },
+      "omitted_metrics": [
+        "ts-admin-basic-info-service_error",
+        "ts-admin-travel-service_error",
+        "ts-avatar-service_diskio",
+        "ts-food-mysql_diskio",
+        "ts-food-service_error",
+        "ts-order-service_error",
+        "ts-payment-service_workload",
+        "ts-preserve-service_error",
+        "ts-seat-service_error",
+        "ts-ticket-office-service_diskio",
+        "ts-travel-service_error",
+        "ts-ui-dashboard_diskio",
+        "ts-ui-dashboard_error",
+        "ts-voucher-mysql_diskio",
+        "ts-voucher-service_diskio"
+      ],
+      "total_metrics": 363,
+      "case": "re2tt_ts-travel-service_cpu_3",
+      "dataset": "RE2-TT",
+      "fault": "cpu",
+      "root_cause_service": "ts-travel-service",
+      "raw_sha256": "1586665e4dfcc0b59bfe969495843fe64ecd5fa18e634554ec18b820ec84f890"
+    },
+    {
+      "id": "1287a418a03033dc",
+      "original": {
+        "prediction": "recommendationservice",
+        "top2": [
+          {
+            "service": "recommendationservice",
+            "metric": "recommendationservice_latency-90",
+            "score": 176.91412366415065,
+            "reference": 0.00960214285714286,
+            "observed": 0.0945398773006135
+          },
+          {
+            "service": "frontend",
+            "metric": "frontend_latency-50",
+            "score": 5.310648777301422,
+            "reference": 0.18186274509803924,
+            "observed": 0.23015320334261835
+          }
+        ],
+        "rankable_services": 12,
+        "queries": 1
+      },
+      "with_scale_check": {
+        "prediction": "recommendationservice",
+        "top2": [
+          {
+            "service": "recommendationservice",
+            "metric": "recommendationservice_latency-90",
+            "score": 176.91412366415065,
+            "reference": 0.00960214285714286,
+            "observed": 0.0945398773006135
+          },
+          {
+            "service": "frontend",
+            "metric": "frontend_latency-50",
+            "score": 5.310648777301422,
+            "reference": 0.18186274509803924,
+            "observed": 0.23015320334261835
+          }
+        ],
+        "rankable_services": 12,
+        "queries": 1
+      },
+      "omitted_metrics": [
+        "cartservice_diskio",
+        "currencyservice_error",
+        "emailservice_diskio",
+        "frontend-external_error",
+        "frontend_error",
+        "recommendationservice_diskio",
+        "redis_diskio"
+      ],
+      "total_metrics": 72,
+      "case": "re2ob_recommendationservice_cpu_1",
+      "dataset": "RE2-OB",
+      "fault": "cpu",
+      "root_cause_service": "recommendationservice",
+      "raw_sha256": "6695d4e58c7383a5a32f7a936f3700aa332501d4431c49003d111d3ef282b12f"
+    },
+    {
+      "id": "12af8c79f223d583",
+      "original": {
+        "prediction": "ts-preserve-service",
+        "top2": [
+          {
+            "service": "ts-preserve-service",
+            "metric": "ts-preserve-service_latency-90",
+            "score": 8.026440037771486,
+            "reference": 0.9,
+            "observed": 0.475
+          },
+          {
+            "service": "ts-preserve-other-service",
+            "metric": "ts-preserve-other-service_latency-50",
+            "score": 4.72143531633617,
+            "reference": 0.4166666666666667,
+            "observed": 0.5625
+          }
+        ],
+        "rankable_services": 68,
+        "queries": 1
+      },
+      "with_scale_check": {
+        "prediction": "ts-preserve-service",
+        "top2": [
+          {
+            "service": "ts-preserve-service",
+            "metric": "ts-preserve-service_latency-90",
+            "score": 8.026440037771486,
+            "reference": 0.9,
+            "observed": 0.475
+          },
+          {
+            "service": "ts-preserve-other-service",
+            "metric": "ts-preserve-other-service_latency-50",
+            "score": 4.72143531633617,
+            "reference": 0.4166666666666667,
+            "observed": 0.5625
+          }
+        ],
+        "rankable_services": 68,
+        "queries": 1
+      },
+      "omitted_metrics": [
+        "ts-admin-basic-info-service_error",
+        "ts-admin-travel-service_error",
+        "ts-avatar-service_diskio",
+        "ts-food-mysql_diskio",
+        "ts-ticket-office-service_diskio",
+        "ts-ui-dashboard_diskio",
+        "ts-ui-dashboard_error",
+        "ts-voucher-mysql_diskio",
+        "ts-voucher-service_diskio"
+      ],
+      "total_metrics": 358,
+      "case": "re2tt_ts-auth-service_loss_2",
+      "dataset": "RE2-TT",
+      "fault": "loss",
+      "root_cause_service": "ts-auth-service",
+      "raw_sha256": "d76a69e0badb7270dab098130049898d81205f6e320da5a7298f572d25444ee6"
+    },
+    {
+      "id": "16f08530c0005f9d",
+      "original": {
+        "prediction": "currencyservice",
+        "top2": [
+          {
+            "service": "currencyservice",
+            "metric": "currencyservice_latency-90",
+            "score": 881.5539884108633,
+            "reference": 0.004950504721589059,
+            "observed": 0.22315736381977136
+          },
+          {
+            "service": "checkoutservice",
+            "metric": "checkoutservice_latency-90",
+            "score": 434.01459854014576,
+            "reference": 0.08562500000000003,
+            "observed": 1.94375
+          }
+        ],
+        "rankable_services": 12,
+        "queries": 1
+      },
+      "with_scale_check": {
+        "prediction": "currencyservice",
+        "top2": [
+          {
+            "service": "currencyservice",
+            "metric": "currencyservice_latency-90",
+            "score": 881.5539884108633,
+            "reference": 0.004950504721589059,
+            "observed": 0.22315736381977136
+          },
+          {
+            "service": "checkoutservice",
+            "metric": "checkoutservice_latency-90",
+            "score": 434.01459854014576,
+            "reference": 0.08562500000000003,
+            "observed": 1.94375
+          }
+        ],
+        "rankable_services": 12,
+        "queries": 1
+      },
+      "omitted_metrics": [
+        "adservice_error",
+        "cartservice_diskio",
+        "currencyservice_diskio",
+        "emailservice_diskio",
+        "frontend-external_error",
+        "frontend_diskio",
+        "frontend_error",
+        "paymentservice_diskio",
+        "productcatalogservice_diskio",
+        "recommendationservice_diskio",
+        "redis_diskio"
+      ],
+      "total_metrics": 76,
+      "case": "re2ob_currencyservice_delay_3",
+      "dataset": "RE2-OB",
+      "fault": "delay",
+      "root_cause_service": "currencyservice",
+      "raw_sha256": "12756074029a5e2361a67254fbf15b9c192e845fd9c77bc5961f7293b51f8feb"
+    },
+    {
+      "id": "1a16e7adf267974f",
+      "original": {
+        "prediction": "emailservice",
+        "top2": [
+          {
+            "service": "emailservice",
+            "metric": "emailservice_cpu",
+            "score": 3.0740282499594622,
+            "reference": 0.17858422711149124,
+            "observed": 0.25039712523304214
+          },
+          {
+            "service": "frontend",
+            "metric": "frontend_cpu",
+            "score": 1.4471521790495758,
+            "reference": 3.5053592421328035,
+            "observed": 3.9523443773743394
+          }
+        ],
+        "rankable_services": 12,
+        "queries": 1
+      },
+      "with_scale_check": {
+        "prediction": "emailservice",
+        "top2": [
+          {
+            "service": "emailservice",
+            "metric": "emailservice_cpu",
+            "score": 3.0740282499594622,
+            "reference": 0.17858422711149124,
+            "observed": 0.25039712523304214
+          },
+          {
+            "service": "frontend",
+            "metric": "frontend_cpu",
+            "score": 1.4471521790495758,
+            "reference": 3.5053592421328035,
+            "observed": 3.9523443773743394
+          }
+        ],
+        "rankable_services": 12,
+        "queries": 1
+      },
+      "omitted_metrics": [
+        "adservice_error",
+        "frontend-external_error",
+        "frontend_error",
+        "redis_diskio"
+      ],
+      "total_metrics": 68,
+      "case": "re3ob_emailservice_f4_3",
+      "dataset": "RE3-OB",
+      "fault": "f4",
+      "root_cause_service": "emailservice",
+      "raw_sha256": "0839d34e3c4f86862997fa3f7516998e45167641c62069fc3e1ae0648438ee1e"
+    },
+    {
+      "id": "1ab0dfaf42b4e951",
+      "original": {
+        "prediction": "ts-auth-service",
+        "top2": [
+          {
+            "service": "ts-auth-service",
+            "metric": "ts-auth-service_mem",
+            "score": 27.78069418696426,
+            "reference": 223154176.0,
+            "observed": 533123072.0
+          },
+          {
+            "service": "ts-admin-basic-info-service",
+            "metric": "ts-admin-basic-info-service_socket",
+            "score": 6.666666666666666,
+            "reference": 6.0,
+            "observed": 4.0
+          }
+        ],
+        "rankable_services": 68,
+        "queries": 1
+      },
+      "with_scale_check": {
+        "prediction": "ts-auth-service",
+        "top2": [
+          {
+            "service": "ts-auth-service",
+            "metric": "ts-auth-service_mem",
+            "score": 27.78069418696426,
+            "reference": 223154176.0,
+            "observed": 533123072.0
+          },
+          {
+            "service": "ts-admin-basic-info-service",
+            "metric": "ts-admin-basic-info-service_socket",
+            "score": 6.666666666666666,
+            "reference": 6.0,
+            "observed": 4.0
+          }
+        ],
+        "rankable_services": 68,
+        "queries": 1
+      },
+      "omitted_metrics": [
+        "istio-init_socket",
+        "ts-admin-travel-service_error",
+        "ts-assurance-service_workload",
+        "ts-consign-price-service_workload",
+        "ts-consign-service_workload",
+        "ts-contacts-service_workload",
+        "ts-food-mysql_diskio",
+        "ts-inside-payment-service_workload",
+        "ts-payment-service_workload",
+        "ts-preserve-other-service_workload",
+        "ts-preserve-service_workload",
+        "ts-security-service_workload",
+        "ts-travel-service_error",
+        "ts-user-service_workload",
+        "ts-voucher-mysql_diskio"
+      ],
+      "total_metrics": 319,
+      "case": "re3tt_ts-auth-service_f1_3",
+      "dataset": "RE3-TT",
+      "fault": "f1",
+      "root_cause_service": "ts-auth-service",
+      "raw_sha256": "ac80eb295b91ffbbb080d171f3193216939673c9a07bcefb146e8264676ed79f"
+    },
+    {
+      "id": "214791db3db63452",
+      "original": {
+        "prediction": null,
+        "top2": [
+          {
+            "service": "ts-assurance-service",
+            "metric": "ts-assurance-service_socket",
+            "score": 15.0,
+            "reference": 4.0,
+            "observed": 7.0
+          },
+          {
+            "service": "ts-preserve-service",
+            "metric": "ts-preserve-service_socket",
+            "score": 13.333333333333332,
+            "reference": 3.0,
+            "observed": 5.0
+          }
+        ],
+        "rankable_services": 68,
+        "queries": 1
+      },
+      "with_scale_check": {
+        "prediction": null,
+        "top2": [
+          {
+            "service": "ts-assurance-service",
+            "metric": "ts-assurance-service_socket",
+            "score": 15.0,
+            "reference": 4.0,
+            "observed": 7.0
+          },
+          {
+            "service": "ts-preserve-service",
+            "metric": "ts-preserve-service_socket",
+            "score": 13.333333333333332,
+            "reference": 3.0,
+            "observed": 5.0
+          }
+        ],
+        "rankable_services": 68,
+        "queries": 1
+      },
+      "omitted_metrics": [
+        "ts-admin-travel-service_error",
+        "ts-assurance-service_workload",
+        "ts-basic-service_error",
+        "ts-consign-price-service_workload",
+        "ts-consign-service_workload",
+        "ts-contacts-service_workload",
+        "ts-food-mysql_diskio",
+        "ts-inside-payment-service_workload",
+        "ts-payment-service_workload",
+        "ts-preserve-other-service_workload",
+        "ts-preserve-service_workload",
+        "ts-security-service_workload",
+        "ts-ticketinfo-service_error",
+        "ts-travel-service_error",
+        "ts-travel2-service_error",
+        "ts-user-service_workload",
+        "ts-voucher-mysql_diskio"
+      ],
+      "total_metrics": 318,
+      "case": "re3tt_ts-route-service_f2_3",
+      "dataset": "RE3-TT",
+      "fault": "f2",
+      "root_cause_service": "ts-route-service",
+      "raw_sha256": "590b62f3e9405f309f2b1a5324a3d617db80fe8e9340947b19e0393dba1e5937"
+    },
+    {
+      "id": "23b152d0e612821d",
+      "original": {
+        "prediction": null,
+        "top2": [
+          {
+            "service": "productcatalogservice",
+            "metric": "productcatalogservice_latency-90",
+            "score": 10657.646718778193,
+            "reference": 0.004374777513941615,
+            "observed": 2.335616438356165
+          },
+          {
+            "service": "recommendationservice",
+            "metric": "recommendationservice_latency-90",
+            "score": 9265.620372973537,
+            "reference": 0.00957054649758454,
+            "observed": 4.443423076923077
+          }
+        ],
+        "rankable_services": 12,
+        "queries": 1
+      },
+      "with_scale_check": {
+        "prediction": null,
+        "top2": [
+          {
+            "service": "productcatalogservice",
+            "metric": "productcatalogservice_latency-90",
+            "score": 10657.646718778193,
+            "reference": 0.004374777513941615,
+            "observed": 2.335616438356165
+          },
+          {
+            "service": "recommendationservice",
+            "metric": "recommendationservice_latency-90",
+            "score": 9265.620372973537,
+            "reference": 0.00957054649758454,
+            "observed": 4.443423076923077
+          }
+        ],
+        "rankable_services": 12,
+        "queries": 1
+      },
+      "omitted_metrics": [
+        "cartservice_diskio",
+        "checkoutservice_diskio",
+        "emailservice_diskio",
+        "frontend-external_error",
+        "frontend_error",
+        "paymentservice_diskio",
+        "recommendationservice_diskio",
+        "redis_diskio"
+      ],
+      "total_metrics": 74,
+      "case": "re2ob_productcatalogservice_loss_2",
+      "dataset": "RE2-OB",
+      "fault": "loss",
+      "root_cause_service": "productcatalogservice",
+      "raw_sha256": "77e53bb71fe31b220a4a67cad933bc8103da6a0d2461bc8ba7ab670817e96581"
+    },
+    {
+      "id": "29c6ee5161f3599d",
+      "original": {
+        "prediction": "ts-train-service",
+        "top2": [
+          {
+            "service": "ts-train-service",
+            "metric": "ts-train-service_diskio",
+            "score": 3328.092632859135,
+            "reference": 44264.547477201064,
+            "observed": 47794072.46691255
+          },
+          {
+            "service": "ts-route-service",
+            "metric": "ts-route-service_diskio",
+            "score": 204.27755402128915,
+            "reference": 42351.837402113684,
+            "observed": 2074303.4294186742
+          }
+        ],
+        "rankable_services": 68,
+        "queries": 1
+      },
+      "with_scale_check": {
+        "prediction": "ts-train-service",
+        "top2": [
+          {
+            "service": "ts-train-service",
+            "metric": "ts-train-service_diskio",
+            "score": 3328.092632859135,
+            "reference": 44264.547477201064,
+            "observed": 47794072.46691255
+          },
+          {
+            "service": "ts-route-service",
+            "metric": "ts-route-service_diskio",
+            "score": 204.27755402128915,
+            "reference": 42351.837402113684,
+            "observed": 2074303.4294186742
+          }
+        ],
+        "rankable_services": 68,
+        "queries": 1
+      },
+      "omitted_metrics": [
+        "ts-avatar-service_diskio",
+        "ts-food-mysql_diskio",
+        "ts-order-service_error",
+        "ts-ticket-office-service_diskio",
+        "ts-ui-dashboard_diskio",
+        "ts-voucher-mysql_diskio",
+        "ts-voucher-service_diskio"
+      ],
+      "total_metrics": 356,
+      "case": "re2tt_ts-train-service_mem_1",
+      "dataset": "RE2-TT",
+      "fault": "mem",
+      "root_cause_service": "ts-train-service",
+      "raw_sha256": "79fab518113cf0f6f65dcb56a88673827a37cca02de67ce32256db06f47d807b"
+    },
+    {
+      "id": "2a34063ff2820188",
+      "original": {
+        "prediction": "currencyservice",
+        "top2": [
+          {
+            "service": "currencyservice",
+            "metric": "currencyservice_socket",
+            "score": 10.0,
+            "reference": 8.0,
+            "observed": 4.0
+          },
+          {
+            "service": "emailservice",
+            "metric": "emailservice_mem",
+            "score": 2.74298457535774,
+            "reference": 44081152.0,
+            "observed": 50126848.0
+          }
+        ],
+        "rankable_services": 12,
+        "queries": 1
+      },
+      "with_scale_check": {
+        "prediction": "currencyservice",
+        "top2": [
+          {
+            "service": "currencyservice",
+            "metric": "currencyservice_socket",
+            "score": 10.0,
+            "reference": 8.0,
+            "observed": 4.0
+          },
+          {
+            "service": "emailservice",
+            "metric": "emailservice_mem",
+            "score": 2.74298457535774,
+            "reference": 44081152.0,
+            "observed": 50126848.0
+          }
+        ],
+        "rankable_services": 12,
+        "queries": 1
+      },
+      "omitted_metrics": [
+        "adservice_error",
+        "frontend-external_error",
+        "frontend_error",
+        "redis_diskio"
+      ],
+      "total_metrics": 68,
+      "case": "re3ob_emailservice_f1_3",
+      "dataset": "RE3-OB",
+      "fault": "f1",
+      "root_cause_service": "emailservice",
+      "raw_sha256": "c207e4d6c66ad1ded13a989331a0cb84d52a4fad19e05451fc273e609dd83d9a"
+    },
+    {
+      "id": "36986f85d831e9b9",
+      "original": {
+        "prediction": "emailservice",
+        "top2": [
+          {
+            "service": "emailservice",
+            "metric": "emailservice_mem",
+            "score": 20.334579439252337,
+            "reference": 43827200.0,
+            "observed": 88387584.0
+          },
+          {
+            "service": "paymentservice",
+            "metric": "paymentservice_latency-90",
+            "score": 2.596789423984893,
+            "reference": 0.00775,
+            "observed": 0.005
+          }
+        ],
+        "rankable_services": 12,
+        "queries": 1
+      },
+      "with_scale_check": {
+        "prediction": "emailservice",
+        "top2": [
+          {
+            "service": "emailservice",
+            "metric": "emailservice_mem",
+            "score": 20.334579439252337,
+            "reference": 43827200.0,
+            "observed": 88387584.0
+          },
+          {
+            "service": "paymentservice",
+            "metric": "paymentservice_latency-90",
+            "score": 2.596789423984893,
+            "reference": 0.00775,
+            "observed": 0.005
+          }
+        ],
+        "rankable_services": 12,
+        "queries": 1
+      },
+      "omitted_metrics": [
+        "adservice_error",
+        "frontend-external_error",
+        "frontend_error",
+        "redis_diskio"
+      ],
+      "total_metrics": 68,
+      "case": "re3ob_emailservice_f3_3",
+      "dataset": "RE3-OB",
+      "fault": "f3",
+      "root_cause_service": "emailservice",
+      "raw_sha256": "72f77bfb8d1ce7af370e2139e583c0a19d50fcfea1a9ad1651a1a6cc00948c5b"
+    },
+    {
+      "id": "393c42e2892d00a4",
+      "original": {
+        "prediction": "ts-route-service",
+        "top2": [
+          {
+            "service": "ts-route-service",
+            "metric": "ts-route-service_mem",
+            "score": 14.938013149717051,
+            "reference": 250437632.0,
+            "observed": 437489664.0
+          },
+          {
+            "service": "ts-basic-service",
+            "metric": "ts-basic-service_latency-90",
+            "score": 7.11640885859379,
+            "reference": 0.0687209302325581,
+            "observed": 0.041633522727272734
+          }
+        ],
+        "rankable_services": 68,
+        "queries": 1
+      },
+      "with_scale_check": {
+        "prediction": "ts-route-service",
+        "top2": [
+          {
+            "service": "ts-route-service",
+            "metric": "ts-route-service_mem",
+            "score": 14.938013149717051,
+            "reference": 250437632.0,
+            "observed": 437489664.0
+          },
+          {
+            "service": "ts-basic-service",
+            "metric": "ts-basic-service_latency-90",
+            "score": 7.11640885859379,
+            "reference": 0.0687209302325581,
+            "observed": 0.041633522727272734
+          }
+        ],
+        "rankable_services": 68,
+        "queries": 1
+      },
+      "omitted_metrics": [
+        "ts-admin-basic-info-service_error",
+        "ts-admin-travel-service_error",
+        "ts-assurance-service_workload",
+        "ts-consign-price-service_workload",
+        "ts-consign-service_workload",
+        "ts-contacts-service_workload",
+        "ts-food-mysql_diskio",
+        "ts-inside-payment-service_workload",
+        "ts-payment-service_workload",
+        "ts-preserve-other-service_workload",
+        "ts-preserve-service_workload",
+        "ts-security-service_workload",
+        "ts-travel-service_error",
+        "ts-user-service_workload",
+        "ts-voucher-mysql_diskio"
+      ],
+      "total_metrics": 316,
+      "case": "re3tt_ts-route-service_f4_2",
+      "dataset": "RE3-TT",
+      "fault": "f4",
+      "root_cause_service": "ts-route-service",
+      "raw_sha256": "3cf091daa5db72595241d78d05202a76bf6b8d5695437553083275e310e19c51"
+    },
+    {
+      "id": "3c2936fe4f6db1f0",
+      "original": {
+        "prediction": "ts-route-service",
+        "top2": [
+          {
+            "service": "ts-route-service",
+            "metric": "ts-route-service_mem",
+            "score": 13.686214025530797,
+            "reference": 249634816.0,
+            "observed": 420462592.0
+          },
+          {
+            "service": "ts-food-map-service",
+            "metric": "ts-food-map-service_latency-50",
+            "score": 9.068153544074214,
+            "reference": 0.0175,
+            "observed": 0.008333333333333333
+          }
+        ],
+        "rankable_services": 68,
+        "queries": 1
+      },
+      "with_scale_check": {
+        "prediction": "ts-route-service",
+        "top2": [
+          {
+            "service": "ts-route-service",
+            "metric": "ts-route-service_mem",
+            "score": 13.686214025530797,
+            "reference": 249634816.0,
+            "observed": 420462592.0
+          },
+          {
+            "service": "ts-food-map-service",
+            "metric": "ts-food-map-service_latency-50",
+            "score": 9.068153544074214,
+            "reference": 0.0175,
+            "observed": 0.008333333333333333
+          }
+        ],
+        "rankable_services": 68,
+        "queries": 1
+      },
+      "omitted_metrics": [
+        "ts-admin-basic-info-service_error",
+        "ts-admin-travel-service_error",
+        "ts-assurance-service_workload",
+        "ts-consign-price-service_workload",
+        "ts-consign-service_workload",
+        "ts-contacts-service_workload",
+        "ts-food-mysql_diskio",
+        "ts-inside-payment-service_workload",
+        "ts-payment-service_workload",
+        "ts-preserve-other-service_workload",
+        "ts-preserve-service_workload",
+        "ts-security-service_workload",
+        "ts-user-service_workload",
+        "ts-voucher-mysql_diskio"
+      ],
+      "total_metrics": 316,
+      "case": "re3tt_ts-route-service_f3_4",
+      "dataset": "RE3-TT",
+      "fault": "f3",
+      "root_cause_service": "ts-route-service",
+      "raw_sha256": "16005a561a174d89ba61a2387b22ca9fd7c8fade97e0cbdca19f0a964fd3f7e9"
+    },
+    {
+      "id": "54c4dc8d8e00f45d",
+      "original": {
+        "prediction": null,
+        "top2": [
+          {
+            "service": "frontend",
+            "metric": "frontend_socket",
+            "score": 3.333333333333333,
+            "reference": 18.0,
+            "observed": 15.0
+          },
+          {
+            "service": "emailservice",
+            "metric": "emailservice_mem",
+            "score": 2.7482203072311724,
+            "reference": 43728896.0,
+            "observed": 49737728.0
+          }
+        ],
+        "rankable_services": 12,
+        "queries": 1
+      },
+      "with_scale_check": {
+        "prediction": null,
+        "top2": [
+          {
+            "service": "frontend",
+            "metric": "frontend_socket",
+            "score": 3.333333333333333,
+            "reference": 18.0,
+            "observed": 15.0
+          },
+          {
+            "service": "emailservice",
+            "metric": "emailservice_mem",
+            "score": 2.7482203072311724,
+            "reference": 43728896.0,
+            "observed": 49737728.0
+          }
+        ],
+        "rankable_services": 12,
+        "queries": 1
+      },
+      "omitted_metrics": [
+        "adservice_error",
+        "frontend-external_error",
+        "frontend_error",
+        "redis_diskio"
+      ],
+      "total_metrics": 68,
+      "case": "re3ob_emailservice_f2_2",
+      "dataset": "RE3-OB",
+      "fault": "f2",
+      "root_cause_service": "emailservice",
+      "raw_sha256": "49180d613c8d8f884dc3f04dd1346fb57fc23b9e257bc63d653768ddf896f826"
+    },
+    {
+      "id": "577ff0c4c0212c75",
+      "original": {
+        "prediction": "recommendationservice",
+        "top2": [
+          {
+            "service": "recommendationservice",
+            "metric": "recommendationservice_latency-90",
+            "score": 2579.376173866383,
+            "reference": 0.009605670103092784,
+            "observed": 1.2484375000000014
+          },
+          {
+            "service": "frontend",
+            "metric": "frontend_latency-90",
+            "score": 54.60273388238145,
+            "reference": 0.23499473930325002,
+            "observed": 0.8765624999999984
+          }
+        ],
+        "rankable_services": 12,
+        "queries": 1
+      },
+      "with_scale_check": {
+        "prediction": "recommendationservice",
+        "top2": [
+          {
+            "service": "recommendationservice",
+            "metric": "recommendationservice_latency-90",
+            "score": 2579.376173866383,
+            "reference": 0.009605670103092784,
+            "observed": 1.2484375000000014
+          },
+          {
+            "service": "frontend",
+            "metric": "frontend_latency-90",
+            "score": 54.60273388238145,
+            "reference": 0.23499473930325002,
+            "observed": 0.8765624999999984
+          }
+        ],
+        "rankable_services": 12,
+        "queries": 1
+      },
+      "omitted_metrics": [
+        "currencyservice_error",
+        "emailservice_diskio",
+        "frontend-external_error",
+        "recommendationservice_diskio",
+        "redis_diskio"
+      ],
+      "total_metrics": 70,
+      "case": "re2ob_recommendationservice_mem_1",
+      "dataset": "RE2-OB",
+      "fault": "mem",
+      "root_cause_service": "recommendationservice",
+      "raw_sha256": "2d95b75fe4e5c726c74ba53199bcb8377fb0228fa2ed8067838c2a38b4463781"
+    }
+  ],
+  "development_case": {
+    "id": "07d72115da6bc52f",
+    "original": {
+      "prediction": "ts-payment-service",
+      "top2": [
+        {
+          "service": "ts-payment-service",
+          "metric": "ts-payment-service_workload",
+          "score": 67000000.0,
+          "reference": 0.0,
+          "observed": 0.067
+        },
+        {
+          "service": "ts-route-service",
+          "metric": "ts-route-service_latency-90",
+          "score": 1840.0115093630816,
+          "reference": 0.0048861812778603275,
+          "observed": 0.4544176706827309
+        }
+      ],
+      "rankable_services": 68,
+      "queries": 1
+    },
+    "with_scale_check": {
+      "prediction": "ts-route-service",
+      "top2": [
+        {
+          "service": "ts-route-service",
+          "metric": "ts-route-service_latency-90",
+          "score": 1840.0115093630816,
+          "reference": 0.0048861812778603275,
+          "observed": 0.4544176706827309
+        },
+        {
+          "service": "ts-travel-service",
+          "metric": "ts-travel-service_latency-50",
+          "score": 605.5200975551309,
+          "reference": 0.009714543720525066,
+          "observed": 0.3038321167883211
+        }
+      ],
+      "rankable_services": 68,
+      "queries": 1
+    },
+    "omitted_metrics": [
+      "ts-admin-basic-info-service_error",
+      "ts-admin-travel-service_error",
+      "ts-avatar-service_diskio",
+      "ts-basic-service_error",
+      "ts-food-mysql_diskio",
+      "ts-payment-service_workload",
+      "ts-ticket-office-service_diskio",
+      "ts-ticketinfo-service_error",
+      "ts-travel-service_error",
+      "ts-ui-dashboard_diskio",
+      "ts-ui-dashboard_error",
+      "ts-voucher-mysql_diskio",
+      "ts-voucher-service_diskio"
+    ],
+    "total_metrics": 361,
+    "case": "re2tt_ts-route-service_delay_2",
+    "dataset": "RE2-TT",
+    "fault": "delay",
+    "root_cause_service": "ts-route-service",
+    "raw_sha256": "0f8984335df367891493d087668878073a52ea700bfeeb78ff579506336e65f3"
+  }
+}

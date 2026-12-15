@@ -14,6 +14,8 @@ $env:SIGNALDESK_ACTION_EXECUTION = "simulate"
 |---|---|
 | `off` (default) | Approving records the decision and writes a timeline entry. Nothing runs. |
 | `simulate` | Runs the approved action against `SimulatedExecutor`: records a before/after snapshot and mutates nothing. |
+| `sandbox` | Runs the approved action against an isolated in-memory rehearsal. No connector or network call is available. |
+| `canary` | Records a canary rehearsal with the same approval and fencing contract. It still cannot contact production. |
 
 There is **no `real` mode**, because no executor in this repository touches infrastructure.
 Adding one is a separate, gated decision — not a configuration flag.
@@ -57,7 +59,14 @@ result back with `replayed: true`. This is the same shape as the queue claim, fo
 reason: a read-then-write check can interleave, an insert cannot.
 
 A failure records `state = FAILED` with the error and marks the action `FAILED`, so a failed
-attempt is visible rather than looking like it never happened.
+attempt is visible rather than looking like it never happened. A later call starts a new
+attempt with a fresh idempotency key. Repeating the same explicit idempotency key replays that
+attempt. `action_execution_attempts` keeps both the injected failure and the successful retry.
+
+Queue workers can pass the action's `run_id`, `run_version`, worker id, and lease token. The
+executor checks the current run version and queue lease before claiming an attempt. Every claim
+also receives an execution token, and completion requires that token, so an expired worker
+cannot finish a newer attempt after `recover_stale` requeues the run and increments its version.
 
 ## Every execution states its own undo
 
@@ -65,9 +74,11 @@ An execution records `before`, `after`, `detail`, and `rollback.plan`. If an act
 describe how to undo itself, it is not executable — that is why `rollback` is part of the spec
 rather than an optional field.
 
-`POST /api/actions/{id}/rollback` undoes an executed action **once**, and is refused for
-anything that never ran. A rollback record for a non-event would be a false audit trail, which
-is worse than a missing one.
+`POST /api/actions/{id}/rollback` claims an executed action before calling the executor. A
+second worker receives a 409 while the first rollback is in progress, and a repeated request
+after completion replays the recorded result without adding another timeline event. A rollback
+of anything that never ran is refused. A rollback record for a non-event would be a false audit
+trail, which is worse than a missing one.
 
 ## Endpoints
 
@@ -94,9 +105,10 @@ a recorded result with a before/after and an undo plan.
 
 What it does **not** close:
 
-- **Nothing in production is touched.** The executor is simulated by construction. A real
-  executor needs a sandbox, a canary stage, credentials scoped to a single action, and an
-  operator able to observe the blast radius — none of which exist here.
+- **Nothing in production is touched.** `simulate`, `sandbox`, and `canary` are all in-memory,
+  no-network rehearsal modes by construction. A real executor would still need an isolated
+  sandbox, a separately scoped canary credential, and an operator able to observe the blast
+  radius; this repository deliberately does not invent those external side effects.
 - **The policy decision still keys off the approval, not the outcome.** Feeding execution results
   back into `policy_decisions` as reward is the next step, and it needs real operator data this
   repository does not have.
@@ -197,3 +209,12 @@ the second approver arrives.
 - **Reward is still not a learning signal.** It records a human decision and a simulated outcome;
   the values for `approval_only` and `pending_execution` are placeholders that say so. Training on
   them without filtering would teach the policy to predict the placeholder.
+
+## Fault-injection and replay evidence
+
+`tests/test_action_sandbox.py` is the small demonstration drill for this boundary. It proves
+that a sandbox action is approval-gated and leaves the incident untouched, an injected sandbox
+timeout records `FAILED` then retries as attempt 2 and replays idempotently, and an old run
+version or expired queue lease is refused before an execution row is created. The focused suite
+currently reports 3 passed sandbox/canary cases, alongside the existing action, API, queue and
+recovery suites.

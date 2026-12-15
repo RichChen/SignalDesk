@@ -1,5 +1,9 @@
 # DeepSeek memory-consumption ablation
 
+**Historical caveat:** the FastEmbed query used held-out `root_terms`, so the recorded
+selection results are oracle-leaky and cannot support a retrieval-quality claim. The
+script now removes that leakage; rerun it before quoting updated FastEmbed numbers.
+
 This run compares three contexts on eight held-out synthetic incidents:
 `no_memory`, `b0_approved_memory`, and `fastembed_filtered_memory`. The root
 cause detail is present in approved memory records and absent from the generic

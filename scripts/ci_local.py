@@ -15,9 +15,11 @@ at least one check failed.  A skipped Node check is not a failure.
 from __future__ import annotations
 
 import argparse
+import os
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -27,12 +29,12 @@ FAILED = "failed"
 SKIPPED = "skipped"
 
 
-def _run(label: str, command: list[str]) -> str:
+def _run(label: str, command: list[str], *, env: dict[str, str] | None = None) -> str:
     """Run one check from the repository root and print a clear verdict."""
 
     print(f"==> {label}", flush=True)
     print(f"    $ {' '.join(command)}", flush=True)
-    completed = subprocess.run(command, cwd=ROOT)
+    completed = subprocess.run(command, cwd=ROOT, env=env)
     if completed.returncode == 0:
         print(f"PASS: {label}", flush=True)
         return PASSED
@@ -63,6 +65,10 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="skip the frontend syntax check even when Node is installed",
     )
+    parser.add_argument(
+        "--db",
+        help="database path or Postgres DSN for pytest; defaults to a temporary SQLite file",
+    )
     args = parser.parse_args(argv)
 
     results: list[tuple[str, str, str]] = []
@@ -73,7 +79,23 @@ def main(argv: list[str] | None = None) -> int:
     )
     results.append(("gate ledger", verdict, "" if verdict == PASSED else "ledger drift"))
 
-    verdict = _run("pytest", [sys.executable, "-m", "pytest", "-q"])
+    temporary_dir: tempfile.TemporaryDirectory[str] | None = None
+    if args.db:
+        pytest_db = args.db
+    else:
+        temporary_dir = tempfile.TemporaryDirectory(prefix="signaldsk-ci-")
+        pytest_db = str(Path(temporary_dir.name) / "ci.db")
+    pytest_env = os.environ.copy()
+    pytest_env["SIGNALDESK_DB_PATH"] = pytest_db
+    try:
+        verdict = _run(
+            "pytest",
+            [sys.executable, "-m", "pytest", "-q"],
+            env=pytest_env,
+        )
+    finally:
+        if temporary_dir is not None:
+            temporary_dir.cleanup()
     results.append(("pytest", verdict, "" if verdict == PASSED else "test failure"))
 
     node_verdict, node_reason = _node_check(args.skip_node)

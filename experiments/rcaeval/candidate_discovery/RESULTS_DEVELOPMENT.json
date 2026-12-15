@@ -1,0 +1,2150 @@
+{
+  "cohort": "development",
+  "manifest": {
+    "revision": "8b6c06a7a15bcecdbf70b611a13b789c5925dc17",
+    "index_sha256": "ec0008c90d0c97076bc98370ac824c3c5a49be95d00bd6d6044ea8061861d271",
+    "protocol_sha256": "aadb47eac0ed2734dc4cc76dd6f40dbfadfefe08a8360e4a8cc91ee4fc219207",
+    "rule_sha256": "d7ef0232893daa8a5c2694a07cd041e7e69eedd6e0ee6aa6544c37995b4dbbf7",
+    "metrics_rule_sha256": "902156423f1740a929da250e93e69c764474fd16dedef8efc08aacc1c5ecf413",
+    "development": [
+      "6404ffc29c0b6a03",
+      "7681e0c016062853",
+      "345876a0c9648c5a",
+      "09a162eee19c745c",
+      "3b7a4c68bab9276e"
+    ],
+    "heldout": [
+      "04e9c2bc3a8f8153",
+      "3e3c199b857d6692",
+      "11238219c9aa0d7b",
+      "2161318b40320a5d",
+      "1918155090ac7792",
+      "336afffaa6957c51",
+      "15b310134a4ca850",
+      "4239d80bac4021aa",
+      "1639d8207d1e5a17",
+      "2e2f7d218ef26052",
+      "204c4dbd8c435d1e",
+      "386b32c5bede024c",
+      "04a671345e8fa848",
+      "1921d365510bdc41",
+      "48307d9f3bda7d07",
+      "86e89092b8ca2616"
+    ],
+    "heldout_strata": [
+      {
+        "dataset": "RE2-OB",
+        "fault": "cpu",
+        "eligible": 11,
+        "cases": [
+          "04e9c2bc3a8f8153",
+          "3e3c199b857d6692"
+        ]
+      },
+      {
+        "dataset": "RE2-OB",
+        "fault": "mem",
+        "eligible": 11,
+        "cases": [
+          "11238219c9aa0d7b",
+          "2161318b40320a5d"
+        ]
+      },
+      {
+        "dataset": "RE2-OB",
+        "fault": "delay",
+        "eligible": 10,
+        "cases": [
+          "1918155090ac7792",
+          "336afffaa6957c51"
+        ]
+      },
+      {
+        "dataset": "RE2-OB",
+        "fault": "loss",
+        "eligible": 11,
+        "cases": [
+          "15b310134a4ca850",
+          "4239d80bac4021aa"
+        ]
+      },
+      {
+        "dataset": "RE2-TT",
+        "fault": "cpu",
+        "eligible": 9,
+        "cases": [
+          "1639d8207d1e5a17",
+          "2e2f7d218ef26052"
+        ]
+      },
+      {
+        "dataset": "RE2-TT",
+        "fault": "mem",
+        "eligible": 6,
+        "cases": [
+          "204c4dbd8c435d1e",
+          "386b32c5bede024c"
+        ]
+      },
+      {
+        "dataset": "RE2-TT",
+        "fault": "delay",
+        "eligible": 7,
+        "cases": [
+          "04a671345e8fa848",
+          "1921d365510bdc41"
+        ]
+      },
+      {
+        "dataset": "RE2-TT",
+        "fault": "loss",
+        "eligible": 4,
+        "cases": [
+          "48307d9f3bda7d07",
+          "86e89092b8ca2616"
+        ]
+      }
+    ]
+  },
+  "predictions_sha256": "167a496a2c098544b6088c2ca04d8d6a79b0a082609c1deb0c55b1550a899308",
+  "summary": {
+    "cases": 5,
+    "arms": {
+      "metric_top2": {
+        "covered": 2,
+        "coverage": 0.4,
+        "returned_sizes": {
+          "2": 5
+        },
+        "returned_candidates": 10,
+        "logical_queries": 5
+      },
+      "metric_top3": {
+        "covered": 2,
+        "coverage": 0.4,
+        "returned_sizes": {
+          "3": 5
+        },
+        "returned_candidates": 15,
+        "logical_queries": 5
+      },
+      "graph_candidates": {
+        "covered": 5,
+        "coverage": 1.0,
+        "returned_sizes": {
+          "3": 5
+        },
+        "returned_candidates": 15,
+        "logical_queries": 10
+      }
+    },
+    "graph_vs_baselines": {
+      "metric_top2": {
+        "gained": {
+          "count": 3,
+          "ids": [
+            "6404ffc29c0b6a03",
+            "7681e0c016062853",
+            "3b7a4c68bab9276e"
+          ]
+        },
+        "lost": {
+          "count": 0,
+          "ids": []
+        },
+        "covered_both": {
+          "count": 2,
+          "ids": [
+            "345876a0c9648c5a",
+            "09a162eee19c745c"
+          ]
+        },
+        "missed_both": {
+          "count": 0,
+          "ids": []
+        }
+      },
+      "metric_top3": {
+        "gained": {
+          "count": 3,
+          "ids": [
+            "6404ffc29c0b6a03",
+            "7681e0c016062853",
+            "3b7a4c68bab9276e"
+          ]
+        },
+        "lost": {
+          "count": 0,
+          "ids": []
+        },
+        "covered_both": {
+          "count": 2,
+          "ids": [
+            "345876a0c9648c5a",
+            "09a162eee19c745c"
+          ]
+        },
+        "missed_both": {
+          "count": 0,
+          "ids": []
+        }
+      }
+    },
+    "graph_added_candidate": 5,
+    "trace_scans": 5,
+    "trace_rows_scanned": 2739138
+  },
+  "rows": [
+    {
+      "id": "6404ffc29c0b6a03",
+      "metric_ranking": [
+        {
+          "service": "emailservice",
+          "metric": "emailservice_latency-90",
+          "score": 933.0892448512583,
+          "reference": 0.004600000000000001,
+          "observed": 0.21921052631578947
+        },
+        {
+          "service": "shippingservice",
+          "metric": "shippingservice_latency-90",
+          "score": 508.12778365703116,
+          "reference": 0.004624080267558528,
+          "observed": 0.12210526315789487
+        },
+        {
+          "service": "paymentservice",
+          "metric": "paymentservice_latency-90",
+          "score": 473.71964116852917,
+          "reference": 0.005062553638248846,
+          "observed": 0.22
+        },
+        {
+          "service": "checkoutservice",
+          "metric": "checkoutservice_latency-90",
+          "score": 379.86037386102385,
+          "reference": 0.22213636363636366,
+          "observed": 4.4411764705882355
+        },
+        {
+          "service": "frontend",
+          "metric": "frontend_latency-90",
+          "score": 1.1061167127225844,
+          "reference": 0.1977678571428571,
+          "observed": 0.2146436812306377
+        },
+        {
+          "service": "productcatalogservice",
+          "metric": "productcatalogservice_latency-50",
+          "score": 0.7974508252174956,
+          "reference": 0.001705316590969811,
+          "observed": 0.001773311897106109
+        },
+        {
+          "service": "recommendationservice",
+          "metric": "recommendationservice_cpu",
+          "score": 0.7272175650067935,
+          "reference": 2.894086055743104,
+          "observed": 2.7862385321101084
+        },
+        {
+          "service": "adservice",
+          "metric": "adservice_cpu",
+          "score": 0.7162221023467189,
+          "reference": 0.7750966777992585,
+          "observed": 0.7358585858585769
+        },
+        {
+          "service": "cartservice",
+          "metric": "cartservice_latency-90",
+          "score": 0.6857827527188904,
+          "reference": 0.004754954203152575,
+          "observed": 0.004917997482277087
+        },
+        {
+          "service": "frontend-external",
+          "metric": "frontend-external_workload",
+          "score": 0.47224465468601257,
+          "reference": 13.0,
+          "observed": 12.533
+        },
+        {
+          "service": "currencyservice",
+          "metric": "currencyservice_latency-90",
+          "score": 0.46782117849907107,
+          "reference": 0.04852933941559162,
+          "observed": 0.05228813559322032
+        },
+        {
+          "service": "redis",
+          "metric": "redis_cpu",
+          "score": 0.1108866969587153,
+          "reference": 0.2940580928968768,
+          "observed": 0.2924277363651111
+        }
+      ],
+      "seed": "emailservice",
+      "metric_top2": [
+        "emailservice",
+        "shippingservice"
+      ],
+      "metric_top3": [
+        "emailservice",
+        "shippingservice",
+        "paymentservice"
+      ],
+      "graph_candidates": [
+        "emailservice",
+        "shippingservice",
+        "checkoutservice"
+      ],
+      "selected_neighbor": "checkoutservice",
+      "neighbors": [
+        {
+          "service": "checkoutservice",
+          "observed_trace_count": 142,
+          "reference_trace_count": 163,
+          "edges": [
+            {
+              "caller": "checkoutservice",
+              "callee": "emailservice",
+              "direction": "upstream",
+              "reference": {
+                "trace_count": 163,
+                "link_count": 163,
+                "example": {
+                  "trace_id": "01c2a7dd37841623db6cef295b371c21",
+                  "caller_span_id": "1a87d5412b71e4cd",
+                  "callee_span_id": "3dcb6193aa8549b6",
+                  "caller_start_us": 1705668246234015,
+                  "callee_start_us": 1705668246236054
+                }
+              },
+              "observed": {
+                "trace_count": 142,
+                "link_count": 142,
+                "example": {
+                  "trace_id": "02d948b9fd1e3e80cdbe78ea22f47ba5",
+                  "caller_span_id": "9ebbe981a70339bb",
+                  "callee_span_id": "0e82e0ff5fbbe2c1",
+                  "caller_start_us": 1705669052632666,
+                  "callee_start_us": 1705669052835040
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "windows": {
+        "reference": {
+          "start_unix_s": 1705668201,
+          "stop_unix_s": 1705668561
+        },
+        "observed": {
+          "start_unix_s": 1705668922,
+          "stop_unix_s": 1705669282
+        }
+      },
+      "sources": {
+        "metrics_sha256": "6c7d7e5038844fc6e3e66ae2561d57ba1bbb8c9950b8017433bfa5791daa269a",
+        "traces_sha256": "7280e269cfc28daa5bc6e44b184ec430996295dd203f55fc2d8fabfff289c02c",
+        "trace_rows_scanned": 402454,
+        "valid_unique_spans": 402454
+      },
+      "queries": {
+        "metric_top2": 1,
+        "metric_top3": 1,
+        "graph_candidates": 2
+      },
+      "trace_scan_attempted": true,
+      "dataset": "RE2-OB",
+      "fault": "delay",
+      "root_cause_service": "checkoutservice",
+      "gold_metric_rank": 4
+    },
+    {
+      "id": "7681e0c016062853",
+      "metric_ranking": [
+        {
+          "service": "ts-admin-travel-service",
+          "metric": "ts-admin-travel-service_latency-90",
+          "score": 52.3404255319149,
+          "reference": 0.235,
+          "observed": 0.8500000000000001
+        },
+        {
+          "service": "ts-seat-service",
+          "metric": "ts-seat-service_latency-90",
+          "score": 43.9171031693361,
+          "reference": 0.0713953488372093,
+          "observed": 0.30921052631578955
+        },
+        {
+          "service": "ts-food-service",
+          "metric": "ts-food-service_latency-90",
+          "score": 38.779457569014916,
+          "reference": 0.08711538461538464,
+          "observed": 0.3574999999999999
+        },
+        {
+          "service": "ts-preserve-service",
+          "metric": "ts-preserve-service_latency-90",
+          "score": 25.263157894736842,
+          "reference": 0.95,
+          "observed": 2.15
+        },
+        {
+          "service": "ts-travel-service",
+          "metric": "ts-travel-service_latency-90",
+          "score": 12.718968607273112,
+          "reference": 0.09964285714285709,
+          "observed": 0.7125000000000022
+        },
+        {
+          "service": "ts-assurance-mongo",
+          "metric": "ts-assurance-mongo_socket",
+          "score": 5.0,
+          "reference": 4.0,
+          "observed": 5.0
+        },
+        {
+          "service": "ts-order-mongo",
+          "metric": "ts-order-mongo_socket",
+          "score": 3.333333333333333,
+          "reference": 6.0,
+          "observed": 7.0
+        },
+        {
+          "service": "ts-user-service",
+          "metric": "ts-user-service_latency-50",
+          "score": 3.294968513499429,
+          "reference": 0.015659635951719986,
+          "observed": 0.010000000000000002
+        },
+        {
+          "service": "ts-price-service",
+          "metric": "ts-price-service_latency-50",
+          "score": 3.0125374552992747,
+          "reference": 0.006670795722135008,
+          "observed": 0.005665994623655914
+        },
+        {
+          "service": "ts-consign-service",
+          "metric": "ts-consign-service_latency-50",
+          "score": 2.529340348037244,
+          "reference": 0.035227272727272725,
+          "observed": 0.030357142857142857
+        },
+        {
+          "service": "ts-assurance-service",
+          "metric": "ts-assurance-service_socket",
+          "score": 2.5,
+          "reference": 8.0,
+          "observed": 9.0
+        },
+        {
+          "service": "ts-cancel-service",
+          "metric": "ts-cancel-service_cpu",
+          "score": 2.4075556634383948,
+          "reference": 0.09739570774054432,
+          "observed": 0.11620922171044054
+        },
+        {
+          "service": "ts-consign-price-service",
+          "metric": "ts-consign-price-service_socket",
+          "score": 2.2222222222222223,
+          "reference": 9.0,
+          "observed": 8.0
+        },
+        {
+          "service": "ts-train-service",
+          "metric": "ts-train-service_cpu",
+          "score": 1.7196651298010661,
+          "reference": 4.007740123841952,
+          "observed": 3.6482458295183497
+        },
+        {
+          "service": "ts-station-service",
+          "metric": "ts-station-service_latency-90",
+          "score": 1.6849939521610284,
+          "reference": 0.007360457597806276,
+          "observed": 0.006426620565418251
+        },
+        {
+          "service": "ts-ui-dashboard",
+          "metric": "ts-ui-dashboard_latency-90",
+          "score": 1.6438017500433506,
+          "reference": 0.6903225806451612,
+          "observed": 0.8309523809523812
+        },
+        {
+          "service": "ts-travel-mongo",
+          "metric": "ts-travel-mongo_cpu",
+          "score": 1.3866401665898889,
+          "reference": 0.7935973901208848,
+          "observed": 0.7294770206022084
+        },
+        {
+          "service": "ts-notification-service",
+          "metric": "ts-notification-service_cpu",
+          "score": 1.3721266639689556,
+          "reference": 0.11037053423293287,
+          "observed": 0.11914052625532037
+        },
+        {
+          "service": "ts-contacts-service",
+          "metric": "ts-contacts-service_latency-90",
+          "score": 1.3718504165075618,
+          "reference": 0.02258664398632977,
+          "observed": 0.020500000000000004
+        },
+        {
+          "service": "ts-inside-payment-service",
+          "metric": "ts-inside-payment-service_latency-50",
+          "score": 1.3489815189531909,
+          "reference": 0.05,
+          "observed": 0.025
+        },
+        {
+          "service": "ts-config-service",
+          "metric": "ts-config-service_latency-50",
+          "score": 1.3333748327056625,
+          "reference": 0.003968152866242039,
+          "observed": 0.0037036011080332403
+        },
+        {
+          "service": "ts-admin-basic-info-service",
+          "metric": "ts-admin-basic-info-service_cpu",
+          "score": 1.197681119661402,
+          "reference": 0.5949727340944674,
+          "observed": 0.3925994490357995
+        },
+        {
+          "service": "ts-basic-service",
+          "metric": "ts-basic-service_cpu",
+          "score": 1.1667646463701524,
+          "reference": 7.5454203009036185,
+          "observed": 6.883299029697073
+        },
+        {
+          "service": "ts-order-service",
+          "metric": "ts-order-service_cpu",
+          "score": 1.0970088307530725,
+          "reference": 3.3473055101257634,
+          "observed": 1.691109989942618
+        },
+        {
+          "service": "ts-admin-user-service",
+          "metric": "ts-admin-user-service_cpu",
+          "score": 1.0707714647653974,
+          "reference": 0.1033012274285293,
+          "observed": 0.1096382640527921
+        },
+        {
+          "service": "ts-order-other-mongo",
+          "metric": "ts-order-other-mongo_cpu",
+          "score": 1.0373039244717808,
+          "reference": 0.8147004530961615,
+          "observed": 0.8569550519594408
+        },
+        {
+          "service": "ts-route-service",
+          "metric": "ts-route-service_cpu",
+          "score": 1.018937582210271,
+          "reference": 5.3677490503615015,
+          "observed": 4.914264072715675
+        },
+        {
+          "service": "ts-ticketinfo-service",
+          "metric": "ts-ticketinfo-service_latency-90",
+          "score": 0.9993751665742582,
+          "reference": 0.04942575462512168,
+          "observed": 0.0418243243243243
+        },
+        {
+          "service": "ts-auth-service",
+          "metric": "ts-auth-service_latency-90",
+          "score": 0.9539073840323565,
+          "reference": 0.8516666666666665,
+          "observed": 0.7353937728937728
+        },
+        {
+          "service": "ts-admin-order-service",
+          "metric": "ts-admin-order-service_cpu",
+          "score": 0.9244880050143962,
+          "reference": 0.11461761135493258,
+          "observed": 0.12059815064711216
+        },
+        {
+          "service": "ts-route-mongo",
+          "metric": "ts-route-mongo_cpu",
+          "score": 0.7932911733427588,
+          "reference": 1.3600687463518968,
+          "observed": 1.2945666845206207
+        },
+        {
+          "service": "ts-preserve-other-service",
+          "metric": "ts-preserve-other-service_cpu",
+          "score": 0.7106394981362208,
+          "reference": 0.32200857203081623,
+          "observed": 0.5344151781208956
+        },
+        {
+          "service": "ts-travel-plan-service",
+          "metric": "ts-travel-plan-service_cpu",
+          "score": 0.6870596652112403,
+          "reference": 0.11182805575329798,
+          "observed": 0.11566968308065222
+        },
+        {
+          "service": "ts-order-other-service",
+          "metric": "ts-order-other-service_socket",
+          "score": 0.6744907594765952,
+          "reference": 24.0,
+          "observed": 23.0
+        },
+        {
+          "service": "ts-payment-service",
+          "metric": "ts-payment-service_workload",
+          "score": 0.6744907594765952,
+          "reference": 0.133,
+          "observed": 0.0
+        },
+        {
+          "service": "ts-travel2-service",
+          "metric": "ts-travel2-service_socket",
+          "score": 0.6744907594765952,
+          "reference": 19.0,
+          "observed": 20.0
+        },
+        {
+          "service": "ts-news-service",
+          "metric": "ts-news-service_mem",
+          "score": 0.6679764243614931,
+          "reference": 2084864.0,
+          "observed": 2154496.0
+        },
+        {
+          "service": "ts-auth-mongo",
+          "metric": "ts-auth-mongo_cpu",
+          "score": 0.6520517376561764,
+          "reference": 0.6741881623968747,
+          "observed": 0.6961684405367801
+        },
+        {
+          "service": "ts-config-mongo",
+          "metric": "ts-config-mongo_cpu",
+          "score": 0.6354470059059104,
+          "reference": 0.7452205432245309,
+          "observed": 0.7184050405535256
+        },
+        {
+          "service": "ts-train-mongo",
+          "metric": "ts-train-mongo_cpu",
+          "score": 0.6075085743012227,
+          "reference": 1.4430193881570261,
+          "observed": 1.3761006437062488
+        },
+        {
+          "service": "ts-security-mongo",
+          "metric": "ts-security-mongo_cpu",
+          "score": 0.6003989031140519,
+          "reference": 0.5263113714006834,
+          "observed": 0.5105115328964123
+        },
+        {
+          "service": "ts-preserve-other-mongo",
+          "metric": "ts-preserve-other-mongo_diskio",
+          "score": 0.5728268680284893,
+          "reference": 360208.2453918672,
+          "observed": 336178.5948785292
+        },
+        {
+          "service": "ts-voucher-mysql",
+          "metric": "ts-voucher-mysql_cpu",
+          "score": 0.46909456132074107,
+          "reference": 0.0674421183973378,
+          "observed": 0.06586028185013076
+        },
+        {
+          "service": "ts-payment-mongo",
+          "metric": "ts-payment-mongo_diskio",
+          "score": 0.46713263426440127,
+          "reference": 531587.3670417949,
+          "observed": 489464.60289679514
+        },
+        {
+          "service": "ts-food-mongo",
+          "metric": "ts-food-mongo_cpu",
+          "score": 0.45176230821269475,
+          "reference": 0.5074869333380656,
+          "observed": 0.4960237599184363
+        },
+        {
+          "service": "ts-avatar-service",
+          "metric": "ts-avatar-service_cpu",
+          "score": 0.42212681230022886,
+          "reference": 0.025985579860687273,
+          "observed": 0.02670114075191855
+        },
+        {
+          "service": "ts-contacts-mongo",
+          "metric": "ts-contacts-mongo_cpu",
+          "score": 0.42179720825720357,
+          "reference": 0.5284316979363873,
+          "observed": 0.5172871471891782
+        },
+        {
+          "service": "ts-admin-route-service",
+          "metric": "ts-admin-route-service_diskio",
+          "score": 0.39571484006467744,
+          "reference": 34138.311837142915,
+          "observed": 38855.6943756152
+        },
+        {
+          "service": "ts-route-plan-service",
+          "metric": "ts-route-plan-service_diskio",
+          "score": 0.3932243936177276,
+          "reference": 50396.800984312526,
+          "observed": 41973.663985243635
+        },
+        {
+          "service": "ts-execute-service",
+          "metric": "ts-execute-service_cpu",
+          "score": 0.3839194072981889,
+          "reference": 0.09908044470654444,
+          "observed": 0.10174263635345403
+        },
+        {
+          "service": "ts-rebook-service",
+          "metric": "ts-rebook-service_cpu",
+          "score": 0.3508606215560784,
+          "reference": 0.10201214377520453,
+          "observed": 0.09905350108990708
+        },
+        {
+          "service": "ts-price-mongo",
+          "metric": "ts-price-mongo_cpu",
+          "score": 0.34578033717836815,
+          "reference": 0.6666047984278165,
+          "observed": 0.6544174400873494
+        },
+        {
+          "service": "ts-consign-mongo",
+          "metric": "ts-consign-mongo_mem",
+          "score": 0.3438732850497556,
+          "reference": 69562368.0,
+          "observed": 68366336.0
+        },
+        {
+          "service": "ts-ticket-office-service",
+          "metric": "ts-ticket-office-service_cpu",
+          "score": 0.3391193218253167,
+          "reference": 0.008763770995121574,
+          "observed": 0.0077148298024259975
+        },
+        {
+          "service": "ts-ticket-office-mongo",
+          "metric": "ts-ticket-office-mongo_cpu",
+          "score": 0.33365917808223705,
+          "reference": 0.4878048780487844,
+          "observed": 0.47966684931507125
+        },
+        {
+          "service": "ts-food-map-mongo",
+          "metric": "ts-food-map-mongo_cpu",
+          "score": 0.3267844732514475,
+          "reference": 0.5446058739510782,
+          "observed": 0.554576979034525
+        },
+        {
+          "service": "ts-food-mysql",
+          "metric": "ts-food-mysql_cpu",
+          "score": 0.2971911476215012,
+          "reference": 0.06771867800111178,
+          "observed": 0.06671240841958372
+        },
+        {
+          "service": "ts-verification-code-service",
+          "metric": "ts-verification-code-service_cpu",
+          "score": 0.2821793757180281,
+          "reference": 0.11660123792779815,
+          "observed": 0.11965006139274983
+        },
+        {
+          "service": "ts-food-map-service",
+          "metric": "ts-food-map-service_mem",
+          "score": 0.27463835477926185,
+          "reference": 251154432.0,
+          "observed": 254603264.0
+        },
+        {
+          "service": "ts-security-service",
+          "metric": "ts-security-service_diskio",
+          "score": 0.2734725205594429,
+          "reference": 45058.027611242505,
+          "observed": 49527.98291509613
+        },
+        {
+          "service": "ts-notification-mongo",
+          "metric": "ts-notification-mongo_diskio",
+          "score": 0.2546464866315037,
+          "reference": 339570.1804731841,
+          "observed": 322310.6832068136
+        },
+        {
+          "service": "ts-travel2-mongo",
+          "metric": "ts-travel2-mongo_diskio",
+          "score": 0.22575574794153802,
+          "reference": 384477.6666132466,
+          "observed": 401757.36150560935
+        },
+        {
+          "service": "ts-user-mongo",
+          "metric": "ts-user-mongo_diskio",
+          "score": 0.19552949580608417,
+          "reference": 356841.4905066505,
+          "observed": 375585.057608739
+        },
+        {
+          "service": "ts-consign-price-mongo",
+          "metric": "ts-consign-price-mongo_cpu",
+          "score": 0.1670661823687907,
+          "reference": 0.5023757972965164,
+          "observed": 0.5065722976249567
+        },
+        {
+          "service": "ts-voucher-service",
+          "metric": "ts-voucher-service_cpu",
+          "score": 0.16635886392672755,
+          "reference": 0.03895602764703412,
+          "observed": 0.03863199362191118
+        },
+        {
+          "service": "ts-station-mongo",
+          "metric": "ts-station-mongo_diskio",
+          "score": 0.1543770428609486,
+          "reference": 415978.06226326106,
+          "observed": 403356.35961339937
+        },
+        {
+          "service": "ts-inside-payment-mongo",
+          "metric": "ts-inside-payment-mongo_diskio",
+          "score": 0.07835554509123599,
+          "reference": 528743.5456110155,
+          "observed": 518826.6666666666
+        },
+        {
+          "service": "ts-preserve-mongo",
+          "metric": "ts-preserve-mongo_cpu",
+          "score": 0.05836434000093931,
+          "reference": 0.4891519785626859,
+          "observed": 0.48772452694323765
+        }
+      ],
+      "seed": "ts-admin-travel-service",
+      "metric_top2": [
+        "ts-admin-travel-service",
+        "ts-seat-service"
+      ],
+      "metric_top3": [
+        "ts-admin-travel-service",
+        "ts-seat-service",
+        "ts-food-service"
+      ],
+      "graph_candidates": [
+        "ts-admin-travel-service",
+        "ts-seat-service",
+        "ts-travel-service"
+      ],
+      "selected_neighbor": "ts-travel-service",
+      "neighbors": [
+        {
+          "service": "ts-travel-service",
+          "observed_trace_count": 53,
+          "reference_trace_count": 57,
+          "edges": [
+            {
+              "caller": "ts-admin-travel-service",
+              "callee": "ts-travel-service",
+              "direction": "downstream",
+              "reference": {
+                "trace_count": 57,
+                "link_count": 57,
+                "example": {
+                  "trace_id": "0414cec8ad54a0af0507df24a5d7f7ab",
+                  "caller_span_id": "a2a6463685017808",
+                  "callee_span_id": "54bdfe973c9b781b",
+                  "caller_start_us": 1708454235936417,
+                  "callee_start_us": 1708454235939000
+                }
+              },
+              "observed": {
+                "trace_count": 53,
+                "link_count": 53,
+                "example": {
+                  "trace_id": "022b5a121f586182d1c48bdb12195ffb",
+                  "caller_span_id": "a4d09656046e6642",
+                  "callee_span_id": "63253768477e504d",
+                  "caller_start_us": 1708454611051760,
+                  "callee_start_us": 1708454611054000
+                }
+              }
+            }
+          ]
+        },
+        {
+          "service": "ts-travel2-service",
+          "observed_trace_count": 53,
+          "reference_trace_count": 57,
+          "edges": [
+            {
+              "caller": "ts-admin-travel-service",
+              "callee": "ts-travel2-service",
+              "direction": "downstream",
+              "reference": {
+                "trace_count": 57,
+                "link_count": 57,
+                "example": {
+                  "trace_id": "0414cec8ad54a0af0507df24a5d7f7ab",
+                  "caller_span_id": "91a4bee37e6dcdfb",
+                  "callee_span_id": "97fdb014db6363d1",
+                  "caller_start_us": 1708454236024215,
+                  "callee_start_us": 1708454236026000
+                }
+              },
+              "observed": {
+                "trace_count": 53,
+                "link_count": 53,
+                "example": {
+                  "trace_id": "022b5a121f586182d1c48bdb12195ffb",
+                  "caller_span_id": "24c07810bd3e0442",
+                  "callee_span_id": "831ff7ff9ef7b9f4",
+                  "caller_start_us": 1708454611135317,
+                  "callee_start_us": 1708454611138000
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "windows": {
+        "reference": {
+          "start_unix_s": 1708453878,
+          "stop_unix_s": 1708454238
+        },
+        "observed": {
+          "start_unix_s": 1708454599,
+          "stop_unix_s": 1708454959
+        }
+      },
+      "sources": {
+        "metrics_sha256": "a5cabe5fa7b411db77a87a0c18fbe580c1d445ad04fb2191a64a060cf4035d5f",
+        "traces_sha256": "18c7369bdbb6306eaeac41317d8706d1f220744f881f815d994d0b12830d8eb9",
+        "trace_rows_scanned": 877130,
+        "valid_unique_spans": 877130
+      },
+      "queries": {
+        "metric_top2": 1,
+        "metric_top3": 1,
+        "graph_candidates": 2
+      },
+      "trace_scan_attempted": true,
+      "dataset": "RE2-TT",
+      "fault": "loss",
+      "root_cause_service": "ts-travel-service",
+      "gold_metric_rank": 5
+    },
+    {
+      "id": "345876a0c9648c5a",
+      "metric_ranking": [
+        {
+          "service": "checkoutservice",
+          "metric": "checkoutservice_latency-90",
+          "score": 8.421052631578965,
+          "reference": 0.0475,
+          "observed": 0.06750000000000005
+        },
+        {
+          "service": "emailservice",
+          "metric": "emailservice_workload",
+          "score": 2.028543637523595,
+          "reference": 0.4,
+          "observed": 0.0
+        },
+        {
+          "service": "adservice",
+          "metric": "adservice_latency-50",
+          "score": 1.849075664208504,
+          "reference": 0.0025169082125603864,
+          "observed": 0.0022842105263157896
+        },
+        {
+          "service": "cartservice",
+          "metric": "cartservice_cpu",
+          "score": 1.6549399044332567,
+          "reference": 0.9164458501336504,
+          "observed": 1.068953831476698
+        },
+        {
+          "service": "frontend",
+          "metric": "frontend_cpu",
+          "score": 1.623608646834729,
+          "reference": 3.4620930994512955,
+          "observed": 3.885657800620659
+        },
+        {
+          "service": "productcatalogservice",
+          "metric": "productcatalogservice_cpu",
+          "score": 1.4746233579969847,
+          "reference": 1.6732960230813623,
+          "observed": 1.8941216208038698
+        },
+        {
+          "service": "shippingservice",
+          "metric": "shippingservice_mem",
+          "score": 0.5260148656375071,
+          "reference": 7163904.0,
+          "observed": 7352320.0
+        },
+        {
+          "service": "paymentservice",
+          "metric": "paymentservice_latency-90",
+          "score": 0.5106858607465652,
+          "reference": 0.007666666666666668,
+          "observed": 0.0072250000000000005
+        },
+        {
+          "service": "recommendationservice",
+          "metric": "recommendationservice_cpu",
+          "score": 0.4222189291184212,
+          "reference": 1.1948430963501744,
+          "observed": 1.1547795781281776
+        },
+        {
+          "service": "redis",
+          "metric": "redis_cpu",
+          "score": 0.371939486962418,
+          "reference": 0.5117857576967333,
+          "observed": 0.5022680910891135
+        },
+        {
+          "service": "currencyservice",
+          "metric": "currencyservice_cpu",
+          "score": 0.2756963697690377,
+          "reference": 2.4339692047332857,
+          "observed": 2.500178694054118
+        },
+        {
+          "service": "frontend-external",
+          "metric": "frontend-external_workload",
+          "score": 0.24174634607779247,
+          "reference": 5.430999999999999,
+          "observed": 5.300000000000001
+        }
+      ],
+      "seed": "checkoutservice",
+      "metric_top2": [
+        "checkoutservice",
+        "emailservice"
+      ],
+      "metric_top3": [
+        "checkoutservice",
+        "emailservice",
+        "adservice"
+      ],
+      "graph_candidates": [
+        "checkoutservice",
+        "emailservice",
+        "currencyservice"
+      ],
+      "selected_neighbor": "currencyservice",
+      "neighbors": [
+        {
+          "service": "currencyservice",
+          "observed_trace_count": 240,
+          "reference_trace_count": 243,
+          "edges": [
+            {
+              "caller": "checkoutservice",
+              "callee": "currencyservice",
+              "direction": "downstream",
+              "reference": {
+                "trace_count": 243,
+                "link_count": 243,
+                "example": {
+                  "trace_id": "002593275d373aad44890f074975118a",
+                  "caller_span_id": "a1ebef920f35fa33",
+                  "callee_span_id": "1b186d400fed80cf",
+                  "caller_start_us": 1732372799635331,
+                  "callee_start_us": 1732372799636000
+                }
+              },
+              "observed": {
+                "trace_count": 240,
+                "link_count": 240,
+                "example": {
+                  "trace_id": "00766fc8689b181203a48452f36828da",
+                  "caller_span_id": "f38e673a3d8357de",
+                  "callee_span_id": "c2e4e4621945a88a",
+                  "caller_start_us": 1732373456966153,
+                  "callee_start_us": 1732373456966000
+                }
+              }
+            }
+          ]
+        },
+        {
+          "service": "frontend",
+          "observed_trace_count": 71,
+          "reference_trace_count": 74,
+          "edges": [
+            {
+              "caller": "frontend",
+              "callee": "checkoutservice",
+              "direction": "upstream",
+              "reference": {
+                "trace_count": 74,
+                "link_count": 74,
+                "example": {
+                  "trace_id": "0155b06e213d71ac99dff24dd7c5a5fc",
+                  "caller_span_id": "dfeaea2c5bf6be57",
+                  "callee_span_id": "ee6268b14edf8338",
+                  "caller_start_us": 1732372656157057,
+                  "callee_start_us": 1732372656157793
+                }
+              },
+              "observed": {
+                "trace_count": 71,
+                "link_count": 71,
+                "example": {
+                  "trace_id": "00f2ef190afcb221f1fbda4956155cec",
+                  "caller_span_id": "9512a8d8157eb19a",
+                  "callee_span_id": "ffa82531e521b8d6",
+                  "caller_start_us": 1732373304411195,
+                  "callee_start_us": 1732373304412610
+                }
+              }
+            }
+          ]
+        },
+        {
+          "service": "paymentservice",
+          "observed_trace_count": 71,
+          "reference_trace_count": 74,
+          "edges": [
+            {
+              "caller": "checkoutservice",
+              "callee": "paymentservice",
+              "direction": "downstream",
+              "reference": {
+                "trace_count": 74,
+                "link_count": 74,
+                "example": {
+                  "trace_id": "0155b06e213d71ac99dff24dd7c5a5fc",
+                  "caller_span_id": "085bb6b044b0abd4",
+                  "callee_span_id": "129d87e9fd1620ce",
+                  "caller_start_us": 1732372656171717,
+                  "callee_start_us": 1732372656172999
+                }
+              },
+              "observed": {
+                "trace_count": 71,
+                "link_count": 71,
+                "example": {
+                  "trace_id": "00f2ef190afcb221f1fbda4956155cec",
+                  "caller_span_id": "7ad57c3a1ce29e82",
+                  "callee_span_id": "8eeeba119e781920",
+                  "caller_start_us": 1732373304429963,
+                  "callee_start_us": 1732373304431000
+                }
+              }
+            }
+          ]
+        },
+        {
+          "service": "productcatalogservice",
+          "observed_trace_count": 71,
+          "reference_trace_count": 74,
+          "edges": [
+            {
+              "caller": "checkoutservice",
+              "callee": "productcatalogservice",
+              "direction": "downstream",
+              "reference": {
+                "trace_count": 74,
+                "link_count": 169,
+                "example": {
+                  "trace_id": "0155b06e213d71ac99dff24dd7c5a5fc",
+                  "caller_span_id": "6bd415b0bbb85085",
+                  "callee_span_id": "6d45f92283ea4460",
+                  "caller_start_us": 1732372656162161,
+                  "callee_start_us": 1732372656162757
+                }
+              },
+              "observed": {
+                "trace_count": 71,
+                "link_count": 169,
+                "example": {
+                  "trace_id": "00f2ef190afcb221f1fbda4956155cec",
+                  "caller_span_id": "2f1d7945fb7b2485",
+                  "callee_span_id": "6655e64ca3e5d977",
+                  "caller_start_us": 1732373304417376,
+                  "callee_start_us": 1732373304418235
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "windows": {
+        "reference": {
+          "start_unix_s": 1732372542,
+          "stop_unix_s": 1732372902
+        },
+        "observed": {
+          "start_unix_s": 1732373263,
+          "stop_unix_s": 1732373623
+        }
+      },
+      "sources": {
+        "metrics_sha256": "052609f352dd8844f79a9e29d9257d793a8163410ce5da949ffef055724d7294",
+        "traces_sha256": "3e1089657f70fe17c3265d3a4494d667ec2367a44a80c685811da021536ded81",
+        "trace_rows_scanned": 163385,
+        "valid_unique_spans": 163385
+      },
+      "queries": {
+        "metric_top2": 1,
+        "metric_top3": 1,
+        "graph_candidates": 2
+      },
+      "trace_scan_attempted": true,
+      "dataset": "RE3-OB",
+      "fault": "f2",
+      "root_cause_service": "emailservice",
+      "gold_metric_rank": 2
+    },
+    {
+      "id": "09a162eee19c745c",
+      "metric_ranking": [
+        {
+          "service": "recommendationservice",
+          "metric": "recommendationservice_latency-90",
+          "score": 2407.4474528155683,
+          "reference": 0.009600124378109453,
+          "observed": 1.1651898734177217
+        },
+        {
+          "service": "productcatalogservice",
+          "metric": "productcatalogservice_latency-90",
+          "score": 1129.0128567907582,
+          "reference": 0.004407113251437015,
+          "observed": 0.2531914893617026
+        },
+        {
+          "service": "frontend",
+          "metric": "frontend_latency-50",
+          "score": 396.3358014576641,
+          "reference": 0.04497188132696073,
+          "observed": 0.9361702127659577
+        },
+        {
+          "service": "checkoutservice",
+          "metric": "checkoutservice_latency-90",
+          "score": 148.74457935819598,
+          "reference": 0.20963636363636365,
+          "observed": 1.7687499999999996
+        },
+        {
+          "service": "currencyservice",
+          "metric": "currencyservice_latency-50",
+          "score": 39.77938804076493,
+          "reference": 0.0036384266263237517,
+          "observed": 0.010875145857642939
+        },
+        {
+          "service": "adservice",
+          "metric": "adservice_latency-90",
+          "score": 18.688182481836474,
+          "reference": 0.004608395802098951,
+          "observed": 0.008914522887006669
+        },
+        {
+          "service": "cartservice",
+          "metric": "cartservice_latency-90",
+          "score": 15.73327629292269,
+          "reference": 0.0047261927945472255,
+          "observed": 0.00844411764705882
+        },
+        {
+          "service": "frontend-external",
+          "metric": "frontend-external_workload",
+          "score": 4.942954400927691,
+          "reference": 13.3665,
+          "observed": 10.063
+        },
+        {
+          "service": "redis",
+          "metric": "redis_cpu",
+          "score": 3.8071647941215763,
+          "reference": 0.2913254515827028,
+          "observed": 0.235869251437841
+        },
+        {
+          "service": "paymentservice",
+          "metric": "paymentservice_latency-50",
+          "score": 2.4158730158730184,
+          "reference": 0.003260869565217391,
+          "observed": 0.003654761904761905
+        },
+        {
+          "service": "shippingservice",
+          "metric": "shippingservice_cpu",
+          "score": 2.309170942319272,
+          "reference": 0.29719619551106935,
+          "observed": 0.21061877264957563
+        },
+        {
+          "service": "emailservice",
+          "metric": "emailservice_workload",
+          "score": 1.0623953164288,
+          "reference": 1.1,
+          "observed": 0.733
+        }
+      ],
+      "seed": "recommendationservice",
+      "metric_top2": [
+        "recommendationservice",
+        "productcatalogservice"
+      ],
+      "metric_top3": [
+        "recommendationservice",
+        "productcatalogservice",
+        "frontend"
+      ],
+      "graph_candidates": [
+        "recommendationservice",
+        "productcatalogservice",
+        "frontendservice"
+      ],
+      "selected_neighbor": "frontendservice",
+      "neighbors": [
+        {
+          "service": "frontendservice",
+          "observed_trace_count": 1730,
+          "reference_trace_count": 3503,
+          "edges": [
+            {
+              "caller": "frontendservice",
+              "callee": "recommendationservice",
+              "direction": "upstream",
+              "reference": {
+                "trace_count": 3503,
+                "link_count": 3503,
+                "example": {
+                  "trace_id": "0001e68321b10fb7d831278436da6b41",
+                  "caller_span_id": "b7824b8dc46c1754",
+                  "callee_span_id": "19e76a89a51fa61e",
+                  "caller_start_us": 1705493359018678,
+                  "callee_start_us": 1705493359023934
+                }
+              },
+              "observed": {
+                "trace_count": 1730,
+                "link_count": 1730,
+                "example": {
+                  "trace_id": "00126ad4dcc1ad91a76830fcd1835043",
+                  "caller_span_id": "7fdbc96aef0ff10e",
+                  "callee_span_id": "38bf59e77af815af",
+                  "caller_start_us": 1705494129122211,
+                  "callee_start_us": 1705494129127344
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "windows": {
+        "reference": {
+          "start_unix_s": 1705493188,
+          "stop_unix_s": 1705493548
+        },
+        "observed": {
+          "start_unix_s": 1705493909,
+          "stop_unix_s": 1705494269
+        }
+      },
+      "sources": {
+        "metrics_sha256": "5a7a21f08af00b9fbade3b6dc1a18045d804a8d438a6b1ce7975e90edad00674",
+        "traces_sha256": "16ffca268bca49e53649475516afddbf816bdb65afcf7eb92fa0b6a9576f6a85",
+        "trace_rows_scanned": 276103,
+        "valid_unique_spans": 276103
+      },
+      "queries": {
+        "metric_top2": 1,
+        "metric_top3": 1,
+        "graph_candidates": 2
+      },
+      "trace_scan_attempted": true,
+      "dataset": "RE2-OB",
+      "fault": "mem",
+      "root_cause_service": "productcatalogservice",
+      "gold_metric_rank": 2
+    },
+    {
+      "id": "3b7a4c68bab9276e",
+      "metric_ranking": [
+        {
+          "service": "ts-admin-travel-service",
+          "metric": "ts-admin-travel-service_latency-90",
+          "score": 57.20364741641338,
+          "reference": 0.235,
+          "observed": 0.9071428571428573
+        },
+        {
+          "service": "ts-seat-service",
+          "metric": "ts-seat-service_latency-90",
+          "score": 33.28939571802822,
+          "reference": 0.0754945054945055,
+          "observed": 0.2564102564102564
+        },
+        {
+          "service": "ts-preserve-service",
+          "metric": "ts-preserve-service_latency-90",
+          "score": 29.47368421052632,
+          "reference": 0.95,
+          "observed": 2.35
+        },
+        {
+          "service": "ts-price-mongo",
+          "metric": "ts-price-mongo_socket",
+          "score": 14.736842105263158,
+          "reference": 19.0,
+          "observed": 5.0
+        },
+        {
+          "service": "ts-travel-service",
+          "metric": "ts-travel-service_latency-90",
+          "score": 14.331235326487551,
+          "reference": 0.09846153846153854,
+          "observed": 0.6107142857142871
+        },
+        {
+          "service": "ts-food-service",
+          "metric": "ts-food-service_latency-90",
+          "score": 14.292780379385002,
+          "reference": 0.07812500000000003,
+          "observed": 0.24499999999999997
+        },
+        {
+          "service": "ts-order-other-mongo",
+          "metric": "ts-order-other-mongo_socket",
+          "score": 13.333333333333332,
+          "reference": 18.0,
+          "observed": 6.0
+        },
+        {
+          "service": "ts-route-mongo",
+          "metric": "ts-route-mongo_socket",
+          "score": 13.333333333333332,
+          "reference": 18.0,
+          "observed": 6.0
+        },
+        {
+          "service": "ts-train-mongo",
+          "metric": "ts-train-mongo_socket",
+          "score": 12.63157894736842,
+          "reference": 19.0,
+          "observed": 7.0
+        },
+        {
+          "service": "ts-security-mongo",
+          "metric": "ts-security-mongo_socket",
+          "score": 10.0,
+          "reference": 8.0,
+          "observed": 4.0
+        },
+        {
+          "service": "ts-user-mongo",
+          "metric": "ts-user-mongo_socket",
+          "score": 8.88888888888889,
+          "reference": 9.0,
+          "observed": 5.0
+        },
+        {
+          "service": "ts-contacts-mongo",
+          "metric": "ts-contacts-mongo_socket",
+          "score": 8.571428571428571,
+          "reference": 7.0,
+          "observed": 4.0
+        },
+        {
+          "service": "ts-station-mongo",
+          "metric": "ts-station-mongo_socket",
+          "score": 7.2727272727272725,
+          "reference": 11.0,
+          "observed": 7.0
+        },
+        {
+          "service": "ts-travel2-mongo",
+          "metric": "ts-travel2-mongo_socket",
+          "score": 5.0,
+          "reference": 8.0,
+          "observed": 6.0
+        },
+        {
+          "service": "ts-consign-price-mongo",
+          "metric": "ts-consign-price-mongo_socket",
+          "score": 4.0,
+          "reference": 5.0,
+          "observed": 4.0
+        },
+        {
+          "service": "ts-station-service",
+          "metric": "ts-station-service_latency-90",
+          "score": 2.9055086181517127,
+          "reference": 0.007158415841584155,
+          "observed": 0.00611847389558233
+        },
+        {
+          "service": "ts-ui-dashboard",
+          "metric": "ts-ui-dashboard_latency-90",
+          "score": 2.1466223361699392,
+          "reference": 0.7200166112956814,
+          "observed": 0.883333333333334
+        },
+        {
+          "service": "ts-config-service",
+          "metric": "ts-config-service_latency-90",
+          "score": 1.678916260753103,
+          "reference": 0.008329059829059828,
+          "observed": 0.007629870129870127
+        },
+        {
+          "service": "ts-auth-service",
+          "metric": "ts-auth-service_latency-90",
+          "score": 1.6553067466046134,
+          "reference": 0.8713709677419353,
+          "observed": 0.7166666666666661
+        },
+        {
+          "service": "ts-consign-service",
+          "metric": "ts-consign-service_cpu",
+          "score": 1.468918459633229,
+          "reference": 0.3918816695934061,
+          "observed": 0.24745554155801416
+        },
+        {
+          "service": "ts-security-service",
+          "metric": "ts-security-service_cpu",
+          "score": 1.3834056276400493,
+          "reference": 0.4797236781332266,
+          "observed": 0.34313094503509955
+        },
+        {
+          "service": "ts-route-service",
+          "metric": "ts-route-service_cpu",
+          "score": 1.3587046337882271,
+          "reference": 5.098992031116634,
+          "observed": 4.670441777811653
+        },
+        {
+          "service": "ts-contacts-service",
+          "metric": "ts-contacts-service_latency-90",
+          "score": 1.3489815189531937,
+          "reference": 0.019,
+          "observed": 0.015999999999999997
+        },
+        {
+          "service": "ts-consign-price-service",
+          "metric": "ts-consign-price-service_workload",
+          "score": 1.3489815189531904,
+          "reference": 0.267,
+          "observed": 0.133
+        },
+        {
+          "service": "ts-food-map-service",
+          "metric": "ts-food-map-service_cpu",
+          "score": 1.2966338217086644,
+          "reference": 0.6127738212560374,
+          "observed": 0.40785154747290037
+        },
+        {
+          "service": "ts-price-service",
+          "metric": "ts-price-service_latency-50",
+          "score": 1.2076647358958688,
+          "reference": 0.005229007633587786,
+          "observed": 0.004855663430420712
+        },
+        {
+          "service": "ts-travel2-service",
+          "metric": "ts-travel2-service_cpu",
+          "score": 1.084660655142195,
+          "reference": 5.409316590475132,
+          "observed": 5.115952946630317
+        },
+        {
+          "service": "ts-consign-mongo",
+          "metric": "ts-consign-mongo_cpu",
+          "score": 1.0195296710868607,
+          "reference": 0.5396941455125951,
+          "observed": 0.5121824357794971
+        },
+        {
+          "service": "ts-train-service",
+          "metric": "ts-train-service_cpu",
+          "score": 0.9953722920653275,
+          "reference": 3.814599973564451,
+          "observed": 3.522821061643884
+        },
+        {
+          "service": "ts-avatar-service",
+          "metric": "ts-avatar-service_cpu",
+          "score": 0.9629536009290958,
+          "reference": 0.026922553460872106,
+          "observed": 0.025626294970804462
+        },
+        {
+          "service": "ts-travel-plan-service",
+          "metric": "ts-travel-plan-service_cpu",
+          "score": 0.9511333857842857,
+          "reference": 0.1104517826931497,
+          "observed": 0.10308341768089334
+        },
+        {
+          "service": "ts-admin-basic-info-service",
+          "metric": "ts-admin-basic-info-service_cpu",
+          "score": 0.9456519544022614,
+          "reference": 0.4588827461011634,
+          "observed": 0.3427804626842004
+        },
+        {
+          "service": "ts-inside-payment-service",
+          "metric": "ts-inside-payment-service_latency-90",
+          "score": 0.944287063267232,
+          "reference": 0.08333333333333333,
+          "observed": 0.075
+        },
+        {
+          "service": "ts-travel-mongo",
+          "metric": "ts-travel-mongo_cpu",
+          "score": 0.9197649756647659,
+          "reference": 0.7597277506001016,
+          "observed": 0.7235327545775747
+        },
+        {
+          "service": "ts-config-mongo",
+          "metric": "ts-config-mongo_cpu",
+          "score": 0.8646193779922107,
+          "reference": 0.7257487450012762,
+          "observed": 0.6943739235771946
+        },
+        {
+          "service": "ts-notification-service",
+          "metric": "ts-notification-service_cpu",
+          "score": 0.8477408670932032,
+          "reference": 0.11202531645570127,
+          "observed": 0.10462526179803883
+        },
+        {
+          "service": "ts-assurance-service",
+          "metric": "ts-assurance-service_cpu",
+          "score": 0.8433132063236333,
+          "reference": 0.3454786090812367,
+          "observed": 0.27255242623322695
+        },
+        {
+          "service": "ts-ticketinfo-service",
+          "metric": "ts-ticketinfo-service_cpu",
+          "score": 0.7895869139090076,
+          "reference": 5.236630235077856,
+          "observed": 4.8572649389130165
+        },
+        {
+          "service": "ts-execute-service",
+          "metric": "ts-execute-service_cpu",
+          "score": 0.7334647700954998,
+          "reference": 0.0969637469214972,
+          "observed": 0.09340777230432849
+        },
+        {
+          "service": "ts-cancel-service",
+          "metric": "ts-cancel-service_cpu",
+          "score": 0.7310946161918059,
+          "reference": 0.09486061330148103,
+          "observed": 0.09042995004313972
+        },
+        {
+          "service": "ts-user-service",
+          "metric": "ts-user-service_cpu",
+          "score": 0.7144539182179446,
+          "reference": 0.33745228921330017,
+          "observed": 0.2748915561170975
+        },
+        {
+          "service": "ts-food-map-mongo",
+          "metric": "ts-food-map-mongo_cpu",
+          "score": 0.7123252504198734,
+          "reference": 0.563776755149266,
+          "observed": 0.5436971342346357
+        },
+        {
+          "service": "ts-basic-service",
+          "metric": "ts-basic-service_cpu",
+          "score": 0.6787132931164184,
+          "reference": 7.2143460699196975,
+          "observed": 6.807616159063164
+        },
+        {
+          "service": "ts-order-service",
+          "metric": "ts-order-service_socket",
+          "score": 0.6744907594765952,
+          "reference": 13.0,
+          "observed": 14.0
+        },
+        {
+          "service": "ts-admin-order-service",
+          "metric": "ts-admin-order-service_cpu",
+          "score": 0.6054967749641217,
+          "reference": 0.10981357795062463,
+          "observed": 0.10648898958580591
+        },
+        {
+          "service": "ts-inside-payment-mongo",
+          "metric": "ts-inside-payment-mongo_cpu",
+          "score": 0.5924005665193939,
+          "reference": 0.5182933932514766,
+          "observed": 0.501891124926886
+        },
+        {
+          "service": "ts-order-other-service",
+          "metric": "ts-order-other-service_latency-90",
+          "score": 0.5880751380461486,
+          "reference": 0.018866666666666667,
+          "observed": 0.019810810810810806
+        },
+        {
+          "service": "ts-preserve-other-mongo",
+          "metric": "ts-preserve-other-mongo_diskio",
+          "score": 0.553106308896976,
+          "reference": 359986.4788732395,
+          "observed": 316709.19353591587
+        },
+        {
+          "service": "ts-food-mongo",
+          "metric": "ts-food-mongo_cpu",
+          "score": 0.48566541613916187,
+          "reference": 0.4947401908801675,
+          "observed": 0.48272628084593827
+        },
+        {
+          "service": "ts-news-service",
+          "metric": "ts-news-service_mem",
+          "score": 0.4419889502762431,
+          "reference": 2224128.0,
+          "observed": 2273280.0
+        },
+        {
+          "service": "ts-auth-mongo",
+          "metric": "ts-auth-mongo_cpu",
+          "score": 0.4412339158375415,
+          "reference": 0.6690780291816412,
+          "observed": 0.6543170332408071
+        },
+        {
+          "service": "ts-admin-user-service",
+          "metric": "ts-admin-user-service_cpu",
+          "score": 0.43511676242362113,
+          "reference": 0.10026613007918601,
+          "observed": 0.09808475638414596
+        },
+        {
+          "service": "ts-preserve-other-service",
+          "metric": "ts-preserve-other-service_cpu",
+          "score": 0.3970433981580621,
+          "reference": 0.29041835650307474,
+          "observed": 0.3494471570961578
+        },
+        {
+          "service": "ts-voucher-mysql",
+          "metric": "ts-voucher-mysql_cpu",
+          "score": 0.39470087141587823,
+          "reference": 0.0653140656701584,
+          "observed": 0.06402508973837213
+        },
+        {
+          "service": "ts-route-plan-service",
+          "metric": "ts-route-plan-service_cpu",
+          "score": 0.35977913961444574,
+          "reference": 0.11215531795160302,
+          "observed": 0.11417287514139364
+        },
+        {
+          "service": "ts-ticket-office-mongo",
+          "metric": "ts-ticket-office-mongo_diskio",
+          "score": 0.35266492256615406,
+          "reference": 324640.82360328943,
+          "observed": 348595.7446808511
+        },
+        {
+          "service": "ts-assurance-mongo",
+          "metric": "ts-assurance-mongo_cpu",
+          "score": 0.34311636483947466,
+          "reference": 0.496091257179324,
+          "observed": 0.4875804057397233
+        },
+        {
+          "service": "ts-verification-code-service",
+          "metric": "ts-verification-code-service_cpu",
+          "score": 0.33903467956203515,
+          "reference": 0.11305829094134165,
+          "observed": 0.1111417568692852
+        },
+        {
+          "service": "ts-preserve-mongo",
+          "metric": "ts-preserve-mongo_cpu",
+          "score": 0.30810456295503474,
+          "reference": 0.48515772275983415,
+          "observed": 0.4776837573530752
+        },
+        {
+          "service": "ts-order-mongo",
+          "metric": "ts-order-mongo_diskio",
+          "score": 0.30019960520650973,
+          "reference": 618179.1224767924,
+          "observed": 581608.5620430221
+        },
+        {
+          "service": "ts-payment-service",
+          "metric": "ts-payment-service_cpu",
+          "score": 0.2785000708791987,
+          "reference": 0.2544041730371414,
+          "observed": 0.27414304908914017
+        },
+        {
+          "service": "ts-rebook-service",
+          "metric": "ts-rebook-service_cpu",
+          "score": 0.22941350785575415,
+          "reference": 0.09626737539335564,
+          "observed": 0.09488515585318517
+        },
+        {
+          "service": "ts-admin-route-service",
+          "metric": "ts-admin-route-service_cpu",
+          "score": 0.22553562389762963,
+          "reference": 0.102007552781415,
+          "observed": 0.10085723592847366
+        },
+        {
+          "service": "ts-ticket-office-service",
+          "metric": "ts-ticket-office-service_mem",
+          "score": 0.16544477986435094,
+          "reference": 104476672.0,
+          "observed": 105340928.0
+        },
+        {
+          "service": "ts-notification-mongo",
+          "metric": "ts-notification-mongo_cpu",
+          "score": 0.15285705550827092,
+          "reference": 0.4967446636516548,
+          "observed": 0.5005412099829167
+        },
+        {
+          "service": "ts-payment-mongo",
+          "metric": "ts-payment-mongo_mem",
+          "score": 0.08504951096531194,
+          "reference": 67424256.0,
+          "observed": 67710976.0
+        },
+        {
+          "service": "ts-voucher-service",
+          "metric": "ts-voucher-service_cpu",
+          "score": 0.04953357594523848,
+          "reference": 0.03900550553357566,
+          "observed": 0.03890890142504417
+        },
+        {
+          "service": "ts-food-mysql",
+          "metric": "ts-food-mysql_cpu",
+          "score": 0.033379985987305696,
+          "reference": 0.06599119110721449,
+          "observed": 0.06588105185549227
+        }
+      ],
+      "seed": "ts-admin-travel-service",
+      "metric_top2": [
+        "ts-admin-travel-service",
+        "ts-seat-service"
+      ],
+      "metric_top3": [
+        "ts-admin-travel-service",
+        "ts-seat-service",
+        "ts-preserve-service"
+      ],
+      "graph_candidates": [
+        "ts-admin-travel-service",
+        "ts-seat-service",
+        "ts-travel-service"
+      ],
+      "selected_neighbor": "ts-travel-service",
+      "neighbors": [
+        {
+          "service": "ts-travel-service",
+          "observed_trace_count": 52,
+          "reference_trace_count": 56,
+          "edges": [
+            {
+              "caller": "ts-admin-travel-service",
+              "callee": "ts-travel-service",
+              "direction": "downstream",
+              "reference": {
+                "trace_count": 56,
+                "link_count": 56,
+                "example": {
+                  "trace_id": "03384c65bcc789276541449640c723d0",
+                  "caller_span_id": "b9997970aa4bc186",
+                  "callee_span_id": "676243ba059dc8bc",
+                  "caller_start_us": 1708455779018405,
+                  "callee_start_us": 1708455779020000
+                }
+              },
+              "observed": {
+                "trace_count": 52,
+                "link_count": 52,
+                "example": {
+                  "trace_id": "02cfae7ba9a89de74a76fc77f041d040",
+                  "caller_span_id": "d42afec4fb13a889",
+                  "callee_span_id": "a8e3f2cd4ef84bde",
+                  "caller_start_us": 1708456446527626,
+                  "callee_start_us": 1708456446530000
+                }
+              }
+            }
+          ]
+        },
+        {
+          "service": "ts-travel2-service",
+          "observed_trace_count": 48,
+          "reference_trace_count": 56,
+          "edges": [
+            {
+              "caller": "ts-admin-travel-service",
+              "callee": "ts-travel2-service",
+              "direction": "downstream",
+              "reference": {
+                "trace_count": 56,
+                "link_count": 56,
+                "example": {
+                  "trace_id": "03384c65bcc789276541449640c723d0",
+                  "caller_span_id": "42377b5092f92a3e",
+                  "callee_span_id": "6e4ea1d8165d6788",
+                  "caller_start_us": 1708455779090848,
+                  "callee_start_us": 1708455779093000
+                }
+              },
+              "observed": {
+                "trace_count": 48,
+                "link_count": 48,
+                "example": {
+                  "trace_id": "02cfae7ba9a89de74a76fc77f041d040",
+                  "caller_span_id": "17814adde177ebfb",
+                  "callee_span_id": "6f5418b4f4949984",
+                  "caller_start_us": 1708456447445249,
+                  "callee_start_us": 1708456447448000
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "windows": {
+        "reference": {
+          "start_unix_s": 1708455420,
+          "stop_unix_s": 1708455780
+        },
+        "observed": {
+          "start_unix_s": 1708456141,
+          "stop_unix_s": 1708456501
+        }
+      },
+      "sources": {
+        "metrics_sha256": "7f1b6b071d77f505a229544628aeec1a0ad09a73fb88b6ec4bd549f94f30f352",
+        "traces_sha256": "9fc00780e6775331711c0886c0e3ff66a836eea50289442fac79e3893ad0b919",
+        "trace_rows_scanned": 1020066,
+        "valid_unique_spans": 1020066
+      },
+      "queries": {
+        "metric_top2": 1,
+        "metric_top3": 1,
+        "graph_candidates": 2
+      },
+      "trace_scan_attempted": true,
+      "dataset": "RE2-TT",
+      "fault": "loss",
+      "root_cause_service": "ts-travel-service",
+      "gold_metric_rank": 5
+    }
+  ],
+  "previous_four": {
+    "cases": 4,
+    "arms": {
+      "metric_top2": {
+        "covered": 2,
+        "coverage": 0.5,
+        "returned_sizes": {
+          "2": 4
+        },
+        "returned_candidates": 8,
+        "logical_queries": 4
+      },
+      "metric_top3": {
+        "covered": 2,
+        "coverage": 0.5,
+        "returned_sizes": {
+          "3": 4
+        },
+        "returned_candidates": 12,
+        "logical_queries": 4
+      },
+      "graph_candidates": {
+        "covered": 4,
+        "coverage": 1.0,
+        "returned_sizes": {
+          "3": 4
+        },
+        "returned_candidates": 12,
+        "logical_queries": 8
+      }
+    },
+    "graph_vs_baselines": {
+      "metric_top2": {
+        "gained": {
+          "count": 2,
+          "ids": [
+            "6404ffc29c0b6a03",
+            "3b7a4c68bab9276e"
+          ]
+        },
+        "lost": {
+          "count": 0,
+          "ids": []
+        },
+        "covered_both": {
+          "count": 2,
+          "ids": [
+            "345876a0c9648c5a",
+            "09a162eee19c745c"
+          ]
+        },
+        "missed_both": {
+          "count": 0,
+          "ids": []
+        }
+      },
+      "metric_top3": {
+        "gained": {
+          "count": 2,
+          "ids": [
+            "6404ffc29c0b6a03",
+            "3b7a4c68bab9276e"
+          ]
+        },
+        "lost": {
+          "count": 0,
+          "ids": []
+        },
+        "covered_both": {
+          "count": 2,
+          "ids": [
+            "345876a0c9648c5a",
+            "09a162eee19c745c"
+          ]
+        },
+        "missed_both": {
+          "count": 0,
+          "ids": []
+        }
+      }
+    },
+    "graph_added_candidate": 4,
+    "trace_scans": 4,
+    "trace_rows_scanned": 1862008
+  },
+  "earlier_travel_repeat": {
+    "cases": 1,
+    "arms": {
+      "metric_top2": {
+        "covered": 0,
+        "coverage": 0.0,
+        "returned_sizes": {
+          "2": 1
+        },
+        "returned_candidates": 2,
+        "logical_queries": 1
+      },
+      "metric_top3": {
+        "covered": 0,
+        "coverage": 0.0,
+        "returned_sizes": {
+          "3": 1
+        },
+        "returned_candidates": 3,
+        "logical_queries": 1
+      },
+      "graph_candidates": {
+        "covered": 1,
+        "coverage": 1.0,
+        "returned_sizes": {
+          "3": 1
+        },
+        "returned_candidates": 3,
+        "logical_queries": 2
+      }
+    },
+    "graph_vs_baselines": {
+      "metric_top2": {
+        "gained": {
+          "count": 1,
+          "ids": [
+            "7681e0c016062853"
+          ]
+        },
+        "lost": {
+          "count": 0,
+          "ids": []
+        },
+        "covered_both": {
+          "count": 0,
+          "ids": []
+        },
+        "missed_both": {
+          "count": 0,
+          "ids": []
+        }
+      },
+      "metric_top3": {
+        "gained": {
+          "count": 1,
+          "ids": [
+            "7681e0c016062853"
+          ]
+        },
+        "lost": {
+          "count": 0,
+          "ids": []
+        },
+        "covered_both": {
+          "count": 0,
+          "ids": []
+        },
+        "missed_both": {
+          "count": 0,
+          "ids": []
+        }
+      }
+    },
+    "graph_added_candidate": 1,
+    "trace_scans": 1,
+    "trace_rows_scanned": 877130
+  }
+}

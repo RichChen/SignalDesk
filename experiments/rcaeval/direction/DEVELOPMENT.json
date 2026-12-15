@@ -1,0 +1,90 @@
+{
+  "id": "12af8c79f223d583",
+  "observations_sha256": "ac3971decf2834275ebe257f682bdcb07626f172b7b47e10f131552fe398b6e0",
+  "current": {
+    "prediction": "ts-preserve-service",
+    "top2": [
+      {
+        "service": "ts-preserve-service",
+        "metric": "ts-preserve-service_latency-90",
+        "score": 8.026440037771486,
+        "reference": 0.9,
+        "observed": 0.475
+      },
+      {
+        "service": "ts-preserve-other-service",
+        "metric": "ts-preserve-other-service_latency-50",
+        "score": 4.72143531633617,
+        "reference": 0.4166666666666667,
+        "observed": 0.5625
+      }
+    ],
+    "rankable_services": 68,
+    "queries": 1
+  },
+  "matched_budget": {
+    "prediction": "ts-preserve-service",
+    "queries": 2
+  },
+  "direction_v2": {
+    "prediction": null,
+    "queries": 2
+  },
+  "outcome_check": {
+    "triggered": true,
+    "decision": "abstain",
+    "readings": [
+      {
+        "rank": 1,
+        "service": "ts-preserve-service",
+        "metric": "ts-preserve-service_error",
+        "signal": "error",
+        "window_rows": 360,
+        "reference_rows": null,
+        "observed_rows": null,
+        "reference": null,
+        "observed": null,
+        "coverage": "missing"
+      },
+      {
+        "rank": 1,
+        "service": "ts-preserve-service",
+        "metric": "ts-preserve-service_workload",
+        "signal": "workload",
+        "window_rows": 360,
+        "reference_rows": 360,
+        "observed_rows": 360,
+        "reference": 0.133,
+        "observed": 0.133,
+        "coverage": "usable"
+      },
+      {
+        "rank": 2,
+        "service": "ts-preserve-other-service",
+        "metric": "ts-preserve-other-service_error",
+        "signal": "error",
+        "window_rows": 360,
+        "reference_rows": null,
+        "observed_rows": null,
+        "reference": null,
+        "observed": null,
+        "coverage": "missing"
+      },
+      {
+        "rank": 2,
+        "service": "ts-preserve-other-service",
+        "metric": "ts-preserve-other-service_workload",
+        "signal": "workload",
+        "window_rows": 360,
+        "reference_rows": 360,
+        "observed_rows": 360,
+        "reference": 0.067,
+        "observed": 0.067,
+        "coverage": "usable"
+      }
+    ]
+  },
+  "case": "re2tt_ts-auth-service_loss_2",
+  "root_cause_service": "ts-auth-service",
+  "raw_sha256": "d76a69e0badb7270dab098130049898d81205f6e320da5a7298f572d25444ee6"
+}

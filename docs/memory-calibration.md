@@ -125,7 +125,12 @@ Two conclusions, and they point in opposite directions:
 from the saved rows, so a change to the detector, the floor or the case set cannot
 move this story quietly.
 
-What still blocks G-13 is no longer the machine half.
+The current gate ledger marks G-13 as passed, but the evidence has two snapshots:
+the 82-case/328-call machine run above and the 31-case frozen review snapshot used for
+the human check below. They must not be presented as one jointly measured run. The
+online investigator now has a hard confidence-floor/refusal boundary when the explicit
+`SIGNALDESK_ABSTENTION_POLICY=abstain` opt-in is enabled. That boundary has not yet
+been evaluated on incidents that should be answered confidently.
 
 ## Human spot check: complete, with one unresolved dispute
 
@@ -143,9 +148,9 @@ insufficient"), and the later full pass ticked it `correct`. Both are kept in
 | Conservative (dispute takes the lower score) | `0.9750` | `k-warehouse-sync` stays `partial` |
 | As-filled | `1.0000` | `k-warehouse-sync` is `correct` |
 
-**Both clear the `0.9` bar**, so the dispute does not decide whether the gate
-passes — it decides which number gets written down. Per `GATES.md`, the status does
-not change while a dispute is open.
+**Both clear the `0.9` bar**, so the dispute does not change the gate decision; it
+determines which conservative number is recorded. The standing verdict is `partial`
+for `k-warehouse-sync`, with the dispute retained for audit.
 
 The reviewer may not have judged the same question twice: the compact sheet shows
 only the lead of the diagnosis, and that lead is the refusal itself. Ticking
@@ -166,7 +171,9 @@ two readings are recorded side by side instead of reconciled by a script.
    pinning it.
 
 
-The owner reviewed 1 of 20 held-out diagnoses — the case both judges flagged —
+### Historical snapshot (superseded)
+
+The owner initially reviewed 1 of 20 held-out diagnoses — the case both judges flagged —
 and scored it **`partial` (0.5)**:
 
 > The model recognised the `truncate-before-commit` mechanism from the approved
@@ -307,8 +314,8 @@ available and the model refused. Reading that case, the refusal is defensible �
 memory describes a failed read leaving an *empty* partition, the incident reports
 *partial* tables, and the diagnosis says so explicitly. Whether "refusing because
 the memory does not fit the incident" counts as a miss is a product stance, not a
-text comparison. G-13 therefore stays `blocked` and the decision stays written down
-for a person to sign, rather than being inferred from two models agreeing.
+text comparison. This historical note explains the dispute; the current gate status and
+scope are recorded in `GATES.md` and `experiments/SUMMARY.md`.
 
 ## Reproduce
 

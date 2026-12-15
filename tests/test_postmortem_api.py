@@ -21,6 +21,7 @@ fastapi = pytest.importorskip("fastapi")
 
 from app import main as app_main  # noqa: E402
 from app import postmortem  # noqa: E402
+from app.telemetry import ReadOnlyTelemetry, TelemetryObservation  # noqa: E402
 
 
 def _incident_with_run() -> tuple[str, str]:
@@ -42,7 +43,20 @@ def _incident_with_run() -> tuple[str, str]:
             "tenant_id": "ten-default",
         }
     )
-    engine = app_main.InvestigationEngine(db, sleeper=lambda _: None, dispatch="queue")
+    class SearchTelemetry:
+        name = "postmortem-fixture"
+
+        def inspect(self, incident):
+            assert incident["id"] == incident_id
+            fields = {"service": incident["service"]}
+            return [
+                TelemetryObservation("metrics", "Index updates are delayed", "oldest update age=9m", 0.9, fields),
+                TelemetryObservation("logs", "Consumer restarted", "1 restart", 0.9, fields),
+                TelemetryObservation("health", "Consumer passed its readiness check", "ready", 0.9, fields),
+            ]
+
+    engine = app_main.InvestigationEngine(db, telemetry=ReadOnlyTelemetry([SearchTelemetry()]),
+                                          sleeper=lambda _: None, dispatch="queue")
     run = engine.start(incident_id)
     engine.run(run["id"])
     return incident_id, run["id"]

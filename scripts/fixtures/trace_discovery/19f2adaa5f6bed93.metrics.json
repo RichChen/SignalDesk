@@ -1,0 +1,39 @@
+{
+  "id": "19f2adaa5f6bed93",
+  "metric_ranking": [
+    {
+      "service": "emailservice",
+      "metric": "emailservice_cpu",
+      "score": 768.4651330108854,
+      "reference": 0.3024302450368952,
+      "observed": 19.87548545944432
+    },
+    {
+      "service": "checkoutservice",
+      "metric": "checkoutservice_latency-50",
+      "score": 1.650585605103169,
+      "reference": 0.09587053571428572,
+      "observed": 0.1532258064516129
+    },
+    {
+      "service": "productcatalogservice",
+      "metric": "productcatalogservice_latency-50",
+      "score": 1.0819140115582182,
+      "reference": 0.00209134096307493,
+      "observed": 0.002204473517619751
+    }
+  ],
+  "windows": {
+    "reference": [
+      1705602244,
+      1705602604
+    ],
+    "observed": [
+      1705602965,
+      1705603325
+    ]
+  },
+  "metrics_sha256": "6bbf8a1452e7ed6cd3ef464ac0ae56861970267f1839a45968eb6bdc22b3c8ae",
+  "traces_sha256": "8dd29ba9fbbdfa02a2101da34579744847331e7fbef420ec97190954ebbfbc61",
+  "trace_projection_sha256": "142edb63470db46c88a2a3c7d443560d3b336bf153dfd9d02c66dac83e1916ce"
+}

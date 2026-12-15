@@ -1,0 +1,26 @@
+{
+  "id": "12af8c79f223d583",
+  "source": "RCAEval RE2-TT metrics.parquet",
+  "source_sha256": "d76a69e0badb7270dab098130049898d81205f6e320da5a7298f572d25444ee6",
+  "window": "early",
+  "reference_unix_seconds": [1706043874, 1706044233],
+  "observed_unix_seconds": [1706044595, 1706044954],
+  "aggregation": "median of finite samples; first floor(n/4) rows as reference and penultimate floor(n/4) rows as observation, sorted by time",
+  "workload": {
+    "ts-preserve-service": {
+      "metric": "ts-preserve-service_workload",
+      "reference": 0.133,
+      "observed": 0.133,
+      "reference_samples": 360,
+      "observed_samples": 360
+    },
+    "ts-preserve-other-service": {
+      "metric": "ts-preserve-other-service_workload",
+      "reference": 0.067,
+      "observed": 0.067,
+      "reference_samples": 360,
+      "observed_samples": 360
+    }
+  },
+  "unavailable_in_this_query": ["per-candidate failure rates", "matched request traces"]
+}

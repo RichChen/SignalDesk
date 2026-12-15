@@ -39,7 +39,8 @@ LOG = logging.getLogger("signaldsk.worker")
 
 def build(settings_obj: Any = settings) -> tuple[Database, InvestigationEngine]:
     db = Database(settings_obj.db_path)
-    seed_demo(db)
+    if settings_obj.seed_demo:
+        seed_demo(db)
     # dispatch="queue" is forced regardless of SIGNALDESK_DISPATCH: this module *is* the
     # worker, so leaving dispatch at "thread" here would race the very worker claiming runs.
     engine = InvestigationEngine(
