@@ -16,6 +16,18 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "experiments" / "rag" / "CLAIM_REVIEW_MANIFEST.json"
 
 
+def _eol_variants(raw: bytes) -> list[bytes]:
+    """Return raw, LF-normalized, and CRLF-normalized byte views for cross-OS Git checkouts."""
+    lf = raw.replace(b"\r\n", b"\n")
+    crlf = lf.replace(b"\n", b"\r\n")
+    variants = [raw]
+    if lf != raw:
+        variants.append(lf)
+    if crlf not in variants:
+        variants.append(crlf)
+    return variants
+
+
 def verify() -> list[str]:
     payload = json.loads(MANIFEST.read_text(encoding="utf-8"))
     problems: list[str] = []
@@ -24,10 +36,16 @@ def verify() -> list[str]:
         if not path.exists():
             problems.append(f"missing: {name}")
             continue
-        digest = hashlib.sha256(path.read_bytes()).hexdigest()
-        if digest != expected.get("sha256"):
+        raw = path.read_bytes()
+        expected_sha = expected.get("sha256")
+        matched = next(
+            (v for v in _eol_variants(raw) if hashlib.sha256(v).hexdigest() == expected_sha),
+            None,
+        )
+        if matched is None:
             problems.append(f"hash mismatch: {name}")
-        if path.stat().st_size != expected.get("bytes"):
+            continue
+        if len(matched) != expected.get("bytes"):
             problems.append(f"size mismatch: {name}")
     return problems
 
